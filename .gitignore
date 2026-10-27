@@ -6,8 +6,11 @@ work/
 transcript
 vsim.wlf
 
-# Benchmark outputs (regenerate with: make bench)
+# Benchmark outputs (regenerate with: make bench); the combined report and the
+# history are kept so changes to the CPU show up in the diff
 build/
-logs/
+logs/*
+!logs/benchmark_report.txt
+!logs/history.csv
 
 __pycache__/

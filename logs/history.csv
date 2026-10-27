@@ -1,0 +1,4 @@
+date,clk_period_ns,syn_imem,total_instret,total_cycles,target,fmax_mhz,area,power_at_fmax_mw,total_exec_time_us
+2026-10-28 04:07:25,10.0,ram,25999,25999,Vivado,65.389,1420,104.964,397.603
+2026-10-28 04:07:25,10.0,ram,25999,25999,Quartus,37.910,5449,158.378,685.808
+2026-10-28 04:07:25,10.0,ram,25999,25999,Yosys,89.820,783353.798399,,289.457
