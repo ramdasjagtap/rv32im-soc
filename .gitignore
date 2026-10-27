@@ -1,0 +1,13 @@
+# Simulation outputs
+tb.vvp
+tb.vcd
+rv32i_results.log
+work/
+transcript
+vsim.wlf
+
+# Benchmark outputs (regenerate with: make bench)
+build/
+logs/
+
+__pycache__/
