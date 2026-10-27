@@ -5,8 +5,9 @@ make bench          # everything: simulate benchmarks, synthesize on 3 targets, 
 cat logs/benchmark_report.txt
 ```
 
-The CPU sources (`*.v` in the top directory) are used unchanged. `tb.v` has a
-`+bench` mode, and everything else lives in `bench/`.
+The CPU sources (`code/*.v`) are used unchanged. The testbench `.test/tb.v`
+has a `+bench` mode, and everything else lives in `bench/`. `make bench` also
+regenerates the results table in the top-level `README.md`.
 
 ## The two halves of the measurement
 
@@ -122,4 +123,5 @@ logs/sim/<prog>.stats       key=value numbers for report.py
 logs/<tool>/                tool log + timing / utilization / power reports
 logs/benchmark_report.txt   the combined report  (.json: same data, machine readable)
 logs/history.csv            one line per target per report run, to track changes
+README.md (top level)       results section between the BENCH:START/END markers
 ```

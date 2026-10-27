@@ -1,4 +1,4 @@
-# Makefile - simulate the single-cycle RV32I CPU with tb.v
+# Makefile - simulate the single-cycle RV32I CPU (code/*.v) with .test/tb.v
 #
 #   make                 run the RV32I instruction tests (Icarus Verilog)
 #   make test            same as above
@@ -21,16 +21,20 @@
 #   make syn-quartus     Quartus, Cyclone IV E    (QUARTUS_DEVICE)
 #   make syn-yosys       Yosys, sky130 HD cells   (SKY130_LIB)
 #   make bench-report    combine sim + synthesis results into logs/benchmark_report.txt
-#   make bench-clean     remove build/ and logs/
+#                        and regenerate the results section of README.md
+#   make bench-clean     remove build/ and the logs (keeps the report and history)
 # Knobs: CLK_PERIOD_NS=10 BENCH_TARGETS="vivado quartus yosys" SYN_IMEM=ram|rom
 #        BENCH_PROGS="sum fib fact sort bytes" TOGGLE_RATE=12.5% VIVADO_FLATTEN=rebuilt|none
 
 SIM  ?= iverilog
 ARGS ?=
 
-SRCS = adder.v alu.v aludec.v controller.v datapath.v dmem.v extend.v \
-       flopr.v imem.v maindec.v mux2.v regfile.v riscv.v
-TB   = tb.v
+CODE_DIR = code
+TEST_DIR = .test
+SRCS = $(addprefix $(CODE_DIR)/, \
+       adder.v alu.v aludec.v controller.v datapath.v dmem.v extend.v \
+       flopr.v imem.v maindec.v mux2.v regfile.v riscv.v)
+TB   = $(TEST_DIR)/tb.v
 TOP  = tb
 HEX  = rv32i_test.hex
 
@@ -97,7 +101,7 @@ clean:
 # =============================================================================
 # Benchmarking
 # =============================================================================
-# Simulation  (Icarus): every program in BENCH_PROGS runs on the CPU in tb.v's
+# Simulation  (Icarus): every program in BENCH_PROGS runs on the CPU in .test/tb.v's
 #   +bench mode -> cycles, instructions retired, CPI/IPC, branch and
 #   instruction mix, result check.  logs/sim/<prog>.{log,stats}
 # Synthesis: bench/rtl/soc_top.v (core + imem + dmem) through each tool in
@@ -141,7 +145,7 @@ SYN_DEFINES = IMEM_ROM
 SYN_RTL     = $(SRCS)
 else ifeq ($(SYN_IMEM),ram)
 SYN_DEFINES =
-SYN_RTL     = $(filter-out imem.v,$(SRCS)) $(BENCH_DIR)/rtl/imem_load.v
+SYN_RTL     = $(filter-out $(CODE_DIR)/imem.v,$(SRCS)) $(BENCH_DIR)/rtl/imem_load.v
 else
 $(error SYN_IMEM must be ram or rom, got '$(SYN_IMEM)')
 endif
@@ -234,7 +238,10 @@ $(LOGS)/yosys/yosys_area.rpt: $(SYN_DEPS) $(BENCH_DIR)/scripts/yosys_sky130.tcl
 bench-report:
 	$(PYTHON) $(BENCH_DIR)/scripts/report.py --logs $(LOGS) --progs $(BENCH_PROGS) \
 	    --targets $(BENCH_TARGETS) --clk-period-ns $(CLK_PERIOD_NS) --syn-imem $(SYN_IMEM) \
-	    --asic-lib "$(SKY130_LIB)" --asic-tcq-ns $(ASIC_TCQ_NS) --asic-tsu-ns $(ASIC_TSU_NS)
+	    --asic-lib "$(SKY130_LIB)" --asic-tcq-ns $(ASIC_TCQ_NS) --asic-tsu-ns $(ASIC_TSU_NS) \
+	    --readme README.md
 
+# logs/benchmark_report.txt and logs/history.csv are tracked in git, keep them
 bench-clean:
-	rm -rf $(BUILD) $(LOGS)
+	rm -rf $(BUILD) $(LOGS)/sim $(LOGS)/vivado $(LOGS)/quartus $(LOGS)/yosys \
+	       $(LOGS)/benchmark_report.json

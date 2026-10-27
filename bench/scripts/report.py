@@ -11,6 +11,8 @@ Outputs:
   benchmark_report.txt   human-readable report (also printed)
   benchmark_report.json  every number in machine-readable form
   history.csv            one line appended per run, to track changes over time
+  --readme FILE          regenerates the <!-- BENCH:START --> ... <!-- BENCH:END -->
+                         section of FILE (the results table in README.md)
 
 Metric definitions (single-cycle CPU):
   Instruction count IC  instructions retired (from simulation)
@@ -653,6 +655,137 @@ def render(args, sim, targets):
     return "\n".join(out) + "\n", now
 
 
+# -----------------------------------------------------------------------------
+# README results section
+# -----------------------------------------------------------------------------
+README_START = "<!-- BENCH:START"
+README_END = "<!-- BENCH:END -->"
+
+STAGE_SHORT = {
+    "logic: LUT/MUXF (decode, ALU, muxes)": "logic",
+    "logic: carry chain (adder/compare)": "carry chain",
+    "datapath muxes (Result/PCNext)": "Result/PCNext mux",
+}
+STAGE_SKIP = {"routing (all wires)", "register setup", "register clock-to-Q",
+              "PC register clock-to-Q", "flip-flop clock-to-Q (lib)",
+              "combinational logic (ABC)", "flip-flop setup (lib)"}
+
+
+def core_area_um2(t):
+    """sky130 area of the core without imem/dmem."""
+    return sum(h["total"] for h in t.get("area_hier", [])
+               if h["module"] not in ("imem_load", "imem", "dmem"))
+
+
+def area_md(t):
+    a = t.get("area", {})
+    used = lambda k: a.get(k, {}).get("used")
+    if t["name"] == "Vivado":
+        return (f"{used('Slice LUTs'):,} LUTs ({used('LUT as Memory'):,} as RAM), "
+                f"{used('Slice Registers'):,} FFs")
+    if t["name"] == "Quartus":
+        bits = used("Total memory bits") or 0
+        return (f"{used('Total logic elements'):,} LEs, {used('Total registers'):,} regs, "
+                f"{bits / 1024:.0f} kbit RAM")
+    if t["name"] == "Yosys":
+        return f"{core_area_um2(t) / 1e6:.3f} mm² core²"
+    return "n/a"
+
+
+def crit_md(t):
+    """One line describing the critical path of target t."""
+    c = t.get("crit", {})
+    stages = []
+    for s, _ in c.get("breakdown", []):
+        if s in STAGE_SKIP:
+            continue
+        s = STAGE_SHORT.get(s, s)
+        if not stages or stages[-1] != s:
+            stages.append(s)
+    if stages:
+        line = " → ".join(stages)
+    elif c.get("start"):
+        line = f"`{c['start']}` → `{c['end']}`"
+    else:
+        return None
+    route = dict(c.get("breakdown", [])).get("routing (all wires)")
+    if route is not None and c.get("datapath_ns"):
+        line += f" (routing is {100 * route / float(c['datapath_ns']):.0f}% of the delay)"
+    elif c.get("logic_levels"):
+        line += f" ({c['logic_levels']} gates, no wire delay)"
+    return line
+
+
+def readme_markdown(sim, targets, args, now):
+    out = []
+    w = out.append
+    w(f"Generated {now[:16]} by `make bench` (clock constraint {args.clk_period_ns:g} ns, "
+      f"`SYN_IMEM={args.syn_imem}`). Full report: "
+      "[`logs/benchmark_report.txt`](logs/benchmark_report.txt).")
+    if sim:
+        ti = sum(p["instret"] for p in sim)
+        tc = sum(p["cycles"] for p in sim)
+        fails = [p["program"] for p in sim if p.get("check") == "FAIL"]
+        ok = "all results correct" if not fails else f"**WRONG result: {', '.join(fails)}**"
+        w("")
+        w(f"Workload: {len(sim)} programs ({', '.join(p['program'] for p in sim)}), "
+          f"{ti:,} instructions, {tc:,} cycles, **CPI = {tc / ti:.3f}**, {ok}.")
+    good = [t for t in targets if t.get("perf")]
+    if good:
+        dev = {"Vivado": lambda t: t["summary"].get("part", ""),
+               "Quartus": lambda t: t["summary"].get("device", ""),
+               "Yosys": lambda t: "sky130 HD"}
+        hdr = [""] + [f"{t['name']}<br>{dev[t['name']](t)}" for t in good]
+        rows = [
+            ["Fmax"] + [f"{t['fmax_mhz']:.1f} MHz" + ("¹" if t["name"] == "Yosys" else "")
+                        for t in good],
+            ["Min clock period = latency"] + [f"{t['tmin_ns']:.1f} ns" for t in good],
+            ["Throughput"] + [f"{t['perf']['throughput_mips']:.1f} MIPS" for t in good],
+            ["Area"] + [area_md(t) for t in good],
+            ["Power at Fmax"] + [f"{t['perf']['power_at_fmax_w'] * 1e3:.0f} mW"
+                                 if "power_at_fmax_w" in t["perf"] else "leakage only"
+                                 for t in good],
+            ["Energy / instruction"] + [f"{t['perf']['energy_per_instr_nj']:.1f} nJ"
+                                        if "energy_per_instr_nj" in t["perf"] else "n/a"
+                                        for t in good],
+            ["Execution time, all programs"] + [f"{t['perf']['total_exec_time_us']:.0f} µs"
+                                                for t in good],
+        ]
+        w("")
+        w("| " + " | ".join(hdr) + " |")
+        w("|" + "---|" * len(hdr))
+        for r in rows:
+            w("| " + " | ".join(r) + " |")
+        if any(t["name"] == "Yosys" for t in good):
+            w("")
+            w("¹ Logic synthesis only, with no wires: an optimistic bound. "
+              "² Core without imem/dmem. The memories are mapped to flip-flops, where a "
+              "real chip would use SRAM macros.")
+    lines = [(t["name"], crit_md(t)) for t in targets]
+    lines = [(n, l) for n, l in lines if l]
+    if lines:
+        w("")
+        w("Critical path:")
+        w("")
+        for n, l in lines:
+            w(f"* **{n}:** {l}")
+    return "\n".join(out)
+
+
+def update_readme(path, md):
+    """Replace the text between the BENCH markers in README `path` with `md`."""
+    txt = read(path)
+    a, b = txt.find(README_START), txt.find(README_END)
+    if a < 0 or b < a:
+        print(f"report: no {README_START} ... {README_END} markers in {path}, not updated",
+              file=sys.stderr)
+        return False
+    a = txt.index("\n", a) + 1                 # keep the start marker line itself
+    with open(path, "w") as f:
+        f.write(txt[:a] + md + "\n" + txt[b:])
+    return True
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--logs", default="logs")
@@ -663,6 +796,8 @@ def main():
     ap.add_argument("--asic-lib", default="")
     ap.add_argument("--asic-tcq-ns", type=float, default=0.30)
     ap.add_argument("--asic-tsu-ns", type=float, default=0.15)
+    ap.add_argument("--readme", default="",
+                    help="README whose <!-- BENCH:START/END --> section is regenerated")
     args = ap.parse_args()
 
     sim = load_sim(args.logs, args.progs)
@@ -704,6 +839,8 @@ def main():
                          fmt(p.get("power_at_fmax_w") and p["power_at_fmax_w"] * 1000, ".3f", ""),
                          fmt(p.get("total_exec_time_us"), ".3f", "")])
     print(f"report: {args.logs}/benchmark_report.txt, benchmark_report.json, history.csv")
+    if args.readme and update_readme(args.readme, readme_markdown(sim, targets, args, now)):
+        print(f"report: updated the benchmark section of {args.readme}")
 
 
 if __name__ == "__main__":

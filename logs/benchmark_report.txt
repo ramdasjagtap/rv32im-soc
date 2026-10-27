@@ -1,6 +1,6 @@
 ==============================================================================
  RV32I single-cycle CPU - benchmark report
- 2026-10-28 04:07:25   clock constraint 10.0 ns   imem for synthesis: ram
+ 2026-10-28 04:22:12   clock constraint 10.0 ns   imem for synthesis: ram
 ==============================================================================
 
 1. WORKLOAD (simulation, Icarus Verilog, tb.v +bench)
@@ -33,33 +33,33 @@ UPPER    0.0   0.0   0.0   0.0    0.0   0.0
 2. IMPLEMENTATION (timing, area, power)
 
   [Vivado] Xilinx xc7a35tcpg236-1 (Artix-7), post-route, out-of-context
-    Fmax / min clock period : 65.39 MHz / 15.293 ns   (WNS at 10.0 ns: -5.293 ns, NOT met)
-    Critical path           : dut/dp/pcreg/q_reg[3]_rep/C
-                         -> dut/dp/rf/reg_file_arr_reg_r2_0_31_24_29/RAMA_D1/I
-    Data path delay         : 14.951 ns, 15 logic levels
+    Fmax / min clock period : 64.47 MHz / 15.512 ns   (WNS at 10.0 ns: -5.512 ns, NOT met)
+    Critical path           : dut/dp/pcreg/q_reg[4]_rep/C
+                         -> dut/dp/rf/reg_file_arr_reg_r2_0_31_12_17/RAMB/I
+    Data path delay         : 15.243 ns, 14 logic levels
     Critical path by stage (ns, in path order; routing summed separately):
-        PC register clock-to-Q               0.518
+        PC register clock-to-Q               0.456
         instruction memory                   0.124
         logic: LUT/MUXF (decode, ALU, muxes)   0.336
         register file                        0.328
-        logic: LUT/MUXF (decode, ALU, muxes)   1.163
-        data memory                          0.452
-        register file                        0.372
-        routing (all wires)                 11.658
-        register setup                      -0.258
+        logic: LUT/MUXF (decode, ALU, muxes)   1.189
+        data memory                          0.289
+        register file                        0.248
+        routing (all wires)                 12.273
+        register setup                      -0.185
     Area:
-        Slice LUTs                         1,420 / 20,800 (6.83%)
-        LUT as Logic                       992 / 20,800 (4.77%)
+        Slice LUTs                         1,342 / 20,800 (6.45%)
+        LUT as Logic                       914 / 20,800 (4.39%)
         LUT as Memory                      428 / 9,600 (4.46%)
         Slice Registers                    47 / 41,600 (0.11%)
         F7 Muxes                           64 / 16,300 (0.39%)
         F8 Muxes                           0 / 8,150 (0.00%)
-        Slice                              397 / 8,150 (4.87%)
+        Slice                              381 / 8,150 (4.67%)
         Block RAM Tile                     0 / 50 (0.00%)
         DSPs                               0 / 90 (0.00%)
     Power (vectorless, default toggle rate):
-        total                              123.000 mW
-        dynamic                            55.000 mW
+        total                              120.000 mW
+        dynamic                            51.000 mW
         static                             69.000 mW
         confidence                         Medium
 
@@ -114,12 +114,12 @@ UPPER    0.0   0.0   0.0   0.0    0.0   0.0
      instances, so this split is approximate; use VIVADO_FLATTEN=none)
     Instance  Total LUTs  Logic LUTs  LUTRAMs  FFs
     --------  ----------  ----------  -------  ---
-    soc_top         1420         992      428   47
-    dmem_u            76          44       32    0
-    dut              110          66       44   47
-    dp               110          66       44   47
-    rf               101          57       44    0
-    imem_u          1235         883      352    0
+    soc_top         1342         914      428   47
+    dmem_u            70          38       32    0
+    dut              106          62       44   47
+    dp               106          62       44   47
+    rf                97          53       44    0
+    imem_u          1167         815      352    0
 
   [Yosys] area by module (sky130 um^2, memories mapped to flip-flops):
     module      inst  area um^2
@@ -143,7 +143,7 @@ UPPER    0.0   0.0   0.0   0.0    0.0   0.0
 
 target   Fmax MHz  Tclk ns  latency ns   MIPS  P@Fmax mW  nJ/instr  MIPS/W
 -------  --------  -------  ----------  -----  ---------  --------  ------
-Vivado      65.39   15.293      15.293  65.39     104.96     1.605     623
+Vivado      64.47   15.512      15.512  64.47     101.88     1.580     633
 Quartus     37.91   26.378      26.378  37.91     158.38     4.178     239
 Yosys       89.82   11.133      11.133  89.82        n/a       n/a     n/a
 
@@ -151,12 +151,12 @@ Yosys       89.82   11.133      11.133  89.82        n/a       n/a     n/a
 
 program  cycles  Vivado us  Quartus us  Yosys us
 -------  ------  ---------  ----------  --------
-sum         305      4.664       8.045     3.396
-fib      20,713    316.764     546.373   230.606
-fact        320      4.894       8.441     3.563
-sort      3,626     55.452      95.648    40.370
-bytes     1,035     15.828      27.302    11.523
-TOTAL    25,999    397.603     685.808   289.457
+sum         305      4.731       8.045     3.396
+fib      20,713    321.300     546.373   230.606
+fact        320      4.964       8.441     3.563
+sort      3,626     56.247      95.648    40.370
+bytes     1,035     16.055      27.302    11.523
+TOTAL    25,999    403.296     685.808   289.457
 
   Notes
   - FPGA power is a vectorless estimate (default toggle rate); dynamic power is
