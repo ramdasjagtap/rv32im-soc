@@ -16,7 +16,8 @@ module riscv(
   wire [2:0] ResultSrc;
   wire [2:0] ImmSrc;
   wire [3:0] ALUControl;
-  wire [31:0] InstrD;
+  wire [31:0]InstrD;
+  wire       Branch;
 
   assign MemFunct3 = InstrD[14:12];
 
@@ -25,16 +26,23 @@ module riscv(
       .op(InstrD[6:0]),
       .funct3(InstrD[14:12]),
       .funct7b5(InstrD[30]),
-      .zero(Zero),
       .ResultSrc(ResultSrc),
       .MemWrite(MemWrite),
-      .PCSrc(PCSrc),
+      .Branch(Branch),
       .ALUSrc(ALUSrc),
       .RegWrite(RegWrite),
       .Jump(Jump),
       .ImmSrc(ImmSrc),
       .ALUControl(ALUControl),
       .Jalr(Jalr)
+  );
+
+  branchunit bu(
+	.funct3(InstrD[14:12]),
+	.zero(Zero),
+	.Branch(Branch),
+	.Jump(Jump),
+	.PCSrc(PCSrc)
   );
 
   // --- Datapath (Muscles & Plumbing) ---
