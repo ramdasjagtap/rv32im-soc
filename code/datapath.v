@@ -1,4 +1,5 @@
 // datapath.v - Single-Cycle RISC-V Datapath
+`default_nettype none
 module datapath (
     input  wire        clk,
     input  wire        reset,
@@ -26,6 +27,7 @@ module datapath (
   wire [31:0] PCD,PCPlus4D;
   wire [31:0] RD1D, RD2D;
   wire [4:0] RdE;
+  wire [31:0]ImmExtE, PCE,PCPlus4E;
 
   // --- Next PC Logic ---
   flopr #(32) pcreg (

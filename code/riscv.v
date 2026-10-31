@@ -1,4 +1,5 @@
 // riscvsingle.v - Single-Cycle RISC-V Processor Core
+`default_nettype none
 module riscv(
     input  wire        clk,
     input  wire        reset,
