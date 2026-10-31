@@ -1,0 +1,248 @@
+1
+00:00:05,500 --> 00:00:12,958
+Forget computers for a minute. You have four loads of dirty clothes: A, B, C and D.
+
+2
+00:00:12,958 --> 00:00:19,100
+Every load goes through three machines: the washer, the dryer, and the folding table.
+
+3
+00:00:19,100 --> 00:00:27,266
+Each step takes 30 minutes. So one load needs one and a half hours from dirty to folded.
+
+4
+00:00:29,266 --> 00:00:35,038
+The slow way: finish load A completely, and only then start load B.
+
+5
+00:00:35,038 --> 00:00:40,366
+That is how our single-cycle CPU works: one instruction at a time.
+
+6
+00:00:43,366 --> 00:00:46,966
+Four loads take twelve slots: six hours.
+
+7
+00:00:46,966 --> 00:00:52,636
+But look: while load A is in the dryer, the washer is empty.
+
+8
+00:00:52,636 --> 00:00:58,741
+While load A is being folded, both the washer and the dryer are empty.
+
+9
+00:00:58,741 --> 00:01:02,666
+Two machines out of three are always doing nothing.
+
+10
+00:01:03,666 --> 00:01:11,516
+The smart way: as soon as load A moves to the dryer, put load B into the washer.
+
+11
+00:01:11,516 --> 00:01:19,366
+As soon as A moves to folding, B moves to the dryer and C goes into the washer.
+
+12
+00:01:19,366 --> 00:01:27,966
+Now, in slot three, all three machines are busy at the same time, each one with a different load.
+
+13
+00:01:28,966 --> 00:01:36,333
+All four loads are done after six slots: three hours instead of six. That is pipelining.
+
+14
+00:01:37,233 --> 00:01:42,934
+Notice something important. Each single load still needs one and a half hours.
+
+15
+00:01:42,934 --> 00:01:48,635
+This is called latency: the time for one job from start to finish.
+
+16
+00:01:48,635 --> 00:01:51,266
+Pipelining did not make it shorter.
+
+17
+00:01:51,266 --> 00:01:55,730
+What improved is throughput: how many jobs finish per hour.
+
+18
+00:01:55,730 --> 00:02:01,533
+Once the pipeline is full, a folded load comes out every 30 minutes.
+
+19
+00:02:01,533 --> 00:02:10,566
+Remember this sentence: pipelining does not make one instruction faster; it makes the whole program faster, because many instructions overlap.
+
+20
+00:02:11,666 --> 00:02:17,854
+A CPU instruction is just like a load of laundry: it goes through steps.
+
+21
+00:02:17,854 --> 00:02:23,600
+In lesson one we already saw them. We call them the five stages.
+
+22
+00:02:23,600 --> 00:02:30,133
+Fetch, or I F: read the instruction from instruction memory, compute PC + 4.
+
+23
+00:02:30,133 --> 00:02:36,233
+Decode, or I D: control unit decodes it, read source registers, build immediate.
+
+24
+00:02:36,233 --> 00:02:41,500
+Execute, or E X: ALU computes (add, compare, address...), branch target.
+
+25
+00:02:41,500 --> 00:02:47,600
+Memory, or M E M: loads read / stores write the data memory.
+
+26
+00:02:47,600 --> 00:02:53,300
+Write back, or W B: write the result into the destination register.
+
+27
+00:02:53,300 --> 00:03:03,286
+The washer, dryer and folding table become the instruction memory, the register file, the ALU, the data memory, and the register file write.
+
+28
+00:03:03,286 --> 00:03:10,233
+Five machines, so up to five instructions can be inside the CPU at the same time.
+
+29
+00:03:11,333 --> 00:03:19,227
+This drawing is called a pipeline diagram. Each row is one instruction. Each column is one clock cycle.
+
+30
+00:03:19,227 --> 00:03:25,366
+A coloured box tells you which stage the instruction is in during that cycle.
+
+31
+00:03:25,366 --> 00:03:28,566
+Cycle 1: the load is fetched.
+
+32
+00:03:28,566 --> 00:03:35,100
+Cycle 2: the load moves to decode, and the add is fetched behind it.
+
+33
+00:03:35,100 --> 00:03:39,133
+Cycle 3: three instructions are inside the CPU.
+
+34
+00:03:39,133 --> 00:03:41,066
+Cycle 4: four.
+
+35
+00:03:41,066 --> 00:03:48,433
+Cycle 5: all five stages are busy, each with a different instruction. The pipeline is full.
+
+36
+00:03:48,433 --> 00:03:52,866
+From now on, one instruction finishes every single cycle.
+
+37
+00:03:56,866 --> 00:04:03,029
+Let us compare. The single-cycle CPU needs 5 cycles of 800 picoseconds: 4000 picoseconds.
+
+38
+00:04:03,029 --> 00:04:09,633
+The pipelined CPU needs 9 cycles, but each cycle is only 200 picoseconds: 1800 picoseconds.
+
+39
+00:04:09,633 --> 00:04:13,520
+The first four cycles are spent filling the pipe.
+
+40
+00:04:13,520 --> 00:04:19,565
+A real program runs millions of instructions, so the filling time does not matter.
+
+41
+00:04:19,565 --> 00:04:25,611
+In the long run, one instruction finishes every 200 picoseconds instead of every 800.
+
+42
+00:04:25,611 --> 00:04:29,066
+That is four times more instructions per second.
+
+43
+00:04:30,166 --> 00:04:33,295
+Why is the pipelined clock 200 picoseconds?
+
+44
+00:04:33,295 --> 00:04:40,000
+The clock is one shared signal, so every stage gets the same amount of time.
+
+45
+00:04:40,000 --> 00:04:47,875
+That time must fit the slowest stage. Fetch, execute and memory need 200, so the clock is 200.
+
+46
+00:04:47,875 --> 00:04:54,000
+Decode and write back need only 100, so they wait half of their cycle.
+
+47
+00:04:54,000 --> 00:05:01,832
+So the rule changes. Single-cycle: the clock fits the slowest instruction. Pipelined: the clock fits the slowest stage.
+
+48
+00:05:01,832 --> 00:05:07,054
+With five perfectly equal stages we would get five times the speed.
+
+49
+00:05:07,054 --> 00:05:10,100
+With our unequal stages we get four.
+
+50
+00:05:10,100 --> 00:05:18,055
+Notice also that one instruction now takes five cycles of 200, that is 1000 picoseconds, longer than 800.
+
+51
+00:05:18,055 --> 00:05:22,033
+Latency got a bit worse; throughput got much better.
+
+52
+00:05:23,133 --> 00:05:30,514
+Sounds too easy? There is a catch. Instructions in a program are not like independent laundry loads.
+
+53
+00:05:30,514 --> 00:05:35,724
+One instruction often needs the result of the one just before it.
+
+54
+00:05:35,724 --> 00:05:40,066
+And a branch decides where the next instruction comes from.
+
+55
+00:05:42,466 --> 00:05:47,749
+These four problems are what the rest of this course is about.
+
+56
+00:05:47,749 --> 00:05:55,233
+We solve them one at a time, and each solution is a small, clear piece of hardware.
+
+57
+00:05:56,333 --> 00:06:00,333
+Pipelining = overlap the stages of different instructions.
+
+58
+00:06:00,333 --> 00:06:05,600
+Latency (one instruction) stays the same or gets a bit longer.
+
+59
+00:06:05,600 --> 00:06:11,266
+Throughput (instructions per second) goes up, ideally by the number of stages.
+
+60
+00:06:11,266 --> 00:06:15,700
+RISC-V's five stages: Fetch, Decode, Execute, Memory, Write back.
+
+61
+00:06:15,700 --> 00:06:19,300
+Pipelined clock period = the slowest stage.
+
+62
+00:06:19,300 --> 00:06:23,733
+In the next lesson: Cutting the datapath into stages.
+

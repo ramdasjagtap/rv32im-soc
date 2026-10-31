@@ -1,0 +1,196 @@
+1
+00:00:05,500 --> 00:00:09,873
+Fetch always grabs the next instruction at PC plus 4.
+
+2
+00:00:09,873 --> 00:00:16,871
+That is right most of the time, but not after a taken branch or a jump.
+
+3
+00:00:16,871 --> 00:00:19,933
+Then the next instruction lives somewhere else.
+
+4
+00:00:21,933 --> 00:00:28,000
+Here is a beq that jumps to label L. Where is the decision made?
+
+5
+00:00:28,000 --> 00:00:37,533
+In execute: the ALU subtracts x1 minus x2 and checks the zero flag, and the branch target adder computes PC plus offset.
+
+6
+00:00:37,533 --> 00:00:39,266
+Both in cycle 3.
+
+7
+00:00:39,266 --> 00:00:42,371
+But the fetch stage did not wait.
+
+8
+00:00:42,371 --> 00:00:50,800
+In cycles 2 and 3 it already fetched the add and the sub, the instructions right after the branch.
+
+9
+00:00:50,800 --> 00:00:55,598
+If the branch is taken, these two should never have run!
+
+10
+00:00:55,598 --> 00:01:03,449
+In the single-cycle CPU this problem did not exist, because the branch was finished before the next fetch.
+
+11
+00:01:03,449 --> 00:01:06,066
+This is called a control hazard.
+
+12
+00:01:07,666 --> 00:01:12,151
+Simple option: after every branch, stop fetching until we know.
+
+13
+00:01:12,151 --> 00:01:17,533
+That costs two cycles for every branch, taken or not. Too slow.
+
+14
+00:01:19,133 --> 00:01:20,453
+Better option: guess.
+
+15
+00:01:20,453 --> 00:01:27,933
+We guess that the branch is not taken, and keep fetching at PC plus 4 as usual.
+
+16
+00:01:27,933 --> 00:01:32,333
+If the guess is right, we lose nothing at all.
+
+17
+00:01:32,333 --> 00:01:38,433
+Not taken: the add and the sub were exactly the right instructions. Perfect.
+
+18
+00:01:39,433 --> 00:01:46,366
+Taken: at the end of cycle 3 the branch says: wrong guess, go to L.
+
+19
+00:01:46,366 --> 00:01:57,655
+So in cycle 4 we flush the two wrong instructions: we turn them into bubbles by clearing the IF slash ID and ID slash EX registers.
+
+20
+00:01:57,655 --> 00:02:03,300
+They never reach memory or write back, so they cannot do any damage.
+
+21
+00:02:03,300 --> 00:02:13,566
+At the same time, the PC is loaded with the branch target, and the correct instruction at L is fetched in cycle 4.
+
+22
+00:02:13,566 --> 00:02:20,100
+Cost of a taken branch: two lost cycles. This is called the branch penalty.
+
+23
+00:02:20,100 --> 00:02:28,847
+Jumps, jal and jalr, are always taken, so in this simple design they always pay the two cycles as well.
+
+24
+00:02:28,847 --> 00:02:34,533
+jalr is handled the same way, only its target comes from the ALU.
+
+25
+00:02:36,633 --> 00:02:40,100
+In hardware, the branch decision moves to execute.
+
+26
+00:02:40,100 --> 00:02:53,100
+Your controller decides the branch in the same module as decoding; now that small case statement on funct3 and the zero flag must use the execute-stage copies: funct3E and ZeroE.
+
+27
+00:02:53,100 --> 00:02:54,400
+It produces PCSrcE.
+
+28
+00:02:54,400 --> 00:03:01,766
+PCSrcE selects PCTargetE as the next PC, through this long wire back to the PC multiplexer.
+
+29
+00:03:01,766 --> 00:03:09,966
+And the hazard unit gets two more outputs. FlushD clears IF slash ID, FlushE clears ID slash EX.
+
+30
+00:03:09,966 --> 00:03:12,195
+Only three lines of logic.
+
+31
+00:03:12,195 --> 00:03:20,666
+FlushE is also used by the load stall from the last lesson, so the two conditions are OR-ed together.
+
+32
+00:03:21,766 --> 00:03:26,676
+Now we can estimate the cost with your own benchmark numbers.
+
+33
+00:03:26,676 --> 00:03:32,033
+This is the instruction mix your benchmark measured over all five programs.
+
+34
+00:03:32,033 --> 00:03:36,791
+Jumps are 15 percent of instructions and each costs 2 cycles.
+
+35
+00:03:36,791 --> 00:03:44,144
+Branches are 13.5 percent, about 61 percent of them are taken, and each taken one costs 2.
+
+36
+00:03:44,144 --> 00:03:50,633
+Loads are 16 percent, and some of them are followed by a use, costing 1.
+
+37
+00:03:50,633 --> 00:03:54,645
+Together: a CPI of about one and a half.
+
+38
+00:03:54,645 --> 00:04:01,333
+So the pipeline needs about one and a half cycles per instruction instead of one.
+
+39
+00:04:02,333 --> 00:04:10,100
+Is that bad? No! Remember the formula: time equals number of instructions, times CPI, times clock period.
+
+40
+00:04:10,100 --> 00:04:22,666
+If pipelining makes your clock about three times faster, say 9 nanoseconds instead of 26.4, then even with a CPI of 1.5 the program runs about twice as fast.
+
+41
+00:04:22,666 --> 00:04:27,866
+These are estimates; your make bench run will give the real numbers.
+
+42
+00:04:28,966 --> 00:04:38,564
+Real processors fight this penalty with clever tricks: deciding branches earlier, and branch predictors that remember what each branch did last time.
+
+43
+00:04:38,564 --> 00:04:43,800
+They are great next projects, but first get the simple version working.
+
+44
+00:04:44,900 --> 00:04:49,333
+Control hazard: we fetch before the branch is decided.
+
+45
+00:04:49,333 --> 00:04:53,333
+Predict not taken: keep fetching PC + 4.
+
+46
+00:04:53,333 --> 00:04:58,166
+Taken branch or jump: flush IF/ID and ID/EX, load PCTargetE.
+
+47
+00:04:58,166 --> 00:05:02,166
+FlushD = PCSrcE, FlushE = lwStall | PCSrcE.
+
+48
+00:05:02,166 --> 00:05:07,833
+Estimated CPI about 1.5, but a much faster clock: overall a win.
+
+49
+00:05:07,833 --> 00:05:12,666
+In the next lesson: The Verilog recipe, step by step.
+
