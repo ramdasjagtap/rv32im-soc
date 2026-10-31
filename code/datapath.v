@@ -14,7 +14,8 @@ module datapath (
     output wire [31:0] ALUResult,
     output wire [31:0] WriteData,
     input  wire [31:0] ReadData,
-    input  wire        Jalr
+    input  wire        Jalr,
+    output wire [31:0] InstrD
 );
 
   wire [31:0] PCNext, PCPlus4, PCTarget;
@@ -22,6 +23,7 @@ module datapath (
   wire [31:0] SrcA, SrcB;
   wire [31:0] Result;
   wire [31:0] PCBranch;
+  wire [31:0] PCD,PCPlus4D;
 
   // --- Next PC Logic ---
   flopr #(32) pcreg (
@@ -32,9 +34,19 @@ module datapath (
   );
 
   adder pcadd4 (
-      .a(PC),
+      .a(PCD),
       .b(32'd4),
       .y(PCPlus4)
+  );
+
+  // IF/ID pipeline register
+  flopenrc #(96) regD(
+	  .clk(clk),
+	  .reset(reset),
+	  .en(1'b1),
+	  .clear(1'b0),
+	  .d({Instr,PC,PCPlus4}),
+	  .q({InstrD,PCD,PCPlus4D})
   );
 
   adder pctargetadd (
@@ -56,16 +68,16 @@ module datapath (
   regfile #(32) rf (
       .clk(clk),
       .wr_en(RegWrite),
-      .rd_addr1(Instr[19:15]),
-      .rd_addr2(Instr[24:20]),
-      .wr_addr(Instr[11:7]),
+      .rd_addr1(InstrD[19:15]),
+      .rd_addr2(InstrD[24:20]),
+      .wr_addr(InstrD[11:7]),
       .wr_data(Result),
       .rd_data1(SrcA),
       .rd_data2(WriteData)
   );
 
   extend ext (
-      .instr(Instr[31:7]),
+      .instr(InstrD[31:7]),
       .immsrc(ImmSrc),
       .immext(ImmExt)
   );
@@ -89,7 +101,7 @@ module datapath (
   // --- Writeback Mux ---
   assign Result = (ResultSrc == 3'b000) ? ALUResult :
                   (ResultSrc == 3'b001) ? ReadData  :
-                  (ResultSrc == 3'b010) ? PCPlus4   :
+                  (ResultSrc == 3'b010) ? PCPlus4D   :
                   (ResultSrc == 3'b011) ? ImmExt    : 
                   (ResultSrc == 3'b100) ? PCTarget  : 32'bx;
 

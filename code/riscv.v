@@ -7,7 +7,8 @@ module riscv(
     output wire        MemWrite,
     output wire [31:0] ALUResult,
     output wire [31:0] WriteData,
-    input  wire [31:0] ReadData
+    input  wire [31:0] ReadData,
+    output wire [2:0]  MemFunct3
 );
 
   wire       Jalr;
@@ -15,12 +16,15 @@ module riscv(
   wire [2:0] ResultSrc;
   wire [2:0] ImmSrc;
   wire [3:0] ALUControl;
+  wire [31:0] InstrD;
+
+  assign MemFunct3 = InstrD[14:12];
 
   // --- Controller (Brain) ---
   controller c (
-      .op(Instr[6:0]),
-      .funct3(Instr[14:12]),
-      .funct7b5(Instr[30]),
+      .op(InstrD[6:0]),
+      .funct3(InstrD[14:12]),
+      .funct7b5(InstrD[30]),
       .zero(Zero),
       .ResultSrc(ResultSrc),
       .MemWrite(MemWrite),
@@ -49,7 +53,8 @@ module riscv(
       .ALUResult(ALUResult),
       .WriteData(WriteData),
       .ReadData(ReadData),
-      .Jalr(Jalr)
+      .Jalr(Jalr),
+      .InstrD(InstrD)
   );
 
 endmodule
