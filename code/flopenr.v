@@ -7,7 +7,7 @@ module flopenr #(parameter WIDTH = 32)(
 );
 
 always @(posedge clk or posedge reset) begin
-	if(clk) q <= 0;
+	if(reset) q <= 0;
 	else if(en) q <= d;
 	else q <= q;
 end
