@@ -13,35 +13,48 @@ module riscv(
 
   wire       Jalr;
   wire       ALUSrc, RegWrite, Jump, Zero, PCSrc;
-  wire [2:0] ResultSrc;
+  wire [2:0] ResultSrcD, ResultSrcE, funct3E;
   wire [2:0] ImmSrc;
-  wire [3:0] ALUControl;
+  wire [3:0] ALUControlD,ALUControlE;
   wire [31:0]InstrD;
   wire       Branch;
+  wire JalrD,ALUSrcD, RegWriteD, JumpD,MemWriteD,BranchD;
+  wire JalrE,ALUSrcE, RegWriteE, JumpE,MemWriteE,BranchE;
 
-  assign MemFunct3 = InstrD[14:12];
+  assign MemFunct3 = funct3E;
+  assign MemWrite = MemWriteE;
 
   // --- Controller (Brain) ---
   controller c (
       .op(InstrD[6:0]),
       .funct3(InstrD[14:12]),
       .funct7b5(InstrD[30]),
-      .ResultSrc(ResultSrc),
-      .MemWrite(MemWrite),
-      .Branch(Branch),
-      .ALUSrc(ALUSrc),
-      .RegWrite(RegWrite),
-      .Jump(Jump),
+      .ResultSrc(ResultSrcD),
+      .MemWrite(MemWriteD),
+      .Branch(BranchD),
+      .ALUSrc(ALUSrcD),
+      .RegWrite(RegWriteD),
+      .Jump(JumpD),
       .ImmSrc(ImmSrc),
-      .ALUControl(ALUControl),
-      .Jalr(Jalr)
+      .ALUControl(ALUControlD),
+      .Jalr(JalrD)
   );
 
+  //ID/EX pipeline register (control side)
+  floprc #(16) regE_ctrl(
+	.clk(clk),
+	.reset(reset),
+	.clear(1'b0),
+	.d({RegWriteD,ResultSrcD,MemWriteD,ALUSrcD,ALUControlD,BranchD,JumpD,JalrD,InstrD[14:12]}),
+	.q({RegWriteE,ResultSrcE,MemWriteE,ALUSrcE,ALUControlE,BranchE,JumpE,JalrE,funct3E})
+  );
+
+
   branchunit bu(
-	.funct3(InstrD[14:12]),
+	.funct3(funct3E),
 	.zero(Zero),
-	.Branch(Branch),
-	.Jump(Jump),
+	.Branch(BranchE),
+	.Jump(JumpE),
 	.PCSrc(PCSrc)
   );
 
@@ -49,19 +62,19 @@ module riscv(
   datapath dp (
       .clk(clk),
       .reset(reset),
-      .ResultSrc(ResultSrc),
+      .ResultSrc(ResultSrcE),
       .PCSrc(PCSrc),
-      .ALUSrc(ALUSrc),
-      .RegWrite(RegWrite),
+      .ALUSrc(ALUSrcE),
+      .RegWrite(RegWriteE),
       .ImmSrc(ImmSrc),
-      .ALUControl(ALUControl),
+      .ALUControl(ALUControlE),
       .Zero(Zero),
       .PC(PC),
       .Instr(Instr),
       .ALUResult(ALUResult),
       .WriteData(WriteData),
       .ReadData(ReadData),
-      .Jalr(Jalr),
+      .Jalr(JalrE),
       .InstrD(InstrD)
   );
 
