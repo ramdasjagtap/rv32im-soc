@@ -34,7 +34,7 @@ module datapath (
   );
 
   adder pcadd4 (
-      .a(PCD),
+      .a(PC),
       .b(32'd4),
       .y(PCPlus4)
   );
@@ -50,7 +50,7 @@ module datapath (
   );
 
   adder pctargetadd (
-      .a(PC),
+      .a(PCD),
       .b(ImmExt),
       .y(PCTarget)
   );

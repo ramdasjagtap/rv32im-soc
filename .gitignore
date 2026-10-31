@@ -17,3 +17,4 @@ __pycache__/
 
 # compare.sh output
 .test/out/
+*.vvp
