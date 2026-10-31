@@ -14,3 +14,6 @@ logs/*
 !logs/history.csv
 
 __pycache__/
+
+# compare.sh output
+.test/out/
