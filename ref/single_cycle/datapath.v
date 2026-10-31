@@ -1,0 +1,96 @@
+// datapath.v - Single-Cycle RISC-V Datapath
+module datapath (
+    input  wire        clk,
+    input  wire        reset,
+    input  wire [2:0]  ResultSrc,
+    input  wire        PCSrc,
+    input  wire        ALUSrc,
+    input  wire        RegWrite,
+    input  wire [2:0]  ImmSrc,
+    input  wire [3:0]  ALUControl,
+    output wire        Zero,
+    output wire [31:0] PC,
+    input  wire [31:0] Instr,
+    output wire [31:0] ALUResult,
+    output wire [31:0] WriteData,
+    input  wire [31:0] ReadData,
+    input  wire        Jalr
+);
+
+  wire [31:0] PCNext, PCPlus4, PCTarget;
+  wire [31:0] ImmExt;
+  wire [31:0] SrcA, SrcB;
+  wire [31:0] Result;
+  wire [31:0] PCBranch;
+
+  // --- Next PC Logic ---
+  flopr #(32) pcreg (
+      .clk(clk),
+      .reset(reset),
+      .d(PCNext),
+      .q(PC)
+  );
+
+  adder pcadd4 (
+      .a(PC),
+      .b(32'd4),
+      .y(PCPlus4)
+  );
+
+  adder pctargetadd (
+      .a(PC),
+      .b(ImmExt),
+      .y(PCTarget)
+  );
+
+  mux2 #(32) pcmux (
+      .d0(PCPlus4),
+      .d1(PCTarget),
+      .s(PCSrc),
+      .y(PCBranch)
+  );
+ 
+  assign PCNext = Jalr ? {ALUResult[31:1],1'b0} : PCBranch;
+
+  // --- Register File & Sign Extension ---
+  regfile #(32) rf (
+      .clk(clk),
+      .wr_en(RegWrite),
+      .rd_addr1(Instr[19:15]),
+      .rd_addr2(Instr[24:20]),
+      .wr_addr(Instr[11:7]),
+      .wr_data(Result),
+      .rd_data1(SrcA),
+      .rd_data2(WriteData)
+  );
+
+  extend ext (
+      .instr(Instr[31:7]),
+      .immsrc(ImmSrc),
+      .immext(ImmExt)
+  );
+
+  // --- ALU Execution ---
+  mux2 #(32) srcbmux (
+      .d0(WriteData),
+      .d1(ImmExt),
+      .s(ALUSrc),
+      .y(SrcB)
+  );
+
+  alu alu_inst (
+      .a(SrcA),
+      .b(SrcB),
+      .alucontrol(ALUControl),
+      .alu_out(ALUResult),
+      .zero(Zero)
+  );
+
+  // --- Writeback Mux ---
+  assign Result = (ResultSrc == 3'b000) ? ALUResult :
+                  (ResultSrc == 3'b001) ? ReadData  :
+                  (ResultSrc == 3'b010) ? PCPlus4   :
+                  (ResultSrc == 3'b011) ? ImmExt    : 
+                  (ResultSrc == 3'b100) ? PCTarget  : 32'bx;
+
+endmodule
