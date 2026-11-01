@@ -92,7 +92,7 @@ module datapath (
   );
 
   // ID/EX pipeline register
-  floprc #(165) regE(
+  floprc #(175) regE(
 	.clk(clk),
 	.reset(reset),
 	.clear(1'b0),
@@ -120,7 +120,7 @@ module datapath (
 
   // --- ALU Execution ---
   mux2 #(32) srcbmux (
-      .d0(RD2E),
+      .d0(WriteDataE),
       .d1(ImmExtE),
       .s(ALUSrc),
       .y(SrcB)
@@ -138,7 +138,7 @@ module datapath (
   flopr #(165) regM(
 	.clk(clk),
 	.reset(reset),
-	.d({ALUResultE,RD2E,PCPlus4E,ImmExtE,PCTarget,RdE}),
+	.d({ALUResultE,WriteDataE,PCPlus4E,ImmExtE,PCTarget,RdE}),
 	.q({ALUResult,WriteData,PCPlus4M,ImmExtM,PCTargetM,RdM})
   );
 
