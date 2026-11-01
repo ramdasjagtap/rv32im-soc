@@ -158,6 +158,39 @@ make test-ref                                # the per-instruction unit tests on
 
 `.test/tb_blocks.v` has unit tests for the flip-flop and mux building blocks.
 
+## Running C programs
+
+The CPU runs C. Nothing in the core had to change for that: C needs bigger
+memories, a memory map, a little start-up code and a way to print, and all of
+that lives around the core. For now it is in a testbench (`.test/tb_c.v`), and
+the SoC step on the roadmap will turn it into hardware.
+
+```
+make c                         # build every program in sw/examples and run it on both CPUs
+.test/run_c.sh sum10           # just one
+```
+
+```
+=== sum10  (console of the pipelined CPU)
+sum of 1..10 = 55
+```
+
+Every program runs on the pipeline and on the single-cycle CPU, and the two must
+print the same text and return the same exit code.
+
+| Program | Shows | Instructions | Pipelined cycles | CPI |
+|---|---|---|---|---|
+| `sum10_exit` | the smallest program: the answer comes back as the exit code | 57 | 85 | 1.49 |
+| `sum10` | the same, printed on the console | 321 | 474 | 1.48 |
+| `strings` | text in `.rodata` and `.data`, byte loads and stores | 958 | 1,439 | 1.50 |
+| `sort` | arrays and pointers | 3,902 | 5,576 | 1.43 |
+| `factorial` | recursion and the stack, multiply in software (`__mulsi3`) | 7,708 | 11,298 | 1.47 |
+| `primes` | `%` in software (`__modsi3`) | 18,391 | 26,558 | 1.44 |
+
+The memory map, the start-up code and how to write your own program are in
+[`sw/README.md`](sw/README.md). There is also a narrated six-part video course
+about all of this in [`animations/`](animations).
+
 ## Benchmark results
 
 The benchmark programs run on the single-cycle CPU to count instructions and
@@ -257,7 +290,8 @@ The pipeline is done and verified. These are the next steps, in order. Each one
 gets tests in the same style as the pipeline, and `make bench` keeps track of
 what it costs.
 
-**1. C programs on the CPU.**
+**1. C programs on the CPU.** *Running in simulation, see "Running C programs"
+above. The memory map still lives in the testbench, step 2 moves it into hardware.*
 Choose a memory map (code at `0x0000_0000`, data and stack at `0x0001_0000`,
 I/O at `0x1000_0000`). Make both memories bigger and decode addresses by range.
 Write a linker script and a small `crt0.S` that sets the stack pointer, clears
@@ -301,6 +335,10 @@ ref/single_cycle/      the frozen single-cycle CPU, used as the reference. Leave
 .test/programs/        test programs, assembly source and hex
 .test/tb.v             the original single-cycle testbench (unit tests, +run_hex, +bench)
 .test/tb_blocks.v      unit tests for the flip-flop and mux building blocks
+.test/tb_c.v           testbench for C programs: 16 KB ROM and RAM, console / exit / cycle registers
+.test/run_c.sh         builds and runs the C programs on both CPUs
+sw/                    C runtime (crt0.S, link.ld, runtime.c), build script and examples
+animations/            course 2: running C on the CPU (Manim sources, scripts, subtitles)
 rv32i_test.hex         demo program loaded by imem.v. It stays at the top level because
                        imem.v reads it from the directory the simulator runs in.
 Makefile               simulation, benchmark and synthesis targets

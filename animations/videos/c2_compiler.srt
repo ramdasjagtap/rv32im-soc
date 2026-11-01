@@ -1,0 +1,216 @@
+1
+00:00:05,500 --> 00:00:12,058
+Everything starts with one command. This is gcc, the GNU C compiler, built for RISC-V.
+
+2
+00:00:12,058 --> 00:00:20,366
+The long name says what it makes: code for a RISC-V machine with no operating system, an elf file.
+
+3
+00:00:20,366 --> 00:00:27,824
+march means machine architecture. rv32i is exactly what your CPU has: 32-bit RISC-V, base integer instructions only.
+
+4
+00:00:27,824 --> 00:00:33,966
+No multiply, no divide, no floating point. The compiler must not use anything else.
+
+5
+00:00:33,966 --> 00:00:39,666
+O2 asks for well optimised code, like a real program would use.
+
+6
+00:00:39,666 --> 00:00:43,176
+These three say: there is no operating system.
+
+7
+00:00:43,176 --> 00:00:49,318
+No standard library, so no printf and no malloc, and no default start-up code.
+
+8
+00:00:49,318 --> 00:00:53,266
+We bring our own, in lessons three and four.
+
+9
+00:00:53,266 --> 00:00:58,133
+T names the linker script: the memory map. Lesson three.
+
+10
+00:00:58,133 --> 00:01:07,166
+These are the files that are compiled and linked together: the start-up code, a tiny print library, and your program.
+
+11
+00:01:07,166 --> 00:01:11,625
+And l gcc adds libgcc, a library of helper functions.
+
+12
+00:01:11,625 --> 00:01:17,866
+We will see why your CPU needs it at the end of this lesson.
+
+13
+00:01:18,866 --> 00:01:21,490
+You will not type all that.
+
+14
+00:01:21,490 --> 00:01:33,300
+The script sw slash build dot sh runs it for you, plus the steps after it, and prints how big each part of the program came out.
+
+15
+00:01:34,400 --> 00:01:40,978
+Let's take the smallest program in the course: add ten numbers and return the sum.
+
+16
+00:01:40,978 --> 00:01:48,433
+On the left the C code, on the right exactly what gcc made of main. Nine instructions.
+
+17
+00:01:48,433 --> 00:01:54,263
+The array lives in memory at address hex one zero zero zero zero.
+
+18
+00:01:54,263 --> 00:01:58,300
+lui and addi put that address into register a5.
+
+19
+00:01:58,300 --> 00:02:00,096
+sum starts at zero.
+
+20
+00:02:00,096 --> 00:02:07,733
+gcc keeps it in register a0, because a0 is also where the return value has to go.
+
+21
+00:02:07,733 --> 00:02:15,100
+The loop body: lw loads one number into a4, and add adds it to the sum.
+
+22
+00:02:15,100 --> 00:02:21,178
+And the loop itself. Clever: gcc does not count i from 0 to 10.
+
+23
+00:02:21,178 --> 00:02:30,730
+It moves a pointer four bytes at a time and stops when it reaches the end of the array, forty bytes further.
+
+24
+00:02:30,730 --> 00:02:32,466
+Same result, fewer instructions.
+
+25
+00:02:32,466 --> 00:02:41,706
+return sum: the sum is already in a0, so all that is left is to jump back to whoever called main.
+
+26
+00:02:41,706 --> 00:02:45,666
+That is jalr with the return address register, ra.
+
+27
+00:02:46,766 --> 00:02:54,147
+Did you notice the names a5, a0, ra? Those are your registers x1 to x31, with nicknames.
+
+28
+00:02:54,147 --> 00:02:58,055
+The hardware does not care, they are just numbers.
+
+29
+00:02:58,055 --> 00:03:03,700
+The nicknames come from a rulebook called the ABI, which every compiler follows.
+
+30
+00:03:03,700 --> 00:03:06,351
+Arguments go into a0 to a7.
+
+31
+00:03:06,351 --> 00:03:12,539
+A function's first argument is in a0, the second in a1, and so on.
+
+32
+00:03:12,539 --> 00:03:15,633
+The return value comes back in a0.
+
+33
+00:03:15,633 --> 00:03:21,733
+ra holds the return address: where to continue when the function is done.
+
+34
+00:03:21,733 --> 00:03:29,933
+sp, the stack pointer, points at the stack: the memory where functions keep their local data. Lesson four.
+
+35
+00:03:29,933 --> 00:03:36,212
+s registers are saved: a function that uses them must restore them before returning.
+
+36
+00:03:36,212 --> 00:03:39,800
+t registers are temporaries that anyone may overwrite.
+
+37
+00:03:39,800 --> 00:03:51,733
+Because every compiled function follows these rules, your code, the start-up code and library functions can all call each other without knowing anything else about each other.
+
+38
+00:03:52,833 --> 00:03:59,873
+Now a problem. In C you can write a times b, or a divided by b.
+
+39
+00:03:59,873 --> 00:04:06,033
+But rv32i has no multiply and no divide instruction. Your ALU cannot do them.
+
+40
+00:04:06,033 --> 00:04:13,517
+So when gcc sees a multiplication, it calls a function instead: underscore underscore mulsi3, multiply single integers.
+
+41
+00:04:13,517 --> 00:04:18,800
+It comes from libgcc, the helper library we linked with l gcc.
+
+42
+00:04:19,800 --> 00:04:23,254
+Here is that helper, from the real program.
+
+43
+00:04:23,254 --> 00:04:28,437
+It is long multiplication like you learned in school, but in binary.
+
+44
+00:04:28,437 --> 00:04:36,210
+For every bit of the second number, add the first one if the bit is set, then shift.
+
+45
+00:04:36,210 --> 00:04:39,233
+Built only from instructions your CPU has.
+
+46
+00:04:39,233 --> 00:04:46,106
+It works, but it costs time: a few instructions for every bit instead of one instruction.
+
+47
+00:04:46,106 --> 00:04:50,831
+Division is the same story with underscore underscore divsi3 and modsi3.
+
+48
+00:04:50,831 --> 00:04:56,845
+Printing a number needs divide by ten, so even our print function uses libgcc.
+
+49
+00:04:56,845 --> 00:05:02,000
+Adding the M extension to the CPU would fix this one day.
+
+50
+00:05:03,100 --> 00:05:07,100
+gcc -march=rv32i: only the instructions your CPU has.
+
+51
+00:05:07,100 --> 00:05:12,766
+-ffreestanding -nostdlib: no OS, no printf; we bring start-up code and print.
+
+52
+00:05:12,766 --> 00:05:18,033
+a0..a7 arguments, a0 return value, ra return address, sp stack pointer.
+
+53
+00:05:18,033 --> 00:05:22,866
+No mul/div instructions: libgcc's __mulsi3, __divsi3 do it in software.
+
+54
+00:05:22,866 --> 00:05:26,866
+In the next lesson: Memory: where everything lives.
+

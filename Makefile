@@ -10,6 +10,7 @@
 #   make test-ref        the per-instruction unit tests (.test/tb.v) on the frozen
 #                        single-cycle CPU; tb.v assumes 1 instruction per cycle
 #   make run-ref         run rv32i_test.hex on the single-cycle CPU, dump registers
+#   make c               build every C program in sw/examples and run it on both CPUs
 #   make SIM=modelsim    ModelSim instead of Icarus for test-ref / run-ref / gui
 #   make clean
 #
@@ -56,7 +57,7 @@ VLOG     ?= vlog
 VSIM     ?= vsim
 GTKWAVE  ?= gtkwave
 
-.PHONY: all test run wave test-ref run-ref gui compile clean
+.PHONY: all test run wave test-ref run-ref gui compile clean c
 .PHONY: bench bench-sim programs syn syn-vivado syn-quartus syn-yosys bench-report bench-clean
 
 all: test
@@ -74,6 +75,10 @@ tb_compare.vcd: $(SRCS) $(CMP_TB) $(HEX)
 
 wave: tb_compare.vcd
 	$(GTKWAVE) tb_compare.vcd &
+
+# ---- C programs (sw/): build and run them on both CPUs ------------------------
+c:
+	$(TEST_DIR)/run_c.sh
 
 # ---- the single-cycle reference with the per-instruction tests (.test/tb.v) --
 ifeq ($(SIM),iverilog)

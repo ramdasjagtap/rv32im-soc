@@ -1,0 +1,196 @@
+1
+00:00:05,500 --> 00:00:13,372
+Look at a C program and ask: what has to be stored where? It is not only instructions.
+
+2
+00:00:13,372 --> 00:00:19,933
+There are numbers, text, variables. The compiler sorts all of it into groups called sections.
+
+3
+00:00:19,933 --> 00:00:25,200
+The machine code itself goes into a section called dot text.
+
+4
+00:00:25,200 --> 00:00:32,533
+Text in quotes is a constant that never changes. It goes into dot rodata, read-only data.
+
+5
+00:00:32,533 --> 00:00:38,720
+A global variable with a starting value, like our array, goes into dot data.
+
+6
+00:00:38,720 --> 00:00:44,466
+Its ten starting values must already be in memory when the program begins.
+
+7
+00:00:44,466 --> 00:00:49,794
+A global without a value starts at zero. That is dot bss.
+
+8
+00:00:49,794 --> 00:00:55,566
+Only its size is stored, and the start-up code fills it with zeros.
+
+9
+00:00:55,566 --> 00:01:03,145
+And local variables inside functions live on the stack, which grows and shrinks while the program runs.
+
+10
+00:01:03,145 --> 00:01:06,266
+Here sum even stays in a register.
+
+11
+00:01:07,366 --> 00:01:15,290
+Now remember how your CPU is built. It has two separate memories. Fetch reads instructions from instruction memory.
+
+12
+00:01:15,290 --> 00:01:20,133
+Loads and stores, lw and sw, only talk to data memory.
+
+13
+00:01:20,133 --> 00:01:26,645
+That has a surprising consequence. The string constant is read by print, with load instructions.
+
+14
+00:01:26,645 --> 00:01:29,685
+A load can only see data memory.
+
+15
+00:01:29,685 --> 00:01:37,500
+So even though it is constant, dot rodata must be in data memory, not next to the code.
+
+16
+00:01:38,600 --> 00:01:44,439
+So we need a map: a rule that says which address is what.
+
+17
+00:01:44,439 --> 00:01:48,033
+This is the one used in this course.
+
+18
+00:01:48,033 --> 00:01:51,103
+Address zero is ROM, the instruction memory.
+
+19
+00:01:51,103 --> 00:01:57,681
+After reset the PC starts at zero, so the program's first instruction must be there.
+
+20
+00:01:57,681 --> 00:02:02,066
+16 kilobytes, 32 times more than the 512 words before.
+
+21
+00:02:02,066 --> 00:02:08,762
+At hex one zero zero zero zero starts RAM, the data memory, also 16 kilobytes.
+
+22
+00:02:08,762 --> 00:02:12,333
+Constants, globals and zero-globals go to the bottom.
+
+23
+00:02:12,333 --> 00:02:18,866
+The stack starts at the very top of RAM and grows down towards them.
+
+24
+00:02:18,866 --> 00:02:28,079
+And far away, at hex one zero zero zero zero zero zero zero, three addresses that are not memory at all.
+
+25
+00:02:28,079 --> 00:02:32,466
+They are how the program prints and stops. Lesson four.
+
+26
+00:02:32,466 --> 00:02:37,309
+The empty space between the regions does not exist in hardware.
+
+27
+00:02:37,309 --> 00:02:45,233
+The address decoder simply looks at the top bits of an address to pick ROM, RAM or I/O.
+
+28
+00:02:46,333 --> 00:02:53,957
+The linker learns this map from a file called the linker script, sw slash link dot ld.
+
+29
+00:02:53,957 --> 00:02:56,200
+Here are its important lines.
+
+30
+00:02:56,200 --> 00:03:01,466
+MEMORY lists the two memories with their start address and size.
+
+31
+00:03:01,466 --> 00:03:03,729
+dot text goes into ROM.
+
+32
+00:03:03,729 --> 00:03:10,066
+KEEP text dot start makes sure the start-up code comes first, at address zero.
+
+33
+00:03:10,066 --> 00:03:16,600
+rodata and data go into RAM, because loads must be able to read them.
+
+34
+00:03:16,600 --> 00:03:25,633
+For bss, the script records where it starts and ends, so the start-up code knows what to fill with zeros.
+
+35
+00:03:25,633 --> 00:03:31,733
+And stack top is the end of RAM, where the stack pointer begins.
+
+36
+00:03:32,833 --> 00:03:40,600
+After linking, one more small script, elf2hex, splits the program into the two files your memories need.
+
+37
+00:03:40,600 --> 00:03:45,350
+text dot hex has one instruction word per line, for ROM.
+
+38
+00:03:45,350 --> 00:03:50,533
+data dot hex has the bytes of rodata and data, for RAM.
+
+39
+00:03:50,533 --> 00:03:54,852
+Look: 01, 00, 00, 00, then 02, 00, 00, 00.
+
+40
+00:03:54,852 --> 00:04:00,466
+Those are our numbers one and two, four bytes each, lowest byte first.
+
+41
+00:04:00,466 --> 00:04:04,382
+The testbench loads both files before the CPU starts.
+
+42
+00:04:04,382 --> 00:04:13,085
+On a real chip nobody would do that for you: a boot loader has to copy the data into RAM.
+
+43
+00:04:13,085 --> 00:04:16,566
+That is exactly step four of your roadmap.
+
+44
+00:04:17,666 --> 00:04:22,933
+.text code, .rodata constants, .data globals, .bss zero globals, stack locals.
+
+45
+00:04:22,933 --> 00:04:28,200
+Loads only see data memory, so .rodata goes to RAM too.
+
+46
+00:04:28,200 --> 00:04:33,033
+Map: ROM at 0, RAM at 0x0001_0000, I/O at 0x1000_0000.
+
+47
+00:04:33,033 --> 00:04:37,033
+The linker script sw/link.ld writes the map down.
+
+48
+00:04:37,033 --> 00:04:40,633
+elf2hex makes text.hex (ROM) and data.hex (RAM).
+
+49
+00:04:40,633 --> 00:04:45,466
+In the next lesson: Start-up code, the stack, and printing.
+

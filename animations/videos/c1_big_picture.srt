@@ -1,0 +1,176 @@
+1
+00:00:05,500 --> 00:00:12,519
+Welcome back. In the first course you turned your single-cycle RISC-V CPU into a five-stage pipeline.
+
+2
+00:00:12,519 --> 00:00:19,100
+Fetch, decode, execute, memory and write back, with a pipeline register between every two stages.
+
+3
+00:00:19,100 --> 00:00:21,731
+You also built a hazard unit.
+
+4
+00:00:21,731 --> 00:00:33,133
+It forwards results that are needed right away, it stalls for one cycle after a load, and it flushes the wrong instructions behind a taken branch.
+
+5
+00:00:34,133 --> 00:00:36,773
+And you proved that it works.
+
+6
+00:00:36,773 --> 00:00:47,333
+Eleven test programs end with exactly the same registers and memory as the single-cycle CPU, and the benchmarks run with a CPI of 1.54.
+
+7
+00:00:48,433 --> 00:00:55,891
+But look at how those programs were written. By hand, in assembly language, one instruction per line.
+
+8
+00:00:55,891 --> 00:01:02,033
+That is fine for testing a CPU, but nobody writes real software like this.
+
+9
+00:01:02,033 --> 00:01:09,077
+Real programs are written in a language like C, and a compiler turns them into instructions.
+
+10
+00:01:09,077 --> 00:01:14,800
+In this course you will run C programs on the CPU you built.
+
+11
+00:01:16,400 --> 00:01:21,756
+Here is where we are going. This is a small C program.
+
+12
+00:01:21,756 --> 00:01:26,666
+It adds the numbers one to ten and prints the answer.
+
+13
+00:01:26,666 --> 00:01:34,537
+And this is your pipelined CPU running it. It really prints: sum of one to ten equals fifty-five.
+
+14
+00:01:34,537 --> 00:01:41,533
+By the end of lesson five you will understand every single step that makes this happen.
+
+15
+00:01:42,733 --> 00:01:45,394
+Remember what your CPU actually does.
+
+16
+00:01:45,394 --> 00:01:51,161
+Every cycle it reads one 32-bit word from instruction memory and executes it.
+
+17
+00:01:51,161 --> 00:01:54,266
+It has no idea what C is.
+
+18
+00:01:54,266 --> 00:01:59,515
+These nine words are the main function of our sum program, compiled.
+
+19
+00:01:59,515 --> 00:02:04,326
+So somebody has to turn C text into words like these.
+
+20
+00:02:04,326 --> 00:02:08,700
+That somebody is a chain of programs called the toolchain.
+
+21
+00:02:09,800 --> 00:02:13,833
+It starts with your C file, plain text.
+
+22
+00:02:13,833 --> 00:02:22,750
+The compiler, gcc, translates C into RISC-V assembly: the same kind of text you wrote by hand in course one.
+
+23
+00:02:22,750 --> 00:02:24,533
+That is lesson two.
+
+24
+00:02:24,533 --> 00:02:29,800
+The assembler turns each assembly line into its 32-bit instruction word.
+
+25
+00:02:29,800 --> 00:02:42,079
+The linker puts all the pieces together: your program, a small start-up file, a few helper functions, and a linker script that says where everything lives in memory.
+
+26
+00:02:42,079 --> 00:02:43,833
+Lessons three and four.
+
+27
+00:02:43,833 --> 00:02:52,433
+A small script turns the linked program into two files, one for instruction memory and one for data memory.
+
+28
+00:02:52,433 --> 00:02:59,171
+And the testbench loads them into the memories around your CPU and lets it run.
+
+29
+00:02:59,171 --> 00:03:01,866
+Lesson five puts it all together.
+
+30
+00:03:01,866 --> 00:03:09,633
+These four extra pieces feed the linker. We will meet each one of them in this course.
+
+31
+00:03:10,733 --> 00:03:18,321
+Here is the best news of the whole course. Your CPU core does not change at all.
+
+32
+00:03:18,321 --> 00:03:21,000
+Not one line of its Verilog.
+
+33
+00:03:21,000 --> 00:03:24,014
+What C needs lives around the core.
+
+34
+00:03:24,014 --> 00:03:30,905
+Bigger memories, because C programs and their data do not fit in 512 and 64 words.
+
+35
+00:03:30,905 --> 00:03:34,781
+A fixed map that says which address is what.
+
+36
+00:03:34,781 --> 00:03:42,533
+And a way to print text and to stop, because there is no screen and no operating system.
+
+37
+00:03:42,533 --> 00:03:49,111
+For now all of this lives in a testbench, so you can run C today.
+
+38
+00:03:49,111 --> 00:03:56,566
+Later, in the SoC step of the roadmap, you will build the same things as real hardware.
+
+39
+00:03:57,666 --> 00:04:01,700
+Course 1: a verified 5-stage pipeline, CPI 1.54.
+
+40
+00:04:01,700 --> 00:04:05,300
+The CPU only executes 32-bit instruction words.
+
+41
+00:04:05,300 --> 00:04:10,166
+The toolchain turns C into those words: compiler, assembler, linker.
+
+42
+00:04:10,166 --> 00:04:15,866
+Start-up code, a memory map, libgcc and a print library complete it.
+
+43
+00:04:15,866 --> 00:04:19,866
+The CPU core stays exactly as it is.
+
+44
+00:04:19,866 --> 00:04:24,700
+In the next lesson: From C to instructions: the compiler.
+

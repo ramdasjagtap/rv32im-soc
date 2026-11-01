@@ -1,0 +1,5 @@
+media/
+logs/
+__pycache__/
+.kokoro/
+videos/*.mp4

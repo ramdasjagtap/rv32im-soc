@@ -1,0 +1,113 @@
+// tb_c.v - run a C program (built by sw/build.sh) on the CPU.
+//
+// The core is used unchanged. Everything a C program needs that is not the
+// CPU lives here, around it:
+//
+//   ROM  0x0000_0000  16 KB  instruction memory, loaded with text.hex
+//   RAM  0x0001_0000  16 KB  data memory (byte addressed, lb/lh/lw/sb/sh/sw),
+//                            preloaded with data.hex (.rodata + .data)
+//   I/O  0x1000_0000  CONSOLE  write: print one character
+//        0x1000_0004  EXIT     write: stop the simulation, value = exit code
+//        0x1000_0008  CYCLES   read:  clock cycles since reset
+//
+// Compiled twice by .test/run_c.sh: -DREF for ref/single_cycle, and without
+// for the pipelined CPU in code/ (which has the MemFunct3 port).
+//
+// Plusargs: +text=FILE +data=FILE (required)  +cycles=N (limit, default 2000000)
+//           +quiet (do not echo the console)
+`timescale 1ns/1ps
+
+module tb_c;
+  reg clk = 0, reset = 1;
+  always #5 clk = ~clk;
+
+  wire [31:0] PC, Instr, ALUResult, WriteData;
+  reg  [31:0] ReadData;
+  wire        MemWrite;
+  wire [2:0]  funct3;
+
+`ifdef REF
+  riscv dut(.clk(clk), .reset(reset), .PC(PC), .Instr(Instr), .MemWrite(MemWrite),
+            .ALUResult(ALUResult), .WriteData(WriteData), .ReadData(ReadData));
+  assign funct3 = Instr[14:12];          // single-cycle: the instruction in flight
+`else
+  riscv dut(.clk(clk), .reset(reset), .PC(PC), .Instr(Instr), .MemWrite(MemWrite),
+            .ALUResult(ALUResult), .WriteData(WriteData), .ReadData(ReadData),
+            .MemFunct3(funct3));          // pipeline: funct3 of the instruction in MEM
+`endif
+
+  // ---------------- ROM: instructions ----------------
+  reg [31:0] rom [0:4095];
+  assign Instr = (PC[31:14] == 0) ? rom[PC[13:2]] : 32'h00000013;
+
+  // ---------------- address decoding ----------------
+  wire        is_ram = (ALUResult[31:14] == 18'h00004);      // 0x0001_0000 .. 0x0001_3FFF
+  wire        is_io  = (ALUResult[31:28] == 4'h1);
+  wire [13:0] a      = ALUResult[13:0];
+
+  // ---------------- RAM: data, byte addressed ----------------
+  reg  [7:0]  ram [0:16383];
+  reg  [31:0] cycles;
+  wire [31:0] w = {ram[a + 3], ram[a + 2], ram[a + 1], ram[a]};
+
+  always @(*) begin
+    if (is_ram)
+      case (funct3)
+        3'b000:  ReadData = {{24{ram[a][7]}}, ram[a]};                     // lb
+        3'b001:  ReadData = {{16{ram[a + 1][7]}}, ram[a + 1], ram[a]};      // lh
+        3'b100:  ReadData = {24'b0, ram[a]};                                // lbu
+        3'b101:  ReadData = {16'b0, ram[a + 1], ram[a]};                    // lhu
+        default: ReadData = w;                                              // lw
+      endcase
+    else if (is_io && ALUResult[3:0] == 4'h8)
+      ReadData = cycles;                                                    // CYCLES
+    else
+      ReadData = 32'h0;
+  end
+
+  // ---------------- writes: RAM and I/O ----------------
+  integer exit_code = -1, exit_cycle = -1, n_chars = 0, quiet = 0;
+  always @(posedge clk) begin
+    if (reset) cycles <= 0; else cycles <= cycles + 1;
+    if (!reset && MemWrite) begin
+      if (is_ram) begin
+        ram[a] <= WriteData[7:0];
+        if (funct3 != 3'b000) ram[a + 1] <= WriteData[15:8];               // sh, sw
+        if (funct3 == 3'b010) begin ram[a + 2] <= WriteData[23:16];         // sw
+                                    ram[a + 3] <= WriteData[31:24]; end
+      end else if (is_io && ALUResult[3:0] == 4'h0) begin                    // CONSOLE
+        if (!quiet) $write("%c", WriteData[7:0]);
+        n_chars = n_chars + 1;
+      end else if (is_io && ALUResult[3:0] == 4'h4) begin                    // EXIT
+        exit_code  = WriteData;
+        exit_cycle = cycles;
+      end else
+        $display("\nWARNING: store to unmapped address %h at cycle %0d", ALUResult, cycles);
+    end
+  end
+
+  // ---------------- run ----------------
+  reg [1023:0] text_file, data_file;
+  integer i, max_cycles;
+  initial begin
+    if (!$value$plusargs("text=%s", text_file) || !$value$plusargs("data=%s", data_file)) begin
+      $display("usage: vvp tb_c.vvp +text=text.hex +data=data.hex [+cycles=N] [+quiet]");
+      $finish;
+    end
+    if (!$value$plusargs("cycles=%d", max_cycles)) max_cycles = 2000000;
+    quiet = $test$plusargs("quiet");
+    for (i = 0; i < 4096; i = i + 1)  rom[i] = 32'h00000013;
+    for (i = 0; i < 16384; i = i + 1) ram[i] = 8'h00;
+    $readmemh(text_file, rom);
+    $readmemh(data_file, ram);
+    #12 reset = 0;
+    wait (exit_code != -1 || cycles >= max_cycles);
+    repeat (2) @(posedge clk);
+    if (exit_code == -1)
+      $display("\nRESULT: did not exit within %0d cycles (PC = %h)", max_cycles, PC);
+    else
+      $display("\nRESULT: exit code %0d after %0d cycles, %0d characters printed",
+               exit_code, exit_cycle, n_chars);
+    $finish;
+  end
+endmodule

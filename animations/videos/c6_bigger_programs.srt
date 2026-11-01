@@ -1,0 +1,196 @@
+1
+00:00:05,000 --> 00:00:11,001
+You can now run any C program that fits the rules from this course.
+
+2
+00:00:11,001 --> 00:00:13,573
+Let's look at four bigger ones.
+
+3
+00:00:13,573 --> 00:00:20,002
+Each one shows a new part of C, and how it maps onto your CPU.
+
+4
+00:00:20,002 --> 00:00:29,433
+All of them are in sw slash examples, and all of them really ran on your pipelined CPU to make this video.
+
+5
+00:00:29,933 --> 00:00:35,154
+First, sorting. bubble_sort gets a pointer to the array and its length.
+
+6
+00:00:35,154 --> 00:00:46,033
+In assembly a pointer is simply an address in a register, and a of j is a load from that address plus four times j.
+
+7
+00:00:46,033 --> 00:00:52,693
+The two nested loops compare neighbours and swap them, with loads and stores to RAM.
+
+8
+00:00:52,693 --> 00:00:57,133
+Twelve numbers, including a negative one, come out in order.
+
+9
+00:00:57,133 --> 00:01:01,591
+Three thousand nine hundred instructions, CPI one point four three.
+
+10
+00:01:01,591 --> 00:01:07,833
+Sorting has plenty of branches, and every taken one costs your pipeline two cycles.
+
+11
+00:01:08,933 --> 00:01:09,831
+Next, factorial.
+
+12
+00:01:09,831 --> 00:01:18,366
+It calls itself, so this is the stack from lesson four in action: ten frames deep for ten factorial.
+
+13
+00:01:18,366 --> 00:01:24,908
+Every n times factorial of n minus one is a call to underscore underscore mulsi3.
+
+14
+00:01:24,908 --> 00:01:34,066
+The results grow fast: ten factorial is three million six hundred twenty-eight thousand eight hundred, still fits in a 32-bit int.
+
+15
+00:01:34,066 --> 00:01:37,120
+One detail: the function is marked noinline.
+
+16
+00:01:37,120 --> 00:01:46,280
+Without it, gcc is clever enough to turn the recursion into a plain loop, which is faster but hides the stack.
+
+17
+00:01:46,280 --> 00:01:49,333
+Compilers often rewrite your code like that.
+
+18
+00:01:50,433 --> 00:01:57,366
+Third, text. A C string is just bytes in memory, ending with a zero byte.
+
+19
+00:01:57,366 --> 00:02:06,388
+message is a global char array, so it lives in dot data, in RAM, and we are allowed to change it.
+
+20
+00:02:06,388 --> 00:02:14,122
+to_upper subtracts thirty-two from each lower-case letter in place, using byte loads and byte stores: lbu and sb.
+
+21
+00:02:14,122 --> 00:02:20,566
+That is the byte access you built into data memory in your very first CPU.
+
+22
+00:02:20,566 --> 00:02:26,312
+The labels in quotes, like text and length, are constants in dot rodata.
+
+23
+00:02:26,312 --> 00:02:32,500
+Both sections are in RAM, loaded from data dot hex before the program starts.
+
+24
+00:02:33,600 --> 00:02:37,596
+Last, the primes below one hundred, by trial division.
+
+25
+00:02:37,596 --> 00:02:44,700
+n percent d is the remainder of a division, so every test calls underscore underscore modsi3.
+
+26
+00:02:44,700 --> 00:02:45,572
+Twenty-five primes.
+
+27
+00:02:45,572 --> 00:02:54,294
+This program executes eighteen thousand instructions, and most of them are inside libgcc doing division one bit at a time.
+
+28
+00:02:54,294 --> 00:03:00,400
+This is where a hardware divider, the M extension, would pay off the most.
+
+29
+00:03:01,500 --> 00:03:09,266
+Here are all six programs, measured on your pipelined CPU, each one checked against the single-cycle CPU.
+
+30
+00:03:09,266 --> 00:03:10,562
+Notice the CPI.
+
+31
+00:03:10,562 --> 00:03:20,494
+Between one point four three and one point five, very close to the one point five four of the benchmarks in course one.
+
+32
+00:03:20,494 --> 00:03:28,700
+Real C code behaves just like the benchmarks did: most lost cycles are flushes after branches, calls and returns.
+
+33
+00:03:29,800 --> 00:03:36,333
+Writing your own program is easy. Here are the rules of this little world.
+
+34
+00:03:36,333 --> 00:03:39,404
+Then run it with run_c dot sh.
+
+35
+00:03:39,404 --> 00:03:49,933
+If the two CPUs ever disagree, it says FAIL, and you have found either a CPU bug or a program that reads uninitialised memory.
+
+36
+00:03:51,033 --> 00:03:56,243
+This completes step one of your roadmap: C runs on your CPU.
+
+37
+00:03:56,243 --> 00:04:04,926
+But be honest about one thing: the memory map, the bigger memories and the console all live in the testbench.
+
+38
+00:04:04,926 --> 00:04:08,400
+On an FPGA board there is no testbench.
+
+39
+00:04:08,400 --> 00:04:13,544
+So the next step is yours to build in Verilog: the SoC.
+
+40
+00:04:13,544 --> 00:04:25,120
+A real address decoder, real 16 kilobyte memories, and a UART instead of the console address, so your programs can print to a terminal on your laptop.
+
+41
+00:04:25,120 --> 00:04:33,266
+Then interrupts, then a boot loader, and finally branch prediction, measured with the C programs you can now write.
+
+42
+00:04:34,366 --> 00:04:40,466
+Pointers are addresses in registers; a[j] is a load from base + 4j.
+
+43
+00:04:40,466 --> 00:04:44,066
+Recursion uses one stack frame per call.
+
+44
+00:04:44,066 --> 00:04:49,333
+Strings are bytes ending in 0; .data can change, .rodata cannot.
+
+45
+00:04:49,333 --> 00:04:54,600
+% and / go through libgcc and dominate programs like primes.
+
+46
+00:04:54,600 --> 00:05:00,266
+Real C code runs at CPI 1.43 to 1.50 on your pipeline.
+
+47
+00:05:01,766 --> 00:05:02,654
+Well done.
+
+48
+00:05:02,654 --> 00:05:10,202
+You started with a single-cycle CPU, made it a pipeline, and now it runs real C programs.
+
+49
+00:05:10,202 --> 00:05:12,866
+See you in the SoC course.
+

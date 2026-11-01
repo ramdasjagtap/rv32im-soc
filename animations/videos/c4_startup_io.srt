@@ -1,0 +1,212 @@
+1
+00:00:05,500 --> 00:00:10,258
+A C program believes the world is ready when main starts.
+
+2
+00:00:10,258 --> 00:00:18,044
+The stack pointer points somewhere sensible, and global variables have their values. Somebody has to make that true.
+
+3
+00:00:18,044 --> 00:00:24,533
+That somebody is crt0, the C run-time zero: about a dozen instructions that run first.
+
+4
+00:00:24,533 --> 00:00:31,193
+After reset your PC is zero, and the linker script put underscore start exactly there.
+
+5
+00:00:31,193 --> 00:00:35,633
+So this is the very first instruction your CPU executes.
+
+6
+00:00:35,633 --> 00:00:43,625
+Step one: point the stack pointer at the top of RAM, address hex one four zero zero zero.
+
+7
+00:00:43,625 --> 00:00:46,733
+la, load address, becomes auipc plus addi.
+
+8
+00:00:46,733 --> 00:00:54,717
+Step two: a small loop writes zero into every word of bss, from bss start to bss end.
+
+9
+00:00:54,717 --> 00:00:58,266
+The linker script told us those two addresses.
+
+10
+00:00:58,266 --> 00:01:04,800
+Step three: call main. call is jal, it saves the return address in ra.
+
+11
+00:01:04,800 --> 00:01:09,642
+Step four: when main returns, its return value is in a0.
+
+12
+00:01:09,642 --> 00:01:17,566
+We store it to the EXIT address, and the testbench stops and prints it as the exit code.
+
+13
+00:01:17,566 --> 00:01:23,666
+Just in case nothing is listening, the CPU then jumps to itself forever.
+
+14
+00:01:24,766 --> 00:01:31,266
+Why do we need a stack at all? Look at a recursive function, factorial, compiled.
+
+15
+00:01:31,266 --> 00:01:34,300
+factorial calls factorial, which calls factorial again.
+
+16
+00:01:34,300 --> 00:01:42,533
+Every call needs its own n and its own return address, and there is only one register called ra.
+
+17
+00:01:44,533 --> 00:01:50,716
+On entry, the function moves sp down by sixteen bytes. That reserves a frame.
+
+18
+00:01:50,716 --> 00:01:56,900
+It saves ra and s0 in it, the two values it must not lose.
+
+19
+00:01:58,700 --> 00:02:03,485
+Each new call stacks a new frame below the last one.
+
+20
+00:02:03,485 --> 00:02:08,707
+factorial of five calls factorial of four, then three, and so on.
+
+21
+00:02:08,707 --> 00:02:15,233
+For factorial of ten that is ten frames, one hundred and sixty bytes of stack.
+
+22
+00:02:15,233 --> 00:02:23,935
+On the way back each call multiplies, restores ra and s0 from its frame, moves sp up again and returns.
+
+23
+00:02:23,935 --> 00:02:31,766
+The frames disappear in reverse order: last in, first out. That is why it is called a stack.
+
+24
+00:02:32,866 --> 00:02:38,988
+Now the big question. How does a program with no operating system print anything?
+
+25
+00:02:38,988 --> 00:02:42,486
+There is no screen driver and no printf.
+
+26
+00:02:42,486 --> 00:02:47,733
+The answer is a trick used by almost every computer: memory-mapped I/O.
+
+27
+00:02:47,733 --> 00:02:54,800
+Every store your CPU makes carries an address. The address decoder looks at its top bits.
+
+28
+00:02:54,800 --> 00:03:00,100
+Addresses starting with hex one zero zero zero zero go to RAM.
+
+29
+00:03:00,100 --> 00:03:07,886
+But addresses starting with hex one zero zero zero zero zero zero zero do not go to memory.
+
+30
+00:03:07,886 --> 00:03:15,672
+They go to devices. A store to CONSOLE prints one character. A store to EXIT stops the program.
+
+31
+00:03:15,672 --> 00:03:19,133
+A load from CYCLES reads a clock counter.
+
+32
+00:03:19,133 --> 00:03:26,548
+For the CPU it is an ordinary sw instruction. It has no idea it just printed something.
+
+33
+00:03:26,548 --> 00:03:34,400
+All the magic is in the decoder, which lives in the testbench today and in your SoC tomorrow.
+
+34
+00:03:35,500 --> 00:03:41,200
+In C it looks like this, from sw slash runtime dot h.
+
+35
+00:03:41,200 --> 00:03:50,440
+CONSOLE is the number hex one zero zero zero zero zero zero zero, turned into a pointer and read through it.
+
+36
+00:03:50,440 --> 00:03:54,400
+Writing to CONSOLE becomes a store to that address.
+
+37
+00:03:54,400 --> 00:04:02,215
+The word volatile is important. It tells the compiler: this is not normal memory, every single write matters.
+
+38
+00:04:02,215 --> 00:04:11,333
+Without it, gcc could decide that writing to the same place many times is pointless and keep only the last character.
+
+39
+00:04:11,333 --> 00:04:17,100
+print just walks through the string and sends one character at a time.
+
+40
+00:04:17,100 --> 00:04:22,866
+print_int turns a number into digits, using divide by ten, so libgcc again.
+
+41
+00:04:23,966 --> 00:04:28,779
+One last worry. Your pipeline fetches instructions it later throws away.
+
+42
+00:04:28,779 --> 00:04:35,341
+What if a store to CONSOLE sits on the wrong path behind a taken branch?
+
+43
+00:04:35,341 --> 00:04:37,966
+Would it print a wrong character?
+
+44
+00:04:37,966 --> 00:04:42,252
+No. A store does its write in the MEM stage.
+
+45
+00:04:42,252 --> 00:04:51,680
+Flushes only clear IF slash ID and ID slash EX, so a wrong-path store is always thrown away before it reaches MEM.
+
+46
+00:04:51,680 --> 00:04:58,966
+And a stall never repeats the MEM stage. So every store, and every character, happens exactly once.
+
+47
+00:04:58,966 --> 00:05:01,966
+Your hazard design already made I/O safe.
+
+48
+00:05:03,066 --> 00:05:08,733
+crt0.S: set sp, clear .bss, call main, write the result to EXIT.
+
+49
+00:05:08,733 --> 00:05:14,400
+Each function call gets a stack frame for ra and saved registers.
+
+50
+00:05:14,400 --> 00:05:19,233
+MMIO: some addresses are devices, not memory (CONSOLE, EXIT, CYCLES).
+
+51
+00:05:19,233 --> 00:05:23,233
+volatile makes the compiler keep every device access.
+
+52
+00:05:23,233 --> 00:05:28,900
+Stores happen in MEM, and the pipeline never repeats or misses one.
+
+53
+00:05:28,900 --> 00:05:33,733
+In the next lesson: Example: the sum of 10 numbers.
+

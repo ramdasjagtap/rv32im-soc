@@ -1,0 +1,180 @@
+1
+00:00:05,500 --> 00:00:07,662
+Time to put everything together.
+
+2
+00:00:07,662 --> 00:00:15,881
+Here is our first real C program for your CPU, sw slash examples slash sum10 underscore exit dot c.
+
+3
+00:00:15,881 --> 00:00:19,341
+It adds ten numbers and returns the sum.
+
+4
+00:00:19,341 --> 00:00:24,100
+No printing yet: the answer comes back as the exit code.
+
+5
+00:00:24,100 --> 00:00:27,261
+Notice that it does not include anything.
+
+6
+00:00:27,261 --> 00:00:33,133
+It needs no library at all, only the start-up code that calls main.
+
+7
+00:00:34,233 --> 00:00:40,333
+Build it with one command. The script compiles, links, and writes four files.
+
+8
+00:00:40,333 --> 00:00:45,195
+The report says dot text is one hundred bytes: twenty-five instructions.
+
+9
+00:00:45,195 --> 00:00:52,266
+And dot data is forty bytes: our ten numbers, four bytes each. Exactly what we expect.
+
+10
+00:00:53,366 --> 00:01:00,500
+prog dot dis is the disassembly: the whole program, every single instruction your CPU will see.
+
+11
+00:01:00,500 --> 00:01:04,066
+All twenty-five of them fit on one screen.
+
+12
+00:01:04,066 --> 00:01:13,100
+The first sixteen are crt0, from lesson four: stack pointer, the bss loop, call main, and the store to EXIT.
+
+13
+00:01:13,100 --> 00:01:21,300
+The last nine are main, from lesson two. That is the entire program. Nothing hidden, no operating system.
+
+14
+00:01:22,400 --> 00:01:23,730
+Now run it.
+
+15
+00:01:23,730 --> 00:01:33,933
+The script runs the program on your pipelined CPU and on the frozen single-cycle CPU, and checks that both give the same result.
+
+16
+00:01:33,933 --> 00:01:39,763
+Exit code fifty-five. One plus two plus three, up to ten, is fifty-five.
+
+17
+00:01:39,763 --> 00:01:43,800
+Your pipelined CPU just ran its first C program.
+
+18
+00:01:45,000 --> 00:01:50,802
+Let's check every number, because you can. crt0 runs nine instructions before main.
+
+19
+00:01:50,802 --> 00:01:55,266
+The bss is empty, so its loop exits at once.
+
+20
+00:01:55,266 --> 00:02:02,338
+main: four to set up, ten loop rounds of four instructions, and the return. Forty five.
+
+21
+00:02:02,338 --> 00:02:07,200
+Then three more in crt0 to write the exit code. Fifty-seven.
+
+22
+00:02:07,200 --> 00:02:14,966
+And the eighty-five cycles? Fifty-seven for the instructions, plus four to fill the pipeline at the start.
+
+23
+00:02:14,966 --> 00:02:18,447
+Plus two for every flush from course one.
+
+24
+00:02:18,447 --> 00:02:25,845
+One taken bgeu in crt0, the call and the return, and the loop branch, taken nine times.
+
+25
+00:02:25,845 --> 00:02:31,066
+Twelve flushes, twenty-four cycles. Fifty-seven plus four plus twenty-four is exactly eighty-five.
+
+26
+00:02:31,066 --> 00:02:38,133
+There is no load-use stall here, because gcc placed the add two instructions after the load.
+
+27
+00:02:38,133 --> 00:02:43,433
+Everything you learned about hazards shows up in a real C program.
+
+28
+00:02:44,533 --> 00:02:47,228
+Exit codes are a little boring.
+
+29
+00:02:47,228 --> 00:02:53,966
+sum10 dot c includes runtime dot h and prints the result with print and print_int.
+
+30
+00:02:53,966 --> 00:03:04,666
+And there it is: sum of one to ten equals fifty-five, printed by your CPU, one character at a time, through the CONSOLE address.
+
+31
+00:03:04,666 --> 00:03:06,820
+Look at the cost though.
+
+32
+00:03:06,820 --> 00:03:12,849
+Three hundred and twenty-one instructions instead of fifty-seven, and the adding did not change.
+
+33
+00:03:12,849 --> 00:03:23,616
+The rest is printing: a few instructions for every character, and print_int needs divide by ten to turn fifty-five into the characters five and five.
+
+34
+00:03:23,616 --> 00:03:26,200
+Divide comes from libgcc, in software.
+
+35
+00:03:27,300 --> 00:03:29,470
+Now it is your turn.
+
+36
+00:03:29,470 --> 00:03:39,891
+Copy sum10 dot c to a new file in sw slash examples, change it, and run it with run_c dot sh and its name.
+
+37
+00:03:39,891 --> 00:03:44,233
+Here are five ideas, from easy to a little harder.
+
+38
+00:03:44,233 --> 00:03:52,306
+For the last one: read CYCLES into a variable before and after the loop, and print the difference.
+
+39
+00:03:52,306 --> 00:03:54,100
+Your program measures itself.
+
+40
+00:03:55,200 --> 00:03:59,233
+sw/build.sh compiles and links; prog.dis shows every instruction.
+
+41
+00:03:59,233 --> 00:04:04,100
+.test/run_c.sh runs it on both CPUs and checks they agree.
+
+42
+00:04:04,100 --> 00:04:08,133
+sum10_exit: 57 instructions, 85 cycles, exit code 55.
+
+43
+00:04:08,133 --> 00:04:13,400
+Every extra cycle is a pipeline fill or a branch/jump flush.
+
+44
+00:04:13,400 --> 00:04:18,266
+Printing numbers costs more than the sum: division in software.
+
+45
+00:04:18,266 --> 00:04:21,866
+In the next lesson: Bigger C programs.
+
