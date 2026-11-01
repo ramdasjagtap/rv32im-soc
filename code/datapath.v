@@ -16,14 +16,14 @@ module datapath (
     output wire [31:0] WriteData,
     input  wire [31:0] ReadData,
     input  wire        Jalr,
-    output wire [31:0] InstrD
+    output wire [31:0] InstrD,
+    input wire [1:0] ForwardAE, ForwardBE,
+    output wire [4:0] Rs1E, Rs2E, RdM, RdW
 );
 
   wire [31:0] ALUResultW,ReadDataW,PCPlus4W,ImmExtW,PCTargetW;
-  wire [4:0] RdW;
   wire [31:0] PCNext, PCPlus4, PCTarget;
   wire [31:0] ALUResultE, RD2E,PCPlus4M,ImmExtM, PCTargetM;
-  wire [4:0] RdM;
   wire [31:0] ImmExt;
   wire [31:0] SrcA, SrcB;
   wire [31:0] Result;
@@ -32,6 +32,7 @@ module datapath (
   wire [31:0] RD1D, RD2D;
   wire [4:0] RdE;
   wire [31:0]ImmExtE, PCE,PCPlus4E;
+  wire [31:0] RD1E, WriteDataE;
 
   // --- Next PC Logic ---
   flopr #(32) pcreg (
@@ -95,9 +96,27 @@ module datapath (
 	.clk(clk),
 	.reset(reset),
 	.clear(1'b0),
-	.d({RD1D,RD2D,ImmExt,PCD,PCPlus4D,InstrD[11:7]}),
-	.q({SrcA,RD2E,ImmExtE,PCE,PCPlus4E,RdE})
+	.d({RD1D,RD2D,ImmExt,PCD,PCPlus4D,InstrD[11:7],InstrD[19:15],InstrD[24:20]}),
+	.q({RD1E,RD2E,ImmExtE,PCE,PCPlus4E,RdE,Rs1E,Rs2E})
   );
+  
+  // Forwarding muxes 
+  mux3 #(32) famux(
+	.d0(RD1E),
+	.d1(Result),
+	.d2(ALUResult),
+	.sel(ForwardAE),
+	.y(SrcA)
+  );
+
+  mux3 #(32) fbmux(
+	.d0(RD2E),
+	.d1(Result),
+	.d2(ALUResult),
+	.sel(ForwardBE),
+	.y(WriteDataE)
+  );
+
 
   // --- ALU Execution ---
   mux2 #(32) srcbmux (

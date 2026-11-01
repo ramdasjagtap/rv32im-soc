@@ -22,9 +22,22 @@ module riscv(
   wire [31:0]InstrD;
   wire JalrD,ALUSrcD, RegWriteD, JumpD,MemWriteD,BranchD;
   wire JalrE,ALUSrcE, RegWriteE, JumpE,MemWriteE,BranchE;
+  wire [4:0] Rs1E, Rs2E, RdM, RdW;
+  wire [1:0] ForwardAE,ForwardBE;
 
   assign MemFunct3 = funct3M;
   assign MemWrite = MemWriteM;
+
+  hazard hu(
+	.Rs1E(Rs1E),
+	.Rs2E(Rs2E),
+	.RdM(RdM),
+	.RdW(RdW),
+	.RegWriteM(RegWriteM),
+	.RegWriteW(RegWriteW),
+	.ForwardAE(ForwardAE),
+	.ForwardBE(ForwardBE)
+  );
 
   // EX/MEM register (control side)
   flopr #(8) regM_ctrl(
@@ -93,7 +106,13 @@ module riscv(
       .WriteData(WriteData),
       .ReadData(ReadData),
       .Jalr(JalrE),
-      .InstrD(InstrD)
+      .InstrD(InstrD),
+      .ForwardAE(ForwardAE),
+      .ForwardBE(ForwardBE),
+      .Rs1E(Rs1E),
+      .Rs2E(Rs2E),
+      .RdM(RdM),
+      .RdW(RdW)
   );
 
 endmodule
