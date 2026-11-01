@@ -1,17 +1,20 @@
-# Makefile - simulate the single-cycle RV32I CPU (code/*.v) with .test/tb.v
+# Makefile - the 5-stage pipelined RV32I CPU (code/*.v)
 #
-#   make                 run the RV32I instruction tests (Icarus Verilog)
-#   make test            same as above
-#   make run             run the program in rv32i_test.hex and dump registers
-#   make wave            run the tests with a VCD dump and open GTKWave
-#   make SIM=modelsim    use ModelSim instead of Icarus (works with every target)
-#   make gui SIM=modelsim  open the ModelSim GUI with all tb signals in the wave
+#   make                 same as make test
+#   make test            run every program in .test/programs on the pipelined CPU
+#                        and on the frozen single-cycle CPU (ref/single_cycle) and
+#                        compare all registers and data memory (.test/compare.sh)
+#   make run             the same comparison for rv32i_test.hex
+#   make wave            run rv32i_test.hex on the pipelined CPU with a VCD dump
+#                        (tb_compare.vcd) and open GTKWave
+#   make test-ref        the per-instruction unit tests (.test/tb.v) on the frozen
+#                        single-cycle CPU; tb.v assumes 1 instruction per cycle
+#   make run-ref         run rv32i_test.hex on the single-cycle CPU, dump registers
+#   make SIM=modelsim    ModelSim instead of Icarus for test-ref / run-ref / gui
 #   make clean
 #
 # Extra plusargs can be passed with ARGS, e.g.
-#   make test ARGS=+verbose        print passing cases too
-#   make test ARGS=+log=my.log     log file name (default rv32i_results.log)
-#   make run  ARGS=+cycles=5000    raise the cycle limit for rv32i_test.hex
+#   make test-ref ARGS=+verbose    print passing cases too
 #
 # Benchmarking (everything lands in logs/, see the end of this file):
 #   make bench           simulate the benchmarks, run every synthesis flow, report
@@ -32,9 +35,16 @@ ARGS ?=
 CODE_DIR = code
 TEST_DIR = .test
 SRCS = $(addprefix $(CODE_DIR)/, \
+       adder.v alu.v aludec.v branchunit.v controller.v datapath.v dmem.v extend.v \
+       flopenr.v flopenrc.v flopr.v floprc.v hazard.v imem.v maindec.v mux2.v mux3.v \
+       regfile.v riscv.v)
+# the frozen single-cycle CPU: golden reference for every comparison
+REF_DIR  = ref/single_cycle
+REF_SRCS = $(addprefix $(REF_DIR)/, \
        adder.v alu.v aludec.v controller.v datapath.v dmem.v extend.v \
        flopr.v imem.v maindec.v mux2.v regfile.v riscv.v)
 TB   = $(TEST_DIR)/tb.v
+CMP_TB = $(TEST_DIR)/tb_compare.v
 TOP  = tb
 HEX  = rv32i_test.hex
 
@@ -46,29 +56,38 @@ VLOG     ?= vlog
 VSIM     ?= vsim
 GTKWAVE  ?= gtkwave
 
-.PHONY: all test run wave gui compile clean
+.PHONY: all test run wave test-ref run-ref gui compile clean
 .PHONY: bench bench-sim programs syn syn-vivado syn-quartus syn-yosys bench-report bench-clean
 
 all: test
 
+# ---- the pipelined CPU: compare against the single-cycle reference ----------
+test:
+	$(TEST_DIR)/compare.sh
+
+run: $(HEX)
+	$(TEST_DIR)/compare.sh $(HEX)
+
+tb_compare.vcd: $(SRCS) $(CMP_TB) $(HEX)
+	$(IVERILOG) -g2012 -Wno-timescale -DVCD -o tb_compare.vvp $(CMP_TB) $(SRCS)
+	$(VVP) -n tb_compare.vvp +hex=$(HEX) +cycles=400
+
+wave: tb_compare.vcd
+	$(GTKWAVE) tb_compare.vcd &
+
+# ---- the single-cycle reference with the per-instruction tests (.test/tb.v) --
 ifeq ($(SIM),iverilog)
 
 compile: tb.vvp
 
-tb.vvp: $(SRCS) $(TB)
-	$(IVERILOG) -g2012 -Wall -Wno-timescale -s $(TOP) -o $@ $(SRCS) $(TB)
+tb.vvp: $(REF_SRCS) $(TB)
+	$(IVERILOG) -g2012 -Wall -Wno-timescale -s $(TOP) -o $@ $(REF_SRCS) $(TB)
 
-test: tb.vvp $(HEX)
+test-ref: tb.vvp $(HEX)
 	$(VVP) -n tb.vvp $(ARGS)
 
-run: tb.vvp $(HEX)
+run-ref: tb.vvp $(HEX)
 	$(VVP) -n tb.vvp +run_hex $(ARGS)
-
-tb.vcd: tb.vvp $(HEX)
-	$(VVP) -n tb.vvp +vcd $(ARGS)
-
-wave: tb.vcd
-	$(GTKWAVE) tb.vcd &
 
 gui: wave
 
@@ -76,34 +95,37 @@ else ifeq ($(SIM),modelsim)
 
 compile: work/_info
 
-work/_info: $(SRCS) $(TB)
+work/_info: $(REF_SRCS) $(TB)
 	@test -d work || $(VLIB) work
-	$(VLOG) -sv -work work $(SRCS) $(TB)
+	$(VLOG) -sv -work work $(REF_SRCS) $(TB)
 
-test: work/_info $(HEX)
+test-ref: work/_info $(HEX)
 	$(VSIM) -c -onfinish exit -do "run -all" work.$(TOP) $(ARGS)
 
-run: work/_info $(HEX)
+run-ref: work/_info $(HEX)
 	$(VSIM) -c -onfinish exit -do "run -all" work.$(TOP) +run_hex $(ARGS)
 
 gui: work/_info $(HEX)
 	$(VSIM) -voptargs=+acc -onfinish stop -do "add wave -r /$(TOP)/*; run -all" work.$(TOP) $(ARGS) &
-
-wave: gui
 
 else
 $(error SIM must be iverilog or modelsim, got '$(SIM)')
 endif
 
 clean:
-	rm -rf tb.vvp tb.vcd rv32i_results.log work transcript vsim.wlf
+	rm -rf tb.vvp tb.vcd tb_compare.vvp tb_compare.vcd rv32i_results.log work transcript vsim.wlf
 
 # =============================================================================
 # Benchmarking
 # =============================================================================
-# Simulation  (Icarus): every program in BENCH_PROGS runs on the CPU in .test/tb.v's
-#   +bench mode -> cycles, instructions retired, CPI/IPC, branch and
-#   instruction mix, result check.  logs/sim/<prog>.{log,stats}
+# Simulation  (Icarus): every program in BENCH_PROGS runs twice:
+#   - on the single-cycle reference in .test/tb.v's +bench mode -> instructions
+#     retired, branch and instruction mix, result check (the instruction stream
+#     is a property of the program, identical on both CPUs);
+#   - on the pipelined CPU in .test/tb_compare.v -> clock cycles, plus a check
+#     that all 31 registers and data memory equal the reference.
+#   bench/scripts/pipe_stats.py merges both into logs/sim/<prog>.{log,stats}:
+#   cycles = pipelined cycles, so CPI = pipelined cycles / instructions.
 # Synthesis: bench/rtl/soc_top.v (core + imem + dmem) through each tool in
 #   BENCH_TARGETS -> Fmax, critical path, area, power.  logs/<tool>/
 # Report: bench/scripts/report.py joins both (execution time = cycles x Tmin,
@@ -184,14 +206,26 @@ SIM_STATS = $(BENCH_PROGS:%=$(LOGS)/sim/%.stats)
 
 bench-sim: $(SIM_STATS)
 	@echo "Simulation benchmarks: $(LOGS)/sim/"
-	@grep -H '^check=' $(SIM_STATS)
+	@grep -H -E '^(check|cycles|instret)=' $(SIM_STATS)
 
-$(LOGS)/sim/%.stats: $(BUILD)/programs/%.hex $(BENCH_DIR)/programs/%.S tb.vvp
+$(BUILD)/cmp_ref.vvp: $(CMP_TB) $(REF_SRCS)
 	@mkdir -p $(dir $@)
-	$(VVP) -n tb.vvp +bench +hex=$< +name=$* +stats=$@ +log=$(LOGS)/sim/$*.log \
+	$(IVERILOG) -g2012 -Wno-timescale -DREF -o $@ $(CMP_TB) $(REF_SRCS)
+
+$(BUILD)/cmp_dut.vvp: $(CMP_TB) $(SRCS)
+	@mkdir -p $(dir $@)
+	$(IVERILOG) -g2012 -Wno-timescale -o $@ $(CMP_TB) $(SRCS)
+
+$(LOGS)/sim/%.stats: $(BUILD)/programs/%.hex $(BENCH_DIR)/programs/%.S tb.vvp \
+                     $(BUILD)/cmp_ref.vvp $(BUILD)/cmp_dut.vvp $(BENCH_DIR)/scripts/pipe_stats.py
+	@mkdir -p $(dir $@)
+	$(VVP) -n tb.vvp +bench +hex=$< +name=$* +stats=$(LOGS)/sim/$*.ref.stats +log=$(LOGS)/sim/$*.ref.log \
 	    +cycles=$(BENCH_CYCLES) +clk_ns=$(CLK_PERIOD_NS) \
 	    $$(sed -n 's/^# EXPECT x\([0-9]*\) 0x\([0-9a-fA-F]*\).*/+expect_reg=\1 +expect=\2/p' $(BENCH_DIR)/programs/$*.S) \
 	    > /dev/null
+	$(PYTHON) $(BENCH_DIR)/scripts/pipe_stats.py --hex $< --ref-stats $(LOGS)/sim/$*.ref.stats \
+	    --cmp-ref $(BUILD)/cmp_ref.vvp --cmp-dut $(BUILD)/cmp_dut.vvp \
+	    --vvp $(VVP) --max-cycles $(BENCH_CYCLES) --out $@ --log $(LOGS)/sim/$*.log
 	@grep -q '^halted=1' $@ || { echo "$*: did not halt, see $(LOGS)/sim/$*.log"; exit 1; }
 	@grep -q '^check=FAIL' $@ && { echo "$*: WRONG RESULT, see $(LOGS)/sim/$*.log"; exit 1; } || true
 
@@ -239,9 +273,12 @@ bench-report:
 	$(PYTHON) $(BENCH_DIR)/scripts/report.py --logs $(LOGS) --progs $(BENCH_PROGS) \
 	    --targets $(BENCH_TARGETS) --clk-period-ns $(CLK_PERIOD_NS) --syn-imem $(SYN_IMEM) \
 	    --asic-lib "$(SKY130_LIB)" --asic-tcq-ns $(ASIC_TCQ_NS) --asic-tsu-ns $(ASIC_TSU_NS) \
+	    --cpu-name "5-stage pipelined" --stages 5 \
+	    --compare $(LOGS)/single_cycle/benchmark_report.json --compare-name single-cycle \
 	    --readme README.md
 
-# logs/benchmark_report.txt and logs/history.csv are tracked in git, keep them
+# logs/benchmark_report.txt, logs/history.csv and logs/single_cycle/ (the frozen
+# single-cycle results used for the comparison table) are tracked in git, keep them
 bench-clean:
 	rm -rf $(BUILD) $(LOGS)/sim $(LOGS)/vivado $(LOGS)/quartus $(LOGS)/yosys \
 	       $(LOGS)/benchmark_report.json

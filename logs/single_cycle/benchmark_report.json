@@ -1,0 +1,752 @@
+{
+  "date": "2026-10-28 04:22:12",
+  "config": {
+    "logs": "logs",
+    "progs": [
+      "sum",
+      "fib",
+      "fact",
+      "sort",
+      "bytes"
+    ],
+    "targets": [
+      "vivado",
+      "quartus",
+      "yosys"
+    ],
+    "clk_period_ns": 10.0,
+    "syn_imem": "ram",
+    "asic_lib": "/home/ramdas/.ciel/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib",
+    "asic_tcq_ns": 0.3,
+    "asic_tsu_ns": 0.15,
+    "readme": "README.md"
+  },
+  "sim": [
+    {
+      "program": "sum",
+      "hex": "build/programs/sum.hex",
+      "halted": 1,
+      "cycles": 305,
+      "instret": 305,
+      "branch_taken": 99,
+      "branch_not_taken": 1,
+      "check_reg": "x10",
+      "check_value": "000013ba",
+      "check_expect": "000013ba",
+      "check": "PASS",
+      "class.ALU_R": 100,
+      "class.ALU_I": 103,
+      "class.STORE": 1,
+      "class.BRANCH": 100,
+      "class.JUMP": 1,
+      "mix.ADD": 100,
+      "mix.ADDI": 103,
+      "mix.SW": 1,
+      "mix.BNE": 100,
+      "mix.JAL": 1,
+      "cpi": 1.0,
+      "ipc": 1.0
+    },
+    {
+      "program": "fib",
+      "hex": "build/programs/fib.hex",
+      "halted": 1,
+      "cycles": 20713,
+      "instret": 20713,
+      "branch_taken": 987,
+      "branch_not_taken": 986,
+      "check_reg": "x10",
+      "check_value": 262,
+      "check_expect": 262,
+      "check": "PASS",
+      "class.ALU_R": 986,
+      "class.ALU_I": 7891,
+      "class.LOAD": 2958,
+      "class.STORE": 2958,
+      "class.BRANCH": 1973,
+      "class.JUMP": 3947,
+      "mix.ADD": 986,
+      "mix.ADDI": 7891,
+      "mix.LW": 2958,
+      "mix.SW": 2958,
+      "mix.BLT": 1973,
+      "mix.JAL": 1974,
+      "mix.JALR": 1973,
+      "cpi": 1.0,
+      "ipc": 1.0
+    },
+    {
+      "program": "fact",
+      "hex": "build/programs/fact.hex",
+      "halted": 1,
+      "cycles": 320,
+      "instret": 320,
+      "branch_taken": 51,
+      "branch_not_taken": 35,
+      "check_reg": "x10",
+      "check_value": "1c8cfc00",
+      "check_expect": "1c8cfc00",
+      "check": "PASS",
+      "class.ALU_R": 22,
+      "class.ALU_I": 186,
+      "class.STORE": 1,
+      "class.BRANCH": 86,
+      "class.JUMP": 25,
+      "mix.ADD": 22,
+      "mix.ADDI": 75,
+      "mix.ANDI": 37,
+      "mix.SLLI": 37,
+      "mix.SRLI": 37,
+      "mix.SW": 1,
+      "mix.BEQ": 37,
+      "mix.BNE": 49,
+      "mix.JAL": 13,
+      "mix.JALR": 12,
+      "cpi": 1.0,
+      "ipc": 1.0
+    },
+    {
+      "program": "sort",
+      "hex": "build/programs/sort.hex",
+      "halted": 1,
+      "cycles": 3626,
+      "instret": 3626,
+      "branch_taken": 798,
+      "branch_not_taken": 319,
+      "check_reg": "x10",
+      "check_value": 1,
+      "check_expect": 1,
+      "check": "PASS",
+      "class.ALU_R": 96,
+      "class.ALU_I": 755,
+      "class.LOAD": 1054,
+      "class.STORE": 602,
+      "class.BRANCH": 1117,
+      "class.JUMP": 1,
+      "class.UPPER": 1,
+      "mix.XOR": 96,
+      "mix.ADDI": 628,
+      "mix.SLLI": 95,
+      "mix.SRLI": 32,
+      "mix.LW": 1054,
+      "mix.SW": 602,
+      "mix.BNE": 590,
+      "mix.BGEU": 527,
+      "mix.JAL": 1,
+      "mix.LUI": 1,
+      "cpi": 1.0,
+      "ipc": 1.0
+    },
+    {
+      "program": "bytes",
+      "hex": "build/programs/bytes.hex",
+      "halted": 1,
+      "cycles": 1035,
+      "instret": 1035,
+      "branch_taken": 220,
+      "branch_not_taken": 4,
+      "check_reg": "x10",
+      "check_value": "00106ee0",
+      "check_expect": "00106ee0",
+      "check": "PASS",
+      "class.ALU_R": 96,
+      "class.ALU_I": 426,
+      "class.LOAD": 160,
+      "class.STORE": 128,
+      "class.BRANCH": 224,
+      "class.JUMP": 1,
+      "mix.ADD": 96,
+      "mix.ADDI": 362,
+      "mix.ANDI": 64,
+      "mix.LB": 128,
+      "mix.LHU": 32,
+      "mix.SB": 128,
+      "mix.BNE": 224,
+      "mix.JAL": 1,
+      "cpi": 1.0,
+      "ipc": 1.0
+    }
+  ],
+  "targets": [
+    {
+      "name": "Vivado",
+      "target": "Xilinx xc7a35tcpg236-1 (Artix-7), post-route, out-of-context",
+      "summary": {
+        "tool": "vivado",
+        "part": "xc7a35tcpg236-1",
+        "clk_period_ns": 10,
+        "flatten_hierarchy": "rebuilt",
+        "wns_ns": -5.512,
+        "tmin_ns": 15.512,
+        "fmax_mhz": 64.46621970087674,
+        "crit_datapath_ns": 15.243,
+        "crit_logic_levels": 14,
+        "crit_start": "dut/dp/pcreg/q_reg[4]_rep/C",
+        "crit_end": "dut/dp/rf/reg_file_arr_reg_r2_0_31_12_17/RAMB/I",
+        "crit_skew_ns": -0.049
+      },
+      "fmax_mhz": 64.46621970087674,
+      "tmin_ns": 15.512,
+      "wns_ns": -5.512,
+      "clk_period_ns": 10.0,
+      "crit": {
+        "start": "dut/dp/pcreg/q_reg[4]_rep/C",
+        "end": "dut/dp/rf/reg_file_arr_reg_r2_0_31_12_17/RAMB/I",
+        "datapath_ns": 15.243,
+        "logic_levels": 14,
+        "breakdown": [
+          [
+            "PC register clock-to-Q",
+            0.456
+          ],
+          [
+            "instruction memory",
+            0.124
+          ],
+          [
+            "logic: LUT/MUXF (decode, ALU, muxes)",
+            0.33599999999999997
+          ],
+          [
+            "register file",
+            0.328
+          ],
+          [
+            "logic: LUT/MUXF (decode, ALU, muxes)",
+            1.189
+          ],
+          [
+            "data memory",
+            0.289
+          ],
+          [
+            "register file",
+            0.248
+          ],
+          [
+            "routing (all wires)",
+            12.273
+          ],
+          [
+            "register setup",
+            -0.185
+          ]
+        ]
+      },
+      "area": {
+        "Slice LUTs": {
+          "used": 1342,
+          "avail": 20800,
+          "util_pct": "6.45"
+        },
+        "LUT as Logic": {
+          "used": 914,
+          "avail": 20800,
+          "util_pct": "4.39"
+        },
+        "LUT as Memory": {
+          "used": 428,
+          "avail": 9600,
+          "util_pct": "4.46"
+        },
+        "Slice Registers": {
+          "used": 47,
+          "avail": 41600,
+          "util_pct": "0.11"
+        },
+        "F7 Muxes": {
+          "used": 64,
+          "avail": 16300,
+          "util_pct": "0.39"
+        },
+        "F8 Muxes": {
+          "used": 0,
+          "avail": 8150,
+          "util_pct": "0.00"
+        },
+        "Slice": {
+          "used": 381,
+          "avail": 8150,
+          "util_pct": "4.67"
+        },
+        "Block RAM Tile": {
+          "used": 0,
+          "avail": 50,
+          "util_pct": "0.00"
+        },
+        "DSPs": {
+          "used": 0,
+          "avail": 90,
+          "util_pct": "0.00"
+        }
+      },
+      "area_hier": [
+        {
+          "Instance": "soc_top",
+          "Module": "(top)",
+          "Total LUTs": "1342",
+          "Logic LUTs": "914",
+          "LUTRAMs": "428",
+          "SRLs": "0",
+          "FFs": "47",
+          "RAMB36": "0",
+          "RAMB18": "0",
+          "DSP Blocks": "0"
+        },
+        {
+          "Instance": "dmem_u",
+          "Module": "dmem",
+          "Total LUTs": "70",
+          "Logic LUTs": "38",
+          "LUTRAMs": "32",
+          "SRLs": "0",
+          "FFs": "0",
+          "RAMB36": "0",
+          "RAMB18": "0",
+          "DSP Blocks": "0"
+        },
+        {
+          "Instance": "dut",
+          "Module": "riscv",
+          "Total LUTs": "106",
+          "Logic LUTs": "62",
+          "LUTRAMs": "44",
+          "SRLs": "0",
+          "FFs": "47",
+          "RAMB36": "0",
+          "RAMB18": "0",
+          "DSP Blocks": "0"
+        },
+        {
+          "Instance": "dp",
+          "Module": "datapath",
+          "Total LUTs": "106",
+          "Logic LUTs": "62",
+          "LUTRAMs": "44",
+          "SRLs": "0",
+          "FFs": "47",
+          "RAMB36": "0",
+          "RAMB18": "0",
+          "DSP Blocks": "0"
+        },
+        {
+          "Instance": "rf",
+          "Module": "regfile",
+          "Total LUTs": "97",
+          "Logic LUTs": "53",
+          "LUTRAMs": "44",
+          "SRLs": "0",
+          "FFs": "0",
+          "RAMB36": "0",
+          "RAMB18": "0",
+          "DSP Blocks": "0"
+        },
+        {
+          "Instance": "imem_u",
+          "Module": "imem_load",
+          "Total LUTs": "1167",
+          "Logic LUTs": "815",
+          "LUTRAMs": "352",
+          "SRLs": "0",
+          "FFs": "0",
+          "RAMB36": "0",
+          "RAMB18": "0",
+          "DSP Blocks": "0"
+        }
+      ],
+      "power": {
+        "total_w": 0.12,
+        "dynamic_w": 0.051,
+        "static_w": 0.069,
+        "confidence": "Medium"
+      },
+      "power_note": "vectorless, default toggle rate",
+      "perf": {
+        "latency_ns": 15.512,
+        "throughput_mips": 64.46621970087674,
+        "exec_time_us": {
+          "sum": 4.73116,
+          "fib": 321.300056,
+          "fact": 4.96384,
+          "sort": 56.246512,
+          "bytes": 16.05492
+        },
+        "total_exec_time_us": 403.296488,
+        "power_at_fmax_w": 0.10187777204744713,
+        "power_at_constraint_w": 0.12,
+        "energy_per_instr_nj": 1.580328,
+        "mips_per_watt": 632.7800304746862,
+        "energy_total_uj": 41.086947672
+      }
+    },
+    {
+      "name": "Quartus",
+      "summary": {
+        "tool": "quartus",
+        "family": "Cyclone IV E",
+        "device": "EP4CE115F29C7",
+        "clk_period_ns": 10,
+        "corner": "Slow 1200mV 85C Model",
+        "wns_ns": -16.38,
+        "fmax_mhz": 37.91,
+        "restricted_fmax_mhz": 37.91,
+        "crit_datapath_ns": 25.999,
+        "crit_start": "imem_load:imem_u|altsyncram:instr_ram_rtl_0|altsyncram_4gc1:auto_generated|ram_block1a7~portb_address_reg0",
+        "crit_end": "riscv:dut|datapath:dp|regfile:rf|reg_file_arr~410",
+        "crit_logic_levels": 27,
+        "crit_skew_ns": -0.379
+      },
+      "target": "Intel EP4CE115F29C7 (Cyclone IV E), Slow 1200mV 85C Model",
+      "fmax_mhz": 37.91,
+      "tmin_ns": 26.37826431020839,
+      "wns_ns": -16.38,
+      "clk_period_ns": 10.0,
+      "crit": {
+        "start": "imem_load:imem_u|altsyncram:instr_ram_rtl_0|altsyncram_4gc1:auto_generated|ram_block1a7~portb_address_reg0",
+        "end": "riscv:dut|datapath:dp|regfile:rf|reg_file_arr~410",
+        "datapath_ns": 25.999,
+        "logic_levels": null,
+        "breakdown": [
+          [
+            "register clock-to-Q",
+            0.263
+          ],
+          [
+            "instruction memory",
+            3.1999999999999997
+          ],
+          [
+            "register file",
+            1.02
+          ],
+          [
+            "SrcB mux",
+            0.44199999999999995
+          ],
+          [
+            "ALU",
+            2.415
+          ],
+          [
+            "data memory",
+            2.155
+          ],
+          [
+            "datapath muxes (Result/PCNext)",
+            0.5509999999999999
+          ],
+          [
+            "register file",
+            0.401
+          ],
+          [
+            "routing (all wires)",
+            15.552000000000003
+          ],
+          [
+            "register setup",
+            0.018
+          ]
+        ]
+      },
+      "area": {
+        "Total logic elements": {
+          "used": 5449,
+          "avail": 114480,
+          "util_pct": "5"
+        },
+        "Total combinational functions": {
+          "used": 4372,
+          "avail": 114480,
+          "util_pct": "4"
+        },
+        "Dedicated logic registers": {
+          "used": 3188,
+          "avail": 114480,
+          "util_pct": "3"
+        },
+        "Total registers": {
+          "used": 3188,
+          "avail": null,
+          "util_pct": null
+        },
+        "Total memory bits": {
+          "used": 16384,
+          "avail": null,
+          "util_pct": null
+        },
+        "Embedded Multiplier 9-bit elements": {
+          "used": 0,
+          "avail": 532,
+          "util_pct": "0"
+        }
+      },
+      "power": {
+        "total_w": 0.20484,
+        "dynamic_w": 0.07483,
+        "static_w": 0.13001000000000001,
+        "io_w": 0.03084,
+        "confidence": "Low: user provided insufficient toggle rate data"
+      },
+      "power_note": "vectorless, default toggle rate",
+      "perf": {
+        "latency_ns": 26.37826431020839,
+        "throughput_mips": 37.91,
+        "exec_time_us": {
+          "sum": 8.045370614613558,
+          "fib": 546.3729886573464,
+          "fact": 8.441044579266686,
+          "sort": 95.64758638881561,
+          "bytes": 27.301503561065687
+        },
+        "total_exec_time_us": 685.8084938011079,
+        "power_at_fmax_w": 0.15837805300000002,
+        "power_at_constraint_w": 0.20484000000000002,
+        "energy_per_instr_nj": 4.177738142970193,
+        "mips_per_watt": 239.36397298683798,
+        "energy_total_uj": 108.61701397908205
+      }
+    },
+    {
+      "name": "Yosys",
+      "target": "sky130_fd_sc_hd (tt 25C 1.8V), logic synthesis + ABC delay",
+      "area": {
+        "Chip area (um^2)": {
+          "used": 783353.798399
+        },
+        "Standard cells": {
+          "used": 56734
+        },
+        "Flip-flops": {
+          "used": 19488
+        },
+        "Combinational cells": {
+          "used": 37246
+        }
+      },
+      "cells": {
+        "sky130_fd_sc_hd__a2111oi_0": 7,
+        "sky130_fd_sc_hd__a2111oi_2": 1,
+        "sky130_fd_sc_hd__a2111oi_4": 1,
+        "sky130_fd_sc_hd__a211o_1": 13,
+        "sky130_fd_sc_hd__a211oi_1": 508,
+        "sky130_fd_sc_hd__a211oi_2": 1,
+        "sky130_fd_sc_hd__a21bo_1": 1,
+        "sky130_fd_sc_hd__a21bo_2": 1,
+        "sky130_fd_sc_hd__a21boi_0": 23,
+        "sky130_fd_sc_hd__a21boi_1": 3,
+        "sky130_fd_sc_hd__a21o_1": 12,
+        "sky130_fd_sc_hd__a21oi_1": 2748,
+        "sky130_fd_sc_hd__a21oi_2": 4,
+        "sky130_fd_sc_hd__a21oi_4": 1,
+        "sky130_fd_sc_hd__a221o_1": 1,
+        "sky130_fd_sc_hd__a221oi_1": 73,
+        "sky130_fd_sc_hd__a222oi_1": 25,
+        "sky130_fd_sc_hd__a22o_1": 81,
+        "sky130_fd_sc_hd__a22oi_1": 920,
+        "sky130_fd_sc_hd__a2bb2oi_1": 2,
+        "sky130_fd_sc_hd__a311o_1": 3,
+        "sky130_fd_sc_hd__a311oi_1": 7,
+        "sky130_fd_sc_hd__a311oi_2": 1,
+        "sky130_fd_sc_hd__a31o_1": 5,
+        "sky130_fd_sc_hd__a31o_2": 3,
+        "sky130_fd_sc_hd__a31oi_1": 179,
+        "sky130_fd_sc_hd__a31oi_4": 3,
+        "sky130_fd_sc_hd__a32o_1": 3,
+        "sky130_fd_sc_hd__a32oi_1": 4,
+        "sky130_fd_sc_hd__and2_0": 2,
+        "sky130_fd_sc_hd__and2_1": 7,
+        "sky130_fd_sc_hd__and2_2": 1,
+        "sky130_fd_sc_hd__and3_1": 41,
+        "sky130_fd_sc_hd__and3b_1": 7,
+        "sky130_fd_sc_hd__and4_1": 3,
+        "sky130_fd_sc_hd__buf_1": 80,
+        "sky130_fd_sc_hd__buf_12": 1,
+        "sky130_fd_sc_hd__buf_2": 156,
+        "sky130_fd_sc_hd__buf_4": 40,
+        "sky130_fd_sc_hd__buf_6": 24,
+        "sky130_fd_sc_hd__buf_8": 3,
+        "sky130_fd_sc_hd__clkbuf_1": 364,
+        "sky130_fd_sc_hd__dfrtp_1": 32,
+        "sky130_fd_sc_hd__dfxtp_1": 19456,
+        "sky130_fd_sc_hd__inv_1": 149,
+        "sky130_fd_sc_hd__inv_2": 9,
+        "sky130_fd_sc_hd__inv_4": 1,
+        "sky130_fd_sc_hd__inv_6": 1,
+        "sky130_fd_sc_hd__lpflow_clkbufkapwr_1": 2449,
+        "sky130_fd_sc_hd__lpflow_clkinvkapwr_1": 2,
+        "sky130_fd_sc_hd__lpflow_inputiso0n_1": 474,
+        "sky130_fd_sc_hd__lpflow_inputiso1n_1": 1,
+        "sky130_fd_sc_hd__lpflow_inputiso1p_1": 2,
+        "sky130_fd_sc_hd__lpflow_isobufsrc_1": 70,
+        "sky130_fd_sc_hd__maj3_1": 7,
+        "sky130_fd_sc_hd__maj3_2": 20,
+        "sky130_fd_sc_hd__mux2_1": 33,
+        "sky130_fd_sc_hd__mux2_2": 17308,
+        "sky130_fd_sc_hd__mux2i_1": 673,
+        "sky130_fd_sc_hd__mux2i_2": 3,
+        "sky130_fd_sc_hd__mux2i_4": 5,
+        "sky130_fd_sc_hd__mux4_1": 1,
+        "sky130_fd_sc_hd__mux4_2": 5463,
+        "sky130_fd_sc_hd__nand2_1": 889,
+        "sky130_fd_sc_hd__nand2b_1": 51,
+        "sky130_fd_sc_hd__nand3_1": 150,
+        "sky130_fd_sc_hd__nand3b_1": 23,
+        "sky130_fd_sc_hd__nand3b_2": 1,
+        "sky130_fd_sc_hd__nand4_1": 210,
+        "sky130_fd_sc_hd__nand4b_1": 1,
+        "sky130_fd_sc_hd__nor2_1": 3008,
+        "sky130_fd_sc_hd__nor2_2": 2,
+        "sky130_fd_sc_hd__nor2b_1": 19,
+        "sky130_fd_sc_hd__nor3_1": 67,
+        "sky130_fd_sc_hd__nor3_2": 2,
+        "sky130_fd_sc_hd__nor3b_1": 3,
+        "sky130_fd_sc_hd__nor4_1": 23,
+        "sky130_fd_sc_hd__nor4_2": 1,
+        "sky130_fd_sc_hd__o2111ai_1": 4,
+        "sky130_fd_sc_hd__o211a_1": 2,
+        "sky130_fd_sc_hd__o211a_4": 1,
+        "sky130_fd_sc_hd__o211ai_1": 19,
+        "sky130_fd_sc_hd__o21a_1": 16,
+        "sky130_fd_sc_hd__o21ai_0": 367,
+        "sky130_fd_sc_hd__o21ai_1": 38,
+        "sky130_fd_sc_hd__o21ai_2": 4,
+        "sky130_fd_sc_hd__o21bai_1": 18,
+        "sky130_fd_sc_hd__o221a_2": 1,
+        "sky130_fd_sc_hd__o221ai_1": 3,
+        "sky130_fd_sc_hd__o22a_1": 5,
+        "sky130_fd_sc_hd__o22ai_1": 45,
+        "sky130_fd_sc_hd__o2bb2ai_1": 5,
+        "sky130_fd_sc_hd__o311a_1": 1,
+        "sky130_fd_sc_hd__o311ai_0": 1,
+        "sky130_fd_sc_hd__o31a_1": 6,
+        "sky130_fd_sc_hd__o31a_2": 1,
+        "sky130_fd_sc_hd__o31ai_1": 22,
+        "sky130_fd_sc_hd__o31ai_2": 1,
+        "sky130_fd_sc_hd__o32a_1": 2,
+        "sky130_fd_sc_hd__o32ai_1": 5,
+        "sky130_fd_sc_hd__or2_1": 3,
+        "sky130_fd_sc_hd__or2_2": 35,
+        "sky130_fd_sc_hd__or3_1": 13,
+        "sky130_fd_sc_hd__or3b_2": 2,
+        "sky130_fd_sc_hd__or4_1": 6,
+        "sky130_fd_sc_hd__xnor2_1": 102,
+        "sky130_fd_sc_hd__xor2_1": 34
+      },
+      "area_hier": [
+        {
+          "module": "imem_load",
+          "count": 1,
+          "area": 637884.281599,
+          "total": 637884.281599
+        },
+        {
+          "module": "dmem",
+          "count": 1,
+          "area": 72296.8384,
+          "total": 72296.8384
+        },
+        {
+          "module": "$paramod\\regfile\\DATA_WIDTH=s32'00000000000000000000000000100000",
+          "count": 1,
+          "area": 47580.6336,
+          "total": 47580.6336
+        },
+        {
+          "module": "alu",
+          "count": 1,
+          "area": 5871.8816,
+          "total": 5871.8816
+        },
+        {
+          "module": "datapath",
+          "count": 1,
+          "area": 1746.6752,
+          "total": 1746.6752
+        },
+        {
+          "module": "adder",
+          "count": 2,
+          "area": 855.8208,
+          "total": 1711.6416
+        },
+        {
+          "module": "$paramod\\flopr\\WIDTH=s32'00000000000000000000000000100000",
+          "count": 1,
+          "area": 920.8832,
+          "total": 920.8832
+        },
+        {
+          "module": "$paramod\\mux2\\WIDTH=s32'00000000000000000000000000100000",
+          "count": 2,
+          "area": 360.3456,
+          "total": 720.6912
+        },
+        {
+          "module": "extend",
+          "count": 1,
+          "area": 376.6112,
+          "total": 376.6112
+        },
+        {
+          "module": "maindec",
+          "count": 1,
+          "area": 191.4336,
+          "total": 191.4336
+        },
+        {
+          "module": "aludec",
+          "count": 1,
+          "area": 128.8736,
+          "total": 128.8736
+        },
+        {
+          "module": "controller",
+          "count": 1,
+          "area": 48.7968,
+          "total": 48.7968
+        }
+      ],
+      "crit": {
+        "start": "dut.dp.pcreg.q [4]",
+        "end": "dut.dp.pcreg.d [6]",
+        "datapath_ns": 10.683399999999999,
+        "logic_levels": 49,
+        "breakdown": [
+          [
+            "flip-flop clock-to-Q (lib)",
+            0.3
+          ],
+          [
+            "combinational logic (ABC)",
+            10.683399999999999
+          ],
+          [
+            "flip-flop setup (lib)",
+            0.15
+          ]
+        ]
+      },
+      "tmin_ns": 11.1334,
+      "fmax_mhz": 89.81982143819498,
+      "wns_ns": null,
+      "clk_period_ns": null,
+      "power": {
+        "static_w": 2.964121069923e-07
+      },
+      "power_note": "leakage only (no dynamic power without STA + switching activity)",
+      "perf": {
+        "latency_ns": 11.1334,
+        "throughput_mips": 89.81982143819498,
+        "exec_time_us": {
+          "sum": 3.3956869999999997,
+          "fib": 230.6061142,
+          "fact": 3.562688,
+          "sort": 40.3697084,
+          "bytes": 11.523069
+        },
+        "total_exec_time_us": 289.45726659999997
+      }
+    }
+  ]
+}

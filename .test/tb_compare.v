@@ -72,6 +72,10 @@ module tb_compare;
     halted_at = -1;
     prev_pc = 32'hFFFFFFFF;
     trace = $test$plusargs("trace");
+`ifdef VCD
+    $dumpfile("tb_compare.vcd");
+    $dumpvars(0, tb_compare);
+`endif
     #1;
     for (i = 0; i < 512; i = i + 1) imem_u.instr_ram[i] = 32'h00000013;   // nop
     $readmemh(hex, imem_u.instr_ram);

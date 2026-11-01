@@ -1,0 +1,166 @@
+==============================================================================
+ RV32I single-cycle CPU - benchmark report
+ 2026-10-28 04:22:12   clock constraint 10.0 ns   imem for synthesis: ram
+==============================================================================
+
+1. WORKLOAD (simulation, Icarus Verilog, tb.v +bench)
+
+program  instr count  cycles    CPI    IPC  br taken  result
+-------  -----------  ------  -----  -----  --------  ------
+sum              305     305  1.000  1.000       99%    PASS
+fib           20,713  20,713  1.000  1.000       50%    PASS
+fact             320     320  1.000  1.000       59%    PASS
+sort           3,626   3,626  1.000  1.000       71%    PASS
+bytes          1,035   1,035  1.000  1.000       98%    PASS
+TOTAL         25,999  25,999  1.000  1.000
+
+  CPI = 1 by construction: every instruction (load, branch, jump ...) completes in
+  the one clock cycle it is fetched in, so cycles = instructions retired.
+
+  Dynamic instruction mix (% of instructions executed):
+
+class    sum   fib  fact  sort  bytes   all
+------  ----  ----  ----  ----  -----  ----
+ALU_R   32.8   4.8   6.9   2.6    9.3   5.0
+ALU_I   33.8  38.1  58.1  20.8   41.2  36.0
+LOAD     0.0  14.3   0.0  29.1   15.5  16.0
+STORE    0.3  14.3   0.3  16.6   12.4  14.2
+BRANCH  32.8   9.5  26.9  30.8   21.6  13.5
+JUMP     0.3  19.1   7.8   0.0    0.1  15.3
+UPPER    0.0   0.0   0.0   0.0    0.0   0.0
+
+
+2. IMPLEMENTATION (timing, area, power)
+
+  [Vivado] Xilinx xc7a35tcpg236-1 (Artix-7), post-route, out-of-context
+    Fmax / min clock period : 64.47 MHz / 15.512 ns   (WNS at 10.0 ns: -5.512 ns, NOT met)
+    Critical path           : dut/dp/pcreg/q_reg[4]_rep/C
+                         -> dut/dp/rf/reg_file_arr_reg_r2_0_31_12_17/RAMB/I
+    Data path delay         : 15.243 ns, 14 logic levels
+    Critical path by stage (ns, in path order; routing summed separately):
+        PC register clock-to-Q               0.456
+        instruction memory                   0.124
+        logic: LUT/MUXF (decode, ALU, muxes)   0.336
+        register file                        0.328
+        logic: LUT/MUXF (decode, ALU, muxes)   1.189
+        data memory                          0.289
+        register file                        0.248
+        routing (all wires)                 12.273
+        register setup                      -0.185
+    Area:
+        Slice LUTs                         1,342 / 20,800 (6.45%)
+        LUT as Logic                       914 / 20,800 (4.39%)
+        LUT as Memory                      428 / 9,600 (4.46%)
+        Slice Registers                    47 / 41,600 (0.11%)
+        F7 Muxes                           64 / 16,300 (0.39%)
+        F8 Muxes                           0 / 8,150 (0.00%)
+        Slice                              381 / 8,150 (4.67%)
+        Block RAM Tile                     0 / 50 (0.00%)
+        DSPs                               0 / 90 (0.00%)
+    Power (vectorless, default toggle rate):
+        total                              120.000 mW
+        dynamic                            51.000 mW
+        static                             69.000 mW
+        confidence                         Medium
+
+  [Quartus] Intel EP4CE115F29C7 (Cyclone IV E), Slow 1200mV 85C Model
+    Fmax / min clock period : 37.91 MHz / 26.378 ns   (WNS at 10.0 ns: -16.380 ns, NOT met)
+    Critical path           : imem_load:imem_u|altsyncram:instr_ram_rtl_0|altsyncram_4gc1:auto_generated|ram_block1a7~portb_address_reg0
+                         -> riscv:dut|datapath:dp|regfile:rf|reg_file_arr~410
+    Data path delay         : 25.999 ns
+    Critical path by stage (ns, in path order; routing summed separately):
+        register clock-to-Q                  0.263
+        instruction memory                   3.200
+        register file                        1.020
+        SrcB mux                             0.442
+        ALU                                  2.415
+        data memory                          2.155
+        datapath muxes (Result/PCNext)       0.551
+        register file                        0.401
+        routing (all wires)                 15.552
+        register setup                       0.018
+    Area:
+        Total logic elements               5,449 / 114,480 (5%)
+        Total combinational functions      4,372 / 114,480 (4%)
+        Dedicated logic registers          3,188 / 114,480 (3%)
+        Total registers                    3,188
+        Total memory bits                  16,384
+        Embedded Multiplier 9-bit elements 0 / 532 (0%)
+    Power (vectorless, default toggle rate):
+        total                              204.840 mW
+        dynamic                            74.830 mW
+        static                             130.010 mW
+        confidence                         Low: user provided insufficient toggle rate data
+
+  [Yosys] sky130_fd_sc_hd (tt 25C 1.8V), logic synthesis + ABC delay
+    Fmax / min clock period : 89.82 MHz / 11.133 ns
+    Critical path           : dut.dp.pcreg.q [4]
+                         -> dut.dp.pcreg.d [6]
+    Data path delay         : 10.683 ns, 49 logic levels
+    Critical path by stage (ns, in path order; routing summed separately):
+        flip-flop clock-to-Q (lib)           0.300
+        combinational logic (ABC)           10.683
+        flip-flop setup (lib)                0.150
+    Area:
+        Chip area (um^2)                   783,353.8
+        Standard cells                     56,734
+        Flip-flops                         19,488
+        Combinational cells                37,246
+    Power (leakage only (no dynamic power without STA + switching activity)):
+        static                             0.296 uW
+
+  [Vivado] utilization by instance:
+    (synthesized with -flatten_hierarchy rebuilt: logic is moved across
+     instances, so this split is approximate; use VIVADO_FLATTEN=none)
+    Instance  Total LUTs  Logic LUTs  LUTRAMs  FFs
+    --------  ----------  ----------  -------  ---
+    soc_top         1342         914      428   47
+    dmem_u            70          38       32    0
+    dut              106          62       44   47
+    dp               106          62       44   47
+    rf                97          53       44    0
+    imem_u          1167         815      352    0
+
+  [Yosys] area by module (sky130 um^2, memories mapped to flip-flops):
+    module      inst  area um^2
+    ----------  ----  ---------
+    imem_load      1    637,884
+    dmem           1     72,297
+    regfile        1     47,581
+    alu            1      5,872
+    datapath       1      1,747
+    adder          2      1,712
+    flopr          1        921
+    mux2           2        721
+    extend         1        377
+    maindec        1        191
+    aludec         1        129
+    controller     1         49
+    CPU core without imem/dmem: 59,298 um^2 (0.0593 mm^2)
+
+
+3. PERFORMANCE at Fmax (single cycle: latency = 1 cycle, throughput = IPC x Fmax)
+
+target   Fmax MHz  Tclk ns  latency ns   MIPS  P@Fmax mW  nJ/instr  MIPS/W
+-------  --------  -------  ----------  -----  ---------  --------  ------
+Vivado      64.47   15.512      15.512  64.47     101.88     1.580     633
+Quartus     37.91   26.378      26.378  37.91     158.38     4.178     239
+Yosys       89.82   11.133      11.133  89.82        n/a       n/a     n/a
+
+  Execution time per program (= cycles x Tclk):
+
+program  cycles  Vivado us  Quartus us  Yosys us
+-------  ------  ---------  ----------  --------
+sum         305      4.731       8.045     3.396
+fib      20,713    321.300     546.373   230.606
+fact        320      4.964       8.441     3.563
+sort      3,626     56.247      95.648    40.370
+bytes     1,035     16.055      27.302    11.523
+TOTAL    25,999    403.296     685.808   289.457
+
+  Notes
+  - FPGA power is a vectorless estimate (default toggle rate); dynamic power is
+    scaled linearly from the constraint frequency to Fmax.
+  - Yosys/sky130: Tclk = ABC combinational delay + flip-flop clock-to-Q + setup
+    (0.3 + 0.15 ns), no wires/placement; memories are flip-flops.
+==============================================================================

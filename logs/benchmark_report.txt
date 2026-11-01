@@ -1,21 +1,25 @@
 ==============================================================================
- RV32I single-cycle CPU - benchmark report
- 2026-10-28 04:22:12   clock constraint 10.0 ns   imem for synthesis: ram
+ RV32I 5-stage pipelined CPU - benchmark report
+ 2026-11-01 20:08:56   clock constraint 10.0 ns   imem for synthesis: ram
 ==============================================================================
 
-1. WORKLOAD (simulation, Icarus Verilog, tb.v +bench)
+1. WORKLOAD (simulation, Icarus Verilog: tb.v +bench on the single-cycle reference
+   for the instruction stream, tb_compare.v on this CPU for the cycles)
 
 program  instr count  cycles    CPI    IPC  br taken  result
 -------  -----------  ------  -----  -----  --------  ------
-sum              305     305  1.000  1.000       99%    PASS
-fib           20,713  20,713  1.000  1.000       50%    PASS
-fact             320     320  1.000  1.000       59%    PASS
-sort           3,626   3,626  1.000  1.000       71%    PASS
-bytes          1,035   1,035  1.000  1.000       98%    PASS
-TOTAL         25,999  25,999  1.000  1.000
+sum              305     505  1.656  0.604       99%    PASS
+fib           20,713  31,567  1.524  0.656       50%    PASS
+fact             320     472  1.475  0.678       59%    PASS
+sort           3,626   5,751  1.586  0.630       71%    PASS
+bytes          1,035   1,637  1.582  0.632       98%    PASS
+TOTAL         25,999  39,932  1.536  0.651
 
-  CPI = 1 by construction: every instruction (load, branch, jump ...) completes in
-  the one clock cycle it is fetched in, so cycles = instructions retired.
+  5-stage pipeline: one instruction can finish per cycle, but a taken branch
+  or a jump flushes the 2 instructions fetched behind it (2 cycles) and a load
+  followed by a use stalls 1 cycle, so CPI > 1. 'result' = PASS only if the
+  program's result check passed and all 31 registers and data memory are identical
+  to the single-cycle reference.
 
   Dynamic instruction mix (% of instructions executed):
 
@@ -33,130 +37,149 @@ UPPER    0.0   0.0   0.0   0.0    0.0   0.0
 2. IMPLEMENTATION (timing, area, power)
 
   [Vivado] Xilinx xc7a35tcpg236-1 (Artix-7), post-route, out-of-context
-    Fmax / min clock period : 64.47 MHz / 15.512 ns   (WNS at 10.0 ns: -5.512 ns, NOT met)
-    Critical path           : dut/dp/pcreg/q_reg[4]_rep/C
-                         -> dut/dp/rf/reg_file_arr_reg_r2_0_31_12_17/RAMB/I
-    Data path delay         : 15.243 ns, 14 logic levels
+    Fmax / min clock period : 81.87 MHz / 12.214 ns   (WNS at 10.0 ns: -2.214 ns, NOT met)
+    Critical path           : dut/dp/regE/q_reg[4]/C
+                         -> dut/dp/regE/q_reg[7]/D
+    Data path delay         : 12.162 ns, 17 logic levels
     Critical path by stage (ns, in path order; routing summed separately):
-        PC register clock-to-Q               0.456
-        instruction memory                   0.124
-        logic: LUT/MUXF (decode, ALU, muxes)   0.336
-        register file                        0.328
-        logic: LUT/MUXF (decode, ALU, muxes)   1.189
-        data memory                          0.289
-        register file                        0.248
-        routing (all wires)                 12.273
-        register setup                      -0.185
+        register clock-to-Q                  0.419
+        logic: LUT/MUXF (decode, ALU, muxes)   1.843
+        routing (all wires)                  8.844
+        register setup                       0.032
     Area:
-        Slice LUTs                         1,342 / 20,800 (6.45%)
-        LUT as Logic                       914 / 20,800 (4.39%)
+        Slice LUTs                         1,619 / 20,800 (7.78%)
+        LUT as Logic                       1,191 / 20,800 (5.73%)
         LUT as Memory                      428 / 9,600 (4.46%)
-        Slice Registers                    47 / 41,600 (0.11%)
-        F7 Muxes                           64 / 16,300 (0.39%)
+        Slice Registers                    672 / 41,600 (1.62%)
+        F7 Muxes                           0 / 16,300 (0.00%)
         F8 Muxes                           0 / 8,150 (0.00%)
-        Slice                              381 / 8,150 (4.67%)
+        Slice                              468 / 8,150 (5.74%)
         Block RAM Tile                     0 / 50 (0.00%)
         DSPs                               0 / 90 (0.00%)
     Power (vectorless, default toggle rate):
-        total                              120.000 mW
-        dynamic                            51.000 mW
+        total                              119.000 mW
+        dynamic                            50.000 mW
         static                             69.000 mW
         confidence                         Medium
 
   [Quartus] Intel EP4CE115F29C7 (Cyclone IV E), Slow 1200mV 85C Model
-    Fmax / min clock period : 37.91 MHz / 26.378 ns   (WNS at 10.0 ns: -16.380 ns, NOT met)
-    Critical path           : imem_load:imem_u|altsyncram:instr_ram_rtl_0|altsyncram_4gc1:auto_generated|ram_block1a7~portb_address_reg0
-                         -> riscv:dut|datapath:dp|regfile:rf|reg_file_arr~410
-    Data path delay         : 25.999 ns
+    Fmax / min clock period : 60.50 MHz / 16.529 ns   (WNS at 10.0 ns: -6.530 ns, NOT met)
+    Critical path           : riscv:dut|datapath:dp|floprc:regE|q[3]
+                         -> riscv:dut|datapath:dp|flopenr:pcreg|q[4]
+    Data path delay         : 16.421 ns
     Critical path by stage (ns, in path order; routing summed separately):
-        register clock-to-Q                  0.263
-        instruction memory                   3.200
-        register file                        1.020
-        SrcB mux                             0.442
-        ALU                                  2.415
-        data memory                          2.155
-        datapath muxes (Result/PCNext)       0.551
-        register file                        0.401
-        routing (all wires)                 15.552
+        register clock-to-Q                  0.232
+        ID/EX register                       0.000
+        hazard unit                          1.193
+        forwarding mux                       0.442
+        ALU                                  3.281
+        branch unit                          0.569
+        datapath muxes (Result/PCNext)       0.405
+        PC register                          0.401
+        routing (all wires)                  9.898
         register setup                       0.018
     Area:
-        Total logic elements               5,449 / 114,480 (5%)
-        Total combinational functions      4,372 / 114,480 (4%)
-        Dedicated logic registers          3,188 / 114,480 (3%)
-        Total registers                    3,188
+        Total logic elements               5,907 / 114,480 (5%)
+        Total combinational functions      4,598 / 114,480 (4%)
+        Dedicated logic registers          3,813 / 114,480 (3%)
+        Total registers                    3,813
         Total memory bits                  16,384
         Embedded Multiplier 9-bit elements 0 / 532 (0%)
     Power (vectorless, default toggle rate):
-        total                              204.840 mW
-        dynamic                            74.830 mW
+        total                              206.860 mW
+        dynamic                            76.850 mW
         static                             130.010 mW
         confidence                         Low: user provided insufficient toggle rate data
 
   [Yosys] sky130_fd_sc_hd (tt 25C 1.8V), logic synthesis + ABC delay
-    Fmax / min clock period : 89.82 MHz / 11.133 ns
-    Critical path           : dut.dp.pcreg.q [4]
-                         -> dut.dp.pcreg.d [6]
-    Data path delay         : 10.683 ns, 49 logic levels
+    Fmax / min clock period : 94.37 MHz / 10.596 ns
+    Critical path           : dut.dp.regE.q [80]
+                         -> $auto$rtlil.cc:2609:MuxGate$290146
+    Data path delay         : 10.146 ns, 35 logic levels
     Critical path by stage (ns, in path order; routing summed separately):
         flip-flop clock-to-Q (lib)           0.300
-        combinational logic (ABC)           10.683
+        combinational logic (ABC)           10.146
         flip-flop setup (lib)                0.150
     Area:
-        Chip area (um^2)                   783,353.8
-        Standard cells                     56,734
-        Flip-flops                         19,488
-        Combinational cells                37,246
+        Chip area (um^2)                   802,777.4
+        Standard cells                     58,375
+        Flip-flops                         20,114
+        Combinational cells                38,261
     Power (leakage only (no dynamic power without STA + switching activity)):
-        static                             0.296 uW
-
-  [Vivado] utilization by instance:
-    (synthesized with -flatten_hierarchy rebuilt: logic is moved across
-     instances, so this split is approximate; use VIVADO_FLATTEN=none)
-    Instance  Total LUTs  Logic LUTs  LUTRAMs  FFs
-    --------  ----------  ----------  -------  ---
-    soc_top         1342         914      428   47
-    dmem_u            70          38       32    0
-    dut              106          62       44   47
-    dp               106          62       44   47
-    rf                97          53       44    0
-    imem_u          1167         815      352    0
+        static                             0.309 uW
 
   [Yosys] area by module (sky130 um^2, memories mapped to flip-flops):
     module      inst  area um^2
     ----------  ----  ---------
-    imem_load      1    637,884
+    imem_load      1    637,888
     dmem           1     72,297
-    regfile        1     47,581
+    regfile        1     51,424
+    flopr          2      9,497
+    floprc         1      6,131
     alu            1      5,872
-    datapath       1      1,747
+    flopenrc       1      3,613
+    datapath       1      2,698
     adder          2      1,712
-    flopr          1        921
+    flopenr        1      1,281
+    mux3           2      1,146
     mux2           2        721
+    floprc         1        561
+    hazard         1        419
     extend         1        377
-    maindec        1        191
+    flopr          1        230
+    maindec        1        175
     aludec         1        129
-    controller     1         49
-    CPU core without imem/dmem: 59,298 um^2 (0.0593 mm^2)
+    flopr          1        115
+    branchunit     1         29
+    controller     1         20
+    CPU core without imem/dmem: 86,149 um^2 (0.0861 mm^2)
 
 
-3. PERFORMANCE at Fmax (single cycle: latency = 1 cycle, throughput = IPC x Fmax)
+3. PERFORMANCE at Fmax (latency = 5 cycles x Tclk, time/instr = CPI x Tclk, throughput = IPC x Fmax)
 
-target   Fmax MHz  Tclk ns  latency ns   MIPS  P@Fmax mW  nJ/instr  MIPS/W
--------  --------  -------  ----------  -----  ---------  --------  ------
-Vivado      64.47   15.512      15.512  64.47     101.88     1.580     633
-Quartus     37.91   26.378      26.378  37.91     158.38     4.178     239
-Yosys       89.82   11.133      11.133  89.82        n/a       n/a     n/a
+target   Fmax MHz  Tclk ns  latency ns  ns/instr   MIPS  P@Fmax mW  nJ/instr  MIPS/W
+-------  --------  -------  ----------  --------  -----  ---------  --------  ------
+Vivado      81.87   12.214      61.070    18.760  53.31     109.94     2.062     485
+Quartus     60.50   16.529      82.645    25.387  39.39     176.50     4.481     223
+Yosys       94.37   10.596      52.982    16.275  61.44        n/a       n/a     n/a
 
   Execution time per program (= cycles x Tclk):
 
 program  cycles  Vivado us  Quartus us  Yosys us
 -------  ------  ---------  ----------  --------
-sum         305      4.731       8.045     3.396
-fib      20,713    321.300     546.373   230.606
-fact        320      4.964       8.441     3.563
-sort      3,626     56.247      95.648    40.370
-bytes     1,035     16.055      27.302    11.523
-TOTAL    25,999    403.296     685.808   289.457
+sum         505      6.168       8.347     5.351
+fib      31,567    385.559     521.769   334.494
+fact        472      5.765       7.802     5.001
+sort      5,751     70.243      95.058    60.939
+bytes     1,637     19.994      27.058    17.346
+TOTAL    39,932    487.729     660.033   423.132
+
+4. COMPARISON: single-cycle CPU vs this CPU (same programs, tools and settings)
+
+metric                                                                          single-cycle                   5-stage pipelined         change
+--------------------------------------------------------  ----------------------------------  ----------------------------------  -------------
+Instructions (all programs)                                                           25,999                              25,999  same programs
+Clock cycles                                                                          25,999                              39,932          1.54x
+CPI                                                                                    1.000                               1.536          1.54x
+Vivado xc7a35tcpg236-1: Fmax                                                        64.5 MHz                            81.9 MHz          1.27x
+Vivado xc7a35tcpg236-1: latency of one instruction                                   15.5 ns                             61.1 ns          3.94x
+Vivado xc7a35tcpg236-1: throughput                                                 64.5 MIPS                           53.3 MIPS          0.83x
+Vivado xc7a35tcpg236-1: execution time, all programs                                  403 us                              488 us   1.21x slower
+Vivado xc7a35tcpg236-1: area                                 1,342 LUTs (428 as RAM), 47 FFs    1,619 LUTs (428 as RAM), 672 FFs
+Vivado xc7a35tcpg236-1: power at Fmax                                                 102 mW                              110 mW          1.08x
+Vivado xc7a35tcpg236-1: energy per instruction                                       1.58 nJ                             2.06 nJ          1.31x
+Quartus EP4CE115F29C7: Fmax                                                         37.9 MHz                            60.5 MHz          1.60x
+Quartus EP4CE115F29C7: latency of one instruction                                    26.4 ns                             82.6 ns          3.13x
+Quartus EP4CE115F29C7: throughput                                                  37.9 MIPS                           39.4 MIPS          1.04x
+Quartus EP4CE115F29C7: execution time, all programs                                   686 us                              660 us   1.04x faster
+Quartus EP4CE115F29C7: area                               5,449 LEs, 3,188 regs, 16 kbit RAM  5,907 LEs, 3,813 regs, 16 kbit RAM
+Quartus EP4CE115F29C7: power at Fmax                                                  158 mW                              177 mW          1.11x
+Quartus EP4CE115F29C7: energy per instruction                                        4.18 nJ                             4.48 nJ          1.07x
+Yosys sky130 HD (no wires): Fmax                                                    89.8 MHz                            94.4 MHz          1.05x
+Yosys sky130 HD (no wires): latency of one instruction                               11.1 ns                             53.0 ns          4.76x
+Yosys sky130 HD (no wires): throughput                                             89.8 MIPS                           61.4 MIPS          0.68x
+Yosys sky130 HD (no wires): execution time, all programs                              289 us                              423 us   1.46x slower
+Yosys sky130 HD (no wires): area                                             0.059 mm² core²                     0.086 mm² core²
 
   Notes
   - FPGA power is a vectorless estimate (default toggle rate); dynamic power is

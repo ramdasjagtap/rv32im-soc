@@ -1,13 +1,26 @@
-# Benchmarking the single-cycle RV32I CPU
+# Benchmarking the pipelined RV32I CPU
 
 ```
 make bench          # everything: simulate benchmarks, synthesize on 3 targets, report
 cat logs/benchmark_report.txt
 ```
 
-The CPU sources (`code/*.v`) are used unchanged. The testbench `.test/tb.v`
-has a `+bench` mode, and everything else lives in `bench/`. `make bench` also
-regenerates the results table in the top-level `README.md`.
+The CPU sources (`code/*.v`) are used unchanged. `make bench` also regenerates
+the results table in the top-level `README.md`, including a comparison with the
+single-cycle CPU, whose results are frozen in `logs/single_cycle/`.
+
+### How the pipelined CPU is measured
+
+The instruction stream of a program (instruction count, mix, branches taken) does
+not depend on the CPU, so each program runs twice:
+
+1. on the frozen single-cycle CPU (`ref/single_cycle`) in `.test/tb.v`'s `+bench`
+   mode: instructions retired, instruction mix, branches, result check;
+2. on the pipelined CPU in `.test/tb_compare.v`: clock cycles until the program
+   enters its final `j .` loop (+4 for the halt jump to drain to WB), and the final
+   registers and data memory, which must equal the single-cycle CPU's.
+
+`bench/scripts/pipe_stats.py` merges both into `logs/sim/<prog>.stats`.
 
 ## The two halves of the measurement
 
@@ -35,12 +48,12 @@ Execution time = Instruction count  x  CPI  x  Clock period
 |---|---|---|
 | Instruction count (IC) | instructions retired by a program | `logs/sim/<prog>.stats` |
 | Cycles | clock edges from reset to halt | `logs/sim/<prog>.stats` |
-| CPI / IPC | cycles / IC, IC / cycles (both 1.0 on a single-cycle CPU) | sim |
+| CPI / IPC | cycles / IC, IC / cycles (1.0 on a single-cycle CPU, > 1 on the pipeline: flushes and stalls) | sim |
 | Critical path | longest flop-to-flop delay: start/end points, stages | `logs/<tool>/*critical_paths.rpt` |
 | Minimum clock period Tmin | critical path + clock-to-Q + setup (= constraint - WNS) | STA |
 | Fmax | 1 / Tmin, the highest frequency the CPU can run at | STA |
 | Clock period / frequency used | any Tclk >= Tmin works; the report uses Tmin | |
-| Latency | time for one instruction = CPI x Tclk = 1 cycle | derived |
+| Latency | time one instruction spends in the CPU = stages x Tclk (5 cycles here, 1 on the single-cycle CPU) | derived |
 | Throughput / MIPS | IPC x f / 10^6 instructions per second | derived |
 | Execution time | cycles x Tclk, per program | derived |
 | Area | LUTs/FFs (Artix-7), LEs/registers (Cyclone IV), um^2 / cells (sky130) | tool reports |

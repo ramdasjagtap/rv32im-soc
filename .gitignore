@@ -1,6 +1,7 @@
 # Simulation outputs
 tb.vvp
 tb.vcd
+tb_compare.vcd
 rv32i_results.log
 work/
 transcript
@@ -12,6 +13,8 @@ build/
 logs/*
 !logs/benchmark_report.txt
 !logs/history.csv
+# frozen results of the single-cycle CPU, used for the comparison table
+!logs/single_cycle/
 
 __pycache__/
 

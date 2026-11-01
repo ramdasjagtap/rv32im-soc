@@ -13,12 +13,15 @@ Outputs:
   history.csv            one line appended per run, to track changes over time
   --readme FILE          regenerates the <!-- BENCH:START --> ... <!-- BENCH:END -->
                          section of FILE (the results table in README.md)
+  --compare JSON         a benchmark_report.json of another CPU (e.g. the frozen
+                         single-cycle results): adds a side-by-side comparison
 
-Metric definitions (single-cycle CPU):
+Metric definitions (--stages S: 1 = single-cycle, 5 = 5-stage pipeline):
   Instruction count IC  instructions retired (from simulation)
   CPI = cycles / IC,  IPC = 1 / CPI
   Tmin (minimum clock period) = critical path delay;  Fmax = 1 / Tmin
-  Latency      = cycles one instruction takes x Tclk  (= 1 x Tmin here)
+  Latency      = cycles one instruction spends in the CPU x Tclk  (= S x Tmin)
+  Time/instr   = CPI x Tmin  (average time between finished instructions)
   Throughput   = IPC x Fmax instructions per second;  MIPS = that / 1e6
   Exec time    = IC x CPI x Tclk  (the "iron law")
   Energy/instr = P / (IPC x f)
@@ -98,6 +101,17 @@ STAGES = [
     ("dut/c/md",           "main decoder"),
     ("dut/c/ad",           "ALU decoder"),
     ("dut/c",              "controller (branch/PCSrc)"),
+    ("dut/hu",             "hazard unit"),
+    ("dut/bu",             "branch unit"),
+    ("dut/regE_ctrl",      "ID/EX register"),
+    ("dut/regM_ctrl",      "EX/MEM register"),
+    ("dut/regW_ctrl",      "MEM/WB register"),
+    ("dut/dp/regD",        "IF/ID register"),
+    ("dut/dp/regE",        "ID/EX register"),
+    ("dut/dp/regM",        "EX/MEM register"),
+    ("dut/dp/regW",        "MEM/WB register"),
+    ("dut/dp/famux",       "forwarding mux"),
+    ("dut/dp/fbmux",       "forwarding mux"),
     ("dut/dp/rf",          "register file"),
     ("dut/dp/ext",         "immediate extend"),
     ("dut/dp/srcbmux",     "SrcB mux"),
@@ -494,7 +508,7 @@ def yosys_hier(path):
 # -----------------------------------------------------------------------------
 # Derived performance numbers
 # -----------------------------------------------------------------------------
-def derive(t, sim):
+def derive(t, sim, stages=1):
     """Add latency / throughput / execution time / energy to target t."""
     if not t.get("tmin_ns"):
         return
@@ -503,7 +517,8 @@ def derive(t, sim):
     tot_ins = sum(p["instret"] for p in sim)
     ipc = tot_ins / tot_cyc if tot_cyc else 1.0
     t["perf"] = {
-        "latency_ns": tmin * (1 / ipc),          # cycles per instruction x Tclk
+        "latency_ns": tmin * stages,             # cycles one instruction is in flight x Tclk
+        "ns_per_instr": tmin / ipc,              # CPI x Tclk
         "throughput_mips": fmax * ipc,
         "exec_time_us": {p["program"]: p["cycles"] * tmin / 1000.0 for p in sim},
         "total_exec_time_us": tot_cyc * tmin / 1000.0,
@@ -529,12 +544,16 @@ def render(args, sim, targets):
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     bar = "=" * 78
     w(bar)
-    w(" RV32I single-cycle CPU - benchmark report")
+    w(f" RV32I {args.cpu_name} CPU - benchmark report")
     w(f" {now}   clock constraint {args.clk_period_ns} ns   imem for synthesis: {args.syn_imem}")
     w(bar)
 
     # ---- 1. Workload ----
-    w("\n1. WORKLOAD (simulation, Icarus Verilog, tb.v +bench)\n")
+    if args.stages == 1:
+        w("\n1. WORKLOAD (simulation, Icarus Verilog, tb.v +bench)\n")
+    else:
+        w("\n1. WORKLOAD (simulation, Icarus Verilog: tb.v +bench on the single-cycle reference")
+        w("   for the instruction stream, tb_compare.v on this CPU for the cycles)\n")
     rows = []
     for p in sim:
         br = p.get("branch_taken", 0) + p.get("branch_not_taken", 0)
@@ -547,8 +566,15 @@ def render(args, sim, targets):
     if sim:
         rows.append(["TOTAL", f"{ti:,}", f"{tc:,}", fmt(tc / ti, ".3f"), fmt(ti / tc, ".3f"), "", ""])
     w(table(rows, ["program", "instr count", "cycles", "CPI", "IPC", "br taken", "result"]))
-    w("\n  CPI = 1 by construction: every instruction (load, branch, jump ...) completes in")
-    w("  the one clock cycle it is fetched in, so cycles = instructions retired.")
+    if args.stages == 1:
+        w("\n  CPI = 1 by construction: every instruction (load, branch, jump ...) completes in")
+        w("  the one clock cycle it is fetched in, so cycles = instructions retired.")
+    else:
+        w(f"\n  {args.stages}-stage pipeline: one instruction can finish per cycle, but a taken branch")
+        w("  or a jump flushes the 2 instructions fetched behind it (2 cycles) and a load")
+        w("  followed by a use stalls 1 cycle, so CPI > 1. 'result' = PASS only if the")
+        w("  program's result check passed and all 31 registers and data memory are identical")
+        w("  to the single-cycle reference.")
 
     # Instruction mix (dynamic, all programs)
     w("\n  Dynamic instruction mix (% of instructions executed):\n")
@@ -624,18 +650,20 @@ def render(args, sim, targets):
             w("")
 
     # ---- 3. Performance ----
-    w("\n3. PERFORMANCE at Fmax (single cycle: latency = 1 cycle, throughput = IPC x Fmax)\n")
+    w(f"\n3. PERFORMANCE at Fmax (latency = {args.stages} cycle{'s' if args.stages > 1 else ''} x Tclk, "
+      "time/instr = CPI x Tclk, throughput = IPC x Fmax)\n")
     good = [t for t in targets if t.get("perf")]
     rows = []
     for t in good:
         p = t["perf"]
         rows.append([t["name"], fmt(t["fmax_mhz"]), fmt(t["tmin_ns"], ".3f"),
-                     fmt(p["latency_ns"], ".3f"), fmt(p["throughput_mips"]),
+                     fmt(p["latency_ns"], ".3f"), fmt(p.get("ns_per_instr"), ".3f"),
+                     fmt(p["throughput_mips"]),
                      fmt(p.get("power_at_fmax_w", None) and p["power_at_fmax_w"] * 1000, ".2f"),
                      fmt(p.get("energy_per_instr_nj"), ".3f"),
                      fmt(p.get("mips_per_watt"), ".0f")])
     if rows:
-        w(table(rows, ["target", "Fmax MHz", "Tclk ns", "latency ns", "MIPS",
+        w(table(rows, ["target", "Fmax MHz", "Tclk ns", "latency ns", "ns/instr", "MIPS",
                        "P@Fmax mW", "nJ/instr", "MIPS/W"]))
     w("\n  Execution time per program (= cycles x Tclk):\n")
     rows = []
@@ -645,6 +673,11 @@ def render(args, sim, targets):
     if sim and good:
         rows.append(["TOTAL", f"{tc:,}"] + [f"{t['perf']['total_exec_time_us']:.3f}" for t in good])
     w(table(rows, ["program", "cycles"] + [f"{t['name']} us" for t in good]))
+
+    cmp_rows = compare_rows(sim, targets, args, md=False)
+    if cmp_rows:
+        w(f"\n4. COMPARISON: {args.compare_name} CPU vs this CPU (same programs, tools and settings)\n")
+        w(table(cmp_rows, ["metric", args.compare_name, args.cpu_name, "change"]))
 
     w("\n  Notes")
     w("  - FPGA power is a vectorless estimate (default toggle rate); dynamic power is")
@@ -702,7 +735,7 @@ def crit_md(t):
         s = STAGE_SHORT.get(s, s)
         if not stages or stages[-1] != s:
             stages.append(s)
-    if stages:
+    if stages and not all(st.startswith("logic") for st in stages):
         line = " → ".join(stages)
     elif c.get("start"):
         line = f"`{c['start']}` → `{c['end']}`"
@@ -714,6 +747,75 @@ def crit_md(t):
     elif c.get("logic_levels"):
         line += f" ({c['logic_levels']} gates, no wire delay)"
     return line
+
+
+def load_compare(args):
+    """The other CPU's benchmark_report.json, or None."""
+    if not args.compare or not os.path.exists(args.compare):
+        return None
+    with open(args.compare) as f:
+        return json.load(f)
+
+
+def faster_slower(speedup):
+    """2.0 -> '2.00x faster', 0.8 -> '1.25x slower'."""
+    return f"{speedup:.2f}x faster" if speedup >= 1 else f"{1 / speedup:.2f}x slower"
+
+
+def compare_rows(sim, targets, args, md=True):
+    """Rows [metric, other CPU, this CPU, change] for the comparison table."""
+    other = load_compare(args)
+    if not other or not sim:
+        return []
+    b = lambda x: f"**{x}**" if md else x
+    rows = []
+    o_sim = other.get("sim", [])
+    o_ins = sum(p["instret"] for p in o_sim)
+    o_cyc = sum(p["cycles"] for p in o_sim)
+    ins = sum(p["instret"] for p in sim)
+    cyc = sum(p["cycles"] for p in sim)
+    if o_ins and ins:
+        rows.append(["Instructions (all programs)", f"{o_ins:,}", f"{ins:,}",
+                     "same programs" if o_ins == ins else f"{ins / o_ins:.2f}x"])
+        rows.append(["Clock cycles", f"{o_cyc:,}", f"{cyc:,}", f"{cyc / o_cyc:.2f}x"])
+        rows.append(["CPI", f"{o_cyc / o_ins:.3f}", f"{cyc / ins:.3f}",
+                     f"{(cyc / ins) / (o_cyc / o_ins):.2f}x"])
+    o_by = {t["name"]: t for t in other.get("targets", []) if t.get("perf")}
+    for t in targets:
+        o = o_by.get(t["name"])
+        if not o or not t.get("perf"):
+            continue
+        sm = t.get("summary", {})
+        dev = {"Vivado": sm.get("part", ""), "Quartus": sm.get("device", ""),
+               "Yosys": "sky130 HD (no wires)"}.get(t["name"], "")
+        tag = f"{t['name']} {dev}".strip()
+        op, tp = o["perf"], t["perf"]
+        rows.append([b(f"{tag}: Fmax"), f"{o['fmax_mhz']:.1f} MHz", f"{t['fmax_mhz']:.1f} MHz",
+                     b(f"{t['fmax_mhz'] / o['fmax_mhz']:.2f}x")])
+        rows.append([f"{tag}: latency of one instruction",
+                     f"{op['latency_ns']:.1f} ns" if "latency_ns" in op else "n/a",
+                     f"{tp['latency_ns']:.1f} ns",
+                     f"{tp['latency_ns'] / op['latency_ns']:.2f}x" if op.get("latency_ns") else ""])
+        rows.append([f"{tag}: throughput", f"{op['throughput_mips']:.1f} MIPS",
+                     f"{tp['throughput_mips']:.1f} MIPS",
+                     f"{tp['throughput_mips'] / op['throughput_mips']:.2f}x"])
+        rows.append([b(f"{tag}: execution time, all programs"),
+                     f"{op['total_exec_time_us']:.0f} µs" if md else f"{op['total_exec_time_us']:.0f} us",
+                     f"{tp['total_exec_time_us']:.0f} µs" if md else f"{tp['total_exec_time_us']:.0f} us",
+                     b(faster_slower(op["total_exec_time_us"] / tp["total_exec_time_us"]))])
+        try:
+            rows.append([f"{tag}: area", area_md(o), area_md(t), ""])
+        except (TypeError, KeyError):
+            pass
+        if "power_at_fmax_w" in op and "power_at_fmax_w" in tp:
+            rows.append([f"{tag}: power at Fmax", f"{op['power_at_fmax_w'] * 1e3:.0f} mW",
+                         f"{tp['power_at_fmax_w'] * 1e3:.0f} mW",
+                         f"{tp['power_at_fmax_w'] / op['power_at_fmax_w']:.2f}x"])
+        if "energy_per_instr_nj" in op and "energy_per_instr_nj" in tp:
+            rows.append([f"{tag}: energy per instruction", f"{op['energy_per_instr_nj']:.2f} nJ",
+                         f"{tp['energy_per_instr_nj']:.2f} nJ",
+                         f"{tp['energy_per_instr_nj'] / op['energy_per_instr_nj']:.2f}x"])
+    return rows
 
 
 def readme_markdown(sim, targets, args, now):
@@ -739,7 +841,11 @@ def readme_markdown(sim, targets, args, now):
         rows = [
             ["Fmax"] + [f"{t['fmax_mhz']:.1f} MHz" + ("¹" if t["name"] == "Yosys" else "")
                         for t in good],
-            ["Min clock period = latency"] + [f"{t['tmin_ns']:.1f} ns" for t in good],
+            (["Min clock period = latency"] + [f"{t['tmin_ns']:.1f} ns" for t in good])
+            if args.stages == 1 else
+            (["Min clock period"] + [f"{t['tmin_ns']:.1f} ns" for t in good]),
+            *([] if args.stages == 1 else
+              [[f"Latency ({args.stages} cycles)"] + [f"{t['perf']['latency_ns']:.1f} ns" for t in good]]),
             ["Throughput"] + [f"{t['perf']['throughput_mips']:.1f} MIPS" for t in good],
             ["Area"] + [area_md(t) for t in good],
             ["Power at Fmax"] + [f"{t['perf']['power_at_fmax_w'] * 1e3:.0f} mW"
@@ -769,6 +875,19 @@ def readme_markdown(sim, targets, args, now):
         w("")
         for n, l in lines:
             w(f"* **{n}:** {l}")
+    rows = compare_rows(sim, targets, args, md=True)
+    if rows:
+        other = load_compare(args) or {}
+        w("")
+        w(f"### {args.compare_name.capitalize()} vs {args.cpu_name}")
+        w("")
+        w(f"Same programs, tools and settings. The {args.compare_name} results are frozen in "
+          f"[`{args.compare}`]({args.compare}) (measured {str(other.get('date', ''))[:16]}).")
+        w("")
+        w(f"| | {args.compare_name} | {args.cpu_name} | change |")
+        w("|---|---|---|---|")
+        for r in rows:
+            w("| " + " | ".join(r) + " |")
     return "\n".join(out)
 
 
@@ -796,6 +915,11 @@ def main():
     ap.add_argument("--asic-lib", default="")
     ap.add_argument("--asic-tcq-ns", type=float, default=0.30)
     ap.add_argument("--asic-tsu-ns", type=float, default=0.15)
+    ap.add_argument("--cpu-name", default="single-cycle")
+    ap.add_argument("--stages", type=int, default=1,
+                    help="cycles an instruction spends in the CPU (1 = single-cycle)")
+    ap.add_argument("--compare", default="", help="benchmark_report.json of another CPU")
+    ap.add_argument("--compare-name", default="other")
     ap.add_argument("--readme", default="",
                     help="README whose <!-- BENCH:START/END --> section is regenerated")
     args = ap.parse_args()
@@ -811,7 +935,7 @@ def main():
             print(f"report: no {name} results in {args.logs}/{name} (run make syn-{name})",
                   file=sys.stderr)
             continue
-        derive(t, sim)
+        derive(t, sim, args.stages)
         targets.append(t)
 
     text, now = render(args, sim, targets)
