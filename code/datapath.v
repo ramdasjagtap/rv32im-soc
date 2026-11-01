@@ -18,7 +18,8 @@ module datapath (
     input  wire        Jalr,
     output wire [31:0] InstrD,
     input wire [1:0] ForwardAE, ForwardBE,
-    output wire [4:0] Rs1E, Rs2E, RdM, RdW
+    output wire [4:0] Rs1E, Rs2E, RdM, RdW,
+    input wire [2:0] ResultSrcM
 );
 
   wire [31:0] ALUResultW,ReadDataW,PCPlus4W,ImmExtW,PCTargetW;
@@ -99,12 +100,16 @@ module datapath (
 	.d({RD1D,RD2D,ImmExt,PCD,PCPlus4D,InstrD[11:7],InstrD[19:15],InstrD[24:20]}),
 	.q({RD1E,RD2E,ImmExtE,PCE,PCPlus4E,RdE,Rs1E,Rs2E})
   );
-  
+
+  wire [31:0] FwdM;
+  assign FwdM = (ResultSrcM == 3'b010) ? PCPlus4M : (ResultSrcM == 3'b011) ? ImmExtM : (ResultSrcM == 3'b100) ? PCTargetM : ALUResult;
+
+
   // Forwarding muxes 
   mux3 #(32) famux(
 	.d0(RD1E),
 	.d1(Result),
-	.d2(ALUResult),
+	.d2(FwdM),
 	.sel(ForwardAE),
 	.y(SrcA)
   );
@@ -112,7 +117,7 @@ module datapath (
   mux3 #(32) fbmux(
 	.d0(RD2E),
 	.d1(Result),
-	.d2(ALUResult),
+	.d2(FwdM),
 	.sel(ForwardBE),
 	.y(WriteDataE)
   );

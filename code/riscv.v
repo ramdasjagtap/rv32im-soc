@@ -93,6 +93,7 @@ module riscv(
   datapath dp (
       .clk(clk),
       .reset(reset),
+      .ResultSrcM(ResultSrcM),
       .ResultSrc(ResultSrcW),
       .PCSrc(PCSrc),
       .ALUSrc(ALUSrcE),
