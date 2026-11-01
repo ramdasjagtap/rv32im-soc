@@ -19,8 +19,15 @@
 // Also keep the instance names: riscv -> datapath "dp" -> regfile "rf"
 // (the registers are read from dut.dp.rf.reg_file_arr at the end).
 //
-// Plusargs: +hex=FILE (program, required)  +cycles=N (default 3000)
+// Plusargs: +hex=FILE (program, required)  +cycles=N (max cycles, default 200000)
+//           +haltpc=HEX (your CPU: stop once this address is fetched)
 //           +trace (print PC and Instr every cycle)
+//
+// End of a program: every test ends in "halt: j halt".
+//   REF  : halts when the PC stops changing; prints halt_pc and cycles.
+//   yours: compare.sh passes that halt_pc and a cycle budget. The halt address
+//          can also be fetched on a WRONG path (right behind a taken branch),
+//          so "halted" = the last time the PC left {halt, halt+4, halt+8}.
 `timescale 1ns/1ps
 
 module tb_compare;
@@ -46,8 +53,9 @@ module tb_compare;
               .wr_data(WriteData), .rd_data(ReadData));
 
   reg [1023:0] hex;
-  integer i, cycles, trace;
+  integer i, cycles, trace, halted_at, has_haltpc, last_out;
   reg     pc_x_seen = 0;
+  reg [31:0] haltpc, prev_pc;
 
   // the register file array, wherever it sits in the hierarchy
   function [31:0] xreg(input integer n);
@@ -59,15 +67,25 @@ module tb_compare;
       $display("usage: vvp sim.vvp +hex=program.hex [+cycles=N] [+trace]");
       $finish;
     end
-    if (!$value$plusargs("cycles=%d", cycles)) cycles = 3000;
+    if (!$value$plusargs("cycles=%d", cycles)) cycles = 200000;
+    has_haltpc = $value$plusargs("haltpc=%h", haltpc);
+    halted_at = -1;
+    prev_pc = 32'hFFFFFFFF;
     trace = $test$plusargs("trace");
     #1;
     for (i = 0; i < 512; i = i + 1) imem_u.instr_ram[i] = 32'h00000013;   // nop
     $readmemh(hex, imem_u.instr_ram);
     for (i = 0; i < 64; i = i + 1) dmem_u.dmem_arr[i] = 32'h0;
     #12 reset = 0;
-    for (i = 0; i < cycles; i = i + 1) begin
+    last_out = -1;
+    for (i = 0; i < cycles && (halted_at < 0 || i < halted_at + 20); i = i + 1) begin
       @(posedge clk); #1;
+`ifdef REF
+      if (halted_at < 0 && PC === prev_pc) halted_at = i;
+`else
+      if (!(PC === haltpc || PC === haltpc + 4 || PC === haltpc + 8)) last_out = i;
+`endif
+      prev_pc = PC;
       if (trace) $display("cycle %0d  PC=%h  Instr=%h", i, PC, Instr);
       if (^PC === 1'bx && !pc_x_seen) begin
         pc_x_seen = 1;
@@ -75,6 +93,13 @@ module tb_compare;
         $display("WARNING: often an 'x' value from maindec reaching the hazard/branch logic.");
       end
     end
+`ifndef REF
+    if (has_haltpc && last_out + 1 < cycles) halted_at = last_out + 1;
+`endif
+    $display("cycles = %0d", halted_at);
+`ifdef REF
+    $display("halt_pc = %h", PC);
+`endif
     for (i = 1; i < 32; i = i + 1) $display("x%0d = %h", i, xreg(i));
     for (i = 0; i < 64; i = i + 1)
       if (dmem_u.dmem_arr[i] !== 32'h0) $display("mem[%0d] = %h", i * 4, dmem_u.dmem_arr[i]);

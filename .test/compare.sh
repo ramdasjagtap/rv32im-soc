@@ -4,14 +4,17 @@
 #
 #   .test/compare.sh                          default: every .test/programs/*.hex
 #   .test/compare.sh .test/programs/X.hex     any program(s)
-#   CYCLES=5000 .test/compare.sh ...          run longer
+#   CYCLES=N .test/compare.sh ...             max cycles per run (default 200000)
+#
+# Each PASS line also shows the cycle counts and the pipeline's CPI
+# (cycles per instruction; the single-cycle CPU is CPI = 1 by definition).
 #
 # Run it from the repository root.
 set -u
 cd "$(dirname "$0")/.."
 OUT=.test/out
 mkdir -p "$OUT"
-CYCLES=${CYCLES:-3000}
+CYCLES=${CYCLES:-200000}
 
 if ! iverilog -g2012 -DREF -o "$OUT/ref.vvp" .test/tb_compare.v ref/single_cycle/*.v; then
   echo "could not compile ref/single_cycle"; exit 2
@@ -28,14 +31,28 @@ fi
 progs=("$@")
 [ ${#progs[@]} -eq 0 ] && progs=(.test/programs/*.hex)
 status=0
+tot_i=0; tot_c=0
 for h in "${progs[@]}"; do
   name=$(basename "$h" .hex)
-  vvp -n "$OUT/ref.vvp" +hex="$h" +cycles="$CYCLES" | grep -E '^(x|mem)' > "$OUT/$name.ref.txt"
-  vvp -n "$OUT/dut.vvp" +hex="$h" +cycles="$CYCLES" > "$OUT/$name.dut.log"
+  vvp -n "$OUT/ref.vvp" +hex="$h" +cycles="$CYCLES" > "$OUT/$name.ref.log"
+  grep -E '^(x|mem)' "$OUT/$name.ref.log" > "$OUT/$name.ref.txt"
+  ref_cyc=$(awk '/^cycles =/{print $3}' "$OUT/$name.ref.log")
+  halt_pc=$(awk '/^halt_pc =/{print $3}' "$OUT/$name.ref.log")
+  budget=$(( ${ref_cyc:-1000} * 3 + 200 ))          # enough for CPI up to 3
+  [ "$budget" -gt "$CYCLES" ] && budget=$CYCLES
+  vvp -n "$OUT/dut.vvp" +hex="$h" +cycles="$budget" +haltpc="$halt_pc" > "$OUT/$name.dut.log"
   grep -E '^(x|mem)' "$OUT/$name.dut.log" > "$OUT/$name.dut.txt"
   grep '^WARNING: ' "$OUT/$name.dut.log" | grep -v readmem | sed "s/^/      ($name) /"
   if diff -q "$OUT/$name.ref.txt" "$OUT/$name.dut.txt" > /dev/null; then
-    echo "PASS  $name  (all 31 registers and data memory match the single-cycle CPU)"
+    dut_cyc=$(awk '/^cycles =/{print $3}' "$OUT/$name.dut.log")
+    if [ "${dut_cyc:--1}" -ge 0 ] && [ "${ref_cyc:--1}" -gt 0 ]; then
+      # +4: the halt instruction still has to go through ID, EX, MEM, WB
+      cpi=$(awk -v d="$dut_cyc" -v r="$ref_cyc" 'BEGIN{printf "%.2f", (d+4)/r}')
+      printf "PASS  %-10s  instructions %6d   pipelined cycles %6d   CPI %s\n" "$name" "$ref_cyc" "$((dut_cyc+4))" "$cpi"
+      tot_i=$((tot_i + ref_cyc)); tot_c=$((tot_c + dut_cyc + 4))
+    else
+      echo "PASS  $name  (all 31 registers and data memory match the single-cycle CPU)"
+    fi
   else
     status=1
     echo "FAIL  $name   expected (single-cycle)        got (your CPU)"
@@ -44,4 +61,7 @@ for h in "${progs[@]}"; do
              END{k=(n>m?n:m); for(i=1;i<=k;i++) printf "      %-30s %s\n", a[i], b[i]}'
   fi
 done
+if [ "$status" -eq 0 ] && [ "$tot_i" -gt 0 ]; then
+  echo "ALL PASS. Total: $tot_i instructions in $tot_c cycles, CPI $(awk -v c=$tot_c -v i=$tot_i 'BEGIN{printf "%.2f", c/i}')"
+fi
 exit $status
