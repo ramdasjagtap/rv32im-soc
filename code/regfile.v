@@ -18,7 +18,7 @@ module regfile #(parameter DATA_WIDTH = 32)(
   end
 
   // write enable = 1, write the data in regfile at wr_addr.
- always @(posedge clk) begin
+ always @(negedge clk) begin
   if(wr_en) begin
     reg_file_arr[wr_addr] <= wr_data; 
   end
