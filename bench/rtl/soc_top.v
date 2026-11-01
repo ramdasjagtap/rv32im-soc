@@ -39,7 +39,8 @@ module soc_top (
       .MemWrite(MemWrite),
       .ALUResult(ALUResult),
       .WriteData(WriteData),
-      .ReadData(ReadData)
+      .ReadData(ReadData),
+      .MemFunct3(Instr[14:12])
   );
 
 `ifdef IMEM_ROM
@@ -64,7 +65,8 @@ module soc_top (
       .funct3(Instr[14:12]),
       .addr(ALUResult),
       .wr_data(WriteData),
-      .rd_data(ReadData)
+      .rd_data(ReadData),
+      .funct3(Instr[14:12])
   );
 
 endmodule
