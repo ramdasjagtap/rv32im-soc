@@ -2,7 +2,7 @@
 # compare.sh - run programs on the single-cycle reference (ref/single_cycle)
 # and on your CPU (code/), and compare the final registers and data memory.
 #
-#   .test/compare.sh                          default: .test/programs/nohazard.hex
+#   .test/compare.sh                          default: every .test/programs/*.hex
 #   .test/compare.sh .test/programs/X.hex     any program(s)
 #   CYCLES=5000 .test/compare.sh ...          run longer
 #
@@ -22,12 +22,14 @@ fi
 grep -i warning "$OUT/compile.log" | grep -v timescale
 
 progs=("$@")
-[ ${#progs[@]} -eq 0 ] && progs=(.test/programs/nohazard.hex)
+[ ${#progs[@]} -eq 0 ] && progs=(.test/programs/*.hex)
 status=0
 for h in "${progs[@]}"; do
   name=$(basename "$h" .hex)
   vvp -n "$OUT/ref.vvp" +hex="$h" +cycles="$CYCLES" | grep -E '^(x|mem)' > "$OUT/$name.ref.txt"
-  vvp -n "$OUT/dut.vvp" +hex="$h" +cycles="$CYCLES" | grep -E '^(x|mem)' > "$OUT/$name.dut.txt"
+  vvp -n "$OUT/dut.vvp" +hex="$h" +cycles="$CYCLES" > "$OUT/$name.dut.log"
+  grep -E '^(x|mem)' "$OUT/$name.dut.log" > "$OUT/$name.dut.txt"
+  grep '^WARNING: ' "$OUT/$name.dut.log" | grep -v readmem | sed "s/^/      ($name) /"
   if diff -q "$OUT/$name.ref.txt" "$OUT/$name.dut.txt" > /dev/null; then
     echo "PASS  $name  (all 31 registers and data memory match the single-cycle CPU)"
   else

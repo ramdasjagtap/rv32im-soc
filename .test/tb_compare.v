@@ -47,6 +47,7 @@ module tb_compare;
 
   reg [1023:0] hex;
   integer i, cycles, trace;
+  reg     pc_x_seen = 0;
 
   // the register file array, wherever it sits in the hierarchy
   function [31:0] xreg(input integer n);
@@ -68,6 +69,11 @@ module tb_compare;
     for (i = 0; i < cycles; i = i + 1) begin
       @(posedge clk); #1;
       if (trace) $display("cycle %0d  PC=%h  Instr=%h", i, PC, Instr);
+      if (^PC === 1'bx && !pc_x_seen) begin
+        pc_x_seen = 1;
+        $display("WARNING: PC became X (unknown) at cycle %0d. Some signal feeding the PC is X;", i);
+        $display("WARNING: often an 'x' value from maindec reaching the hazard/branch logic.");
+      end
     end
     for (i = 1; i < 32; i = i + 1) $display("x%0d = %h", i, xreg(i));
     for (i = 0; i < 64; i = i + 1)
