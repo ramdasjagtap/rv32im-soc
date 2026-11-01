@@ -11,6 +11,9 @@ module riscv(
     input  wire [31:0] ReadData,
     output wire [2:0]  MemFunct3
 );
+
+  wire [4:0] Rs1D, Rs2D, RdE;
+  wire StallF, StallD,FlushE;
   wire RegWriteW;
   wire [2:0] ResultSrcW;
   wire RegWriteM, MemWriteM;
@@ -36,7 +39,13 @@ module riscv(
 	.RegWriteM(RegWriteM),
 	.RegWriteW(RegWriteW),
 	.ForwardAE(ForwardAE),
-	.ForwardBE(ForwardBE)
+	.ForwardBE(ForwardBE),
+	.Rs1D(Rs1D),
+	.Rs2D(Rs2D),
+	.RdE(RdE),
+	.StallF(StallF),
+	.StallD(StallD),
+	.FlushE(FlushE)
   );
 
   // EX/MEM register (control side)
@@ -75,7 +84,7 @@ module riscv(
   floprc #(16) regE_ctrl(
 	.clk(clk),
 	.reset(reset),
-	.clear(1'b0),
+	.clear(FlushE),
 	.d({RegWriteD,ResultSrcD,MemWriteD,ALUSrcD,ALUControlD,BranchD,JumpD,JalrD,InstrD[14:12]}),
 	.q({RegWriteE,ResultSrcE,MemWriteE,ALUSrcE,ALUControlE,BranchE,JumpE,JalrE,funct3E})
   );
@@ -113,7 +122,13 @@ module riscv(
       .Rs1E(Rs1E),
       .Rs2E(Rs2E),
       .RdM(RdM),
-      .RdW(RdW)
+      .RdW(RdW),
+      .Rs1D(Rs1D),
+      .Rs2D(Rs2D),
+      .RdE(RdE),
+      .StallF(StallF),
+      .StallD(StallD),
+      .FlushE(FlushE)
   );
 
 endmodule

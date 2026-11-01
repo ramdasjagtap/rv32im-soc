@@ -19,7 +19,9 @@ module datapath (
     output wire [31:0] InstrD,
     input wire [1:0] ForwardAE, ForwardBE,
     output wire [4:0] Rs1E, Rs2E, RdM, RdW,
-    input wire [2:0] ResultSrcM
+    input wire [2:0] ResultSrcM,
+    input StallF,StallD,FlushE,
+    output [4:0] Rs1D, Rs2D,RdE
 );
 
   wire [31:0] ALUResultW,ReadDataW,PCPlus4W,ImmExtW,PCTargetW;
@@ -31,14 +33,18 @@ module datapath (
   wire [31:0] PCBranch;
   wire [31:0] PCD,PCPlus4D;
   wire [31:0] RD1D, RD2D;
-  wire [4:0] RdE;
   wire [31:0]ImmExtE, PCE,PCPlus4E;
   wire [31:0] RD1E, WriteDataE;
 
+
+  assign Rs1D = InstrD[19:15];
+  assign Rs2D = InstrD[24:20];
+
   // --- Next PC Logic ---
-  flopr #(32) pcreg (
+  flopenr #(32) pcreg (
       .clk(clk),
       .reset(reset),
+      .en(~StallF),
       .d(PCNext),
       .q(PC)
   );
@@ -53,7 +59,7 @@ module datapath (
   flopenrc #(96) regD(
 	  .clk(clk),
 	  .reset(reset),
-	  .en(1'b1),
+	  .en(~StallD),
 	  .clear(1'b0),
 	  .d({Instr,PC,PCPlus4}),
 	  .q({InstrD,PCD,PCPlus4D})
@@ -96,7 +102,7 @@ module datapath (
   floprc #(175) regE(
 	.clk(clk),
 	.reset(reset),
-	.clear(1'b0),
+	.clear(FlushE),
 	.d({RD1D,RD2D,ImmExt,PCD,PCPlus4D,InstrD[11:7],InstrD[19:15],InstrD[24:20]}),
 	.q({RD1E,RD2E,ImmExtE,PCE,PCPlus4E,RdE,Rs1E,Rs2E})
   );
