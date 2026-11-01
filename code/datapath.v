@@ -20,7 +20,7 @@ module datapath (
     input wire [1:0] ForwardAE, ForwardBE,
     output wire [4:0] Rs1E, Rs2E, RdM, RdW,
     input wire [2:0] ResultSrcM,
-    input StallF,StallD,FlushE,
+    input StallF,StallD,FlushE,FlushD,
     output [4:0] Rs1D, Rs2D,RdE
 );
 
@@ -60,7 +60,7 @@ module datapath (
 	  .clk(clk),
 	  .reset(reset),
 	  .en(~StallD),
-	  .clear(1'b0),
+	  .clear(FlushD),
 	  .d({Instr,PC,PCPlus4}),
 	  .q({InstrD,PCD,PCPlus4D})
   );

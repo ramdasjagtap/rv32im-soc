@@ -7,8 +7,11 @@ module hazard(
 	output reg [1:0] ForwardAE,ForwardBE,
 	input [4:0] Rs1D, Rs2D, RdE,
 	input [2:0] ResultSrcE,
-	output StallF, StallD, FlushE
+	output StallF, StallD, FlushE,
+	input PCSrcE,
+	output FlushD
 );
+
 
 always @(*) begin
 
@@ -32,8 +35,13 @@ end
 
 wire lwStall;
 assign lwStall = (ResultSrcE == 3'b001) && ((Rs1D == RdE) || (Rs2D == RdE));
+
 assign StallF = lwStall;
 assign StallD = lwStall;
-assign FlushE = lwStall;
+assign FlushE = lwStall || PCSrcE;
+
+
+assign FlushD = PCSrcE;
+
 
 endmodule

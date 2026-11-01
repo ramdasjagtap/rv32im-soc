@@ -13,7 +13,7 @@ module riscv(
 );
 
   wire [4:0] Rs1D, Rs2D, RdE;
-  wire StallF, StallD,FlushE;
+  wire StallF, StallD,FlushE,FlushD;
   wire RegWriteW;
   wire [2:0] ResultSrcW;
   wire RegWriteM, MemWriteM;
@@ -46,7 +46,9 @@ module riscv(
 	.ResultSrcE(ResultSrcE),
 	.StallF(StallF),
 	.StallD(StallD),
-	.FlushE(FlushE)
+	.FlushE(FlushE),
+	.FlushD(FlushD),
+	.PCSrcE(PCSrc)
   );
 
   // EX/MEM register (control side)
@@ -129,7 +131,8 @@ module riscv(
       .RdE(RdE),
       .StallF(StallF),
       .StallD(StallD),
-      .FlushE(FlushE)
+      .FlushE(FlushE),
+      .FlushD(FlushD)
   );
 
 endmodule
