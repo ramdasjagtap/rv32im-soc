@@ -1,5 +1,4 @@
 // datapath.v - Single-Cycle RISC-V Datapath
-`default_nettype none
 module datapath (
     input  wire        clk,
     input  wire        reset,
@@ -20,8 +19,8 @@ module datapath (
     input wire [1:0] ForwardAE, ForwardBE,
     output wire [4:0] Rs1E, Rs2E, RdM, RdW,
     input wire [2:0] ResultSrcM,
-    input StallF,StallD,FlushE,FlushD,
-    output [4:0] Rs1D, Rs2D,RdE
+    input wire StallF,StallD,FlushE,FlushD,
+    output wire [4:0] Rs1D, Rs2D,RdE
 );
 
   wire [31:0] ALUResultW,ReadDataW,PCPlus4W,ImmExtW,PCTargetW;

@@ -1,15 +1,14 @@
 // Hazard module for pipelined cpu
-`default_nettype none
 module hazard(
-	input [4:0] Rs1E,Rs2E,
-	input [4:0] RdM,RdW,
-	input RegWriteM, RegWriteW,
+	input wire [4:0] Rs1E,Rs2E,
+	input wire [4:0] RdM,RdW,
+	input wire RegWriteM, RegWriteW,
 	output reg [1:0] ForwardAE,ForwardBE,
-	input [4:0] Rs1D, Rs2D, RdE,
-	input [2:0] ResultSrcE,
-	output StallF, StallD, FlushE,
-	input PCSrcE,
-	output FlushD
+	input wire [4:0] Rs1D, Rs2D, RdE,
+	input wire [2:0] ResultSrcE,
+	output wire StallF, StallD, FlushE,
+	input wire PCSrcE,
+	output wire FlushD
 );
 
 
