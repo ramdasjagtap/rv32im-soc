@@ -16,10 +16,14 @@ CYCLES=${CYCLES:-3000}
 if ! iverilog -g2012 -DREF -o "$OUT/ref.vvp" .test/tb_compare.v ref/single_cycle/*.v; then
   echo "could not compile ref/single_cycle"; exit 2
 fi
-if ! iverilog -g2012 -o "$OUT/dut.vvp" .test/tb_compare.v code/*.v 2> "$OUT/compile.log"; then
-  echo "COMPILE ERROR in code/ :"; cat "$OUT/compile.log"; exit 2
+if ! iverilog -g2012 -Wall -o "$OUT/dut.vvp" .test/tb_compare.v code/*.v 2> "$OUT/compile.log"; then
+  echo "COMPILE ERROR in code/ :"; grep -v -E "timescale|inherited" "$OUT/compile.log"; exit 2
 fi
-grep -i warning "$OUT/compile.log" | grep -v timescale
+# show every compiler warning about YOUR code (width mismatches, floating ports, ...)
+if grep -v -E "timescale|inherited" "$OUT/compile.log" | grep -q .; then
+  echo "COMPILER WARNINGS (read these first, they usually point straight at the bug):"
+  grep -v -E "timescale|inherited" "$OUT/compile.log" | sed 's/^/   /'
+fi
 
 progs=("$@")
 [ ${#progs[@]} -eq 0 ] && progs=(.test/programs/*.hex)
