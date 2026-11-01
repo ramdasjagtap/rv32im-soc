@@ -43,6 +43,7 @@ module riscv(
 	.Rs1D(Rs1D),
 	.Rs2D(Rs2D),
 	.RdE(RdE),
+	.ResultSrcE(ResultSrcE),
 	.StallF(StallF),
 	.StallD(StallD),
 	.FlushE(FlushE)
