@@ -30,6 +30,7 @@ module soc_top (
 );
 
   wire [31:0] Instr, ReadData;
+  wire [2:0] MemFunct3;
 
   riscv dut (
       .clk(clk),
@@ -40,7 +41,7 @@ module soc_top (
       .ALUResult(ALUResult),
       .WriteData(WriteData),
       .ReadData(ReadData),
-      .MemFunct3(Instr[14:12])
+      .MemFunct3(MemFunct3)
   );
 
 `ifdef IMEM_ROM
@@ -62,11 +63,10 @@ module soc_top (
   dmem dmem_u (
       .clk(clk),
       .wr_en(MemWrite),
-      .funct3(Instr[14:12]),
+      .funct3(MemFunct3),
       .addr(ALUResult),
       .wr_data(WriteData),
-      .rd_data(ReadData),
-      .funct3(Instr[14:12])
+      .rd_data(ReadData)
   );
 
 endmodule
