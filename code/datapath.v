@@ -20,6 +20,8 @@ module datapath (
 );
 
   wire [31:0] PCNext, PCPlus4, PCTarget;
+  wire [31:0] ALUResultE, RD2E,PCPlus4M,ImmExtM, PCTargetM;
+  wire [4:0] RdM;
   wire [31:0] ImmExt;
   wire [31:0] SrcA, SrcB;
   wire [31:0] Result;
@@ -66,7 +68,7 @@ module datapath (
       .y(PCBranch)
   );
  
-  assign PCNext = Jalr ? {ALUResult[31:1],1'b0} : PCBranch;
+  assign PCNext = Jalr ? {ALUResultE[31:1],1'b0} : PCBranch;
 
   // --- Register File & Sign Extension ---
   regfile #(32) rf (
@@ -74,7 +76,7 @@ module datapath (
       .wr_en(RegWrite),
       .rd_addr1(InstrD[19:15]),
       .rd_addr2(InstrD[24:20]),
-      .wr_addr(RdE),
+      .wr_addr(RdM),
       .wr_data(Result),
       .rd_data1(RD1D),
       .rd_data2(RD2D)
@@ -92,12 +94,12 @@ module datapath (
 	.reset(reset),
 	.clear(1'b0),
 	.d({RD1D,RD2D,ImmExt,PCD,PCPlus4D,InstrD[11:7]}),
-	.q({SrcA,WriteData,ImmExtE,PCE,PCPlus4E,RdE})
+	.q({SrcA,RD2E,ImmExtE,PCE,PCPlus4E,RdE})
   );
 
   // --- ALU Execution ---
   mux2 #(32) srcbmux (
-      .d0(WriteData),
+      .d0(RD2E),
       .d1(ImmExtE),
       .s(ALUSrc),
       .y(SrcB)
@@ -107,15 +109,23 @@ module datapath (
       .a(SrcA),
       .b(SrcB),
       .alucontrol(ALUControl),
-      .alu_out(ALUResult),
+      .alu_out(ALUResultE),
       .zero(Zero)
+  );
+
+  //EX/MEM pipeline register
+  flopr #(165) regM(
+	.clk(clk),
+	.reset(reset),
+	.d({ALUResultE,RD2E,PCPlus4E,ImmExtE,PCTarget,RdE}),
+	.q({ALUResult,WriteData,PCPlus4M,ImmExtM,PCTargetM,RdM})
   );
 
   // --- Result Mux ---
   assign Result = (ResultSrc == 3'b000) ? ALUResult :
                   (ResultSrc == 3'b001) ? ReadData  :
-                  (ResultSrc == 3'b010) ? PCPlus4E   :
-                  (ResultSrc == 3'b011) ? ImmExtE    : 
-                  (ResultSrc == 3'b100) ? PCTarget  : 32'bx;
+                  (ResultSrc == 3'b010) ? PCPlus4M   :
+                  (ResultSrc == 3'b011) ? ImmExtM    : 
+                  (ResultSrc == 3'b100) ? PCTargetM  : 32'bx;
 
 endmodule

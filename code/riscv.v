@@ -12,18 +12,26 @@ module riscv(
     output wire [2:0]  MemFunct3
 );
 
-  wire       Jalr;
-  wire       ALUSrc, RegWrite, Jump, Zero, PCSrc;
+  wire RegWriteM, MemWriteM;
+  wire [2:0] ResultSrcM,funct3M;
+  wire       Zero, PCSrc;
   wire [2:0] ResultSrcD, ResultSrcE, funct3E;
   wire [2:0] ImmSrc;
   wire [3:0] ALUControlD,ALUControlE;
   wire [31:0]InstrD;
-  wire       Branch;
   wire JalrD,ALUSrcD, RegWriteD, JumpD,MemWriteD,BranchD;
   wire JalrE,ALUSrcE, RegWriteE, JumpE,MemWriteE,BranchE;
 
-  assign MemFunct3 = funct3E;
-  assign MemWrite = MemWriteE;
+  assign MemFunct3 = funct3M;
+  assign MemWrite = MemWriteM;
+
+  // EX/MEM register (control side)
+  flopr #(8) regM_ctrl(
+	.clk(clk),
+	.reset(reset),
+	.d({RegWriteE,ResultSrcE,MemWriteE,funct3E}),
+	.q({RegWriteM,ResultSrcM,MemWriteM,funct3M})
+  );
 
   // --- Controller (Brain) ---
   controller c (
@@ -63,10 +71,10 @@ module riscv(
   datapath dp (
       .clk(clk),
       .reset(reset),
-      .ResultSrc(ResultSrcE),
+      .ResultSrc(ResultSrcM),
       .PCSrc(PCSrc),
       .ALUSrc(ALUSrcE),
-      .RegWrite(RegWriteE),
+      .RegWrite(RegWriteM),
       .ImmSrc(ImmSrc),
       .ALUControl(ALUControlE),
       .Zero(Zero),
