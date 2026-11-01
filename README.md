@@ -1,100 +1,106 @@
 # 5-stage pipelined RV32I RISC-V CPU
 
-A 5-stage pipelined RISC-V processor in Verilog that implements the 37 RV32I
-base instructions, with forwarding, load-use stalls and branch/jump flushes.
-It was converted step by step from a single-cycle CPU, which is kept frozen in
-[`ref/single_cycle/`](ref/single_cycle) as the golden reference: every test
-runs a program on both CPUs and requires all 31 registers and the data memory
-to be identical. A benchmark flow measures CPI, Fmax, critical path, area,
-power and execution time on three implementation targets (Xilinx Artix-7,
-Intel Cyclone IV E, sky130 ASIC cells) and compares the result with the
-single-cycle CPU.
+This is a RISC-V processor written in Verilog. It runs all 37 instructions of
+the RV32I base set on a classic five-stage pipeline, with forwarding, load-use
+stalls and branch flushes.
+
+It started life as a single-cycle CPU. That version is still in the repo, frozen
+in [`ref/single_cycle/`](ref/single_cycle), and it does an important job: every
+test runs the same program on both CPUs and checks that the two end with exactly
+the same registers and the same data memory. If the pipeline gets anything
+wrong, even one bit, the test fails.
+
+There is also a benchmark flow that synthesizes the CPU for an Artix-7 FPGA, a
+Cyclone IV FPGA and sky130 standard cells, and puts the results (Fmax, area,
+power, execution time) next to the single-cycle numbers further down this page.
 
 ```
-make test     # 11 programs on the pipelined CPU vs the single-cycle CPU   -> ALL PASS, CPI 1.53
-make run      # the same comparison for rv32i_test.hex
-make bench    # full benchmark: simulation + synthesis + report (+ comparison table below)
+make test     # all test programs on the pipeline and on the single-cycle CPU, then compare
+make run      # the same check for rv32i_test.hex
+make bench    # simulation + synthesis + report, refreshes the results in this README
 ```
 
-## Architecture
+## How the pipeline works
 
-Each instruction goes through five stages, one clock cycle each, with a
-pipeline register between every two stages. Up to five instructions are in
-the CPU at the same time. The design follows the Harris & Harris pipelined
-organisation, extended for the full RV32I set (all loads/stores, all six
-branches, JALR, LUI, AUIPC).
+![The five-stage pipelined datapath](docs/img/pipeline_datapath.png)
+
+An instruction moves through five stages, one per clock cycle:
+
+* **IF** fetches it from instruction memory and works out PC + 4.
+* **ID** decodes it, reads the two source registers and builds the immediate.
+* **EX** runs the ALU, computes branch targets and decides whether a branch is taken.
+* **MEM** reads or writes data memory.
+* **WB** writes the result back into the register file.
+
+Between every two stages sits a pipeline register, the tall yellow bars in the
+picture. While one instruction is in EX, the next one is already in ID and the
+one after that is being fetched, so up to five instructions are in flight at
+once.
+
+Everything an instruction will need later travels with it through these
+registers: its operands, its destination register, its PC and its control
+signals. The control unit decodes each instruction only once, in ID, and the
+decisions ride along (the green dashed line) until the stage that uses them.
+Signals carry a suffix for the stage they belong to (`InstrD`, `RdE`,
+`ResultW`), which makes it easy to spot when something is read from the wrong
+stage.
+
+| Pipeline register | Holds | Width |
+|---|---|---|
+| IF/ID `regD` (`flopenrc`) | instruction, PC, PC + 4 | 96 bits |
+| ID/EX `regE` (`floprc`) + `regE_ctrl` | both register values, immediate, PC, PC + 4, rd, rs1, rs2, and all control signals | 175 + 16 bits |
+| EX/MEM `regM` + `regM_ctrl` | ALU result, store data, PC + 4, immediate, branch target, rd, memory and write-back control | 165 + 8 bits |
+| MEM/WB `regW` + `regW_ctrl` | ALU result, loaded data, PC + 4, immediate, branch target, rd, write-back control | 165 + 4 bits |
+
+### When instructions get in each other's way
+
+![Forwarding, a load-use stall and a branch flush](docs/img/hazards.png)
+
+Overlapping instructions causes three kinds of trouble, and the hazard unit
+(`code/hazard.v`) deals with each one:
+
+* **A result that is needed right away.** The value usually exists already, just
+  not in the register file yet. The hazard unit notices that an instruction in
+  EX reads a register that an older instruction in MEM or WB is about to write,
+  and the forwarding muxes in front of the ALU take the value from there. This
+  costs nothing.
+* **A load followed by its use.** Load data only comes out of memory at the end
+  of MEM, which is too late to forward into the very next instruction. That
+  instruction waits one cycle in ID while a bubble goes down the pipe, and then
+  picks up the value by forwarding. One cycle lost.
+* **A taken branch or a jump.** Fetch keeps going while the branch is still on
+  its way to EX, so by the time the decision is made two wrong instructions are
+  already inside. They are thrown out (flushed) and fetch restarts at the
+  target. Two cycles lost.
+
+Two smaller tricks complete the picture. The register file writes on the
+falling clock edge, so an instruction in ID can read a value that WB writes in
+the same cycle. And because `lui`, `auipc`, `jal` and `jalr` do not get their
+result from the ALU, the MEM stage forwards `FwdM`, the value the instruction
+will really write back, instead of the raw ALU output.
 
 ```
-        IF               ID                    EX                   MEM            WB
- PC -> imem -[IF/ID]-> regfile read -[ID/EX]-> fwd muxes, ALU, -[EX/MEM]-> dmem -[MEM/WB]-> result mux,
-       PC + 4          extend, decode          PC target,                                regfile write
-                                               branch decision
+ForwardAE = 10 if Rs1E == RdM and RegWriteM and Rs1E != 0    (newest value first)
+          = 01 if Rs1E == RdW and RegWriteW and Rs1E != 0
+          = 00 otherwise                                     (ForwardBE: the same with Rs2E)
+lwStall   = (instruction in EX is a load) and (Rs1D == RdE or Rs2D == RdE)
+StallF = StallD = lwStall     FlushD = PCSrcE     FlushE = lwStall or PCSrcE
 ```
 
-| Stage | Hardware | Pipeline register after it | Bits |
-|---|---|---|---|
-| IF  | PC register (`flopenr`), PC + 4, PC mux, instruction memory | IF/ID `regD` (`flopenrc`): Instr, PC, PC + 4 | 96 |
-| ID  | controller (main + ALU decoder), register file read, extend | ID/EX `regE` (`floprc`): RD1, RD2, ImmExt, PC, PC + 4, Rd, Rs1, Rs2 | 175 |
-|     |  | ID/EX `regE_ctrl` (`floprc`): RegWrite, ResultSrc, MemWrite, ALUSrc, ALUControl, Branch, Jump, Jalr, funct3 | 16 |
-| EX  | forwarding muxes, SrcB mux, ALU, PC + imm, branch unit | EX/MEM `regM`: ALUResult, WriteData, PC + 4, ImmExt, PCTarget, Rd | 165 |
-|     |  | EX/MEM `regM_ctrl`: RegWrite, ResultSrc, MemWrite, funct3 | 8 |
-| MEM | data memory | MEM/WB `regW`: ALUResult, ReadData, PC + 4, ImmExt, PCTarget, Rd | 165 |
-|     |  | MEM/WB `regW_ctrl`: RegWrite, ResultSrc | 4 |
-| WB  | result mux, register file write (RdW, RegWriteW, ResultW) | | |
+### Where everything lives
 
-Signals are named after the stage they belong to (`InstrD`, `RdE`,
-`RegWriteM`, `ResultW`, ...). Control signals are decoded once in ID and ride
-along in the pipeline registers to the stage that uses them.
+![Modules of the core and the SoC wrapper](docs/img/soc_modules.png)
 
-### Hazards
+The core (`code/riscv.v`) holds the controller, the branch unit, the hazard unit
+and the datapath. The memories sit outside it. For synthesis they are wired up
+in `bench/rtl/soc_top.v`, and in simulation by the testbench. The core talks to
+instruction memory through `PC` and `Instr`, and to data memory through
+`ALUResult`, `WriteData`, `MemWrite`, `MemFunct3` and `ReadData`. `MemFunct3` is
+the one port the single-cycle CPU did not need: data memory has to know the
+access width (byte, half, word) of the instruction that is in MEM right now,
+not of the one being fetched.
 
-| Hazard | Example | Solution | Cost |
-|---|---|---|---|
-| Result needed by the next instruction(s) | `add x1,..` then `sub x2,x1,..` | **Forwarding**: `ForwardAE/BE` select the value from MEM (`FwdM`) or WB (`ResultW`) instead of the register file | 0 cycles |
-| Write and read of a register in the same cycle | WB writes `x1` while ID reads it | the register file **writes on the falling clock edge** | 0 cycles |
-| Load followed by a use | `lw x1,0(x2)` then `add x3,x1,x4` | **Stall**: `StallF`/`StallD` freeze the PC and IF/ID, `FlushE` puts a bubble into ID/EX, then forward from WB | 1 cycle |
-| Taken branch or jump (decided in EX) | `beq` taken, `jal`, `jalr` | **Predict not taken + flush**: `FlushD`/`FlushE` clear IF/ID and ID/EX | 2 cycles |
-
-The hazard unit (`code/hazard.v`):
-
-```
-ForwardAE = 10 if Rs1E == RdM && RegWriteM && Rs1E != 0   (MEM first: newest value)
-          = 01 if Rs1E == RdW && RegWriteW && Rs1E != 0
-          = 00 otherwise                                  (ForwardBE: the same with Rs2E)
-lwStall   = ResultSrcE == 001 (a load) && (Rs1D == RdE || Rs2D == RdE)
-StallF = StallD = lwStall      FlushD = PCSrcE      FlushE = lwStall | PCSrcE
-```
-
-Two details specific to this design:
-
-* `lui`, `auipc` and `jal`/`jalr` do not produce their result in the ALU (the
-  result mux picks ImmExt, PC + imm or PC + 4). The MEM stage therefore
-  forwards `FwdM`, the value the instruction will really write back, selected
-  by `ResultSrcM`, instead of `ALUResultM`.
-* `maindec` outputs 0 instead of `x` for don't-care signals, so the hazard
-  unit (which looks at `ResultSrcE` of every instruction) never sees `x`.
-
-### Modules
-
-```
-riscv                 core top: controller, branch unit, hazard unit, ID/EX..MEM/WB control registers, datapath
-├── controller (c)    decode in ID
-│   ├── maindec       opcode -> RegWrite, ImmSrc, ALUSrc, MemWrite, ResultSrc, Branch, Jump, ALUOp
-│   └── aludec        ALUOp, funct3, funct7[5] -> ALUControl
-├── branchunit (bu)   EX: branch condition (funct3E, Zero) -> PCSrc
-├── hazard (hu)       forwarding, load-use stall, flush
-└── datapath (dp)     PC register, IF/ID, register file, extend, ID/EX, forwarding muxes,
-                      ALU, PC adders, EX/MEM, MEM/WB, FwdM and result muxes
-building blocks       flopr, flopenr (enable), floprc (clear), flopenrc (enable + clear), mux2, mux3, adder
-imem                  512 x 32 instruction memory, asynchronous read
-dmem                  64 x 32 data memory, byte/halfword/word access, sign/zero extension
-```
-
-`imem` and `dmem` sit outside the core. The core's ports are `PC`/`Instr`
-(fetch stage) and `ALUResult`/`WriteData`/`MemWrite`/`ReadData`/`MemFunct3`
-(memory stage). `MemFunct3` is new compared to the single-cycle CPU: the data
-memory needs the access width of the instruction in MEM, not of the one being
-fetched.
+The red boxes are not built yet. They are the next steps, see the roadmap below.
 
 ### Control encodings
 
@@ -111,53 +117,56 @@ fetched.
 | | | | | `1000` | sra |
 | | | | | `1001` | sltu |
 
-The ALU's zero flag decides branches in EX. The ALU computes `sub` for
-beq/bne, `slt` for blt/bge and `sltu` for bltu/bgeu. JALR's target is
+Branches are decided from the ALU's zero flag: the ALU subtracts for beq and
+bne, and does `slt` or `sltu` for the other four. The jalr target is
 `ALUResultE & ~1`.
 
-### Limitations
+### What it can't do (yet)
 
-* ECALL, EBREAK and CSR instructions are not implemented. FENCE executes as a no-op.
-* No branch prediction: every taken branch and every jump costs 2 cycles.
-* Data memory is 256 bytes (64 words). Addresses wrap, because only `addr[7:2]`
-  is decoded. Instruction memory is 2 KB (512 words).
-* Misaligned loads and stores are not trapped.
+* No ECALL, EBREAK or CSR instructions, so no traps or interrupts. FENCE runs as a no-op.
+* No branch prediction. Every taken branch and every jump costs two cycles.
+* Data memory is only 256 bytes and addresses wrap around (only `addr[7:2]` is
+  decoded). Instruction memory is 2 KB.
+* Misaligned loads and stores are not caught.
 
-## Tests
+## Testing
 
-`make test` (= `.test/compare.sh`) runs every program in `.test/programs/` on
-the pipelined CPU and on the single-cycle reference, compares all 31 registers
-and the data memory, and reports the CPI. It also prints every compiler
-warning about `code/` (width mismatches, unconnected ports) and warns if the
-PC ever becomes `x`.
+![How make test and make bench work](docs/img/test_flow.png)
 
-| program | what it tests |
+`make test` runs every program in `.test/programs/` twice, once on the pipeline
+and once on the frozen single-cycle CPU, and compares all 31 registers and the
+whole data memory at the end. It also prints the CPI of each run, shows every
+compiler warning about `code/` (wrong widths and unconnected ports are the usual
+suspects) and complains loudly if the PC ever turns into `x`.
+
+| Program | What it checks |
 |---|---|
-| `nohazard` | every instruction type, 3 nops between dependent instructions (no hazards at all) |
-| `samecycle` | 2 nops: a register written in WB and read in ID in the same cycle |
-| `forward` | dependent instructions back to back: forwarding from MEM and WB, x0, MEM-over-WB priority, store data, branch and jalr operands |
-| `fwdupper` | `lui` / `auipc` results used by the next instruction (`FwdM`) |
-| `loaduse` | a load followed immediately by a use: stall + forward, a bubble must not store |
-| `branches` | branches and jumps with no nops after them: flushes, loops, call/return, load-use into a branch |
+| `nohazard` | every instruction type, spaced out with nops so nothing can collide |
+| `samecycle` | a register written in WB and read in ID in the same cycle |
+| `forward` | dependent instructions back to back: forwarding from MEM and WB, writes to x0, the newer value winning, store data, branch and jalr operands |
+| `fwdupper` | `lui` and `auipc` results used by the very next instruction |
+| `loaduse` | a load followed immediately by its use, and a bubble that must not store anything |
+| `branches` | branches and jumps with nothing after them: flushes, a loop, call and return, a load feeding a branch |
 | `bench_*` | the five benchmark programs (sum, fib, fact, sort, bytes) |
 
 ```
-make test                          # all programs
-.test/compare.sh .test/programs/forward.hex
-make wave                          # rv32i_test.hex on the pipelined CPU -> tb_compare.vcd in GTKWave
-make test-ref                      # per-instruction unit tests on the single-cycle reference (.test/tb.v)
+make test                                    # everything
+.test/compare.sh .test/programs/forward.hex  # one program
+make wave                                    # rv32i_test.hex on the pipeline, opens GTKWave
+make test-ref                                # the per-instruction unit tests on the single-cycle CPU
 ```
 
-`.test/tb_blocks.v` unit-tests the pipeline register types and `mux3`.
+`.test/tb_blocks.v` has unit tests for the flip-flop and mux building blocks.
 
 ## Benchmark results
 
-How the numbers are measured: [`bench/README.md`](bench/README.md). The
-benchmark programs run on the single-cycle reference (instruction count and
-mix, which do not depend on the CPU) and on the pipelined CPU (clock cycles,
-plus a full register and memory comparison). The section below, including the
-comparison with the single-cycle CPU, is regenerated by `make bench` (or
-`make bench-report`) each time, so it always matches the current CPU.
+The benchmark programs run on the single-cycle CPU to count instructions and
+their mix (those depend only on the program), and on the pipeline to count
+clock cycles. A run only counts if the pipeline ends with exactly the same
+registers and memory. After that, synthesis measures Fmax, area and power on
+three targets. The details are in [`bench/README.md`](bench/README.md). The
+section below is rewritten by `make bench` every time, so it always matches the
+current design.
 
 <!-- BENCH:START - generated by bench/scripts/report.py, edits here are overwritten -->
 Generated 2026-11-01 20:08 by `make bench` (clock constraint 10 ns, `SYN_IMEM=ram`). Full report: [`logs/benchmark_report.txt`](logs/benchmark_report.txt).
@@ -213,54 +222,100 @@ Same programs, tools and settings. The single-cycle results are frozen in [`logs
 | Yosys sky130 HD (no wires): area | 0.059 mm² core² | 0.086 mm² core² |  |
 <!-- BENCH:END -->
 
-### What the comparison shows (run of 2026-11-01)
+### What the numbers say (run of 2026-11-01)
 
-* **The clock got faster on every target**, but far from 5×: Artix-7 64.5 →
-  81.9 MHz (1.27×), Cyclone IV 37.9 → 60.5 MHz (1.60×), sky130 89.8 → 94.4 MHz
-  (1.05×). The five stages are not balanced. One stage now limits the clock.
-* **The new critical path is a loop inside the EX stage** (Quartus): ID/EX
-  register → hazard unit (`Rs1E == RdM`) → forwarding mux → ALU → branch unit
-  (`Zero` → `PCSrc`) → PC mux → PC register. Forwarding, the ALU and the branch
-  decision all happen in one cycle, and the decision has to reach the PC before
-  the next clock edge. Vivado's worst path is the same decision going the other
-  way, through `FlushE` into the clear input of ID/EX. On the FPGAs most of the
-  delay is still wires (73 % on Artix-7).
-* **CPI went from 1.00 to 1.54.** Every taken branch or jump costs 2 cycles and
-  every load-use 1 (15 % of the executed instructions are jumps and 13.5 % are
-  branches). Execution time = instructions × CPI × clock period. So the
-  pipelined CPU only wins where the clock gain is bigger than 1.54×:
-  Cyclone IV (1.04× faster). Artix-7 (1.21× slower) and sky130 (1.46× slower)
-  lose.
-* **The price in hardware** is the pipeline registers: 625 more flip-flops and
-  277 more LUTs on Artix-7.
-* **Next experiments**, each measurable with `make bench`: shorten the EX loop
-  (for example register `PCSrcE` and redirect the PC one cycle later: a 3-cycle
-  branch penalty but a shorter path), lower the branch penalty with branch
-  prediction, and balance the stages.
+The pipeline did raise the clock on every target: 64.5 to 81.9 MHz on the
+Artix-7, 37.9 to 60.5 MHz on the Cyclone IV and 89.8 to 94.4 MHz on sky130. That
+is nowhere near five times faster, because the five stages are far from equal
+and the slowest one sets the clock.
+
+The slowest stage is EX, and the reason shows up in the critical path. In one
+cycle the pipeline has to compare register numbers in the hazard unit, pick a
+forwarded value, run the ALU, decide the branch and get that decision back to
+the PC register (Quartus) or to the flush input of ID/EX (Vivado). On the FPGAs
+most of that time is spent in wiring, 73 % of it on the Artix-7.
+
+At the same time the CPI went from 1.00 to 1.54. Taken branches and jumps cost
+two cycles each and load-use one, and these programs are full of loops and
+function calls (15 % of the executed instructions are jumps and 13.5 % are
+branches). Execution time is instructions × CPI × clock period, so the pipeline
+only comes out ahead where its clock gain beats 1.54×. That happens on the
+Cyclone IV, which ends up 1.04× faster. The Artix-7 build is 1.21× slower and
+sky130 1.46× slower.
+
+The extra hardware is mostly the pipeline registers: 625 more flip-flops and 277
+more LUTs on the Artix-7.
+
+Branch prediction is the obvious next lever. 88 % of the lost cycles are
+flushes, so cutting those down pays off on every target.
+
+## Roadmap
+
+![Roadmap](docs/img/roadmap.png)
+
+The pipeline is done and verified. These are the next steps, in order. Each one
+gets tests in the same style as the pipeline, and `make bench` keeps track of
+what it costs.
+
+**1. C programs on the CPU.**
+Choose a memory map (code at `0x0000_0000`, data and stack at `0x0001_0000`,
+I/O at `0x1000_0000`). Make both memories bigger and decode addresses by range.
+Write a linker script and a small `crt0.S` that sets the stack pointer, clears
+`.bss` and calls `main`. Load the program's constant data (`.rodata`, `.data`)
+into data memory as a second hex file, because loads cannot read instruction
+memory. Add two memory-mapped registers to the testbench, a console that prints
+characters and an exit register that ends the simulation. Then compile with
+`riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32`, link `libgcc` for multiply
+and divide, and run C tests on both CPUs.
+
+**2. A small SoC.**
+Replace the direct memory hookup with a bus and address decoder, then add a
+UART (transmit first, then receive), a timer and GPIO for the LEDs and switches.
+Bring it up on an FPGA board and print "hello" to a terminal on the PC.
+
+**3. Traps and interrupts.**
+Add the CSR instructions (Zicsr) and the machine-mode registers `mstatus`,
+`mie`, `mip`, `mtvec`, `mepc` and `mcause`, plus `ecall`, `ebreak`, `mret` and
+illegal-instruction traps. Then timer and UART interrupts. The pipeline has to
+keep traps precise: everything older than the trapping instruction finishes,
+everything younger is flushed, and `mepc` points at the right instruction.
+
+**4. Booting.**
+Put a small boot ROM at the reset vector. It waits for a program on the UART,
+copies it into RAM and jumps to it. For that, code has to be fetchable from RAM,
+so instructions and data move into one memory with two ports. A short Python
+script on the PC sends the program.
+
+**5. Branch prediction.**
+A branch target buffer and 2-bit counters in fetch, plus a small return-address
+stack for `jalr`. Wrong guesses still cost two cycles, but right ones are free.
+Measure the gain with `make bench` and with the C programs from step 1.
 
 ## Repository layout
 
 ```
 code/*.v               the pipelined CPU (riscv.v is the core top)
-ref/single_cycle/      the frozen single-cycle CPU: golden reference, do not edit
-.test/compare.sh       main test: pipelined vs single-cycle on every program
-.test/tb_compare.v     testbench used by compare.sh and the benchmarks
-.test/programs/        test programs (.S source + .hex)
-.test/tb.v             single-cycle testbench (unit tests, +run_hex, +bench), runs on ref/
+ref/single_cycle/      the frozen single-cycle CPU, used as the reference. Leave it alone.
+.test/compare.sh       the main test: pipeline vs single-cycle on every program
+.test/tb_compare.v     testbench behind compare.sh and the benchmarks
+.test/programs/        test programs, assembly source and hex
+.test/tb.v             the original single-cycle testbench (unit tests, +run_hex, +bench)
 .test/tb_blocks.v      unit tests for the flip-flop and mux building blocks
-rv32i_test.hex         demo program loaded by imem.v (stays at the top: imem.v
-                       reads it relative to the directory the simulator runs in)
+rv32i_test.hex         demo program loaded by imem.v. It stays at the top level because
+                       imem.v reads it from the directory the simulator runs in.
 Makefile               simulation, benchmark and synthesis targets
-bench/                 benchmark programs, synthesis wrapper, tool scripts, report.py,
-                       pipe_stats.py
-logs/                  benchmark_report.txt and history.csv; logs/single_cycle/ holds
-                       the frozen single-cycle results (other logs are not tracked)
+bench/                 benchmark programs, synthesis wrapper, tool scripts, report.py, pipe_stats.py
+logs/                  benchmark_report.txt and history.csv. logs/single_cycle/ keeps the
+                       single-cycle results for the comparison. Other logs are not tracked.
+docs/img/              the figures in this README
+docs/figures/          their Manim source. Run docs/figures/render.sh to redraw them.
 ```
 
 ## Requirements
 
-* Simulation: [Icarus Verilog](https://steveicarus.github.io/iverilog/) 12+
-  (`-g2012`), optionally GTKWave or ModelSim.
-* Benchmarks: `riscv64-unknown-elf` binutils and Python 3.
-* Synthesis (each one optional, pick with `BENCH_TARGETS`): Vivado,
-  Quartus Prime Lite, Yosys + the sky130 PDK (`SKY130_LIB`).
+* Simulation: [Icarus Verilog](https://steveicarus.github.io/iverilog/) 12 or
+  newer (`-g2012`). GTKWave or ModelSim are optional.
+* Benchmarks: the `riscv64-unknown-elf` binutils and Python 3.
+* Synthesis, each one optional (pick with `BENCH_TARGETS`): Vivado, Quartus
+  Prime Lite, and Yosys with the sky130 PDK (`SKY130_LIB`).
+* Redrawing the figures: [Manim Community](https://www.manim.community/) and Pillow.
