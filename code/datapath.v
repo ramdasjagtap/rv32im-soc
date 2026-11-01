@@ -19,6 +19,8 @@ module datapath (
     output wire [31:0] InstrD
 );
 
+  wire [31:0] ALUResultW,ReadDataW,PCPlus4W,ImmExtW,PCTargetW;
+  wire [4:0] RdW;
   wire [31:0] PCNext, PCPlus4, PCTarget;
   wire [31:0] ALUResultE, RD2E,PCPlus4M,ImmExtM, PCTargetM;
   wire [4:0] RdM;
@@ -76,7 +78,7 @@ module datapath (
       .wr_en(RegWrite),
       .rd_addr1(InstrD[19:15]),
       .rd_addr2(InstrD[24:20]),
-      .wr_addr(RdM),
+      .wr_addr(RdW),
       .wr_data(Result),
       .rd_data1(RD1D),
       .rd_data2(RD2D)
@@ -121,11 +123,20 @@ module datapath (
 	.q({ALUResult,WriteData,PCPlus4M,ImmExtM,PCTargetM,RdM})
   );
 
+  //MEM/WB pipeline register
+  flopr #(165) regW(
+	.clk(clk),
+	.reset(reset),
+	.d({ALUResult,ReadData,PCPlus4M,ImmExtM,PCTargetM,RdM}),
+	.q({ALUResultW,ReadDataW,PCPlus4W,ImmExtW,PCTargetW,RdW})
+  );
+
+
   // --- Result Mux ---
-  assign Result = (ResultSrc == 3'b000) ? ALUResult :
-                  (ResultSrc == 3'b001) ? ReadData  :
-                  (ResultSrc == 3'b010) ? PCPlus4M   :
-                  (ResultSrc == 3'b011) ? ImmExtM    : 
-                  (ResultSrc == 3'b100) ? PCTargetM  : 32'bx;
+  assign Result = (ResultSrc == 3'b000) ? ALUResultW :
+                  (ResultSrc == 3'b001) ? ReadDataW  :
+                  (ResultSrc == 3'b010) ? PCPlus4W   :
+                  (ResultSrc == 3'b011) ? ImmExtW    : 
+                  (ResultSrc == 3'b100) ? PCTargetW  : 32'bx;
 
 endmodule

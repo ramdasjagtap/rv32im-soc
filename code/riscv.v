@@ -11,7 +11,8 @@ module riscv(
     input  wire [31:0] ReadData,
     output wire [2:0]  MemFunct3
 );
-
+  wire RegWriteW;
+  wire [2:0] ResultSrcW;
   wire RegWriteM, MemWriteM;
   wire [2:0] ResultSrcM,funct3M;
   wire       Zero, PCSrc;
@@ -31,6 +32,14 @@ module riscv(
 	.reset(reset),
 	.d({RegWriteE,ResultSrcE,MemWriteE,funct3E}),
 	.q({RegWriteM,ResultSrcM,MemWriteM,funct3M})
+  );
+
+  //MEM/WB register (control side)
+  flopr #(4) regW_ctrl(
+	.clk(clk),
+	.reset(reset),
+	.d({RegWriteM,ResultSrcM}),
+	.q({RegWriteW,ResultSrcW})
   );
 
   // --- Controller (Brain) ---
@@ -71,10 +80,10 @@ module riscv(
   datapath dp (
       .clk(clk),
       .reset(reset),
-      .ResultSrc(ResultSrcM),
+      .ResultSrc(ResultSrcW),
       .PCSrc(PCSrc),
       .ALUSrc(ALUSrcE),
-      .RegWrite(RegWriteM),
+      .RegWrite(RegWriteW),
       .ImmSrc(ImmSrc),
       .ALUControl(ALUControlE),
       .Zero(Zero),
