@@ -12,6 +12,5 @@ int main(void){
 		b = temp + b;
 	}
 	print("\n");
-	print_int(b);
-	return 0;
+	return b;
 }
