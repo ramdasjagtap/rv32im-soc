@@ -4,7 +4,7 @@ module soc(
 	output wire io_we,
 	output wire [31:0] io_addr,
 	output wire [31:0] io_wdata,
-	output wire [31:0]io_rdata
+	input wire [31:0] io_rdata
 );
 
 wire [31:0] Instr, ReadData;
@@ -16,7 +16,7 @@ wire MemWrite;
 wire [31:0] WriteData;
 wire is_io,is_ram;
 
-assign ReadData = is_ram ? io_rdata : is_io ? io_wdata : 32'b0;
+assign ReadData = is_ram ? ram_data : is_io ? io_rdata : 32'b0;
 assign io_wdata = WriteData;
 assign io_addr = ALUResult;
 assign io_we = MemWrite & is_io;
