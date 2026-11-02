@@ -162,21 +162,29 @@ make test-ref                                # the per-instruction unit tests on
 
 The CPU runs C. Nothing in the core had to change for that: C needs bigger
 memories, a memory map, a little start-up code and a way to print, and all of
-that lives around the core. For now it is in a testbench (`.test/tb_c.v`), and
-the SoC step on the roadmap will turn it into hardware.
+that lives around the core.
+
+It started out in a testbench (`.test/tb_c.v`), which had its own memories and
+decoded the addresses itself. Now there is also `code/soc.v`: the core with
+`imem.v`, a 16 KB `dmem.v` and `addr_decoder.v`, which sends RAM addresses to
+dmem and everything at `0x1xxx_xxxx` out of an I/O port. The testbench
+`.test/tb_soc.v` only loads the program and plays the console, exit and cycle
+registers on that port. The UART will take the console's place later.
 
 ```
-make c                         # build every program in sw/examples and run it on both CPUs
+make c                         # build every program in sw/examples, run it on both CPUs and the SoC
 .test/run_c.sh sum10           # just one
 ```
 
 ```
-=== sum10  (console of the pipelined CPU)
+=== sum10  (console of the SoC)
 sum of 1..10 = 55
 ```
 
-Every program runs on the pipeline and on the single-cycle CPU, and the two must
-print the same text and return the same exit code.
+Every program runs three times: on the single-cycle CPU, on the pipeline in
+`tb_c.v`, and on the SoC. All three must print the same text and return the
+same exit code. The SoC uses the same core, so it takes exactly as many cycles
+as the pipeline does.
 
 | Program | Shows | Instructions | Pipelined cycles | CPI |
 |---|---|---|---|---|
@@ -186,6 +194,7 @@ print the same text and return the same exit code.
 | `sort` | arrays and pointers | 3,902 | 5,576 | 1.43 |
 | `factorial` | recursion and the stack, multiply in software (`__mulsi3`) | 7,708 | 11,298 | 1.47 |
 | `primes` | `%` in software (`__modsi3`) | 18,391 | 26,558 | 1.44 |
+| `fib` | the first 15 Fibonacci numbers; the 15th (377) is the exit code | 2,358 | 3,285 | 1.39 |
 
 The memory map, the start-up code and how to write your own program are in
 [`sw/README.md`](sw/README.md). There is also a narrated six-part video course
@@ -303,7 +312,8 @@ characters and an exit register that ends the simulation. Then compile with
 and divide, and run C tests on both CPUs.
 
 **2. A small SoC.**
-Replace the direct memory hookup with a bus and address decoder, then add a
+Replace the direct memory hookup with a bus and address decoder (done:
+`code/soc.v` and `code/addr_decoder.v`, and the C programs run on it), then add a
 UART (transmit first, then receive), a timer and GPIO for the LEDs and switches.
 Bring it up on an FPGA board and print "hello" to a terminal on the PC.
 
@@ -328,7 +338,7 @@ Measure the gain with `make bench` and with the C programs from step 1.
 ## Repository layout
 
 ```
-code/*.v               the pipelined CPU (riscv.v is the core top)
+code/*.v               the pipelined CPU (riscv.v is the core top), and soc.v around it
 ref/single_cycle/      the frozen single-cycle CPU, used as the reference. Leave it alone.
 .test/compare.sh       the main test: pipeline vs single-cycle on every program
 .test/tb_compare.v     testbench behind compare.sh and the benchmarks
@@ -336,7 +346,9 @@ ref/single_cycle/      the frozen single-cycle CPU, used as the reference. Leave
 .test/tb.v             the original single-cycle testbench (unit tests, +run_hex, +bench)
 .test/tb_blocks.v      unit tests for the flip-flop and mux building blocks
 .test/tb_c.v           testbench for C programs: 16 KB ROM and RAM, console / exit / cycle registers
-.test/run_c.sh         builds and runs the C programs on both CPUs
+.test/tb_soc.v         testbench for C programs on code/soc.v: loads the program, plays the I/O
+.test/tb_decoder.v     unit test for the address decoder (make test-decoder)
+.test/run_c.sh         builds and runs the C programs on both CPUs and on the SoC
 sw/                    C runtime (crt0.S, link.ld, runtime.c), build script and examples
 animations/            course 2: running C on the CPU (Manim sources, scripts, subtitles)
 rv32i_test.hex         demo program loaded by imem.v. It stays at the top level because

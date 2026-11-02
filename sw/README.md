@@ -1,8 +1,10 @@
 # Running C on the CPU
 
 Everything here is software. The CPU core in `code/` is not changed: the memories,
-the memory map and the I/O live around it, in the testbench `.test/tb_c.v` for
-now and in the SoC later.
+the memory map and the I/O live around it. They are in two places: in the
+testbench `.test/tb_c.v`, and in `code/soc.v`, where `addr_decoder.v` sends each
+address to the 16 KB `dmem.v` or out of the I/O port (`.test/tb_soc.v` plays
+the console, exit and cycle registers on that port).
 
 ```
 make c                              # build and run every program in sw/examples
@@ -10,9 +12,9 @@ make c                              # build and run every program in sw/examples
 sw/build.sh sw/examples/sum10.c     # only build it: build/sw/sum10/
 ```
 
-`run_c.sh` runs each program on the pipelined CPU and on the frozen single-cycle
-CPU, prints the console output, and checks that both CPUs printed the same text
-and returned the same exit code.
+`run_c.sh` runs each program on the frozen single-cycle CPU, on the pipelined
+CPU, and on the SoC. It prints the SoC's console output and checks that all
+three printed the same text and returned the same exit code.
 
 ## Memory map
 
@@ -47,6 +49,7 @@ separate instruction and data memories and a load can only read data memory.
 | `sort.c` | arrays and pointers (bubble sort) | 3,902 | 5,576 | 1.43 |
 | `factorial.c` | recursion and the stack, multiply through `__mulsi3` | 7,708 | 11,298 | 1.47 |
 | `primes.c` | `%` through `__modsi3` | 18,391 | 26,558 | 1.44 |
+| `fib.c` | the first 15 Fibonacci numbers, the 15th (377) is the exit code | 2,358 | 3,285 | 1.39 |
 
 ## Writing your own
 
