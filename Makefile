@@ -7,6 +7,7 @@
 #   make run             the same comparison for rv32i_test.hex
 #   make wave            run rv32i_test.hex on the pipelined CPU with a VCD dump
 #                        (tb_compare.vcd) and open GTKWave
+#   make test-decoder    unit test for the address decoder (.test/tb_decoder.v)
 #   make test-ref        the per-instruction unit tests (.test/tb.v) on the frozen
 #                        single-cycle CPU; tb.v assumes 1 instruction per cycle
 #   make run-ref         run rv32i_test.hex on the single-cycle CPU, dump registers
@@ -56,7 +57,7 @@ VLOG     ?= vlog
 VSIM     ?= vsim
 GTKWAVE  ?= gtkwave
 
-.PHONY: all test run wave test-ref run-ref gui compile clean
+.PHONY: all test run wave test-ref run-ref gui compile clean test-decoder
 .PHONY: bench bench-sim programs syn syn-vivado syn-quartus syn-yosys bench-report bench-clean
 
 all: test
@@ -74,6 +75,11 @@ tb_compare.vcd: $(SRCS) $(CMP_TB) $(HEX)
 
 wave: tb_compare.vcd
 	$(GTKWAVE) tb_compare.vcd &
+
+# ---- unit test: the address decoder -----------------------------------------
+test-decoder:
+	$(IVERILOG) -g2012 -Wall -Wno-timescale -o tb_decoder.vvp $(TEST_DIR)/tb_decoder.v $(CODE_DIR)/addr_decoder.v
+	$(VVP) -n tb_decoder.vvp
 
 # ---- the single-cycle reference with the per-instruction tests (.test/tb.v) --
 ifeq ($(SIM),iverilog)
@@ -113,7 +119,7 @@ $(error SIM must be iverilog or modelsim, got '$(SIM)')
 endif
 
 clean:
-	rm -rf tb.vvp tb.vcd tb_compare.vvp tb_compare.vcd rv32i_results.log work transcript vsim.wlf
+	rm -rf tb.vvp tb.vcd tb_decoder.vvp tb_compare.vvp tb_compare.vcd rv32i_results.log work transcript vsim.wlf
 
 # =============================================================================
 # Benchmarking
