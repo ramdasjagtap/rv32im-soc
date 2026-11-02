@@ -9,12 +9,17 @@ module soc(
 
 wire [31:0] Instr, ReadData;
 wire [2:0]MemFunct3;
+wire [31:0] ram_data;
 wire [31:0]PC;
 wire [31:0] ALUResult;
 wire MemWrite;
 wire [31:0] WriteData;
+wire is_io,is_ram;
 
 assign ReadData = is_ram ? io_rdata : is_io ? io_wdata : 32'b0;
+assign io_wdata = WriteData;
+assign io_addr = ALUResult;
+assign io_we = MemWrite & is_io;
 
 riscv cpu(
 .clk(clk),
@@ -39,10 +44,14 @@ dmem dmem_u(
 .funct3(MemFunct3),
 .addr(ALUResult),
 .wr_data(WriteData),
-.rd_data(ReadData)
+.rd_data(ram_data)
 );
 
-addr_decoder dec();
+addr_decoder dec(
+.addr(io_addr),
+.is_ram(is_ram),
+.is_io(is_io)
+);
 
 
 endmodule
