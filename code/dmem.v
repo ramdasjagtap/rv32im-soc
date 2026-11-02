@@ -1,4 +1,4 @@
-module dmem #(parameter ADDR_WIDTH = 32, DATA_WIDTH = 32 , MEM_SIZE = 64)(
+module dmem #(parameter ADDR_WIDTH = 32, DATA_WIDTH = 32 , MEM_SIZE = 4096)(
   input clk,
   input wr_en,
   input [2:0] funct3,
@@ -10,8 +10,10 @@ module dmem #(parameter ADDR_WIDTH = 32, DATA_WIDTH = 32 , MEM_SIZE = 64)(
 // data memory array.
  reg [DATA_WIDTH-1:0] dmem_arr[0:MEM_SIZE-1];
 
+ // address decoder
+ localparam AW = $clog2(MEM_SIZE);
 //which row 
- wire [5:0] word_addr = addr[7:2];
+ wire [AW-1:0] word_addr = addr[AW+1:2];
 // which bytes inside the row.
 wire [1:0] offset = addr[1:0];
 
