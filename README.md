@@ -200,6 +200,10 @@ The memory map, the start-up code and how to write your own program are in
 [`sw/README.md`](sw/README.md). There is also a narrated six-part video course
 about all of this in [`animations/`](animations).
 
+`MARCH=rv32im sw/build.sh` builds the same programs with the M extension
+(`mul`, `div`, `rem`) into `build/sw-rv32im/`. The CPU does not have M yet, so
+those builds are for the next step; see course 3 in [`animations/`](animations).
+
 ## Benchmark results
 
 The benchmark programs run on the single-cycle CPU to count instructions and
@@ -311,6 +315,14 @@ characters and an exit register that ends the simulation. Then compile with
 `riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32`, link `libgcc` for multiply
 and divide, and run C tests on both CPUs.
 
+**1b. The M extension.** *In progress, with a narrated eight-part course in
+[`animations/`](animations).* Add `mul`, `mulh`, `mulhsu`, `mulhu`, `div`,
+`divu`, `rem` and `remu` in the execute stage: one control bit in decode, a
+multiplier and a divider next to the ALU, a result mux, and a stall while the
+divider works. Measured in simulation, `primes` drops from 18,391 to 2,581
+instructions. A one-cycle divider would drop Fmax to 10.5 MHz on the Artix-7,
+so the divider takes about 32 cycles instead.
+
 **2. A small SoC.**
 Replace the direct memory hookup with a bus and address decoder (done:
 `code/soc.v` and `code/addr_decoder.v`, and the C programs run on it), then add a
@@ -350,7 +362,8 @@ ref/single_cycle/      the frozen single-cycle CPU, used as the reference. Leave
 .test/tb_decoder.v     unit test for the address decoder (make test-decoder)
 .test/run_c.sh         builds and runs the C programs on both CPUs and on the SoC
 sw/                    C runtime (crt0.S, link.ld, runtime.c), build script and examples
-animations/            course 2: running C on the CPU (Manim sources, scripts, subtitles)
+animations/            course 2 (running C) and course 3 (the M extension): Manim sources,
+                       reading scripts, subtitles
 rv32i_test.hex         demo program loaded by imem.v. It stays at the top level because
                        imem.v reads it from the directory the simulator runs in.
 Makefile               simulation, benchmark and synthesis targets

@@ -1,0 +1,260 @@
+1
+00:00:05,500 --> 00:00:08,661
+Division is the harder sibling of multiplication.
+
+2
+00:00:08,661 --> 00:00:14,533
+Here is how you learned it: one hundred forty seven divided by eleven.
+
+3
+00:00:14,533 --> 00:00:18,495
+Eleven fits into fourteen once, with three left over.
+
+4
+00:00:18,495 --> 00:00:22,897
+Bring down the next digit, seven, to make thirty seven.
+
+5
+00:00:22,897 --> 00:00:27,300
+Eleven fits into that three times, with four left over.
+
+6
+00:00:27,300 --> 00:00:31,675
+So the quotient is thirteen and the remainder is four.
+
+7
+00:00:31,675 --> 00:00:38,237
+Notice the important difference to multiplication: each step needs the remainder of the step before.
+
+8
+00:00:38,237 --> 00:00:41,300
+You cannot do the steps in parallel.
+
+9
+00:00:42,400 --> 00:00:46,800
+In binary it is the same, with one big simplification.
+
+10
+00:00:46,800 --> 00:00:50,760
+The divisor either fits once, or not at all.
+
+11
+00:00:50,760 --> 00:00:55,600
+So each step is just a comparison and maybe a subtraction.
+
+12
+00:00:55,600 --> 00:01:01,691
+We bring down one bit of the dividend at a time into the remainder.
+
+13
+00:01:01,691 --> 00:01:06,478
+The first bits make one, then one-zero, then 100, then 1001.
+
+14
+00:01:06,478 --> 00:01:11,700
+All smaller than 1011, so the first four quotient bits are zero.
+
+15
+00:01:11,700 --> 00:01:15,252
+At step five the remainder is 10010, eighteen.
+
+16
+00:01:15,252 --> 00:01:22,800
+That is at least eleven: the quotient bit is one, and we subtract eleven to leave seven.
+
+17
+00:01:22,800 --> 00:01:28,900
+We keep going, one bit per step, until all eight bits are used.
+
+18
+00:01:28,900 --> 00:01:35,971
+Reading the quotient bits from top to bottom gives thirteen, and the final remainder is four.
+
+19
+00:01:35,971 --> 00:01:40,833
+Eight bits took eight steps. Thirty two bits take thirty two.
+
+20
+00:01:41,933 --> 00:01:50,733
+Whatever the method, the result must satisfy one equation: the dividend equals the quotient times the divisor, plus the remainder.
+
+21
+00:01:50,733 --> 00:01:55,133
+One hundred forty seven equals thirteen times eleven plus four.
+
+22
+00:01:55,133 --> 00:02:01,820
+And the remainder must be smaller than the divisor. For positive numbers that settles everything.
+
+23
+00:02:01,820 --> 00:02:05,833
+For negative numbers there is a choice to make.
+
+24
+00:02:06,933 --> 00:02:14,120
+Seven divided by two is three, remainder one. But what is minus seven divided by two?
+
+25
+00:02:14,120 --> 00:02:16,366
+Minus three, or minus four?
+
+26
+00:02:16,366 --> 00:02:19,864
+RISC-V, like C, rounds the quotient toward zero.
+
+27
+00:02:19,864 --> 00:02:31,233
+So minus seven divided by two is minus three, and the remainder is minus one, because minus three times two plus minus one is minus seven.
+
+28
+00:02:31,233 --> 00:02:36,934
+The rule to remember: the remainder always has the sign of the dividend.
+
+29
+00:02:36,934 --> 00:02:40,881
+Seven divided by minus two gives remainder plus one.
+
+30
+00:02:40,881 --> 00:02:45,266
+Minus seven divided by minus two gives remainder minus one.
+
+31
+00:02:46,366 --> 00:02:54,133
+Hardware usually does not build a separate signed divider. It reuses the unsigned one in four steps.
+
+32
+00:02:54,133 --> 00:03:00,666
+Make both numbers positive, by negating the negative ones. Divide them as unsigned numbers.
+
+33
+00:03:00,666 --> 00:03:07,266
+Then fix the signs. If exactly one of the two was negative, negate the quotient.
+
+34
+00:03:07,266 --> 00:03:13,866
+If the dividend was negative, negate the remainder, so that it gets the dividend's sign.
+
+35
+00:03:13,866 --> 00:03:19,523
+Minus seven divided by two: seven divided by two is three, remainder one.
+
+36
+00:03:19,523 --> 00:03:23,439
+The signs differ, so the quotient becomes minus three.
+
+37
+00:03:23,439 --> 00:03:29,966
+The dividend was negative, so the remainder becomes minus one. Exactly the table from before.
+
+38
+00:03:31,066 --> 00:03:36,766
+Now the awkward question. What happens when a program divides by zero?
+
+39
+00:03:36,766 --> 00:03:42,533
+Many processors stop the program with an exception. An x86 PC does that.
+
+40
+00:03:42,533 --> 00:03:48,300
+RISC-V decided differently: division never traps. It just returns a fixed, well-defined answer.
+
+41
+00:03:48,300 --> 00:03:56,500
+The quotient is all ones, and the remainder is the dividend itself. The same for signed and unsigned.
+
+42
+00:03:57,600 --> 00:04:04,533
+Those values are not random. Run the unsigned long division with a divisor of zero.
+
+43
+00:04:04,533 --> 00:04:12,013
+At every step the question is: is the remainder at least zero? The answer is always yes.
+
+44
+00:04:12,013 --> 00:04:17,733
+So every quotient bit is one, and subtracting zero leaves the dividend untouched.
+
+45
+00:04:17,733 --> 00:04:25,052
+So an unsigned divider produces the RISC-V answer without any special case. Careful with signed division though.
+
+46
+00:04:25,052 --> 00:04:33,663
+Minus five divided by zero would get its quotient negated by step three, and all ones negated is plus one.
+
+47
+00:04:33,663 --> 00:04:38,400
+Your divider must skip the fix-up when the divisor is zero.
+
+48
+00:04:39,500 --> 00:04:42,100
+There is one more trap-worthy case.
+
+49
+00:04:42,100 --> 00:04:52,933
+The most negative thirty two bit number, minus two to the thirty one, divided by minus one, should give plus two to the thirty one.
+
+50
+00:04:52,933 --> 00:04:56,833
+That does not fit in thirty two signed bits.
+
+51
+00:04:56,833 --> 00:04:58,570
+RISC-V defines that too.
+
+52
+00:04:58,570 --> 00:05:05,951
+The quotient is the dividend itself, minus two to the thirty one, and the remainder is zero.
+
+53
+00:05:05,951 --> 00:05:13,333
+Conveniently, that is what the four-step method gives anyway: the negation wraps around to the same number.
+
+54
+00:05:14,433 --> 00:05:16,589
+Why did RISC-V choose this?
+
+55
+00:05:16,589 --> 00:05:24,350
+A trap would need an exception path through the pipeline, and you do not even have exceptions yet.
+
+56
+00:05:24,350 --> 00:05:27,799
+C already treats division by zero as undefined.
+
+57
+00:05:27,799 --> 00:05:34,266
+And a program that wants to catch it can test the divisor with one branch.
+
+58
+00:05:34,266 --> 00:05:39,992
+For you as the designer this means: no trap, but these exact values.
+
+59
+00:05:39,992 --> 00:05:46,600
+Divide by zero and the overflow case are the first things the testbench will check.
+
+60
+00:05:47,700 --> 00:05:53,800
+Long division: one quotient bit per step, each step needs the last remainder.
+
+61
+00:05:53,800 --> 00:05:59,066
+dividend = quotient × divisor + remainder; RISC-V rounds toward zero.
+
+62
+00:05:59,066 --> 00:06:03,066
+The remainder has the sign of the dividend.
+
+63
+00:06:03,066 --> 00:06:07,500
+Signed: divide the absolute values, then fix the signs.
+
+64
+00:06:07,500 --> 00:06:14,433
+x / 0: quotient all ones, remainder x. MIN / -1: quotient MIN, remainder 0.
+
+65
+00:06:14,433 --> 00:06:19,266
+In the next lesson: Divider circuits: restoring, non-restoring, SRT, Newton.
+

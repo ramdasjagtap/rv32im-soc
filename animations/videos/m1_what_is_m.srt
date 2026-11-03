@@ -1,0 +1,252 @@
+1
+00:00:05,500 --> 00:00:11,556
+Here is the road so far. In course one you built a five-stage pipeline.
+
+2
+00:00:11,556 --> 00:00:15,449
+In course two you ran C programs on it.
+
+3
+00:00:15,449 --> 00:00:24,533
+Then you built a small SoC around it, with a sixteen kilobyte data memory, an address decoder and an I/O port.
+
+4
+00:00:24,533 --> 00:00:30,790
+Now we teach the CPU two things it cannot do yet: multiply and divide.
+
+5
+00:00:30,790 --> 00:00:34,366
+That is what the M extension is about.
+
+6
+00:00:35,466 --> 00:00:38,628
+RISC-V is not one big instruction set.
+
+7
+00:00:38,628 --> 00:00:44,500
+It is a small base, plus optional extensions, each named with a letter.
+
+8
+00:00:44,500 --> 00:00:52,350
+Your CPU has the base, the letter I: forty or so instructions for adding, loading, storing and branching.
+
+9
+00:00:52,350 --> 00:01:00,200
+Everything else is optional. A tiny controller may stop there. A phone processor has almost all of them.
+
+10
+00:01:00,200 --> 00:01:02,850
+M adds integer multiply and divide.
+
+11
+00:01:02,850 --> 00:01:12,566
+Once your CPU has it, its name changes from RV32I to RV32IM, and the compiler is allowed to use eight new instructions.
+
+12
+00:01:13,666 --> 00:01:14,975
+Remember course two.
+
+13
+00:01:14,975 --> 00:01:21,952
+Your CPU has no multiply and no divide, so gcc calls helper functions from libgcc instead.
+
+14
+00:01:21,952 --> 00:01:29,366
+This is the digit loop of print int, the function that prints a number, compiled for RV32I.
+
+15
+00:01:29,366 --> 00:01:36,433
+For every digit it calls two functions: umodsi3 for the remainder, and udivsi3 for the quotient.
+
+16
+00:01:36,433 --> 00:01:41,733
+Each call does long division one bit at a time, in software.
+
+17
+00:01:41,733 --> 00:01:50,093
+In course two you measured it: printing the number nine hundred eighty seven cost three hundred sixty four instructions.
+
+18
+00:01:50,093 --> 00:01:54,933
+Three digits, two calls per digit, about sixty instructions per call.
+
+19
+00:01:56,033 --> 00:02:03,800
+Now the same C code, compiled with march equals RV32IM. On the right, the calls are gone.
+
+20
+00:02:03,800 --> 00:02:09,878
+remu computes the remainder, divu the quotient. One instruction each, right in the loop.
+
+21
+00:02:09,878 --> 00:02:20,733
+The whole print int function shrinks from forty seven instructions to twenty five, and the program from one hundred forty three words to seventy six.
+
+22
+00:02:21,833 --> 00:02:25,446
+Here they are. Four multiplies and four divides.
+
+23
+00:02:25,446 --> 00:02:30,866
+All eight are R-type, register with register, just like add and sub.
+
+24
+00:02:30,866 --> 00:02:36,933
+Multiplying two 32-bit numbers gives a 64-bit result. mul gives you the low half.
+
+25
+00:02:36,933 --> 00:02:46,033
+The three mulh instructions give the high half, and they differ in whether the operands are treated as signed or unsigned.
+
+26
+00:02:46,033 --> 00:02:48,633
+Lesson two explains why that matters.
+
+27
+00:02:48,633 --> 00:02:55,258
+div and divu give the quotient, rem and remu the remainder, again signed or unsigned.
+
+28
+00:02:55,258 --> 00:03:01,000
+Notice the pattern: funct3 alone tells you which of the eight it is.
+
+29
+00:03:02,100 --> 00:03:07,984
+All eight use the R-type opcode, 0110011, the same as add and sub.
+
+30
+00:03:07,984 --> 00:03:10,700
+What tells them apart is funct7.
+
+31
+00:03:10,700 --> 00:03:15,633
+add has funct7 all zeros. sub sets bit five of funct7.
+
+32
+00:03:15,633 --> 00:03:20,566
+And every M instruction sets bit zero instead: funct7 equals 0000001.
+
+33
+00:03:20,566 --> 00:03:28,766
+So decoding is easy: opcode 0110011 with funct7 0000001 means multiply or divide, and funct3 says which one.
+
+34
+00:03:29,866 --> 00:03:33,862
+What would your CPU do with a mul today?
+
+35
+00:03:33,862 --> 00:03:40,966
+Your ALU decoder looks only at bit five of funct7. For mul, that bit is zero.
+
+36
+00:03:40,966 --> 00:03:48,514
+So mul quietly computes an add, and div computes an exclusive or. Six times seven gives thirteen.
+
+37
+00:03:48,514 --> 00:03:52,066
+No error, no trap, just a wrong answer.
+
+38
+00:03:52,066 --> 00:03:57,394
+That is why, until now, we always compiled with march equals RV32I.
+
+39
+00:03:57,394 --> 00:04:03,166
+The compiler must never use an instruction your CPU does not really have.
+
+40
+00:04:04,266 --> 00:04:06,460
+How much does it help?
+
+41
+00:04:06,460 --> 00:04:17,866
+These are your own C programs from course two, compiled both ways and run in simulation, with a multiply and divide unit that takes one cycle.
+
+42
+00:04:17,866 --> 00:04:23,533
+Programs that hardly multiply barely change. strings is only ten percent faster.
+
+43
+00:04:23,533 --> 00:04:32,337
+But primes, which uses the remainder operator in its inner loop, goes from eighteen thousand instructions to under three thousand.
+
+44
+00:04:32,337 --> 00:04:36,300
+More than seven times faster, from one new feature.
+
+45
+00:04:36,300 --> 00:04:38,940
+Keep the word one-cycle in mind.
+
+46
+00:04:38,940 --> 00:04:49,500
+A fast divider is expensive, and in lesson six we will see what a realistic divider costs and still keep most of this gain.
+
+47
+00:04:50,600 --> 00:04:55,963
+What has to change in your design? Less than you might think.
+
+48
+00:04:55,963 --> 00:05:00,433
+Fetch, memory and write back stay exactly as they are.
+
+49
+00:05:00,433 --> 00:05:06,558
+Decode needs one new control bit that says: this is a multiply or divide.
+
+50
+00:05:06,558 --> 00:05:14,433
+Execute gets a new unit next to the ALU, and a mux that picks which result goes on.
+
+51
+00:05:14,433 --> 00:05:24,084
+And because a good divider needs many cycles, the hazard unit learns a new trick: hold the pipeline while the divider works.
+
+52
+00:05:24,084 --> 00:05:28,033
+That is the most interesting part, in lesson seven.
+
+53
+00:05:29,133 --> 00:05:30,909
+Here is the plan.
+
+54
+00:05:30,909 --> 00:05:40,233
+First the arithmetic itself: how multiplication works in binary, and the circuits that do it, from the simplest to the fastest.
+
+55
+00:05:40,233 --> 00:05:47,166
+Then the same for division, including the special rules RISC-V has for dividing by zero.
+
+56
+00:05:47,166 --> 00:05:56,822
+And finally your pipeline: which modules change, which signals connect where, the Verilog patterns you will need, and how we test it.
+
+57
+00:05:56,822 --> 00:06:00,333
+You will write the RTL yourself, as before.
+
+58
+00:06:01,433 --> 00:06:07,533
+RISC-V = a base (I) plus optional extensions; M adds multiply and divide.
+
+59
+00:06:07,533 --> 00:06:12,800
+8 R-type instructions: opcode 0110011, funct7 0000001, funct3 picks the operation.
+
+60
+00:06:12,800 --> 00:06:17,633
+Without M, gcc calls libgcc: about 60 instructions per divide.
+
+61
+00:06:17,633 --> 00:06:23,733
+Today your CPU would compute mul as add, so we compile with rv32i.
+
+62
+00:06:23,733 --> 00:06:30,233
+Changes: one control bit, a unit in EX, a mux, and a divider stall.
+
+63
+00:06:30,233 --> 00:06:34,666
+In the next lesson: Binary multiplication, signed and unsigned.
+

@@ -40,8 +40,23 @@ WORDS = {
     "rd": "R D", "en": "E N", "YOUR": "your", "CPU": "C P U", "CPI": "C P I",
     "FPGA": "F P G A", "IF": "I F", "ID": "I D", "EX": "E X", "MEM": "mem",
     "WB": "W B", "ALU": "A L U", "PC": "P C", "funct3": "funct 3",
+    # course 3: the M extension
+    "mul": "mull", "mulh": "mull high", "mulhu": "mull high unsigned",
+    "mulhsu": "mull high signed unsigned", "divu": "div unsigned", "remu": "rem unsigned",
+    "RV32I": "R V 32 I", "RV32IM": "R V 32 I M", "DSP": "D S P", "DSP48": "D S P 48",
+    "SRT": "S R T", "FDIV": "F div", "MARCH": "march", "MHz": "megahertz", "LUTs": "lookup tables",
+    "FSM": "F S M", "FPUs": "F P Us", "GPUs": "G P Us", "ASIC": "A sick", "x86": "x 86",
+    "PicoRV32": "Pico R V 32", "funct7": "funct 7", "IDLE": "idle", "BUSY": "busy", "DONE": "done",
+    "regE_ctrl": "reg E control", "flopenrc": "flop E N R C", "floprc": "flop R C",
+    "regE": "reg E", "regM": "reg M", "ctrl": "control", "MIN": "min", "UART": "U art", "SoC": "S O C",
+    "AND": "and", "ANDs": "ands", "gcc": "G C C", "libgcc": "lib G C C", "sra": "S R A",
+    "umodsi3": "U mod S I 3", "udivsi3": "U div S I 3", "mulsi3": "mull S I 3", "divsi3": "div S I 3",
+    "modsi3": "mod S I 3", "rv32i": "R V 32 I", "rv32im": "R V 32 I M", "rs1": "R S 1", "rs2": "R S 2",
 }
 PARTS = [
+    ("MulDiv", "mul div "), ("ExResult", "E X result "), ("DivDone", "div done "),
+    ("DivStart", "div start "), ("DivBusy", "div busy "), ("divStall", "div stall "),
+    ("DivE", "div E "), ("MulRes", "mul result "), ("DivRes", "div result "),
     ("lwStall", "L W stall "), ("PCPlus4", "P C plus 4 "), ("PCSrc", "P C source "),
     ("PCTarget", "P C target "), ("PCNext", "P C next "), ("ALUResult", "A L U result "),
     ("ALUSrc", "A L U source "), ("ALUControl", "A L U control "), ("RegWrite", "reg write "),
@@ -53,6 +68,7 @@ PARTS = [
     ("Rs2", "R S 2 "), ("Rd", "R D "), ("PC", "P C "), ("Branch", "branch "),
     ("Jump", "jump "), ("Load", "load "), ("ImmExt", "imm ext "),
 ]
+
 
 
 def speak_token(tok):
@@ -71,6 +87,11 @@ def speak_token(tok):
 
 def normalise(text):
     text = text.replace("RISC-V's", "risk five's").replace("RISC-V", "risk five")
+    # binary numbers (three or more 0/1 digits, not part of 100,000) are read digit by digit
+    text = text.replace("_", " ")
+    text = re.sub(r"(?<![\d.])(?<!\d,)[01]{3,}(?!\d)(?!,\d)",
+                  lambda m: " ".join("one" if c == "1" else "zero" for c in m.group(0)), text)
+    text = text.replace(" / ", " divided by ")
     text = text.replace("OR-ed", "or-ed")
     text = re.sub(r"\bx(\d+)\b", r"x \1", text)
 

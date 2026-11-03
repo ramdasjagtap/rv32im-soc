@@ -1,0 +1,256 @@
+1
+00:00:05,500 --> 00:00:10,780
+Adding all the partial products at once needs a lot of hardware.
+
+2
+00:00:10,780 --> 00:00:18,700
+The cheapest multiplier does the opposite: it handles one partial product per clock cycle, with a single adder.
+
+3
+00:00:18,700 --> 00:00:20,920
+A register holds the multiplicand.
+
+4
+00:00:20,920 --> 00:00:29,800
+Every cycle it shifts one place to the left, so it is always lined up with the next partial product.
+
+5
+00:00:29,800 --> 00:00:33,375
+Another register holds the multiplier and shifts right.
+
+6
+00:00:33,375 --> 00:00:39,633
+Its lowest bit decides: add the multiplicand to the product this cycle, or not.
+
+7
+00:00:39,633 --> 00:00:47,833
+A small control unit counts the cycles and stops after n of them. That is the whole machine.
+
+8
+00:00:48,933 --> 00:00:52,057
+Let's run eleven times thirteen through it.
+
+9
+00:00:52,057 --> 00:00:59,200
+At the start the product is zero, the multiplicand is 1011, and the multiplier is 1101.
+
+10
+00:00:59,200 --> 00:01:05,860
+Cycle one. The lowest multiplier bit is one, so we add: the product becomes 1011.
+
+11
+00:01:05,860 --> 00:01:10,300
+Then the multiplicand shifts left and the multiplier shifts right.
+
+12
+00:01:10,300 --> 00:01:16,833
+Cycle two. The lowest bit is now zero: no add. Only the shifts happen.
+
+13
+00:01:16,833 --> 00:01:24,200
+Cycle three. A one again: we add the shifted multiplicand, 101100, and the product becomes 110111.
+
+14
+00:01:24,200 --> 00:01:28,716
+Cycle four. One more add, and the product is 10001111.
+
+15
+00:01:28,716 --> 00:01:33,233
+One hundred forty three, the same answer as on paper.
+
+16
+00:01:33,233 --> 00:01:35,479
+Four bits took four cycles.
+
+17
+00:01:35,479 --> 00:01:42,666
+Thirty two bits would take thirty two cycles, plus one or two to start and finish.
+
+18
+00:01:43,766 --> 00:01:45,998
+The textbook machine wastes hardware.
+
+19
+00:01:45,998 --> 00:01:54,033
+Its adder and its multiplicand register are two n bits wide, but half of each is always zero.
+
+20
+00:01:54,033 --> 00:01:58,450
+Real designs use a better layout. The multiplicand never moves.
+
+21
+00:01:58,450 --> 00:02:06,400
+The product register is two n bits wide, and its low half starts out holding the multiplier itself.
+
+22
+00:02:06,400 --> 00:02:14,200
+Each cycle, an n-bit adder adds the multiplicand into the high half, if the lowest bit is one.
+
+23
+00:02:14,200 --> 00:02:17,666
+Then the whole register shifts right by one.
+
+24
+00:02:17,666 --> 00:02:24,600
+The used-up multiplier bit falls out on the right, and a finished product bit moves in.
+
+25
+00:02:25,200 --> 00:02:29,160
+Here is the same multiplication in the smarter machine.
+
+26
+00:02:29,160 --> 00:02:38,400
+Watch the low half: the multiplier bits are pushed out one by one, while the product grows in from the left.
+
+27
+00:02:38,400 --> 00:02:44,239
+After four cycles the register holds 1000 1111, one hundred forty three, again.
+
+28
+00:02:44,239 --> 00:02:47,833
+Half the adder, one register less, same answer.
+
+29
+00:02:48,933 --> 00:02:54,633
+Who decides when to stop? A tiny state machine with three states.
+
+30
+00:02:54,633 --> 00:02:58,185
+In IDLE it waits for a start signal.
+
+31
+00:02:58,185 --> 00:03:05,733
+Then it moves to BUSY, where it does one add and shift step per cycle and counts.
+
+32
+00:03:05,733 --> 00:03:13,806
+When the counter reaches n minus one, it goes to DONE for one cycle: the result is ready.
+
+33
+00:03:13,806 --> 00:03:15,600
+Then back to IDLE.
+
+34
+00:03:15,600 --> 00:03:20,510
+Two outputs matter for a CPU: busy, and done. Remember them.
+
+35
+00:03:20,510 --> 00:03:25,866
+In lesson seven, busy is exactly what tells the pipeline to wait.
+
+36
+00:03:26,966 --> 00:03:32,231
+Before the next idea we need one building block: the full adder.
+
+37
+00:03:32,231 --> 00:03:40,566
+It adds three bits, a, b and a carry in, and produces a sum bit and a carry out.
+
+38
+00:03:40,566 --> 00:03:48,418
+Put n of them in a row, each carry feeding the next, and you have an n-bit adder.
+
+39
+00:03:48,418 --> 00:03:55,833
+The catch: the last sum bit is only ready when the carry has rippled through every stage.
+
+40
+00:03:56,933 --> 00:04:00,441
+The shift-and-add machine uses one adder four times.
+
+41
+00:04:00,441 --> 00:04:09,212
+Now do the opposite: build four copies of it, one under the other, and let the data flow straight through.
+
+42
+00:04:09,212 --> 00:04:10,966
+No clock, no counter.
+
+43
+00:04:10,966 --> 00:04:18,475
+Each square is one AND gate making one partial-product bit, with its bit numbers i and j.
+
+44
+00:04:18,475 --> 00:04:23,333
+Every row is shifted one place left, just like on paper.
+
+45
+00:04:23,333 --> 00:04:27,281
+Under every row sits a row of full adders.
+
+46
+00:04:27,281 --> 00:04:32,546
+It adds that row to the sum of all the rows above.
+
+47
+00:04:32,546 --> 00:04:36,933
+Out of the bottom comes the product, in one go.
+
+48
+00:04:36,933 --> 00:04:44,808
+This is the array multiplier. It is fast in the sense that it needs only one clock cycle.
+
+49
+00:04:44,808 --> 00:04:50,933
+But look at the cost: for thirty two bits, about a thousand full adders.
+
+50
+00:04:50,933 --> 00:04:59,584
+And the signal still has to pass through every row, and then along the bottom: about two n adder delays.
+
+51
+00:04:59,584 --> 00:05:09,533
+For thirty two bits that is a very long path, and the clock of the whole CPU would have to wait for it.
+
+52
+00:05:10,633 --> 00:05:17,267
+So we have two extremes. Shift and add is tiny but needs thirty two cycles.
+
+53
+00:05:17,267 --> 00:05:22,133
+The array is one cycle, but huge and slow to settle.
+
+54
+00:05:22,133 --> 00:05:25,194
+Small cores do use shift and add.
+
+55
+00:05:25,194 --> 00:05:31,752
+The PicoRV32 core, for example, offers a small multi-cycle multiplier like this as an option.
+
+56
+00:05:31,752 --> 00:05:37,000
+But for a CPU like yours we want something better than both.
+
+57
+00:05:37,000 --> 00:05:45,444
+Fast multipliers use two tricks: make fewer partial products, and add them in a tree instead of a chain.
+
+58
+00:05:45,444 --> 00:05:47,666
+That is the next lesson.
+
+59
+00:05:48,766 --> 00:05:53,600
+Shift-and-add: one adder, one partial product per cycle, n cycles.
+
+60
+00:05:53,600 --> 00:05:59,700
+Smarter layout: n-bit adder, multiplier in the low half of the product register.
+
+61
+00:05:59,700 --> 00:06:05,800
+A 3-state FSM (IDLE, BUSY, DONE) runs it; busy will stall the pipeline.
+
+62
+00:06:05,800 --> 00:06:12,300
+Array multiplier: n rows of ANDs and adders, one cycle, about 2n adder delays.
+
+63
+00:06:12,300 --> 00:06:18,400
+Neither is great for a CPU: next, fewer partial products and adder trees.
+
+64
+00:06:18,400 --> 00:06:23,666
+In the next lesson: Fast multipliers: Booth, Wallace trees, DSP blocks.
+
