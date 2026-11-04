@@ -1,0 +1,14 @@
+WARNING: .test/tb_soc.v:70: $readmemh(build/sw-rv32im/matmul/text.hex): Not enough words in the file for the requested range [0:511].
+-939 588 -956 608 -973 591 -990 574
+628 -585 607 134 586 113 565 92
+-876 647 -901 696 -926 671 -951 646
+358 -156 366 -740 374 -732 382 -724
+-813 706 -846 784 -879 751 -912 718
+421 -97 421 -652 421 -652 421 -652
+-750 765 -791 872 -832 831 -873 790
+484 -38 476 -564 468 -572 460 -580
+sum of all elements = -1937
+matmul: 5120 cycles for 512 multiply-adds  [cycles]
+
+RESULT: exit code 0 after 25278 cycles, 362 characters printed
+.test/tb_soc.v:84: $finish called at 252815000 (1ps)

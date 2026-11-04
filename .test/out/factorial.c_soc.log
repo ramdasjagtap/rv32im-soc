@@ -1,0 +1,14 @@
+WARNING: .test/tb_soc.v:70: $readmemh(build/sw-rv32im/factorial/text.hex): Not enough words in the file for the requested range [0:511].
+1! = 1
+2! = 2
+3! = 6
+4! = 24
+5! = 120
+6! = 720
+7! = 5040
+8! = 40320
+9! = 362880
+10! = 3628800
+
+RESULT: exit code 0 after 5444 cycles, 94 characters printed
+.test/tb_soc.v:84: $finish called at 54475000 (1ps)

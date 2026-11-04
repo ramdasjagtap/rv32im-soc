@@ -1,0 +1,5 @@
+text:     pipelined risc-v
+length:   16
+upper:    PIPELINED RISC-V
+reversed: V-CSIR DENILEPIP
+

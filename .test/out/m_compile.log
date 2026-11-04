@@ -1,0 +1,50 @@
+code/adder.v:1: warning: timescale for adder inherited from another file.
+.test/tb_compare.v:31: ...: The inherited timescale is here.
+code/addr_decoder.v:1: warning: timescale for addr_decoder inherited from another file.
+.test/tb_compare.v:31: ...: The inherited timescale is here.
+code/aludec.v:1: warning: timescale for aludec inherited from another file.
+.test/tb_compare.v:31: ...: The inherited timescale is here.
+code/alu.v:1: warning: timescale for alu inherited from another file.
+.test/tb_compare.v:31: ...: The inherited timescale is here.
+code/branchunit.v:1: warning: timescale for branchunit inherited from another file.
+.test/tb_compare.v:31: ...: The inherited timescale is here.
+code/controller.v:2: warning: timescale for controller inherited from another file.
+.test/tb_compare.v:31: ...: The inherited timescale is here.
+code/datapath.v:2: warning: timescale for datapath inherited from another file.
+.test/tb_compare.v:31: ...: The inherited timescale is here.
+code/divider.v:1: warning: timescale for divider inherited from another file.
+.test/tb_compare.v:31: ...: The inherited timescale is here.
+code/dmem.v:1: warning: timescale for dmem inherited from another file.
+.test/tb_compare.v:31: ...: The inherited timescale is here.
+code/extend.v:1: warning: timescale for extend inherited from another file.
+.test/tb_compare.v:31: ...: The inherited timescale is here.
+code/flopenrc.v:1: warning: timescale for flopenrc inherited from another file.
+.test/tb_compare.v:31: ...: The inherited timescale is here.
+code/flopenr.v:1: warning: timescale for flopenr inherited from another file.
+.test/tb_compare.v:31: ...: The inherited timescale is here.
+code/floprc.v:1: warning: timescale for floprc inherited from another file.
+.test/tb_compare.v:31: ...: The inherited timescale is here.
+code/flopr.v:1: warning: timescale for flopr inherited from another file.
+.test/tb_compare.v:31: ...: The inherited timescale is here.
+code/hazard.v:2: warning: timescale for hazard inherited from another file.
+.test/tb_compare.v:31: ...: The inherited timescale is here.
+code/imem.v:2: warning: timescale for imem inherited from another file.
+.test/tb_compare.v:31: ...: The inherited timescale is here.
+code/maindec.v:1: warning: timescale for maindec inherited from another file.
+.test/tb_compare.v:31: ...: The inherited timescale is here.
+code/muldiv.v:1: warning: timescale for muldiv inherited from another file.
+.test/tb_compare.v:31: ...: The inherited timescale is here.
+code/mux2.v:1: warning: timescale for mux2 inherited from another file.
+.test/tb_compare.v:31: ...: The inherited timescale is here.
+code/mux3.v:1: warning: timescale for mux3 inherited from another file.
+.test/tb_compare.v:31: ...: The inherited timescale is here.
+code/regfile.v:1: warning: timescale for regfile inherited from another file.
+.test/tb_compare.v:31: ...: The inherited timescale is here.
+code/riscv.v:2: warning: timescale for riscv inherited from another file.
+.test/tb_compare.v:31: ...: The inherited timescale is here.
+code/soc.v:1: warning: timescale for soc inherited from another file.
+.test/tb_compare.v:31: ...: The inherited timescale is here.
+code/uart_rx.v:1: warning: timescale for uart_rx inherited from another file.
+.test/tb_compare.v:31: ...: The inherited timescale is here.
+code/uart_tx.v:1: warning: timescale for uart_tx inherited from another file.
+.test/tb_compare.v:31: ...: The inherited timescale is here.

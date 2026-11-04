@@ -1,0 +1,4 @@
+WARNING: .test/tb_soc.v:70: $readmemh(build/sw-rv32im/sum10_exit/text.hex): Not enough words in the file for the requested range [0:511].
+
+RESULT: exit code 55 after 83 cycles, 0 characters printed
+.test/tb_soc.v:84: $finish called at 865000 (1ps)

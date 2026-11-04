@@ -1,0 +1,9 @@
+WARNING: .test/tb_c.v:101: $readmemh(build/sw/primes/text.hex): Not enough words in the file for the requested range [0:4095].
+primes below 100:
+2 3 5 7 11 13 17 19 23 29
+31 37 41 43 47 53 59 61 67 71
+73 79 83 89 97 
+count = 25
+
+RESULT: exit code 0 after 26556 cycles, 101 characters printed
+.test/tb_c.v:111: $finish called at 265595000 (1ps)

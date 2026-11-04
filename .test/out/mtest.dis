@@ -1,0 +1,188 @@
+
+.test/out/mtest.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	00000f93          	addi	t6,zero,0
+   4:	00100f13          	addi	t5,zero,1
+   8:	00600093          	addi	ra,zero,6
+   c:	00700113          	addi	sp,zero,7
+  10:	022081b3          	mul	gp,ra,sp
+  14:	02a00e93          	addi	t4,zero,42
+  18:	2bd19263          	bne	gp,t4,2bc <fail>
+  1c:	00200f13          	addi	t5,zero,2
+  20:	fff00093          	addi	ra,zero,-1
+  24:	00200113          	addi	sp,zero,2
+  28:	022081b3          	mul	gp,ra,sp
+  2c:	ffe00e93          	addi	t4,zero,-2
+  30:	29d19663          	bne	gp,t4,2bc <fail>
+  34:	00300f13          	addi	t5,zero,3
+  38:	022091b3          	mulh	gp,ra,sp
+  3c:	fff00e93          	addi	t4,zero,-1
+  40:	27d19e63          	bne	gp,t4,2bc <fail>
+  44:	00400f13          	addi	t5,zero,4
+  48:	0220a1b3          	mulhsu	gp,ra,sp
+  4c:	fff00e93          	addi	t4,zero,-1
+  50:	27d19663          	bne	gp,t4,2bc <fail>
+  54:	00500f13          	addi	t5,zero,5
+  58:	0220b1b3          	mulhu	gp,ra,sp
+  5c:	00100e93          	addi	t4,zero,1
+  60:	25d19e63          	bne	gp,t4,2bc <fail>
+  64:	00600f13          	addi	t5,zero,6
+  68:	800000b7          	lui	ra,0x80000
+  6c:	021091b3          	mulh	gp,ra,ra
+  70:	40000eb7          	lui	t4,0x40000
+  74:	25d19463          	bne	gp,t4,2bc <fail>
+  78:	00700f13          	addi	t5,zero,7
+  7c:	fff00093          	addi	ra,zero,-1
+  80:	0210b1b3          	mulhu	gp,ra,ra
+  84:	ffe00e93          	addi	t4,zero,-2
+  88:	23d19a63          	bne	gp,t4,2bc <fail>
+  8c:	00800f13          	addi	t5,zero,8
+  90:	00700093          	addi	ra,zero,7
+  94:	ffe00113          	addi	sp,zero,-2
+  98:	0220c1b3          	div	gp,ra,sp
+  9c:	ffd00e93          	addi	t4,zero,-3
+  a0:	21d19e63          	bne	gp,t4,2bc <fail>
+  a4:	00900f13          	addi	t5,zero,9
+  a8:	ff900093          	addi	ra,zero,-7
+  ac:	00200113          	addi	sp,zero,2
+  b0:	0220e1b3          	rem	gp,ra,sp
+  b4:	fff00e93          	addi	t4,zero,-1
+  b8:	21d19263          	bne	gp,t4,2bc <fail>
+  bc:	00a00f13          	addi	t5,zero,10
+  c0:	09300093          	addi	ra,zero,147
+  c4:	00b00113          	addi	sp,zero,11
+  c8:	0220d1b3          	divu	gp,ra,sp
+  cc:	00d00e93          	addi	t4,zero,13
+  d0:	1fd19663          	bne	gp,t4,2bc <fail>
+  d4:	00b00f13          	addi	t5,zero,11
+  d8:	0220f1b3          	remu	gp,ra,sp
+  dc:	00400e93          	addi	t4,zero,4
+  e0:	1dd19e63          	bne	gp,t4,2bc <fail>
+  e4:	00c00f13          	addi	t5,zero,12
+  e8:	00500093          	addi	ra,zero,5
+  ec:	0200c1b3          	div	gp,ra,zero
+  f0:	fff00e93          	addi	t4,zero,-1
+  f4:	1dd19463          	bne	gp,t4,2bc <fail>
+  f8:	00d00f13          	addi	t5,zero,13
+  fc:	0200d1b3          	divu	gp,ra,zero
+ 100:	fff00e93          	addi	t4,zero,-1
+ 104:	1bd19c63          	bne	gp,t4,2bc <fail>
+ 108:	00e00f13          	addi	t5,zero,14
+ 10c:	ffb00093          	addi	ra,zero,-5
+ 110:	0200e1b3          	rem	gp,ra,zero
+ 114:	ffb00e93          	addi	t4,zero,-5
+ 118:	1bd19263          	bne	gp,t4,2bc <fail>
+ 11c:	00f00f13          	addi	t5,zero,15
+ 120:	00500093          	addi	ra,zero,5
+ 124:	0200f1b3          	remu	gp,ra,zero
+ 128:	00500e93          	addi	t4,zero,5
+ 12c:	19d19863          	bne	gp,t4,2bc <fail>
+ 130:	01000f13          	addi	t5,zero,16
+ 134:	800000b7          	lui	ra,0x80000
+ 138:	fff00113          	addi	sp,zero,-1
+ 13c:	0220c1b3          	div	gp,ra,sp
+ 140:	80000eb7          	lui	t4,0x80000
+ 144:	17d19c63          	bne	gp,t4,2bc <fail>
+ 148:	01100f13          	addi	t5,zero,17
+ 14c:	0220e1b3          	rem	gp,ra,sp
+ 150:	00000e93          	addi	t4,zero,0
+ 154:	17d19463          	bne	gp,t4,2bc <fail>
+ 158:	01200f13          	addi	t5,zero,18
+ 15c:	00300093          	addi	ra,zero,3
+ 160:	00108233          	add	tp,ra,ra
+ 164:	021202b3          	mul	t0,tp,ra
+ 168:	01200e93          	addi	t4,zero,18
+ 16c:	15d29863          	bne	t0,t4,2bc <fail>
+ 170:	01300f13          	addi	t5,zero,19
+ 174:	00108233          	add	tp,ra,ra
+ 178:	00000013          	addi	zero,zero,0
+ 17c:	024202b3          	mul	t0,tp,tp
+ 180:	02400e93          	addi	t4,zero,36
+ 184:	13d29c63          	bne	t0,t4,2bc <fail>
+ 188:	01400f13          	addi	t5,zero,20
+ 18c:	02800313          	addi	t1,zero,40
+ 190:	00900393          	addi	t2,zero,9
+ 194:	00732023          	sw	t2,0(t1)
+ 198:	00032403          	lw	s0,0(t1)
+ 19c:	028404b3          	mul	s1,s0,s0
+ 1a0:	05100e93          	addi	t4,zero,81
+ 1a4:	11d49c63          	bne	s1,t4,2bc <fail>
+ 1a8:	01500f13          	addi	t5,zero,21
+ 1ac:	02738533          	mul	a0,t2,t2
+ 1b0:	00a505b3          	add	a1,a0,a0
+ 1b4:	0a200e93          	addi	t4,zero,162
+ 1b8:	11d59263          	bne	a1,t4,2bc <fail>
+ 1bc:	01600f13          	addi	t5,zero,22
+ 1c0:	02138633          	mul	a2,t2,ra
+ 1c4:	00c32223          	sw	a2,4(t1)
+ 1c8:	00432683          	lw	a3,4(t1)
+ 1cc:	01b00e93          	addi	t4,zero,27
+ 1d0:	0fd69663          	bne	a3,t4,2bc <fail>
+ 1d4:	01700f13          	addi	t5,zero,23
+ 1d8:	06400713          	addi	a4,zero,100
+ 1dc:	00700793          	addi	a5,zero,7
+ 1e0:	00e00893          	addi	a7,zero,14
+ 1e4:	02f74833          	div	a6,a4,a5
+ 1e8:	01180463          	beq	a6,a7,1f0 <_start+0x1f0>
+ 1ec:	0d00006f          	jal	zero,2bc <fail>
+ 1f0:	01800f13          	addi	t5,zero,24
+ 1f4:	00900a93          	addi	s5,zero,9
+ 1f8:	02f70933          	mul	s2,a4,a5
+ 1fc:	02f949b3          	div	s3,s2,a5
+ 200:	03597a33          	remu	s4,s2,s5
+ 204:	06400e93          	addi	t4,zero,100
+ 208:	0bd99a63          	bne	s3,t4,2bc <fail>
+ 20c:	00700e93          	addi	t4,zero,7
+ 210:	0bda1663          	bne	s4,t4,2bc <fail>
+ 214:	01900f13          	addi	t5,zero,25
+ 218:	00500b13          	addi	s6,zero,5
+ 21c:	00000663          	beq	zero,zero,228 <_start+0x228>
+ 220:	036b0b33          	mul	s6,s6,s6
+ 224:	020b4b33          	div	s6,s6,zero
+ 228:	00500e93          	addi	t4,zero,5
+ 22c:	09db1863          	bne	s6,t4,2bc <fail>
+ 230:	01a00f13          	addi	t5,zero,26
+ 234:	02f70033          	mul	zero,a4,a5
+ 238:	00e00bb3          	add	s7,zero,a4
+ 23c:	06400e93          	addi	t4,zero,100
+ 240:	07db9e63          	bne	s7,t4,2bc <fail>
+ 244:	00000e93          	addi	t4,zero,0
+ 248:	07d01a63          	bne	zero,t4,2bc <fail>
+ 24c:	01b00f13          	addi	t5,zero,27
+ 250:	00a00c13          	addi	s8,zero,10
+ 254:	00300c93          	addi	s9,zero,3
+ 258:	419c0d33          	sub	s10,s8,s9
+ 25c:	00700e93          	addi	t4,zero,7
+ 260:	05dd1e63          	bne	s10,t4,2bc <fail>
+ 264:	ff000d93          	addi	s11,zero,-16
+ 268:	419dde33          	sra	t3,s11,s9
+ 26c:	ffe00e93          	addi	t4,zero,-2
+ 270:	05de1663          	bne	t3,t4,2bc <fail>
+ 274:	01c00f13          	addi	t5,zero,28
+ 278:	00200093          	addi	ra,zero,2
+ 27c:	fff00113          	addi	sp,zero,-1
+ 280:	0220a1b3          	mulhsu	gp,ra,sp
+ 284:	00100e93          	addi	t4,zero,1
+ 288:	03d19a63          	bne	gp,t4,2bc <fail>
+ 28c:	01d00f13          	addi	t5,zero,29
+ 290:	02f742b3          	div	t0,a4,a5
+ 294:	02574333          	div	t1,a4,t0
+ 298:	026763b3          	rem	t2,a4,t1
+ 29c:	00e00e93          	addi	t4,zero,14
+ 2a0:	01d29e63          	bne	t0,t4,2bc <fail>
+ 2a4:	00700e93          	addi	t4,zero,7
+ 2a8:	01d31a63          	bne	t1,t4,2bc <fail>
+ 2ac:	00200e93          	addi	t4,zero,2
+ 2b0:	01d39663          	bne	t2,t4,2bc <fail>
+ 2b4:	00100f93          	addi	t6,zero,1
+ 2b8:	0080006f          	jal	zero,2c0 <done>
+
+000002bc <fail>:
+ 2bc:	00200f93          	addi	t6,zero,2
+
+000002c0 <done>:
+ 2c0:	0000006f          	jal	zero,2c0 <done>

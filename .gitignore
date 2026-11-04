@@ -8,6 +8,8 @@ vsim.wlf
 
 # Benchmark outputs (regenerate with: make bench); the combined report and the
 # history are kept so changes to the CPU show up in the diff
+
+animations/
 build/
 logs/*
 !logs/benchmark_report.txt

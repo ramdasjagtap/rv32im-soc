@@ -1,0 +1,5 @@
+WARNING: .test/tb_soc.v:70: $readmemh(build/sw-rv32im/fib/text.hex): Not enough words in the file for the requested range [0:511].
+0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 
+
+RESULT: exit code 377 after 2521 cycles, 42 characters printed
+.test/tb_soc.v:84: $finish called at 25245000 (1ps)

@@ -1,0 +1,6 @@
+WARNING: .test/tb_c.v:101: $readmemh(build/sw/sort/text.hex): Not enough words in the file for the requested range [0:4095].
+before: 42 7 19 3 88 -5 23 61 0 15 99 34
+after:  -5 0 3 7 15 19 23 34 42 61 88 99
+
+RESULT: exit code 0 after 3901 cycles, 82 characters printed
+.test/tb_c.v:111: $finish called at 39045000 (1ps)

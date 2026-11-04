@@ -1,0 +1,12 @@
+WARNING: .test/tb_c.v:101: $readmemh(build/sw/opcost/text.hex): Not enough words in the file for the requested range [0:4095].
+one operation inside a loop, 64 times:
+add: 6 cycles per loop  [cycles]
+mul: 49 cycles per loop, 42 more than add  [cycles]
+div: 151 cycles per loop, 144 more than add  [cycles]
+rem: 155 cycles per loop, 148 more than add  [cycles]
+1234567 * 89 = 109876463
+1234567 / 89 = 13871
+1234567 % 89 = 48
+
+RESULT: exit code 0 after 29336 cycles, 296 characters printed
+.test/tb_c.v:111: $finish called at 293395000 (1ps)

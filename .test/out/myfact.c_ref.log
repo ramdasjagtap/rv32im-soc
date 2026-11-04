@@ -1,0 +1,6 @@
+WARNING: .test/tb_c.v:101: $readmemh(build/sw/myfact/text.hex): Not enough words in the file for the requested range [0:4095].
+            479001600
+Cycles taken: 3008[cycles]
+
+RESULT: exit code 479001600 after 3652 cycles, 49 characters printed
+.test/tb_c.v:111: $finish called at 36555000 (1ps)

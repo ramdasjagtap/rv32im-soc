@@ -1,0 +1,8 @@
+WARNING: .test/tb_c.v:101: $readmemh(build/sw/strings/text.hex): Not enough words in the file for the requested range [0:4095].
+text:     pipelined risc-v
+length:   16
+upper:    PIPELINED RISC-V
+reversed: V-CSIR DENILEPIP
+
+RESULT: exit code 0 after 957 cycles, 94 characters printed
+.test/tb_c.v:111: $finish called at 9605000 (1ps)
