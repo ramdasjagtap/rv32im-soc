@@ -41,7 +41,15 @@ always @(*) begin
     else result = a / b;
   end 
     
-  3'b110: result = (b == 0) ? a : (a == 32'h8000_0000 && b == 32'hFFFF_FFFF) ? 32'h0 : ($signed(a) % $signed(b)); // rem
+  // rem
+  3'b110: begin 
+    if(b == 0) begin 
+      result = a;
+    end else begin
+      result = ($signed(a)  % $signed(b));
+    end
+  end 
+  
   3'b111: result = (b == 0) ? a : a % b; // remu
   default: result = 0;
   endcase
