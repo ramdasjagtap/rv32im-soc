@@ -8,6 +8,9 @@
 #   make wave            run rv32i_test.hex on the pipelined CPU with a VCD dump
 #                        (tb_compare.vcd) and open GTKWave
 #   make test-decoder    unit test for the address decoder (.test/tb_decoder.v)
+#   make test-muldiv     unit test for the M unit, step 7a (.test/tb_muldiv.v)
+#   make test-m          self-checking M-extension test in the pipeline (.test/m/mtest.S)
+#   make test-divider    unit test for the iterative divider, step 7d (.test/tb_divider.v)
 #   make test-ref        the per-instruction unit tests (.test/tb.v) on the frozen
 #                        single-cycle CPU; tb.v assumes 1 instruction per cycle
 #   make run-ref         run rv32i_test.hex on the single-cycle CPU, dump registers
@@ -39,7 +42,7 @@ TEST_DIR = .test
 SRCS = $(addprefix $(CODE_DIR)/, \
        adder.v alu.v aludec.v branchunit.v controller.v datapath.v dmem.v extend.v \
        flopenr.v flopenrc.v flopr.v floprc.v hazard.v imem.v maindec.v mux2.v mux3.v \
-       regfile.v riscv.v)
+       regfile.v riscv.v muldiv.v divider.v)
 # the frozen single-cycle CPU: golden reference for every comparison
 REF_DIR  = ref/single_cycle
 REF_SRCS = $(addprefix $(REF_DIR)/, \
@@ -58,7 +61,7 @@ VLOG     ?= vlog
 VSIM     ?= vsim
 GTKWAVE  ?= gtkwave
 
-.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder
+.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-divider
 .PHONY: bench bench-sim programs syn syn-vivado syn-quartus syn-yosys bench-report bench-clean
 
 all: test
@@ -85,6 +88,20 @@ c:
 test-decoder:
 	$(IVERILOG) -g2012 -Wall -Wno-timescale -o tb_decoder.vvp $(TEST_DIR)/tb_decoder.v $(CODE_DIR)/addr_decoder.v
 	$(VVP) -n tb_decoder.vvp
+
+# ---- unit test: the M unit (mul / div / rem) ----------------------------------
+test-muldiv:
+	$(IVERILOG) -g2012 -Wall -Wno-timescale -o tb_muldiv.vvp $(TEST_DIR)/tb_muldiv.v $(CODE_DIR)/muldiv.v
+	$(VVP) -n tb_muldiv.vvp
+
+# ---- the M extension inside the pipeline (self-checking program) ---------------
+test-m:
+	$(TEST_DIR)/run_m.sh
+
+# ---- unit test: the iterative divider (step 7d) --------------------------------
+test-divider:
+	$(IVERILOG) -g2012 -Wall -Wno-timescale -o tb_divider.vvp $(TEST_DIR)/tb_divider.v $(CODE_DIR)/divider.v
+	$(VVP) -n tb_divider.vvp
 
 # ---- the single-cycle reference with the per-instruction tests (.test/tb.v) --
 ifeq ($(SIM),iverilog)
@@ -124,7 +141,7 @@ $(error SIM must be iverilog or modelsim, got '$(SIM)')
 endif
 
 clean:
-	rm -rf tb.vvp tb.vcd tb_decoder.vvp tb_compare.vvp tb_compare.vcd rv32i_results.log work transcript vsim.wlf
+	rm -rf tb.vvp tb.vcd tb_decoder.vvp tb_muldiv.vvp tb_divider.vvp tb_compare.vvp tb_compare.vcd rv32i_results.log work transcript vsim.wlf
 
 # =============================================================================
 # Benchmarking

@@ -20,7 +20,11 @@ module datapath (
     output wire [4:0] Rs1E, Rs2E, RdM, RdW,
     input wire [2:0] ResultSrcM,
     input wire StallF,StallD,FlushE,FlushD,
-    output wire [4:0] Rs1D, Rs2D,RdE
+    output wire [4:0] Rs1D, Rs2D,RdE,
+    input wire MulDivE,
+    input wire [2:0] funct3E,
+    input wire StallE, FlushM,
+    output wire DivE, DivDone
 );
 
   wire [31:0] ALUResultW,ReadDataW,PCPlus4W,ImmExtW,PCTargetW;
@@ -34,6 +38,8 @@ module datapath (
   wire [31:0] RD1D, RD2D;
   wire [31:0]ImmExtE, PCE,PCPlus4E;
   wire [31:0] RD1E, WriteDataE;
+  wire [31:0] MdResultE;
+  wire [31:0] ExResultE;
 
 
   assign Rs1D = InstrD[19:15];
@@ -98,9 +104,10 @@ module datapath (
   );
 
   // ID/EX pipeline register
-  floprc #(175) regE(
+  flopenrc #(175) regE(
 	.clk(clk),
 	.reset(reset),
+  .en(~StallE),
 	.clear(FlushE),
 	.d({RD1D,RD2D,ImmExt,PCD,PCPlus4D,InstrD[11:7],InstrD[19:15],InstrD[24:20]}),
 	.q({RD1E,RD2E,ImmExtE,PCE,PCPlus4E,RdE,Rs1E,Rs2E})
@@ -144,11 +151,38 @@ module datapath (
       .zero(Zero)
   );
 
+  // mul div
+  muldiv mdu(
+  .a(SrcA),
+  .b(WriteDataE),
+  .funct3(funct3E),
+  .result(MdResultE)
+  );
+
+wire DivBusy;
+wire DivStart = DivE & ~DivBusy & ~DivDone;
+wire [31:0] DivResE;
+assign DivE = MulDivE & funct3E[2]; 
+
+  // divider 
+  divider div(
+  .clk(clk),
+  .reset(reset),
+  .start(DivStart),
+  .a(SrcA),
+  .b(WriteDataE),
+  .op(funct3E[1:0]),
+  .busy(DivBusy),
+  .done(DivDone),
+  .result(DivResE)
+  );
+
   //EX/MEM pipeline register
-  flopr #(165) regM(
+  floprc #(165) regM(
 	.clk(clk),
 	.reset(reset),
-	.d({ALUResultE,WriteDataE,PCPlus4E,ImmExtE,PCTarget,RdE}),
+  .clear(FlushM),
+	.d({ExResultE,WriteDataE,PCPlus4E,ImmExtE,PCTarget,RdE}),
 	.q({ALUResult,WriteData,PCPlus4M,ImmExtM,PCTargetM,RdM})
   );
 
@@ -167,5 +201,7 @@ module datapath (
                   (ResultSrc == 3'b010) ? PCPlus4W   :
                   (ResultSrc == 3'b011) ? ImmExtW    : 
                   (ResultSrc == 3'b100) ? PCTargetW  : 32'bx;
+
+  assign ExResultE = MulDivE ? (funct3E[2] ? DivResE : MdResultE) : ALUResultE;
 
 endmodule

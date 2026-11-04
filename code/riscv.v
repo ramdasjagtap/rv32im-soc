@@ -1,5 +1,5 @@
 // riscvsingle.v - Single-Cycle RISC-V Processor Core
-module riscv(
+module riscv (
     input  wire        clk,
     input  wire        reset,
     output wire [31:0] PC,
@@ -8,130 +8,168 @@ module riscv(
     output wire [31:0] ALUResult,
     output wire [31:0] WriteData,
     input  wire [31:0] ReadData,
-    output wire [2:0]  MemFunct3
+    output wire [ 2:0] MemFunct3
 );
 
-  wire [4:0] Rs1D, Rs2D, RdE;
-  wire StallF, StallD,FlushE,FlushD;
-  wire RegWriteW;
-  wire [2:0] ResultSrcW;
-  wire RegWriteM, MemWriteM;
-  wire [2:0] ResultSrcM,funct3M;
-  wire       Zero, PCSrc;
-  wire [2:0] ResultSrcD, ResultSrcE, funct3E;
-  wire [2:0] ImmSrc;
-  wire [3:0] ALUControlD,ALUControlE;
-  wire [31:0]InstrD;
-  wire JalrD,ALUSrcD, RegWriteD, JumpD,MemWriteD,BranchD;
-  wire JalrE,ALUSrcE, RegWriteE, JumpE,MemWriteE,BranchE;
-  wire [4:0] Rs1E, Rs2E, RdM, RdW;
-  wire [1:0] ForwardAE,ForwardBE;
+    wire [4:0] Rs1D, Rs2D, RdE;
+    wire StallF, StallD, FlushE, FlushD;
+    wire       RegWriteW;
+    wire [2:0] ResultSrcW;
+    wire RegWriteM, MemWriteM;
+    wire [2:0] ResultSrcM, funct3M;
+    wire Zero, PCSrc;
+    wire [2:0] ResultSrcD, ResultSrcE, funct3E;
+    wire [2:0] ImmSrc;
+    wire [3:0] ALUControlD, ALUControlE;
+    wire [31:0] InstrD;
+    wire JalrD, ALUSrcD, RegWriteD, JumpD, MemWriteD, BranchD;
+    wire JalrE, ALUSrcE, RegWriteE, JumpE, MemWriteE, BranchE;
+    wire [4:0] Rs1E, Rs2E, RdM, RdW;
+    wire [1:0] ForwardAE, ForwardBE;
+    wire MulDivD, MulDivE;
+    wire DivE, DivDone, StallE, FlushM;
 
-  assign MemFunct3 = funct3M;
-  assign MemWrite = MemWriteM;
+    assign MemFunct3 = funct3M;
+    assign MemWrite  = MemWriteM;
 
-  hazard hu(
-	.Rs1E(Rs1E),
-	.Rs2E(Rs2E),
-	.RdM(RdM),
-	.RdW(RdW),
-	.RegWriteM(RegWriteM),
-	.RegWriteW(RegWriteW),
-	.ForwardAE(ForwardAE),
-	.ForwardBE(ForwardBE),
-	.Rs1D(Rs1D),
-	.Rs2D(Rs2D),
-	.RdE(RdE),
-	.ResultSrcE(ResultSrcE),
-	.StallF(StallF),
-	.StallD(StallD),
-	.FlushE(FlushE),
-	.FlushD(FlushD),
-	.PCSrcE(PCSrc)
-  );
+    hazard hu (
+        .Rs1E(Rs1E),
+        .Rs2E(Rs2E),
+        .RdM(RdM),
+        .RdW(RdW),
+        .RegWriteM(RegWriteM),
+        .RegWriteW(RegWriteW),
+        .ForwardAE(ForwardAE),
+        .ForwardBE(ForwardBE),
+        .Rs1D(Rs1D),
+        .Rs2D(Rs2D),
+        .RdE(RdE),
+        .ResultSrcE(ResultSrcE),
+        .StallF(StallF),
+        .StallD(StallD),
+        .FlushE(FlushE),
+        .FlushD(FlushD),
+        .PCSrcE(PCSrc),
+        .DivE(DivE),
+        .DivDone(DivDone),
+        .StallE(StallE),
+        .FlushM(FlushM)
+    );
 
-  // EX/MEM register (control side)
-  flopr #(8) regM_ctrl(
-	.clk(clk),
-	.reset(reset),
-	.d({RegWriteE,ResultSrcE,MemWriteE,funct3E}),
-	.q({RegWriteM,ResultSrcM,MemWriteM,funct3M})
-  );
+    // EX/MEM register (control side)
+    floprc #(8) regM_ctrl (
+        .clk(clk),
+        .reset(reset),
+        .clear(FlushM),
+        .d({RegWriteE, ResultSrcE, MemWriteE, funct3E}),
+        .q({RegWriteM, ResultSrcM, MemWriteM, funct3M})
+    );
 
-  //MEM/WB register (control side)
-  flopr #(4) regW_ctrl(
-	.clk(clk),
-	.reset(reset),
-	.d({RegWriteM,ResultSrcM}),
-	.q({RegWriteW,ResultSrcW})
-  );
+    //MEM/WB register (control side)
+    flopr #(4) regW_ctrl (
+        .clk(clk),
+        .reset(reset),
+        .d({RegWriteM, ResultSrcM}),
+        .q({RegWriteW, ResultSrcW})
+    );
 
-  // --- Controller (Brain) ---
-  controller c (
-      .op(InstrD[6:0]),
-      .funct3(InstrD[14:12]),
-      .funct7b5(InstrD[30]),
-      .ResultSrc(ResultSrcD),
-      .MemWrite(MemWriteD),
-      .Branch(BranchD),
-      .ALUSrc(ALUSrcD),
-      .RegWrite(RegWriteD),
-      .Jump(JumpD),
-      .ImmSrc(ImmSrc),
-      .ALUControl(ALUControlD),
-      .Jalr(JalrD)
-  );
+    // --- Controller (Brain) ---
+    controller c (
+        .op(InstrD[6:0]),
+        .funct3(InstrD[14:12]),
+        .funct7b5(InstrD[30]),
+        .ResultSrc(ResultSrcD),
+        .MemWrite(MemWriteD),
+        .Branch(BranchD),
+        .ALUSrc(ALUSrcD),
+        .RegWrite(RegWriteD),
+        .Jump(JumpD),
+        .ImmSrc(ImmSrc),
+        .ALUControl(ALUControlD),
+        .Jalr(JalrD),
+        .funct7(InstrD[31:25]),
+        .MulDiv(MulDivD)
+    );
 
-  //ID/EX pipeline register (control side)
-  floprc #(16) regE_ctrl(
-	.clk(clk),
-	.reset(reset),
-	.clear(FlushE),
-	.d({RegWriteD,ResultSrcD,MemWriteD,ALUSrcD,ALUControlD,BranchD,JumpD,JalrD,InstrD[14:12]}),
-	.q({RegWriteE,ResultSrcE,MemWriteE,ALUSrcE,ALUControlE,BranchE,JumpE,JalrE,funct3E})
-  );
+    //ID/EX pipeline register (control side)
+    flopenrc #(17) regE_ctrl (
+        .clk(clk),
+        .reset(reset),
+        .en(~StallE),
+        .clear(FlushE),
+        .d({
+            RegWriteD,
+            ResultSrcD,
+            MemWriteD,
+            ALUSrcD,
+            ALUControlD,
+            BranchD,
+            JumpD,
+            JalrD,
+            InstrD[14:12],
+            MulDivD
+        }),
+        .q({
+            RegWriteE,
+            ResultSrcE,
+            MemWriteE,
+            ALUSrcE,
+            ALUControlE,
+            BranchE,
+            JumpE,
+            JalrE,
+            funct3E,
+            MulDivE
+        })
+    );
 
 
-  branchunit bu(
-	.funct3(funct3E),
-	.zero(Zero),
-	.Branch(BranchE),
-	.Jump(JumpE),
-	.PCSrc(PCSrc)
-  );
+    branchunit bu (
+        .funct3(funct3E),
+        .zero  (Zero),
+        .Branch(BranchE),
+        .Jump  (JumpE),
+        .PCSrc (PCSrc)
+    );
 
-  // --- Datapath (Muscles & Plumbing) ---
-  datapath dp (
-      .clk(clk),
-      .reset(reset),
-      .ResultSrcM(ResultSrcM),
-      .ResultSrc(ResultSrcW),
-      .PCSrc(PCSrc),
-      .ALUSrc(ALUSrcE),
-      .RegWrite(RegWriteW),
-      .ImmSrc(ImmSrc),
-      .ALUControl(ALUControlE),
-      .Zero(Zero),
-      .PC(PC),
-      .Instr(Instr),
-      .ALUResult(ALUResult),
-      .WriteData(WriteData),
-      .ReadData(ReadData),
-      .Jalr(JalrE),
-      .InstrD(InstrD),
-      .ForwardAE(ForwardAE),
-      .ForwardBE(ForwardBE),
-      .Rs1E(Rs1E),
-      .Rs2E(Rs2E),
-      .RdM(RdM),
-      .RdW(RdW),
-      .Rs1D(Rs1D),
-      .Rs2D(Rs2D),
-      .RdE(RdE),
-      .StallF(StallF),
-      .StallD(StallD),
-      .FlushE(FlushE),
-      .FlushD(FlushD)
-  );
+    // --- Datapath (Muscles & Plumbing) ---
+    datapath dp (
+        .clk(clk),
+        .reset(reset),
+        .ResultSrcM(ResultSrcM),
+        .ResultSrc(ResultSrcW),
+        .PCSrc(PCSrc),
+        .ALUSrc(ALUSrcE),
+        .RegWrite(RegWriteW),
+        .ImmSrc(ImmSrc),
+        .ALUControl(ALUControlE),
+        .Zero(Zero),
+        .PC(PC),
+        .Instr(Instr),
+        .ALUResult(ALUResult),
+        .WriteData(WriteData),
+        .ReadData(ReadData),
+        .Jalr(JalrE),
+        .InstrD(InstrD),
+        .ForwardAE(ForwardAE),
+        .ForwardBE(ForwardBE),
+        .Rs1E(Rs1E),
+        .Rs2E(Rs2E),
+        .RdM(RdM),
+        .RdW(RdW),
+        .Rs1D(Rs1D),
+        .Rs2D(Rs2D),
+        .RdE(RdE),
+        .StallF(StallF),
+        .StallD(StallD),
+        .FlushE(FlushE),
+        .FlushD(FlushD),
+        .MulDivE(MulDivE),
+        .funct3E(funct3E),
+        .StallE(StallE),
+        .FlushM(FlushM),
+        .DivE(DivE),
+        .DivDone(DivDone)
+    );
 
 endmodule
