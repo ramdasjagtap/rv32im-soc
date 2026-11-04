@@ -26,6 +26,7 @@ module riscv(
   wire JalrE,ALUSrcE, RegWriteE, JumpE,MemWriteE,BranchE;
   wire [4:0] Rs1E, Rs2E, RdM, RdW;
   wire [1:0] ForwardAE,ForwardBE;
+  wire MulDivD, MulDivE;
 
   assign MemFunct3 = funct3M;
   assign MemWrite = MemWriteM;
@@ -79,16 +80,18 @@ module riscv(
       .Jump(JumpD),
       .ImmSrc(ImmSrc),
       .ALUControl(ALUControlD),
-      .Jalr(JalrD)
+      .Jalr(JalrD),
+      .funct7(InstrD[31:25]),
+      .MulDiv(MulDivD)
   );
 
   //ID/EX pipeline register (control side)
-  floprc #(16) regE_ctrl(
+  floprc #(17) regE_ctrl(
 	.clk(clk),
 	.reset(reset),
 	.clear(FlushE),
-	.d({RegWriteD,ResultSrcD,MemWriteD,ALUSrcD,ALUControlD,BranchD,JumpD,JalrD,InstrD[14:12]}),
-	.q({RegWriteE,ResultSrcE,MemWriteE,ALUSrcE,ALUControlE,BranchE,JumpE,JalrE,funct3E})
+	.d({RegWriteD,ResultSrcD,MemWriteD,ALUSrcD,ALUControlD,BranchD,JumpD,JalrD,InstrD[14:12],MulDivD}),
+	.q({RegWriteE,ResultSrcE,MemWriteE,ALUSrcE,ALUControlE,BranchE,JumpE,JalrE,funct3E,MulDivE})
   );
 
 
@@ -131,7 +134,9 @@ module riscv(
       .StallF(StallF),
       .StallD(StallD),
       .FlushE(FlushE),
-      .FlushD(FlushD)
+      .FlushD(FlushD),
+      .MulDivE(MulDivE),
+      .funct3E(funct3E)
   );
 
 endmodule

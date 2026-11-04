@@ -33,6 +33,7 @@ always @(*) begin
   // div
   3'b100: begin
     if(b==0) result = 32'hFFFF_FFFF;
+    else if(a == 32'h8000_0000 && b == 32'hFFFF_FFFF) result = 32'h8000_0000; 
     else result = $signed(a) / $signed(b);
   end  
   // divu
@@ -45,7 +46,9 @@ always @(*) begin
   3'b110: begin 
     if(b == 0) begin 
       result = a;
-    end else begin
+  end else if (a == 32'h8000_0000 && b == 32'hFFFF_FFFF) begin
+      result = 32'h0;
+  end else begin
       result = ($signed(a)  % $signed(b));
     end
   end 

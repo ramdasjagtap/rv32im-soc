@@ -20,7 +20,9 @@ module datapath (
     output wire [4:0] Rs1E, Rs2E, RdM, RdW,
     input wire [2:0] ResultSrcM,
     input wire StallF,StallD,FlushE,FlushD,
-    output wire [4:0] Rs1D, Rs2D,RdE
+    output wire [4:0] Rs1D, Rs2D,RdE,
+    input wire MulDivE,
+    input wire [2:0] funct3E
 );
 
   wire [31:0] ALUResultW,ReadDataW,PCPlus4W,ImmExtW,PCTargetW;
@@ -34,6 +36,8 @@ module datapath (
   wire [31:0] RD1D, RD2D;
   wire [31:0]ImmExtE, PCE,PCPlus4E;
   wire [31:0] RD1E, WriteDataE;
+  wire [31:0] MdResultE;
+  wire [31:0] ExResultE;
 
 
   assign Rs1D = InstrD[19:15];
@@ -144,11 +148,19 @@ module datapath (
       .zero(Zero)
   );
 
+  // mul div
+  muldiv mdu(
+  .a(SrcA),
+  .b(WriteDataE),
+  .funct3(funct3E),
+  .result(MdResultE)
+  );
+
   //EX/MEM pipeline register
   flopr #(165) regM(
 	.clk(clk),
 	.reset(reset),
-	.d({ALUResultE,WriteDataE,PCPlus4E,ImmExtE,PCTarget,RdE}),
+	.d({ExResultE,WriteDataE,PCPlus4E,ImmExtE,PCTarget,RdE}),
 	.q({ALUResult,WriteData,PCPlus4M,ImmExtM,PCTargetM,RdM})
   );
 
@@ -167,5 +179,7 @@ module datapath (
                   (ResultSrc == 3'b010) ? PCPlus4W   :
                   (ResultSrc == 3'b011) ? ImmExtW    : 
                   (ResultSrc == 3'b100) ? PCTargetW  : 32'bx;
+
+  assign ExResultE = MulDivE ? MdResultE : ALUResultE;
 
 endmodule

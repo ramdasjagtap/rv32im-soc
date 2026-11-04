@@ -9,6 +9,7 @@
 #                        (tb_compare.vcd) and open GTKWave
 #   make test-decoder    unit test for the address decoder (.test/tb_decoder.v)
 #   make test-muldiv     unit test for the M unit, step 7a (.test/tb_muldiv.v)
+#   make test-m          self-checking M-extension test in the pipeline (.test/m/mtest.S)
 #   make test-ref        the per-instruction unit tests (.test/tb.v) on the frozen
 #                        single-cycle CPU; tb.v assumes 1 instruction per cycle
 #   make run-ref         run rv32i_test.hex on the single-cycle CPU, dump registers
@@ -58,7 +59,7 @@ VLOG     ?= vlog
 VSIM     ?= vsim
 GTKWAVE  ?= gtkwave
 
-.PHONY: all test run wave test-ref run-ref gui compile clean test-decoder test-muldiv
+.PHONY: all test run wave test-ref run-ref gui compile clean test-decoder test-muldiv test-m
 .PHONY: bench bench-sim programs syn syn-vivado syn-quartus syn-yosys bench-report bench-clean
 
 all: test
@@ -86,6 +87,10 @@ test-decoder:
 test-muldiv:
 	$(IVERILOG) -g2012 -Wall -Wno-timescale -o tb_muldiv.vvp $(TEST_DIR)/tb_muldiv.v $(CODE_DIR)/muldiv.v
 	$(VVP) -n tb_muldiv.vvp
+
+# ---- the M extension inside the pipeline (self-checking program) ---------------
+test-m:
+	$(TEST_DIR)/run_m.sh
 
 # ---- the single-cycle reference with the per-instruction tests (.test/tb.v) --
 ifeq ($(SIM),iverilog)

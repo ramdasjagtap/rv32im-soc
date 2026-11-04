@@ -11,10 +11,13 @@ module controller (
     output wire [2:0] ImmSrc,
     output wire [3:0] ALUControl,
     output wire       Jalr,
-    output wire       Branch
+    output wire       Branch,
+    input wire [6:0] funct7,
+    output wire MulDiv
 );
 
   wire [1:0] ALUOp;
+  assign MulDiv = (op == 7'b0110011) && (funct7 == 7'b0000001);
 
   // Instantiate Main Decoder
   maindec md (
