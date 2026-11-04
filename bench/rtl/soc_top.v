@@ -60,7 +60,10 @@ module soc_top (
   );
 `endif
 
-  dmem dmem_u (
+  // 64 words, the size the single-cycle CPU and the first pipeline were measured with,
+  // so that the numbers compare the CPU and not the size of the data memory
+  // (code/dmem.v defaults to 16 KB for the C programs, about 2,000 LUTs of LUT-RAM)
+  dmem #(.MEM_SIZE(64)) dmem_u (
       .clk(clk),
       .wr_en(MemWrite),
       .funct3(MemFunct3),

@@ -301,7 +301,7 @@ bench-report:
 	$(PYTHON) $(BENCH_DIR)/scripts/report.py --logs $(LOGS) --progs $(BENCH_PROGS) \
 	    --targets $(BENCH_TARGETS) --clk-period-ns $(CLK_PERIOD_NS) --syn-imem $(SYN_IMEM) \
 	    --asic-lib "$(SKY130_LIB)" --asic-tcq-ns $(ASIC_TCQ_NS) --asic-tsu-ns $(ASIC_TSU_NS) \
-	    --cpu-name "5-stage pipelined" --stages 5 \
+	    --cpu-name "5-stage pipelined RV32IM" --stages 5 \
 	    --compare $(LOGS)/single_cycle/benchmark_report.json --compare-name single-cycle \
 	    --readme README.md
 
