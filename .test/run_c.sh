@@ -1,22 +1,26 @@
 #!/usr/bin/env bash
-# run_c.sh - run C programs on the pipelined CPU, on the SoC and on the single-cycle reference.
+# run_c.sh - run C programs on the single-cycle reference, on the pipelined CPU and on the
+# SoC, built both without and with the M extension.
 #
 #   .test/run_c.sh                 every program in sw/examples (builds them first)
 #   .test/run_c.sh sum10 sort      just these
 #
-# Three runs per program:
-#   ref  .test/tb_c.v   + ref/single_cycle   (memories and decoder in the testbench)
-#   dut  .test/tb_c.v   + code/riscv.v       (the same, with the pipelined core)
-#   soc  .test/tb_soc.v + code/soc.v         (the pipelined core with YOUR imem, dmem and
-#                                             addr_decoder; the testbench only plays the I/O)
-# For each program: the console output of the SoC, a check that output and exit code
-# are identical in all three runs, and instructions / cycles / CPI.
+# Every program is built twice (sw/build.sh): -march=rv32i into build/sw/ and
+# -march=rv32im into build/sw-rv32im/. Four runs per program:
+#   ref     rv32i   .test/tb_c.v   + ref/single_cycle   the golden output (no M here)
+#   rv32i   rv32i   .test/tb_c.v   + code/riscv.v       pipelined core, mul/div in libgcc
+#   rv32im  rv32im  .test/tb_c.v   + code/riscv.v       pipelined core with mul, div, rem
+#   soc     rv32im  .test/tb_soc.v + code/soc.v         your imem, dmem, addr_decoder
+# All four must print the same text and return the same exit code. Console lines that
+# contain "[cycles]" are measurements (they read the CYCLES register), so they are
+# shown but not compared.
 # Needs riscv64-unknown-elf-gcc (sw/build.sh) and Icarus Verilog.
 set -u
 cd "$(dirname "$0")/.."
 OUT=.test/out
 mkdir -p "$OUT"
 sw/build.sh > "$OUT/build.log" 2>&1 || { cat "$OUT/build.log"; exit 2; }
+MARCH=rv32im sw/build.sh >> "$OUT/build.log" 2>&1 || { cat "$OUT/build.log"; exit 2; }
 
 iverilog -g2012 -Wno-timescale -DREF -s tb_c -o "$OUT/c_ref.vvp" .test/tb_c.v ref/single_cycle/*.v || exit 2
 iverilog -g2012 -Wno-timescale -s tb_c -o "$OUT/c_dut.vvp" .test/tb_c.v code/*.v || exit 2
@@ -24,44 +28,47 @@ iverilog -g2012 -Wno-timescale -s tb_soc -o "$OUT/c_soc.vvp" .test/tb_soc.v code
 
 names=("$@")
 [ ${#names[@]} -eq 0 ] && names=($(ls sw/examples/*.c | xargs -n1 basename | sed 's/\.c$//'))
+
+# console text = everything before the RESULT line, minus $readmemh notes
+console() { sed -n '/^RESULT/q;p' "$1" | grep -v -i readmem; }
+compared() { console "$1" | grep -v '\[cycles\]'; }
+exitcode() { sed -n 's/^RESULT: exit code \(-\?[0-9]*\) after \([0-9]*\).*/\1/p' "$1"; }
+cycles() { sed -n 's/^RESULT: exit code -\?[0-9]* after \([0-9]*\).*/\1/p' "$1"; }
+
 status=0
 summary=""
 for n in "${names[@]}"; do
-  d=build/sw/$n
-  vvp -n "$OUT/c_ref.vvp" +text=$d/text.hex +data=$d/data.hex > "$OUT/$n.c_ref.log"
-  vvp -n "$OUT/c_dut.vvp" +text=$d/text.hex +data=$d/data.hex > "$OUT/$n.c_dut.log"
-  vvp -n "$OUT/c_soc.vvp" +text=$d/text.hex +data=$d/data.hex > "$OUT/$n.c_soc.log"
-  # console text = everything before the RESULT line (minus $readmemh notes)
-  sed -n '/^RESULT/q;p' "$OUT/$n.c_ref.log" | grep -v -i readmem > "$OUT/$n.c_ref.txt"
-  sed -n '/^RESULT/q;p' "$OUT/$n.c_dut.log" | grep -v -i readmem > "$OUT/$n.c_dut.txt"
-  sed -n '/^RESULT/q;p' "$OUT/$n.c_soc.log" | grep -v -i readmem > "$OUT/$n.c_soc.txt"
-  r_exit=$(sed -n 's/^RESULT: exit code \(-\?[0-9]*\) after \([0-9]*\).*/\1/p' "$OUT/$n.c_ref.log")
-  r_cyc=$(sed -n 's/^RESULT: exit code -\?[0-9]* after \([0-9]*\).*/\1/p' "$OUT/$n.c_ref.log")
-  p_exit=$(sed -n 's/^RESULT: exit code \(-\?[0-9]*\) after \([0-9]*\).*/\1/p' "$OUT/$n.c_dut.log")
-  p_cyc=$(sed -n 's/^RESULT: exit code -\?[0-9]* after \([0-9]*\).*/\1/p' "$OUT/$n.c_dut.log")
-  s_exit=$(sed -n 's/^RESULT: exit code \(-\?[0-9]*\) after \([0-9]*\).*/\1/p' "$OUT/$n.c_soc.log")
-  s_cyc=$(sed -n 's/^RESULT: exit code -\?[0-9]* after \([0-9]*\).*/\1/p' "$OUT/$n.c_soc.log")
-  echo "=== $n  (console of the SoC)"
-  cat "$OUT/$n.c_soc.txt"
-  dut_ok=0; soc_ok=0
-  [ -n "$p_exit" ] && [ "$p_exit" = "$r_exit" ] && diff -q "$OUT/$n.c_ref.txt" "$OUT/$n.c_dut.txt" > /dev/null && dut_ok=1
-  [ -n "$s_exit" ] && [ "$s_exit" = "$r_exit" ] && diff -q "$OUT/$n.c_ref.txt" "$OUT/$n.c_soc.txt" > /dev/null && soc_ok=1
-  if [ $dut_ok = 1 ] && [ $soc_ok = 1 ]; then
+  di=build/sw/$n; dm=build/sw-rv32im/$n
+  vvp -n "$OUT/c_ref.vvp" +text=$di/text.hex +data=$di/data.hex > "$OUT/$n.c_ref.log"
+  vvp -n "$OUT/c_dut.vvp" +text=$di/text.hex +data=$di/data.hex > "$OUT/$n.c_dut.log"
+  vvp -n "$OUT/c_dut.vvp" +text=$dm/text.hex +data=$dm/data.hex > "$OUT/$n.c_dutm.log"
+  vvp -n "$OUT/c_soc.vvp" +text=$dm/text.hex +data=$dm/data.hex > "$OUT/$n.c_soc.log"
+  echo "=== $n  (console of the SoC, rv32im build)"
+  console "$OUT/$n.c_soc.log"
+  r_exit=$(exitcode "$OUT/$n.c_ref.log"); r_cyc=$(cycles "$OUT/$n.c_ref.log")
+  bad=""
+  for k in dut dutm soc; do
+    lg="$OUT/$n.c_$k.log"
+    if [ -z "$(exitcode "$lg")" ] || [ "$(exitcode "$lg")" != "$r_exit" ] \
+       || ! diff -q <(compared "$OUT/$n.c_ref.log") <(compared "$lg") > /dev/null; then
+      case $k in dut) bad+=" rv32i";; dutm) bad+=" rv32im";; soc) bad+=" SoC";; esac
+    fi
+  done
+  if [ -z "$bad" ]; then
     # single-cycle: 1 instruction per cycle, so instructions = its cycles + 1 (the exit store);
-    # pipeline: the exit store is in MEM at p_cyc and finishes WB 2 cycles later
-    instr=$((r_cyc + 1)); cyc=$((p_cyc + 2))
-    cpi=$(awk -v c=$cyc -v i=$instr 'BEGIN{printf "%.2f", c/i}')
-    summary+=$(printf "%-12s %5s %13s %16s %11s %6s   PASS" "$n" "$s_exit" "$instr" "$cyc" "$((s_cyc + 2))" "$cpi")$'\n'
+    # pipeline: the exit store is in MEM at the reported cycle and finishes WB 2 cycles later
+    instr=$((r_cyc + 1))
+    ci=$(( $(cycles "$OUT/$n.c_dut.log") + 2 )); cm=$(( $(cycles "$OUT/$n.c_dutm.log") + 2 ))
+    sp=$(awk -v a=$ci -v b=$cm 'BEGIN{printf "%.1fx", a/b}')
+    summary+=$(printf "%-12s %5s %12s %14s %14s %8s   PASS" "$n" "$r_exit" "$instr" "$ci" "$cm" "$sp")$'\n'
   else
     status=1
-    why=""
-    [ $dut_ok = 0 ] && why="pipelined CPU"
-    [ $soc_ok = 0 ] && why="${why:+$why and }SoC"
-    summary+=$(printf "%-12s %5s %13s %16s %11s %6s   FAIL (%s: output or exit code differs from the single-cycle CPU, see $OUT/$n.c_soc.log)" \
-               "$n" "${s_exit:-none}" "-" "${p_cyc:--}" "${s_cyc:--}" "-" "$why")$'\n'
+    summary+=$(printf "%-12s %5s %12s %14s %14s %8s   FAIL (%s: output or exit code differs from the single-cycle CPU, see $OUT/$n.c_*.log)" \
+               "$n" "${r_exit:-none}" "-" "-" "-" "-" "${bad# }")$'\n'
   fi
 done
 echo
-printf "%-12s %5s %13s %16s %11s %6s   %s\n" program exit instructions "pipelined cycles" "SoC cycles" CPI result
+printf "%-12s %5s %12s %14s %14s %8s   %s\n" program exit "instructions" "cycles rv32i" "cycles rv32im" speedup result
+printf "%-12s %5s %12s %14s %14s %8s\n" "" "" "(rv32i)" "(pipeline)" "(pipeline)" ""
 printf "%s" "$summary"
 exit $status

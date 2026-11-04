@@ -172,29 +172,46 @@ dmem and everything at `0x1xxx_xxxx` out of an I/O port. The testbench
 registers on that port. The UART will take the console's place later.
 
 ```
-make c                         # build every program in sw/examples, run it on both CPUs and the SoC
+make c                         # build every program in sw/examples both ways, run it everywhere
 .test/run_c.sh sum10           # just one
 ```
 
 ```
-=== sum10  (console of the SoC)
+=== sum10  (console of the SoC, rv32im build)
 sum of 1..10 = 55
 ```
 
-Every program runs three times: on the single-cycle CPU, on the pipeline in
-`tb_c.v`, and on the SoC. All three must print the same text and return the
-same exit code. The SoC uses the same core, so it takes exactly as many cycles
-as the pipeline does.
+The pipeline has the M extension (`mul`, `div`, `rem` and the rest), so every
+program is built twice: with `-march=rv32i`, where `*`, `/` and `%` are calls
+into libgcc, and with `-march=rv32im`. The rv32i build runs on the single-cycle
+CPU, which is the golden reference and has no M, and on the pipeline. The rv32im
+build runs on the pipeline and on the SoC. All four runs must print the same
+text and return the same exit code. Console lines marked `[cycles]` are
+measurements read from the `CYCLES` register, so they are shown but not compared.
 
-| Program | Shows | Instructions | Pipelined cycles | CPI |
-|---|---|---|---|---|
-| `sum10_exit` | the smallest program: the answer comes back as the exit code | 57 | 85 | 1.49 |
-| `sum10` | the same, printed on the console | 321 | 474 | 1.48 |
-| `strings` | text in `.rodata` and `.data`, byte loads and stores | 958 | 1,439 | 1.50 |
-| `sort` | arrays and pointers | 3,902 | 5,576 | 1.43 |
-| `factorial` | recursion and the stack, multiply in software (`__mulsi3`) | 7,708 | 11,298 | 1.47 |
-| `primes` | `%` in software (`__modsi3`) | 18,391 | 26,558 | 1.44 |
-| `fib` | the first 15 Fibonacci numbers; the 15th (377) is the exit code | 2,358 | 3,285 | 1.39 |
+| Program | Shows | Instructions (rv32i) | Cycles, rv32i | Cycles, rv32im | Speedup |
+|---|---|---|---|---|---|
+| `sum10_exit` | the smallest program: the answer comes back as the exit code | 57 | 85 | 85 | 1.0× |
+| `sum10` | the same, printed on the console | 321 | 474 | 404 | 1.2× |
+| `strings` | text in `.rodata` and `.data`, byte loads and stores | 958 | 1,439 | 1,425 | 1.0× |
+| `sort` | arrays and pointers | 3,902 | 5,576 | 4,640 | 1.2× |
+| `fib` | the first 15 Fibonacci numbers; the 15th (377) is the exit code | 2,358 | 3,285 | 2,523 | 1.3× |
+| `factorial` | recursion and the stack, and multiplication | 7,708 | 11,298 | 5,446 | 2.1× |
+| `primes` | `%` in the inner loop | 18,391 | 26,558 | 12,226 | 2.2× |
+| `opcost` | what one `*`, `/` and `%` costs, measured with `CYCLES` | 29,337 | 43,841 | 10,868 | 4.0× |
+| `matmul` | an 8 × 8 matrix multiply: 512 multiply-adds | 65,098 | 91,423 | 25,280 | 3.6× |
+
+Where the speedup comes from, measured by `opcost` on the pipeline:
+
+| One operation | rv32i (libgcc) | rv32im |
+|---|---|---|
+| `a * b` | about 64 extra cycles (`__mulsi3`) | none, `mul` takes one cycle like `add` |
+| `a / b`, `a % b` | about 215 extra cycles (`__divsi3`, `__modsi3`) | 32 extra cycles: the divider works one bit per cycle and the pipeline waits |
+
+`matmul` shows it best: its 512 multiply-adds take 55,467 cycles with libgcc and
+5,120 with `mul`, almost eleven times fewer. The divider is iterative on purpose:
+a divide in one cycle made the whole CPU run at 9.9 MHz on the Artix-7, the
+iterative one keeps it at 66.9 MHz.
 
 The memory map, the start-up code and how to write your own program are in
 [`sw/README.md`](sw/README.md). There is also a narrated six-part video course
@@ -311,6 +328,14 @@ characters and an exit register that ends the simulation. Then compile with
 `riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32`, link `libgcc` for multiply
 and divide, and run C tests on both CPUs.
 
+**1b. The M extension.** *Done.* `mul`, `mulh`, `mulhsu` and `mulhu` in one
+cycle (`code/muldiv.v`, one signed 33 × 33 multiply on DSP blocks), `div`,
+`divu`, `rem` and `remu` in 33 cycles (`code/divider.v`, a restoring divider)
+while the hazard unit holds the pipeline (`StallE`, `FlushM`). Tests:
+`make test-muldiv`, `make test-divider`, `make test-m` (a self-checking program in
+the pipeline) and the rv32im column of `make c`. Fmax on the Artix-7: 66.9 MHz,
+limited by the multiplier.
+
 **2. A small SoC.**
 Replace the direct memory hookup with a bus and address decoder (done:
 `code/soc.v` and `code/addr_decoder.v`, and the C programs run on it), then add a
@@ -348,7 +373,10 @@ ref/single_cycle/      the frozen single-cycle CPU, used as the reference. Leave
 .test/tb_c.v           testbench for C programs: 16 KB ROM and RAM, console / exit / cycle registers
 .test/tb_soc.v         testbench for C programs on code/soc.v: loads the program, plays the I/O
 .test/tb_decoder.v     unit test for the address decoder (make test-decoder)
-.test/run_c.sh         builds and runs the C programs on both CPUs and on the SoC
+.test/run_c.sh         builds the C programs for rv32i and rv32im, runs them on both CPUs and the SoC
+.test/tb_muldiv.v      unit test for the multiplier (make test-muldiv)
+.test/tb_divider.v     unit test for the iterative divider (make test-divider)
+.test/m/mtest.S        self-checking M-extension program for the pipeline (make test-m)
 sw/                    C runtime (crt0.S, link.ld, runtime.c), build script and examples
 animations/            course 2: running C on the CPU (Manim sources, scripts, subtitles)
 rv32i_test.hex         demo program loaded by imem.v. It stays at the top level because

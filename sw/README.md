@@ -10,11 +10,15 @@ the console, exit and cycle registers on that port).
 make c                              # build and run every program in sw/examples
 .test/run_c.sh sum10                # just one
 sw/build.sh sw/examples/sum10.c     # only build it: build/sw/sum10/
+MARCH=rv32im sw/build.sh            # build with the M extension: build/sw-rv32im/
 ```
 
-`run_c.sh` runs each program on the frozen single-cycle CPU, on the pipelined
-CPU, and on the SoC. It prints the SoC's console output and checks that all
-three printed the same text and returned the same exit code.
+`run_c.sh` builds each program twice, for rv32i and for rv32im. The rv32i build
+runs on the frozen single-cycle CPU (the reference, which has no M) and on the
+pipelined CPU; the rv32im build runs on the pipelined CPU and on the SoC. It
+prints the SoC's console output and checks that all four runs printed the same
+text and returned the same exit code. Lines containing `[cycles]` are
+measurements, so they are shown but not compared.
 
 ## Memory map
 
@@ -41,19 +45,28 @@ separate instruction and data memories and a load can only read data memory.
 
 ## The examples
 
-| Program | Shows | Instructions | Pipelined cycles | CPI |
-|---|---|---|---|---|
-| `sum10_exit.c` | the smallest program: the answer is the exit code (55) | 57 | 85 | 1.49 |
-| `sum10.c` | the same, printed | 321 | 474 | 1.48 |
-| `strings.c` | text in `.rodata` and `.data`, byte loads and stores | 958 | 1,439 | 1.50 |
-| `sort.c` | arrays and pointers (bubble sort) | 3,902 | 5,576 | 1.43 |
-| `factorial.c` | recursion and the stack, multiply through `__mulsi3` | 7,708 | 11,298 | 1.47 |
-| `primes.c` | `%` through `__modsi3` | 18,391 | 26,558 | 1.44 |
-| `fib.c` | the first 15 Fibonacci numbers, the 15th (377) is the exit code | 2,358 | 3,285 | 1.39 |
+| Program | Shows | Instructions (rv32i) | Cycles, rv32i | Cycles, rv32im | Speedup |
+|---|---|---|---|---|---|
+| `sum10_exit.c` | the smallest program: the answer comes back as the exit code | 57 | 85 | 85 | 1.0× |
+| `sum10.c` | the same, printed on the console | 321 | 474 | 404 | 1.2× |
+| `strings.c` | text in `.rodata` and `.data`, byte loads and stores | 958 | 1,439 | 1,425 | 1.0× |
+| `sort.c` | arrays and pointers | 3,902 | 5,576 | 4,640 | 1.2× |
+| `fib.c` | the first 15 Fibonacci numbers; the 15th (377) is the exit code | 2,358 | 3,285 | 2,523 | 1.3× |
+| `factorial.c` | recursion and the stack, and multiplication | 7,708 | 11,298 | 5,446 | 2.1× |
+| `primes.c` | `%` in the inner loop | 18,391 | 26,558 | 12,226 | 2.2× |
+| `opcost.c` | what one `*`, `/` and `%` costs, measured with `CYCLES` | 29,337 | 43,841 | 10,868 | 4.0× |
+| `matmul.c` | an 8 × 8 matrix multiply: 512 multiply-adds | 65,098 | 91,423 | 25,280 | 3.6× |
+
+Cycles are on the pipelined CPU; instructions are counted on the single-cycle CPU, rv32i build.
 
 ## Writing your own
 
 Put `mine.c` in `sw/examples/`, `#include "runtime.h"`, and run
 `.test/run_c.sh mine`. There is no C library: no `printf`, no `malloc`, no
 `float`. Print with `print`, `print_int`, `print_hex` and `put_char`. `*`, `/`
-and `%` work, through libgcc. Whatever `main` returns becomes the exit code.
+and `%` work: through libgcc in the rv32i build, as `mul`/`div`/`rem` in the
+rv32im build. Whatever `main` returns becomes the exit code.
+
+To time a piece of code, read `CYCLES` before and after it, as `opcost.c` and
+`matmul.c` do, and put `[cycles]` in the line that prints the result, so that
+`run_c.sh` does not compare it between the CPUs.

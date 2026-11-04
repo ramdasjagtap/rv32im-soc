@@ -14,7 +14,7 @@
 #   make test-ref        the per-instruction unit tests (.test/tb.v) on the frozen
 #                        single-cycle CPU; tb.v assumes 1 instruction per cycle
 #   make run-ref         run rv32i_test.hex on the single-cycle CPU, dump registers
-#   make c               build every C program in sw/examples and run it on both CPUs and the SoC
+#   make c               build every C program in sw/examples (rv32i and rv32im), run it on both CPUs and the SoC
 #   make SIM=modelsim    ModelSim instead of Icarus for test-ref / run-ref / gui
 #   make clean
 #
