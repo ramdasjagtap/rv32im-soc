@@ -1,4 +1,8 @@
-// tb_muldiv.v - unit test for code/muldiv.v (step 7a: all 8 M operations, combinational)
+// tb_muldiv.v - unit test for code/muldiv.v
+//
+// Step 7a: muldiv.v did all 8 M operations. From step 7d on, the divides live in
+// divider.v (tested by tb_divider.v), so this test checks only the 4 multiplies:
+// run it with +all to check the divides in muldiv.v as well (the 7a version).
 //
 //   module muldiv (input [31:0] a, input [31:0] b, input [2:0] funct3,
 //                  output reg [31:0] result);
@@ -61,8 +65,10 @@ module tb_muldiv;
 
   integer pass = 0, fail = 0, shown = 0;
 
+  integer all_ops;
   task check(input [2:0] f, input [31:0] x, input [31:0] y, input [31:0] want, input [8*28-1:0] why);
     begin
+      if (f[2] && !all_ops) disable check;
       a = x; b = y; funct3 = f;
       #1;
       if (result === want) begin
@@ -92,7 +98,8 @@ module tb_muldiv;
   reg [31:0] x, y, want;
 
   initial begin
-    $display("---- part 1: corner cases ----");
+    all_ops = $test$plusargs("all");
+    $display("---- part 1: corner cases (%0s) ----", all_ops ? "all 8 operations" : "the 4 multiplies");
     check(3'b000, 32'd6, 32'd7, 32'd42, "6 * 7");
     check(3'b000, ONES, 32'd2, 32'hFFFF_FFFE, "-1 * 2, low half");
     check(3'b001, ONES, 32'd2, ONES, "mulh: -1 * 2 = -2");
@@ -119,7 +126,7 @@ module tb_muldiv;
     check(3'b111, MIN, ONES, MIN, "remu: 0x80000000 % 0xFFFFFFFF");
 
     $display("---- part 2: 20000 operand pairs per operation ----");
-    for (f = 0; f < 8; f = f + 1) begin
+    for (f = 0; f < (all_ops ? 8 : 4); f = f + 1) begin
       rnd_fail = 0;
       for (i = 0; i < 20000; i = i + 1) begin
         x = pick($random); y = pick($random);
