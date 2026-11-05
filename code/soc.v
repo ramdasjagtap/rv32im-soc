@@ -1,10 +1,12 @@
-module soc(
+module soc #(parameter CLKS_PER_BIT = 868)(
 	input wire clk,
 	input wire reset,
 	output wire io_we,
 	output wire [31:0] io_addr,
 	output wire [31:0] io_wdata,
-	input wire [31:0] io_rdata
+	input wire [31:0] io_rdata,
+	output uart_tx,
+	input uart_rx
 );
 
 wire [31:0] Instr, ReadData;
@@ -13,10 +15,10 @@ wire [31:0] ram_data;
 wire [31:0]PC;
 wire [31:0] ALUResult;
 wire MemWrite;
-wire [31:0] WriteData;
-wire is_io,is_ram;
+wire [31:0] WriteData, rdata;
+wire is_io,is_ram, is_uart;
 
-assign ReadData = is_ram ? ram_data : is_io ? io_rdata : 32'b0;
+assign ReadData = is_ram ? ram_data : is_uart ? rdata : is_io ? io_rdata : 32'b0;
 assign io_wdata = WriteData;
 assign io_addr = ALUResult;
 assign io_we = MemWrite & is_io;
@@ -50,8 +52,20 @@ dmem dmem_u(
 addr_decoder dec(
 .addr(io_addr),
 .is_ram(is_ram),
-.is_io(is_io)
+.is_io(is_io),
+.is_uart(is_uart)
 );
 
+uart #(.CLKS_PER_BIT(CLKS_PER_BIT)) ut(
+.clk(clk),
+.reset(reset),
+.sel(is_uart),
+.we(MemWrite),
+.addr(io_addr[3:0]).
+.wdata(io_wdata),
+.rdata(rdata),
+.tx(uart_tx),
+.rx(uart_rx)
+);
 
 endmodule
