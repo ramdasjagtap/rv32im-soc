@@ -1,5 +1,5 @@
 module soc #(parameter CLKS_PER_BIT = 868,
-	TEXT_HEX, DATA_HEX
+	TEXT_HEX = "rv32i_test.hex", DATA_HEX =""
 	)(
 	input wire clk,
 	input wire reset,

@@ -1,5 +1,5 @@
 module fpga_top #(parameter HEARTBEAT_BIT = 25,
-	TEXT_HEX, DATA_HEX
+	TEXT_HEX = "rv32i_test.hex", DATA_HEX =""
 ) (
 input sysclk,  // pin H16 system clock 125HMz
 input btn0,  // reset button
