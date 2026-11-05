@@ -1,0 +1,81 @@
+module fpga_top #(parameter HEARTBEAT_BIT = 25) (
+input sysclk,  // pin H16 system clock 125HMz
+input btn0,  // reset button
+input uart_rx,  
+output uart_tx,
+output [3:0] led  // led for debugging
+);
+
+localparam CLKS_PER_BIT = 434;
+
+wire arst = btn0 ;
+reg r1,r2;
+wire [31:0] io_addr, io_wdata, io_rdata;
+
+wire reset, io_we;
+assign reset = r2;
+assign io_rdata = 0;
+
+always@(posedge clk or posedge arst) begin
+	if(arst) begin 
+	r1 <= 0; r2 <= 0;
+end else begin
+r1 <= btn0; r2 <= r1;
+end
+end
+
+assign led[0] = cycles[HEARTBEAT_BIT];
+assign led[1] = ~reset;
+assign led[2] = io_we & (io_addr[3:0] == 4'h4);
+assign led[3] = code0;
+
+reg [31:0] cycles;
+always @(posedge clk) begin
+	if(reset) cycles <= 0;
+	else cycles <= cycles + 1;
+end
+
+reg done, code0;
+always @(posedge clk) begin
+	if(reset) begin done <= 0; code0 <= 0; end
+	else if(io_we && (io_addr[3:0] == 4'h4)) begin
+	done <= 1;
+	code0 <= io_wdata[0];
+	end
+end
+
+// need to divide the clock
+wire clkfb,clk_unbuf,locked,clk;
+MMCME2_BASE #(
+.CLKIN1_PERIOD(8),
+.DIVCLK_DIVIDE(1),
+.CLKBOUT_MULT_F(8),
+.CLKOUT0_DIVIDE_F(20)
+) mmcm (
+.CLKIN1(sysclk),
+.CLKFBIN(clkfb),
+.CLKFBOUT(clkfb),
+.CLKOUT0(clk_unbuf),
+.LOCKED(locked),
+.RST(1'b0),
+.PWRDWN(1'b0)
+);
+
+BUFG bufg(
+.I(clk_unbuf),
+.O(clk)
+);
+
+soc #(.CLKS_PER_BIT(CLKS_PER_BIT)) u_soc (
+.clk(clk),
+.reset(reset),
+.io_we(io_we),
+.io_addr(io_addr),
+.io_wdata(io_wdata),
+.io_rdata(io_rdata),
+.uart_tx(uart_tx),
+.uart_rx(uart_rx)
+);
+
+
+endmodule
