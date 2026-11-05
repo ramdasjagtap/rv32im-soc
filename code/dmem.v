@@ -1,4 +1,5 @@
-module dmem #(parameter ADDR_WIDTH = 32, DATA_WIDTH = 32 , MEM_SIZE = 4096)(
+module dmem #(parameter ADDR_WIDTH = 32, DATA_WIDTH = 32,
+	MEM_SIZE = 4096, INIT_FILE ="")(
   input clk,
   input wr_en,
   input [2:0] funct3,
@@ -22,6 +23,9 @@ wire [1:0] offset = addr[1:0];
 * 010 -> word, 100 -> byte unsigned
 * 101 -> half unsigned
 * */
+initial begin
+if(INIT_FILE != "") $readmemh(INIT_FILE,dmem_arr);
+end
  
 wire [DATA_WIDTH-1:0] word = dmem_arr[word_addr];
 wire [DATA_WIDTH-1:0] shifted = word >> (8*offset);

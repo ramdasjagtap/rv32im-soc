@@ -19,6 +19,8 @@
 #   make wave-uart       the same with a VCD dump (tb_uart.vcd), opened in GTKWave
 #   make test-soc-uart   the uart inside the soc: hi.S prints "Hi" and echoes (.test/tb_soc_uart.v)
 #   make wave-soc-uart   the same with a VCD dump (tb_soc_uart.vcd), opened in GTKWave
+#   make test-fpga-top   fpga/fpga_top.v: MMCM, reset, LEDs, hi.S at 115200 baud (.test/tb_fpga_top.v)
+#   make wave-fpga-top   the same with a VCD dump (tb_fpga_top.vcd), opened in GTKWave
 #   make test-ref        the per-instruction unit tests (.test/tb.v) on the frozen
 #                        single-cycle CPU; tb.v assumes 1 instruction per cycle
 #   make run-ref         run rv32i_test.hex on the single-cycle CPU, dump registers
@@ -69,7 +71,7 @@ VLOG     ?= vlog
 VSIM     ?= vsim
 GTKWAVE  ?= gtkwave
 
-.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart
+.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart test-fpga-top wave-fpga-top fpga fpga-sim fpga-program
 .PHONY: bench bench-sim programs syn syn-vivado syn-quartus syn-yosys bench-report bench-clean
 
 all: test
@@ -151,6 +153,14 @@ wave-soc-uart:
 	-$(TEST_DIR)/run_soc_uart.sh +vcd $(ARGS)
 	$(GTKWAVE) tb_soc_uart.vcd &
 
+# ---- the PYNQ-Z2 top level: MMCM, reset, LEDs, 115200 baud (step 8d-2) --------
+test-fpga-top:
+	$(TEST_DIR)/run_fpga_top.sh $(ARGS)
+
+wave-fpga-top:
+	-$(TEST_DIR)/run_fpga_top.sh +vcd $(ARGS)
+	$(GTKWAVE) tb_fpga_top.vcd &
+
 # ---- the single-cycle reference with the per-instruction tests (.test/tb.v) --
 ifeq ($(SIM),iverilog)
 
@@ -189,7 +199,7 @@ $(error SIM must be iverilog or modelsim, got '$(SIM)')
 endif
 
 clean:
-	rm -rf tb.vvp tb.vcd tb_decoder.vvp tb_muldiv.vvp tb_divider.vvp tb_uart_tx.vvp tb_uart_tx.vcd tb_uart_rx.vvp tb_uart_rx.vcd tb_uart.vvp tb_uart.vcd tb_soc_uart.vcd tb_compare.vvp tb_compare.vcd rv32i_results.log work transcript vsim.wlf
+	rm -rf tb.vvp tb.vcd tb_decoder.vvp tb_muldiv.vvp tb_divider.vvp tb_uart_tx.vvp tb_uart_tx.vcd tb_uart_rx.vvp tb_uart_rx.vcd tb_uart.vvp tb_uart.vcd tb_soc_uart.vcd tb_fpga_top.vcd tb_compare.vvp tb_compare.vcd rv32i_results.log work transcript vsim.wlf
 
 # =============================================================================
 # Benchmarking
