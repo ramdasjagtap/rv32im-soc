@@ -36,7 +36,6 @@ always @(posedge clk or posedge reset) begin
                 if(start == 1'b1) begin
                      reg_temp <= data;
 			present <= state_start;
-                     tx <= 1'b0;
                 end else begin
                     present <= idle;
                     tx <= 1'b1;
@@ -46,32 +45,39 @@ always @(posedge clk or posedge reset) begin
 
             // Sending Start Bit
             state_start: begin
-                if (counter < CLKS_PER_BIT) tx <= 1'b0;
+		    if (counter == CLKS_PER_BIT-1) begin
+			counter <= 0; present <= tx_msg;    
+		    end 
                 else begin
-                    counter <= 0; present <= tx_msg; 
+			tx <= 1'b0;
+		    counter <= counter + 1;
 	      end
                 end
 
             // send message
-            tx_msg: begin
-                if (counter < CLKS_PER_BIT) tx <= reg_temp[index];
-                else if(index < 8) begin
-                    counter <= 0;
-                    if (index != 7) index <= index + 1'b1;
-                    else begin
-                        counter <= 0;
-                        index <= 0;
-                        present <= stop;
-                    end
-                end
-            end
+	    tx_msg: begin
+		    if(index < 8) begin
+			    present <= tx_msg;
+		    if(counter == CLKS_PER_BIT - 1) begin
+		    counter <= 0;
+		    end else begin
+		     tx <= reg_temp[index];
+		     if(index != 7) index <= index + 1;
+		    end
+	    end else begin
+		    index <= 0;
+		    present <= stop;
+	    end
+	    end
 
             // Sending Stop Bit
             stop: begin
-                if (counter < CLKS_PER_BIT) tx <= 1'b1;
+                if (counter == (CLKS_PER_BIT-1)) begin
+		counter <= 0; present <= idle;
+		end
                 else begin
-                    counter <= 0;
-                    present <= idle;
+                    counter <= counter + 1;
+                    tx <= 1'b1;
                 end
             end
 
