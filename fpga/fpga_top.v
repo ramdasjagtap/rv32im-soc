@@ -16,9 +16,10 @@ reg [31:0] cycles;
 reg code0, done;
 wire clk, locked;
 wire reset, io_we;
+
 assign reset = r2;
 assign io_rdata = 0;
-assign arst = btn0 | locked;
+assign arst = btn0 | ~locked;
 
 always@(posedge clk or posedge arst) begin
 	if(arst) begin 
@@ -30,7 +31,7 @@ end
 
 assign led[0] = cycles[HEARTBEAT_BIT];
 assign led[1] = ~reset;
-assign led[2] = io_we & code0;
+assign led[2] = done;
 assign led[3] = code0;
 
 always @(posedge clk) begin
