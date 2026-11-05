@@ -23,7 +23,7 @@ assign arst = btn0 | ~locked;
 
 always@(posedge clk or posedge arst) begin
 	if(arst) begin 
-	r1 <= 1; r2 <= 0;
+	r1 <= 1; r2 <= 1;
 end else begin
 r1 <= 0; r2 <= r1;
 end
