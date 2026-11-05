@@ -12,6 +12,7 @@
 #   make test-m          self-checking M-extension test in the pipeline (.test/m/mtest.S)
 #   make test-divider    unit test for the iterative divider, step 7d (.test/tb_divider.v)
 #   make test-uart-tx    unit test for the UART transmitter, step 8a (.test/tb_uart_tx.v)
+#   make wave-uart-tx    the same with a VCD dump (tb_uart_tx.vcd), opened in GTKWave
 #   make test-ref        the per-instruction unit tests (.test/tb.v) on the frozen
 #                        single-cycle CPU; tb.v assumes 1 instruction per cycle
 #   make run-ref         run rv32i_test.hex on the single-cycle CPU, dump registers
@@ -61,7 +62,7 @@ VLOG     ?= vlog
 VSIM     ?= vsim
 GTKWAVE  ?= gtkwave
 
-.PHONY: all test run wave test-ref run-ref gui compile clean test-decoder test-muldiv test-m test-divider test-uart-tx
+.PHONY: all test run wave test-ref run-ref gui compile clean test-decoder test-muldiv test-m test-divider test-uart-tx wave-uart-tx
 .PHONY: bench bench-sim programs syn syn-vivado syn-quartus syn-yosys bench-report bench-clean
 
 all: test
@@ -102,7 +103,12 @@ test-divider:
 # ---- unit test: the UART transmitter (step 8a) --------------------------------
 test-uart-tx:
 	$(IVERILOG) -g2012 -Wall -Wno-timescale -o tb_uart_tx.vvp $(TEST_DIR)/tb_uart_tx.v $(CODE_DIR)/uart_tx.v
-	$(VVP) -n tb_uart_tx.vvp
+	$(VVP) -n tb_uart_tx.vvp $(ARGS)
+
+wave-uart-tx:
+	$(IVERILOG) -g2012 -Wall -Wno-timescale -o tb_uart_tx.vvp $(TEST_DIR)/tb_uart_tx.v $(CODE_DIR)/uart_tx.v
+	-$(VVP) -n tb_uart_tx.vvp +vcd $(ARGS)
+	$(GTKWAVE) tb_uart_tx.vcd &
 
 # ---- the single-cycle reference with the per-instruction tests (.test/tb.v) --
 ifeq ($(SIM),iverilog)
@@ -142,7 +148,7 @@ $(error SIM must be iverilog or modelsim, got '$(SIM)')
 endif
 
 clean:
-	rm -rf tb.vvp tb.vcd tb_decoder.vvp tb_muldiv.vvp tb_divider.vvp tb_uart_tx.vvp tb_compare.vvp tb_compare.vcd rv32i_results.log work transcript vsim.wlf
+	rm -rf tb.vvp tb.vcd tb_decoder.vvp tb_muldiv.vvp tb_divider.vvp tb_uart_tx.vvp tb_uart_tx.vcd tb_compare.vvp tb_compare.vcd rv32i_results.log work transcript vsim.wlf
 
 # =============================================================================
 # Benchmarking

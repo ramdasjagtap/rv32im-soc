@@ -18,8 +18,17 @@
 //   * back-to-back bytes (start in the cycle after busy drops)
 //   * reset in the middle of a frame (tx goes back to 1, busy to 0)
 //
-// Run:  make test-uart-tx
+// Run:  make test-uart-tx                      PASS / FAIL, and the waveform of every bad frame
+//       make test-uart-tx ARGS=+verbose        also show the waveform of the good frames
+//       make wave-uart-tx                      also write tb_uart_tx.vcd and open GTKWave
 //   or  iverilog -g2012 -o tb_uart_tx.vvp .test/tb_uart_tx.v code/uart_tx.v && vvp tb_uart_tx.vvp
+//
+// Reading a failure: the test prints the line after start as runs of equal levels,
+// next to what it should be, e.g.
+//     what tx did   0 x160 (still 0 at the end)
+//     expected      0 x16 start | 1 x16 d0 | 0 x80 d1-d5 | 1 x16 d6 | 0 x16 d7 | 1 x16 stop
+// "0 x160" means the line stayed 0 for 160 clock cycles. Every run in the expected
+// line is a whole number of bits (x16 per bit here, x868 on the real board).
 //
 // Timing: inputs change on the FALLING edge, outputs are checked after the RISING edge.
 `timescale 1ns/1ps
@@ -43,7 +52,10 @@ module tb_uart_tx;
   // a transmitter that never finishes would hang the test: stop it with a clear message
   initial begin
     #(200 * FRAME * 10);
-    $display("FAIL  timeout: busy never went back to 0 (does the bit counter ever reach its end value?)");
+    $display("FAIL  timeout: busy never went back to 0 (tx = %b now)", tx);
+    $display("      a frame takes %0d cycles; after %0d cycles the transmitter is still busy.", FRAME, 200 * FRAME);
+    $display("      usual cause: the bit counter never reaches the value that ends a bit,");
+    $display("      e.g. a WIDTH-bit counter compared with CLKS_PER_BIT (it wraps at 2^WIDTH - 1).");
     $display("%0d FAILED, %0d passed", fail + 1, pass);
     $finish;
   end
@@ -72,6 +84,62 @@ module tb_uart_tx;
     end
   endfunction
 
+  integer verbose = 0;
+
+  // the recorded line as runs of equal levels, from cycle `from` for `len` cycles
+  task show_runs(input integer from, input integer len);
+    integer k, run;
+    reg lv;
+    begin
+      $write("      what tx did   ");
+      lv = seen[from]; run = 0;
+      for (k = from; k < from + len; k = k + 1) begin
+        if (seen[k] !== lv) begin
+          $write("%b x%0d | ", lv, run);
+          lv = seen[k]; run = 0;
+        end
+        run = run + 1;
+      end
+      if (from + len >= FRAME + 40) $write("%b x%0d (still %b at the end of the recording)\n", lv, run, lv);
+      else                          $write("%b x%0d\n", lv, run);
+    end
+  endtask
+
+  // the expected frame as runs, with bit names
+  task show_expected(input [7:0] d);
+    integer b, run, first;
+    reg lv;
+    reg [9:0] frame;
+    begin
+      frame = {1'b1, d, 1'b0};
+      $write("      expected      ");
+      b = 0;
+      while (b < 10) begin
+        lv = frame[b]; first = b;
+        while (b < 10 && frame[b] == lv) b = b + 1;
+        run = (b - first) * CPB;
+        if (first == 0 && b == 1)        $write("%b x%0d start", lv, run);
+        else if (first == 0)             $write("%b x%0d start-d%0d", lv, run, b - 2);
+        else if (b == 10 && first == 9)  $write("%b x%0d stop", lv, run);
+        else if (b == 10)                $write("%b x%0d d%0d-stop", lv, run, first - 1);
+        else if (b - first == 1)         $write("%b x%0d d%0d", lv, run, first - 1);
+        else                             $write("%b x%0d d%0d-d%0d", lv, run, first - 1, b - 2);
+        if (b < 10) $write(" | ");
+      end
+      $write("\n");
+      $write("      busy          ");
+      begin : busyruns
+        integer k, r; reg bl;
+        bl = busy_seen[0]; r = 0;
+        for (k = 0; k < FRAME + 40; k = k + 1) begin
+          if (busy_seen[k] !== bl) begin $write("%b x%0d | ", bl, r); bl = busy_seen[k]; r = 0; end
+          r = r + 1;
+        end
+        $write("%b x%0d   (should be 1 for about %0d cycles, then 0)\n", bl, r, FRAME);
+      end
+    end
+  endtask
+
   // send one byte the way the CPU would, record the line, check the frame
   task send_and_check(input [7:0] d, input [8*24-1:0] why, input integer garble);
     integer k, off, bad, busy_end;
@@ -95,6 +163,10 @@ module tb_uart_tx;
         fail = fail + 1; bad = 1;
         $display("FAIL  0x%h  no start bit within %0d cycles of start (tx = %b)   %0s", d, MAX_DELAY + 1, seen[0], why);
       end else begin
+        if (off > 0) begin : lead
+          integer k;
+          for (k = 0; k < off; k = k + 1) seen[k] = seen[off];     // ignore the delay before the start bit
+        end
         for (k = 0; k < FRAME && !bad; k = k + 1)
           if (seen[off + k] !== expect_level(d, k)) begin
             fail = fail + 1; bad = 1;
@@ -119,6 +191,16 @@ module tb_uart_tx;
           $display("PASS  0x%h  frame correct, start bit %0d cycle(s) after start   %0s", d, off, why);
         end
       end
+      if (bad || verbose) begin
+        show_runs(0, FRAME + 40);
+        show_expected(d);
+      end
+      if (bad) begin
+        $display("");
+        $display("Stopping at the first bad frame: fix this one first (the waveform above shows where it goes wrong).");
+        $display("%0d FAILED, %0d passed", fail, pass);
+        $finish;
+      end
       // let the line go idle before the next test
       while (busy) @(posedge clk);
     end
@@ -128,6 +210,12 @@ module tb_uart_tx;
   reg [7:0] d;
 
   initial begin
+    verbose = $test$plusargs("verbose");
+    if ($test$plusargs("vcd")) begin
+      $dumpfile("tb_uart_tx.vcd");
+      $dumpvars(0, tb_uart_tx);
+      $display("writing tb_uart_tx.vcd (open it with: gtkwave tb_uart_tx.vcd)");
+    end
     repeat (2) @(posedge clk); #1;
     if (tx !== 1'b1 || busy !== 1'b0) begin
       fail = fail + 1; $display("FAIL  during reset tx must be 1 and busy 0 (tx=%b busy=%b)", tx, busy);
