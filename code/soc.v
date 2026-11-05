@@ -61,7 +61,7 @@ uart #(.CLKS_PER_BIT(CLKS_PER_BIT)) ut(
 .reset(reset),
 .sel(is_uart),
 .we(MemWrite),
-.addr(io_addr[3:0]).
+.addr(io_addr[3:0]),
 .wdata(io_wdata),
 .rdata(rdata),
 .tx(uart_tx),
