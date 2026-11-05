@@ -7,10 +7,18 @@
 #   make run             the same comparison for rv32i_test.hex
 #   make wave            run rv32i_test.hex on the pipelined CPU with a VCD dump
 #                        (tb_compare.vcd) and open GTKWave
-#   make test-decoder    unit test for the address decoder (.test/tb_decoder.v)
+#   make test-decoder    unit test for the address decoder: RAM / UART / I/O (.test/tb_decoder.v)
 #   make test-muldiv     unit test for the M unit, step 7a (.test/tb_muldiv.v)
 #   make test-m          self-checking M-extension test in the pipeline (.test/m/mtest.S)
 #   make test-divider    unit test for the iterative divider, step 7d (.test/tb_divider.v)
+#   make test-uart-tx    unit test for the UART transmitter, step 8a (.test/tb_uart_tx.v)
+#   make wave-uart-tx    the same with a VCD dump (tb_uart_tx.vcd), opened in GTKWave
+#   make test-uart-rx    unit test for the UART receiver + loopback with uart_tx, step 8b
+#   make wave-uart-rx    the same with a VCD dump (tb_uart_rx.vcd), opened in GTKWave
+#   make test-uart       unit test for the UART registers (uart.v), step 8c
+#   make wave-uart       the same with a VCD dump (tb_uart.vcd), opened in GTKWave
+#   make test-soc-uart   the uart inside the soc: hi.S prints "Hi" and echoes (.test/tb_soc_uart.v)
+#   make wave-soc-uart   the same with a VCD dump (tb_soc_uart.vcd), opened in GTKWave
 #   make test-ref        the per-instruction unit tests (.test/tb.v) on the frozen
 #                        single-cycle CPU; tb.v assumes 1 instruction per cycle
 #   make run-ref         run rv32i_test.hex on the single-cycle CPU, dump registers
@@ -61,7 +69,7 @@ VLOG     ?= vlog
 VSIM     ?= vsim
 GTKWAVE  ?= gtkwave
 
-.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-divider
+.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart
 .PHONY: bench bench-sim programs syn syn-vivado syn-quartus syn-yosys bench-report bench-clean
 
 all: test
@@ -103,6 +111,46 @@ test-divider:
 	$(IVERILOG) -g2012 -Wall -Wno-timescale -o tb_divider.vvp $(TEST_DIR)/tb_divider.v $(CODE_DIR)/divider.v
 	$(VVP) -n tb_divider.vvp
 
+# ---- unit test: the UART transmitter (step 8a) --------------------------------
+test-uart-tx:
+	$(IVERILOG) -g2012 -Wall -Wno-timescale -o tb_uart_tx.vvp $(TEST_DIR)/tb_uart_tx.v $(CODE_DIR)/uart_tx.v
+	$(VVP) -n tb_uart_tx.vvp $(ARGS)
+
+wave-uart-tx:
+	$(IVERILOG) -g2012 -Wall -Wno-timescale -o tb_uart_tx.vvp $(TEST_DIR)/tb_uart_tx.v $(CODE_DIR)/uart_tx.v
+	-$(VVP) -n tb_uart_tx.vvp +vcd $(ARGS)
+	$(GTKWAVE) tb_uart_tx.vcd &
+
+# ---- unit test: the UART receiver, and a loopback with the transmitter (step 8b) -
+UART_RX_SRCS = $(TEST_DIR)/tb_uart_rx.v $(CODE_DIR)/uart_rx.v $(CODE_DIR)/uart_tx.v
+test-uart-rx:
+	$(IVERILOG) -g2012 -Wall -Wno-timescale -o tb_uart_rx.vvp $(UART_RX_SRCS)
+	$(VVP) -n tb_uart_rx.vvp $(ARGS)
+
+wave-uart-rx:
+	$(IVERILOG) -g2012 -Wall -Wno-timescale -o tb_uart_rx.vvp $(UART_RX_SRCS)
+	-$(VVP) -n tb_uart_rx.vvp +vcd $(ARGS)
+	$(GTKWAVE) tb_uart_rx.vcd &
+
+# ---- unit test: the UART registers the CPU sees (step 8c) ---------------------
+UART_SRCS = $(TEST_DIR)/tb_uart.v $(CODE_DIR)/uart.v $(CODE_DIR)/uart_tx.v $(CODE_DIR)/uart_rx.v
+test-uart:
+	$(IVERILOG) -g2012 -Wall -Wno-timescale -o tb_uart.vvp $(UART_SRCS)
+	$(VVP) -n tb_uart.vvp $(ARGS)
+
+wave-uart:
+	$(IVERILOG) -g2012 -Wall -Wno-timescale -o tb_uart.vvp $(UART_SRCS)
+	-$(VVP) -n tb_uart.vvp +vcd $(ARGS)
+	$(GTKWAVE) tb_uart.vcd &
+
+# ---- the uart inside the soc: a program prints and echoes through it (step 8c) --
+test-soc-uart:
+	$(TEST_DIR)/run_soc_uart.sh $(ARGS)
+
+wave-soc-uart:
+	-$(TEST_DIR)/run_soc_uart.sh +vcd $(ARGS)
+	$(GTKWAVE) tb_soc_uart.vcd &
+
 # ---- the single-cycle reference with the per-instruction tests (.test/tb.v) --
 ifeq ($(SIM),iverilog)
 
@@ -141,7 +189,7 @@ $(error SIM must be iverilog or modelsim, got '$(SIM)')
 endif
 
 clean:
-	rm -rf tb.vvp tb.vcd tb_decoder.vvp tb_muldiv.vvp tb_divider.vvp tb_compare.vvp tb_compare.vcd rv32i_results.log work transcript vsim.wlf
+	rm -rf tb.vvp tb.vcd tb_decoder.vvp tb_muldiv.vvp tb_divider.vvp tb_uart_tx.vvp tb_uart_tx.vcd tb_uart_rx.vvp tb_uart_rx.vcd tb_uart.vvp tb_uart.vcd tb_soc_uart.vcd tb_compare.vvp tb_compare.vcd rv32i_results.log work transcript vsim.wlf
 
 # =============================================================================
 # Benchmarking
