@@ -1,4 +1,6 @@
-module fpga_top #(parameter HEARTBEAT_BIT = 25) (
+module fpga_top #(parameter HEARTBEAT_BIT = 25,
+	TEXT_HEX, DATA_HEX
+) (
 input sysclk,  // pin H16 system clock 125HMz
 input btn0,  // reset button
 input uart_rx,  
@@ -8,7 +10,7 @@ output [3:0] led  // led for debugging
 
 localparam CLKS_PER_BIT = 434;
 
-wire arst; ;
+wire arst;
 reg r1,r2;
 wire [31:0] io_addr, io_wdata, io_rdata;
 
@@ -69,7 +71,11 @@ BUFG bufg(
 .O(clk)
 );
 
-soc #(.CLKS_PER_BIT(CLKS_PER_BIT)) u_soc (
+soc #(
+	.CLKS_PER_BIT(CLKS_PER_BIT),
+	.TEXT_HEX(TEXT_HEX),
+	.DATA_HEX(DATA_HEX)
+) u_soc (
 .clk(clk),
 .reset(reset),
 .io_we(io_we),

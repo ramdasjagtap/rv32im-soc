@@ -1,4 +1,6 @@
-module soc #(parameter CLKS_PER_BIT = 868)(
+module soc #(parameter CLKS_PER_BIT = 868,
+	TEXT_HEX, DATA_HEX
+	)(
 	input wire clk,
 	input wire reset,
 	output wire io_we,
@@ -35,12 +37,12 @@ riscv cpu(
 .MemFunct3(MemFunct3)
 );
 
-imem imem_u(
+imem #(.INIT_FILE(TEXT_HEX))imem_u(
 .instr_addr(PC),
 .instr(Instr)
 );
 
-dmem dmem_u(
+dmem #(.INIT_FILE(DATA_HEX)) dmem_u(
 .clk(clk),
 .wr_en((is_ram & MemWrite)),
 .funct3(MemFunct3),
