@@ -7,7 +7,7 @@
 #   make run             the same comparison for rv32i_test.hex
 #   make wave            run rv32i_test.hex on the pipelined CPU with a VCD dump
 #                        (tb_compare.vcd) and open GTKWave
-#   make test-decoder    unit test for the address decoder (.test/tb_decoder.v)
+#   make test-decoder    unit test for the address decoder: RAM / UART / I/O (.test/tb_decoder.v)
 #   make test-muldiv     unit test for the M unit, step 7a (.test/tb_muldiv.v)
 #   make test-m          self-checking M-extension test in the pipeline (.test/m/mtest.S)
 #   make test-divider    unit test for the iterative divider, step 7d (.test/tb_divider.v)

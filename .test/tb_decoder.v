@@ -1,12 +1,19 @@
 // tb_decoder.v - unit test for code/addr_decoder.v
 //
-//   RAM  0x0001_0000 .. 0x0001_3FFF   is_ram = 1   (16 KB)
-//   I/O  0x1000_0000 .. 0x1FFF_FFFF   is_io  = 1
-//   anything else                     both 0
+//   module addr_decoder (input [31:0] addr, output is_ram, is_uart, is_io);
+//
+//   RAM   0x0001_0000 .. 0x0001_3FFF   is_ram  = 1   (16 KB, dmem inside the soc)
+//   UART  0x1000_1000 .. 0x1000_1FFF   is_uart = 1   (uart.v inside the soc)
+//   I/O   0x1000_0000 .. 0x1FFF_FFFF   is_io   = 1   (the rest of the I/O region: the
+//         except the UART page                       io_* port, testbench devices)
+//   anything else                      all 0
+//
+// At most ONE of the three may be 1 for any address: each address belongs to
+// exactly one device (or to none).
 //
 // Part 1 checks hand-picked addresses, mostly the edges of each region.
 // Part 2 checks 100000 random addresses against a simple range model,
-// and that is_ram and is_io are never 1 at the same time.
+// and that never two outputs are 1 at the same time.
 //
 // Run:
 //   make test-decoder
@@ -17,23 +24,25 @@
 
 module tb_decoder;
   reg  [31:0] addr;
-  wire        is_ram, is_io;
+  wire        is_ram, is_uart, is_io;
 
-  addr_decoder dut(.addr(addr), .is_ram(is_ram), .is_io(is_io));
+  addr_decoder dut(.addr(addr), .is_ram(is_ram), .is_uart(is_uart), .is_io(is_io));
 
   integer pass = 0, fail = 0, i;
 
-  task check(input [31:0] a, input exp_ram, input exp_io, input [8*40-1:0] what);
+  task check(input [31:0] a, input exp_ram, input exp_uart, input exp_io, input [8*56-1:0] what);
     begin
       addr = a;
       #1;
-      if (is_ram === exp_ram && is_io === exp_io) begin
+      if (is_ram === exp_ram && is_uart === exp_uart && is_io === exp_io) begin
         pass = pass + 1;
-        $display("PASS  %h  is_ram=%b is_io=%b   %0s", a, is_ram, is_io, what);
+        $display("PASS  %h  ram=%b uart=%b io=%b   %0s", a, is_ram, is_uart, is_io, what);
       end else begin
         fail = fail + 1;
-        $display("FAIL  %h  is_ram=%b is_io=%b, expected is_ram=%b is_io=%b   %0s",
-                 a, is_ram, is_io, exp_ram, exp_io, what);
+        $display("FAIL  %h  ram=%b uart=%b io=%b, expected ram=%b uart=%b io=%b   %0s",
+                 a, is_ram, is_uart, is_io, exp_ram, exp_uart, exp_io, what);
+        $display("      binary %b_%b_%b_%b_%b_%b_%b_%b", a[31:28], a[27:24], a[23:20], a[19:16],
+                 a[15:12], a[11:8], a[7:4], a[3:0]);
       end
     end
   endtask
@@ -42,8 +51,11 @@ module tb_decoder;
   function model_ram(input [31:0] a);
     model_ram = (a >= 32'h0001_0000) && (a <= 32'h0001_3FFF);
   endfunction
+  function model_uart(input [31:0] a);
+    model_uart = (a >= 32'h1000_1000) && (a <= 32'h1000_1FFF);
+  endfunction
   function model_io(input [31:0] a);
-    model_io = (a >= 32'h1000_0000) && (a <= 32'h1FFF_FFFF);
+    model_io = (a >= 32'h1000_0000) && (a <= 32'h1FFF_FFFF) && !model_uart(a);
   endfunction
 
   integer rand_fail = 0;
@@ -51,47 +63,57 @@ module tb_decoder;
 
   initial begin
     $display("---- part 1: edges of each region ----");
-    check(32'h0000_0000, 0, 0, "ROM, first byte");
-    check(32'h0000_0040, 0, 0, "ROM, main of sum10_exit");
-    check(32'h0000_3FFC, 0, 0, "ROM, last word");
-    check(32'h0000_FFFF, 0, 0, "just below RAM");
-    check(32'h0001_0000, 1, 0, "RAM, first byte");
-    check(32'h0001_0004, 1, 0, "RAM, second word");
-    check(32'h0001_2345, 1, 0, "RAM, somewhere inside");
-    check(32'h0001_3FFC, 1, 0, "RAM, last word (top of stack)");
-    check(32'h0001_3FFF, 1, 0, "RAM, last byte");
-    check(32'h0001_4000, 0, 0, "just above RAM (would alias row 0)");
-    check(32'h0001_FFFF, 0, 0, "upper 16 bits 0x0001 but not RAM");
-    check(32'h0002_0000, 0, 0, "above RAM");
-    check(32'h0011_0000, 0, 0, "RAM + bit 20 (only a full compare catches it)");
-    check(32'h8001_0000, 0, 0, "RAM + bit 31");
-    check(32'h0FFF_FFFF, 0, 0, "just below I/O");
-    check(32'h1000_0000, 0, 1, "CONSOLE");
-    check(32'h1000_0004, 0, 1, "EXIT");
-    check(32'h1000_0008, 0, 1, "CYCLES");
-    check(32'h1001_3000, 0, 1, "inside I/O (a future UART)");
-    check(32'h1FFF_FFFF, 0, 1, "I/O, last byte");
-    check(32'h2000_0000, 0, 0, "just above I/O");
-    check(32'h9000_0000, 0, 0, "bit 31 + 0x1 nibble below it");
-    check(32'hFFFF_FFFF, 0, 0, "top of the address space");
+    check(32'h0000_0000, 0, 0, 0, "ROM, first byte");
+    check(32'h0000_0040, 0, 0, 0, "ROM, main of sum10_exit");
+    check(32'h0000_3FFC, 0, 0, 0, "ROM, last word");
+    check(32'h0000_FFFF, 0, 0, 0, "just below RAM");
+    check(32'h0001_0000, 1, 0, 0, "RAM, first byte");
+    check(32'h0001_0004, 1, 0, 0, "RAM, second word");
+    check(32'h0001_2345, 1, 0, 0, "RAM, somewhere inside");
+    check(32'h0001_3FFC, 1, 0, 0, "RAM, last word (top of stack)");
+    check(32'h0001_3FFF, 1, 0, 0, "RAM, last byte");
+    check(32'h0001_4000, 0, 0, 0, "just above RAM (would alias row 0)");
+    check(32'h0001_FFFF, 0, 0, 0, "upper 16 bits 0x0001 but not RAM");
+    check(32'h0002_0000, 0, 0, 0, "above RAM");
+    check(32'h0011_0000, 0, 0, 0, "RAM + bit 20 (only a full compare catches it)");
+    check(32'h8001_0000, 0, 0, 0, "RAM + bit 31");
+    check(32'h0FFF_FFFF, 0, 0, 0, "just below I/O");
+    check(32'h1000_0000, 0, 0, 1, "CONSOLE (testbench)");
+    check(32'h1000_0004, 0, 0, 1, "EXIT (testbench)");
+    check(32'h1000_0008, 0, 0, 1, "CYCLES (testbench)");
+    check(32'h1000_0FFF, 0, 0, 1, "last byte before the UART page");
+    check(32'h1000_1000, 0, 1, 0, "UART TXDATA");
+    check(32'h1000_1004, 0, 1, 0, "UART STATUS");
+    check(32'h1000_1008, 0, 1, 0, "UART RXDATA");
+    check(32'h1000_1FFF, 0, 1, 0, "UART page, last byte");
+    check(32'h1000_2000, 0, 0, 1, "just above the UART page");
+    check(32'h1000_3000, 0, 0, 1, "bit 12 set, but bit 13 too: not the UART");
+    check(32'h1001_1000, 0, 0, 1, "UART + bit 16 (only a full compare catches it)");
+    check(32'h1800_1000, 0, 0, 1, "UART + bit 27 (only a full compare catches it)");
+    check(32'h1FFF_FFFF, 0, 0, 1, "I/O, last byte");
+    check(32'h2000_0000, 0, 0, 0, "just above I/O");
+    check(32'h9000_1000, 0, 0, 0, "UART + bit 31: nothing");
+    check(32'hFFFF_FFFF, 0, 0, 0, "top of the address space");
 
     $display("---- part 2: 100000 random addresses ----");
     for (i = 0; i < 100000; i = i + 1) begin
       r = $random;
       // half of them inside or near the two regions, so the edges get hit often
-      case (i % 4)
+      case (i % 5)
         1: r = 32'h0001_0000 + (r & 32'h0000_7FFF) - 32'h0000_2000;
         2: r = {4'h1, r[27:0]};
         3: r = {r[31:28] ^ 4'h1, r[27:0]};
+        4: r = 32'h1000_1000 ^ (32'h1 << r[4:0]) ^ (r[5] ? r[11:0] : 0);   // the UART page, one bit flipped
         default: ;
       endcase
       addr = r;
       #1;
-      if (is_ram !== model_ram(r) || is_io !== model_io(r) || (is_ram && is_io)) begin
+      if (is_ram !== model_ram(r) || is_uart !== model_uart(r) || is_io !== model_io(r)
+          || (is_ram + is_uart + is_io > 1)) begin
         rand_fail = rand_fail + 1;
         if (rand_fail <= 10)
-          $display("FAIL  %h  is_ram=%b is_io=%b, expected is_ram=%b is_io=%b",
-                   r, is_ram, is_io, model_ram(r), model_io(r));
+          $display("FAIL  %h  ram=%b uart=%b io=%b, expected ram=%b uart=%b io=%b",
+                   r, is_ram, is_uart, is_io, model_ram(r), model_uart(r), model_io(r));
       end
     end
     if (rand_fail == 0) begin
