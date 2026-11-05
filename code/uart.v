@@ -6,7 +6,8 @@ input we,
 input [3:0] addr,
 input [31:0] wdata,
 output reg [31:0] rdata,
-output tx, rx
+output tx,
+input rx
 );
 
 reg rx_valid;
@@ -20,7 +21,7 @@ assign start = sel & we & (addr == 0) & (~tx_busy);
 always @(posedge clk or posedge reset) begin
 if(reset) rx_valid <= 1'b0;
 else if(valid) rx_valid <= 1'b1;
-else if(sel & we & addr == 4'h4) rx_valid <= 1'b0;
+else if(sel & we & (addr == 4'h4) & wdata[1]) rx_valid <= 1'b0;
 end
 
 uart_tx #(.CLKS_PER_BIT(CLKS_PER_BIT)) txu(
