@@ -27,7 +27,7 @@ reg [2:0] present;
 reg [3:0] index;
 
 localparam idle = 2'b00, start = 2'b01,
-		busy = 2'b01, stop = 2'b10;
+		busy = 2'b10, stop = 2'b11;
 
 assign data = reg_temp;
 
@@ -53,9 +53,10 @@ idle : begin
 end 
 
 start : begin
-if(counter == CLKS_PER_BIT-1) begin
+if(counter == CLKS_PER_BIT/2-1) begin
 counter <= 0;
-present <= busy;
+if(rx_s == 1'b0) begin present <= busy; end
+else begin present <= idle; end
 end else begin
 counter <= counter + 1;
 present <= start;
