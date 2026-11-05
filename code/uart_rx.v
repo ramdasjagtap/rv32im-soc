@@ -2,7 +2,7 @@ module uart_rx #(parameter CLKS_PER_BIT = 868) (
 input clk,
 input reset,
 input rx,
-output [7:0] data,
+output reg [7:0] data,
 output reg valid
 );
 
@@ -28,8 +28,6 @@ reg [3:0] index;
 
 localparam idle = 2'b00, start = 2'b01,
 		busy = 2'b10, stop = 2'b11;
-
-assign data = reg_temp;
 
 //rx logic
 always @(posedge clk or posedge reset) begin
@@ -78,7 +76,7 @@ stop : begin
 if(counter == CLKS_PER_BIT - 1) begin
 counter <= 0;
 present <= idle;
-if(rx_s == 1'b1) begin valid <= 1'b1; end
+if(rx_s == 1'b1) begin data <= reg_temp; valid <= 1'b1; end
 else begin valid <= 1'b0; end
 end else begin
 counter <= counter + 1;
