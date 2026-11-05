@@ -5,7 +5,12 @@
 
   OUTDIR/text.hex  one 32-bit word per line: .text, for instruction memory (ROM at 0)
   OUTDIR/data.hex  one byte per line with @offset lines: .rodata + .data, preloaded
-                   into data memory (RAM at 0x0001_0000)
+                   into data memory (RAM at 0x0001_0000) by the testbenches
+  OUTDIR/data_words.hex  the same contents, one 32-bit word per line (lowest byte first),
+                   for dmem.v's INIT_FILE: $readmemh puts one line into one dmem_arr row
+
+It stops with an error if .text does not fit in imem.v (IMEM_WORDS) or the data does not
+fit in dmem.v: a program that is cut off would fail silently on the FPGA.
 """
 import os
 import re
@@ -14,6 +19,8 @@ import sys
 
 PREFIX = os.environ.get("RV_PREFIX", "riscv64-unknown-elf-")
 RAM_BASE = 0x00010000
+IMEM_WORDS = int(os.environ.get("IMEM_WORDS", "512"))     # imem.v MEM_SIZE
+DMEM_BYTES = 16 * 1024                                    # dmem.v MEM_SIZE = 4096 words
 
 
 def sections(elf):
@@ -43,13 +50,29 @@ def main():
     with open(os.path.join(outdir, "text.hex"), "w") as f:
         for i in range(0, len(text), 4):
             f.write("%08x\n" % int.from_bytes(text[i:i + 4], "little"))
+    if len(text) // 4 > IMEM_WORDS:
+        sys.exit(f"ERROR: {elf}: .text is {len(text) // 4} words, imem.v holds only {IMEM_WORDS}")
+    ram = bytearray()
     with open(os.path.join(outdir, "data.hex"), "w") as f:
         for name in (".rodata", ".data"):
             size, vma = sec.get(name, (0, 0))
             if size:
                 f.write("@%x\n" % (vma - RAM_BASE))
-                for b in raw(elf, name):
+                content = raw(elf, name)
+                for b in content:
                     f.write("%02x\n" % b)
+                off = vma - RAM_BASE
+                if len(ram) < off + len(content):
+                    ram += b"\0" * (off + len(content) - len(ram))
+                ram[off:off + len(content)] = content
+    bss = sec.get(".bss", (0, 0))
+    end = max(len(ram), (bss[1] - RAM_BASE + bss[0]) if bss[0] else 0)
+    if end > DMEM_BYTES:
+        sys.exit(f"ERROR: {elf}: data and .bss need {end} bytes, dmem.v has {DMEM_BYTES}")
+    ram += b"\0" * (-len(ram) % 4)
+    with open(os.path.join(outdir, "data_words.hex"), "w") as f:
+        for i in range(0, len(ram), 4):
+            f.write("%08x\n" % int.from_bytes(ram[i:i + 4], "little"))
     print(f"{elf}: .text {len(text)} bytes, .rodata {sec.get('.rodata', (0,))[0]} bytes, "
           f".data {sec.get('.data', (0,))[0]} bytes, .bss {sec.get('.bss', (0,))[0]} bytes")
 

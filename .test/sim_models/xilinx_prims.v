@@ -8,6 +8,9 @@
 //                CLKFBOUT connected back to CLKFBIN.
 //   BUFG         a wire
 `timescale 1ns/1ps
+`ifndef TB_TOP
+`define TB_TOP tb_fpga_top
+`endif
 
 module MMCME2_BASE #(
     parameter BANDWIDTH = "OPTIMIZED",
@@ -77,7 +80,8 @@ module MMCME2_BASE #(
             end
         end
     end
-    always @(LOCKED) tb_fpga_top.mmcm_locked = LOCKED;
+    // tell the testbench (tb_fpga_top, or the one named by +define+TB_TOP=...) about LOCKED
+    always @(LOCKED) `TB_TOP.mmcm_locked = LOCKED;
 endmodule
 
 module BUFG (input I, output O);

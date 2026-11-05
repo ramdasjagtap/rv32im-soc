@@ -21,6 +21,9 @@
 #   make wave-soc-uart   the same with a VCD dump (tb_soc_uart.vcd), opened in GTKWave
 #   make test-fpga-top   fpga/fpga_top.v: MMCM, reset, LEDs, hi.S at 115200 baud (.test/tb_fpga_top.v)
 #   make wave-fpga-top   the same with a VCD dump (tb_fpga_top.vcd), opened in GTKWave
+#   make fpga PROG=fib   C program -> bitstream for the PYNQ-Z2 (build/fpga/fib/fpga_top.bit)
+#   make fpga-sim PROG=fib  the same program on fpga_top in simulation, at 115200 baud
+#   make fpga-program PROG=fib  load the bitstream into the board
 #   make test-ref        the per-instruction unit tests (.test/tb.v) on the frozen
 #                        single-cycle CPU; tb.v assumes 1 instruction per cycle
 #   make run-ref         run rv32i_test.hex on the single-cycle CPU, dump registers
@@ -71,7 +74,7 @@ VLOG     ?= vlog
 VSIM     ?= vsim
 GTKWAVE  ?= gtkwave
 
-.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart test-fpga-top wave-fpga-top fpga fpga-sim fpga-program
+.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart test-fpga-top wave-fpga-top fpga fpga-sim fpga-program fpga-hex
 .PHONY: bench bench-sim programs syn syn-vivado syn-quartus syn-yosys bench-report bench-clean
 
 all: test
@@ -160,6 +163,48 @@ test-fpga-top:
 wave-fpga-top:
 	-$(TEST_DIR)/run_fpga_top.sh +vcd $(ARGS)
 	$(GTKWAVE) tb_fpga_top.vcd &
+
+# ---- the PYNQ-Z2 board: a C program baked into the bitstream (step 8d-3) -------
+#   make fpga PROG=fib           build sw/examples/fib.c (rv32im), check it in simulation
+#                                at 115200 baud, then synthesise, place, route, bitstream:
+#                                build/fpga/fib/fpga_top.bit (+ timing.rpt, utilization.rpt)
+#   make fpga-sim PROG=fib       only the board simulation (no Vivado)
+#   make fpga-program PROG=fib   load build/fpga/fib/fpga_top.bit over the board's USB cable
+PROG       ?= fib
+FPGA_MARCH ?= rv32im
+FPGA_PART  ?= xc7z020clg400-1
+FPGA_XDC   ?= fpga/pynq_z2.xdc
+FPGA_OUT    = build/fpga/$(PROG)
+FPGA_SW     = $(if $(filter rv32i,$(FPGA_MARCH)),build/sw,build/sw-$(FPGA_MARCH))/$(PROG)
+
+fpga-hex:
+	@MARCH=$(FPGA_MARCH) sw/build.sh sw/examples/$(PROG).c
+	@mkdir -p $(FPGA_OUT)
+
+fpga-sim: fpga-hex
+	@$(IVERILOG) -g2012 -DTB_TOP=tb_board -s tb_board -o $(FPGA_OUT)/board.vvp \
+	    -Ptb_board.TEXT_HEX=\"$(FPGA_SW)/text.hex\" -Ptb_board.DATA_HEX=\"$(FPGA_SW)/data_words.hex\" \
+	    $(TEST_DIR)/tb_board.v $(TEST_DIR)/sim_models/xilinx_prims.v fpga/fpga_top.v $(CODE_DIR)/*.v
+	@echo "board simulation of $(PROG) (125 MHz in, 50 MHz CPU, terminal at 115200 baud):"
+	@$(VVP) -n $(FPGA_OUT)/board.vvp $(ARGS) | grep -v -E '\$$finish|readmemh|^MMCM'
+
+fpga: fpga-sim
+	@test -f $(FPGA_XDC) || { echo "$(FPGA_XDC) does not exist yet (step 8d-3)"; exit 1; }
+	@echo "Vivado: $(FPGA_PART), $(PROG) ... (log: $(FPGA_OUT)/vivado.log, takes a few minutes)"
+	@PART=$(FPGA_PART) XDC=$(FPGA_XDC) OUT=$(FPGA_OUT) \
+	    TEXT_HEX=$(abspath $(FPGA_SW)/text.hex) DATA_HEX=$(abspath $(FPGA_SW)/data_words.hex) \
+	    $(VIVADO) -mode batch -nojournal -log $(FPGA_OUT)/vivado.log -source fpga/build.tcl > /dev/null \
+	    || { grep -E "^(ERROR|CRITICAL WARNING)" $(FPGA_OUT)/vivado.log | head -20; exit 1; }
+	@grep -E "^(CRITICAL WARNING)" $(FPGA_OUT)/vivado.log | head -10 || true
+	@awk '/^FPGA_RESULT/ {split($$2, a, "="); printf "timing at 50 MHz: worst slack %s ns  %s\n", a[2], (a[2] >= 0 ? "(met)" : "(FAILED: the design is too slow)")}' $(FPGA_OUT)/vivado.log
+	@echo "bitstream: $(FPGA_OUT)/fpga_top.bit"
+
+fpga-program:
+	@test -f $(FPGA_OUT)/fpga_top.bit || { echo "no $(FPGA_OUT)/fpga_top.bit: run make fpga PROG=$(PROG) first"; exit 1; }
+	@BIT=$(abspath $(FPGA_OUT)/fpga_top.bit) $(VIVADO) -mode batch -nojournal -log $(FPGA_OUT)/program.log \
+	    -source fpga/program.tcl > /dev/null || { grep -E "^ERROR" $(FPGA_OUT)/program.log | head -5; \
+	    echo "is the PYNQ-Z2 on, its USB (PROG/UART) cable in, and boot jumper JP1 on JTAG?"; exit 1; }
+	@echo "programmed: $(PROG). Open the terminal: screen /dev/ttyUSB0 115200 (press BTN0 to run again)"
 
 # ---- the single-cycle reference with the per-instruction tests (.test/tb.v) --
 ifeq ($(SIM),iverilog)

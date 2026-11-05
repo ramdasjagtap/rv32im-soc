@@ -158,6 +158,33 @@ make test-ref                                # the per-instruction unit tests on
 
 `.test/tb_blocks.v` has unit tests for the flip-flop and mux building blocks.
 
+## Running on the PYNQ-Z2 board
+
+`fpga/fpga_top.v` puts the SoC on a PYNQ-Z2: an MMCM turns the board's 125 MHz into
+50 MHz, BTN0 is the reset (held while the MMCM is not locked, released on a clock edge),
+the UART runs at 115200 baud on Pmod JA, and the LEDs show what is going on:
+LD0 heartbeat, LD1 running, LD2 the program stored to EXIT, LD3 bit 0 of its exit code.
+The C program is part of the bitstream: Vivado reads `text.hex` and `data_words.hex`
+(`imem.v`/`dmem.v` `INIT_FILE`, set through `fpga_top`'s `TEXT_HEX`/`DATA_HEX`).
+
+```
+make test-fpga-top             fpga_top in simulation: clock, reset, LEDs, 115200 baud
+make fpga-sim PROG=fib         the board build of fib.c in simulation, exactly as Vivado gets it
+make fpga PROG=fib             the same, then Vivado: build/fpga/fib/fpga_top.bit (about 2 minutes)
+make fpga-program PROG=fib     load it over the board's USB cable (boot jumper JP1 on JTAG)
+screen /dev/ttyUSB0 115200     the console, through a 3.3 V USB-serial adapter (CP2102)
+```
+
+Wiring (`fpga/pynq_z2.xdc`): Pmod JA pin 1 (`uart_tx`) to the adapter's RXD, JA pin 2
+(`uart_rx`) to its TXD, JA pin 5 (GND) to its GND. Do not connect the adapter's power pin.
+Press BTN0 to run the program again. Global variables are not reset by BTN0: `.data` is
+loaded only when the FPGA is configured.
+
+With fib: the simulation of the board build finishes after 3.76 ms (42 characters at
+115200 baud); Vivado meets timing at 50 MHz with 1.7 ns slack (the longest path is the
+forwarding mux into the multiplier); the design uses 3,906 LUTs (2,092 of them as memory)
+and 1,005 flip-flops of the Zynq-7020.
+
 ## Running C programs
 
 The CPU runs C. Nothing in the core had to change for that: C needs bigger
