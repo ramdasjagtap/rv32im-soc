@@ -167,9 +167,11 @@ that lives around the core.
 It started out in a testbench (`.test/tb_c.v`), which had its own memories and
 decoded the addresses itself. Now there is also `code/soc.v`: the core with
 `imem.v`, a 16 KB `dmem.v` and `addr_decoder.v`, which sends RAM addresses to
-dmem and everything at `0x1xxx_xxxx` out of an I/O port. The testbench
-`.test/tb_soc.v` only loads the program and plays the console, exit and cycle
-registers on that port. The UART will take the console's place later.
+dmem, `0x1000_1xxx` to the UART (`uart.v`, with `uart_tx.v` and `uart_rx.v`) and
+the rest of `0x1xxx_xxxx` out of an I/O port. `put_char` in the runtime writes the
+UART, so the console is the real `uart_tx` pin: `.test/tb_soc.v` loads the program,
+decodes that pin like a PC terminal, and plays the exit and cycle registers on the
+I/O port. The same binary prints through a USB-serial adapter on the FPGA board.
 
 ```
 make c                         # build every program in sw/examples both ways, run it everywhere
@@ -191,15 +193,15 @@ measurements read from the `CYCLES` register, so they are shown but not compared
 
 | Program | Shows | Instructions (rv32i) | Cycles, rv32i | Cycles, rv32im | Speedup |
 |---|---|---|---|---|---|
-| `sum10_exit` | the smallest program: the answer comes back as the exit code | 57 | 85 | 85 | 1.0× |
-| `sum10` | the same, printed on the console | 321 | 474 | 404 | 1.2× |
-| `strings` | text in `.rodata` and `.data`, byte loads and stores | 958 | 1,439 | 1,425 | 1.0× |
-| `sort` | arrays and pointers | 3,902 | 5,576 | 4,640 | 1.2× |
-| `fib` | the first 15 Fibonacci numbers; the 15th (377) is the exit code | 2,358 | 3,285 | 2,523 | 1.3× |
-| `factorial` | recursion and the stack, and multiplication | 7,708 | 11,298 | 5,446 | 2.1× |
-| `primes` | `%` in the inner loop | 18,391 | 26,558 | 12,226 | 2.2× |
-| `opcost` | what one `*`, `/` and `%` costs, measured with `CYCLES` | 29,337 | 43,841 | 10,868 | 4.0× |
-| `matmul` | an 8 × 8 matrix multiply: 512 multiply-adds | 65,098 | 91,423 | 25,280 | 3.6× |
+| `sum10_exit` | the smallest program: the answer comes back as the exit code | 62 | 91 | 91 | 1.0× |
+| `sum10` | the same, printed on the console | 386 | 556 | 486 | 1.1× |
+| `strings` | text in `.rodata` and `.data`, byte loads and stores | 1,269 | 1,843 | 1,829 | 1.0× |
+| `sort` | arrays and pointers | 4,297 | 6,030 | 5,094 | 1.2× |
+| `fib` | the first 15 Fibonacci numbers; the 15th (377) is the exit code | 2,537 | 3,477 | 2,715 | 1.3× |
+| `factorial` | recursion and the stack, and multiplication | 8,075 | 11,720 | 5,868 | 2.0× |
+| `primes` | `%` in the inner loop | 18,761 | 26,978 | 12,646 | 2.1× |
+| `opcost` | what one `*`, `/` and `%` costs, measured with `CYCLES` | 30,286 | 45,067 | 12,070 | 3.7× |
+| `matmul` | an 8 × 8 matrix multiply: 512 multiply-adds | 66,651 | 93,436 | 27,289 | 3.4× |
 
 Where the speedup comes from, measured by `opcost` on the pipeline:
 

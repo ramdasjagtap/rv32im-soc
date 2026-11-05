@@ -10,7 +10,8 @@
 #   ref     rv32i   .test/tb_c.v   + ref/single_cycle   the golden output (no M here)
 #   rv32i   rv32i   .test/tb_c.v   + code/riscv.v       pipelined core, mul/div in libgcc
 #   rv32im  rv32im  .test/tb_c.v   + code/riscv.v       pipelined core with mul, div, rem
-#   soc     rv32im  .test/tb_soc.v + code/soc.v         your imem, dmem, addr_decoder
+#   soc     rv32im  .test/tb_soc.v + code/soc.v         your imem, dmem, addr_decoder, uart;
+#                                                       the console is decoded from uart_tx
 # All four must print the same text and return the same exit code. Console lines that
 # contain "[cycles]" are measurements (they read the CYCLES register), so they are
 # shown but not compared.

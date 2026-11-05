@@ -9,6 +9,9 @@
 //   I/O  0x1000_0000  CONSOLE  write: print one character
 //        0x1000_0004  EXIT     write: stop the simulation, value = exit code
 //        0x1000_0008  CYCLES   read:  clock cycles since reset
+//        0x1000_1000  UART     an ideal one: a write to TXDATA (+0) prints at once,
+//                              STATUS (+4) always reads 0 (never busy, nothing received).
+//                              The SoC test (tb_soc.v) uses the student's real uart.v.
 //
 // Compiled twice by .test/run_c.sh: -DREF for ref/single_cycle, and without
 // for the pipelined CPU in code/ (which has the MemFunct3 port).
@@ -42,7 +45,8 @@ module tb_c;
 
   // ---------------- address decoding ----------------
   wire        is_ram = (ALUResult[31:14] == 18'h00004);      // 0x0001_0000 .. 0x0001_3FFF
-  wire        is_io  = (ALUResult[31:28] == 4'h1);
+  wire        is_uart = (ALUResult[31:12] == 20'h10001);    // 0x1000_1000 .. 0x1000_1FFF
+  wire        is_io  = (ALUResult[31:28] == 4'h1) && !is_uart;
   wire [13:0] a      = ALUResult[13:0];
 
   // ---------------- RAM: data, byte addressed ----------------
@@ -75,9 +79,10 @@ module tb_c;
         if (funct3 != 3'b000) ram[a + 1] <= WriteData[15:8];               // sh, sw
         if (funct3 == 3'b010) begin ram[a + 2] <= WriteData[23:16];         // sw
                                     ram[a + 3] <= WriteData[31:24]; end
-      end else if (is_io && ALUResult[3:0] == 4'h0) begin                    // CONSOLE
+      end else if ((is_io || is_uart) && ALUResult[3:0] == 4'h0) begin      // CONSOLE, UART TXDATA
         if (!quiet) $write("%c", WriteData[7:0]);
         n_chars = n_chars + 1;
+      end else if (is_uart) begin                                           // UART STATUS: ignored
       end else if (is_io && ALUResult[3:0] == 4'h4) begin                    // EXIT
         exit_code  = WriteData;
         exit_cycle = cycles;
