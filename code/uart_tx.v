@@ -17,7 +17,8 @@ parameter   idle = 3'b000, state_start = 3'b001,
 localparam WIDTH = $clog2(CLKS_PER_BIT);
 
 reg [WIDTH-1:0] counter;
-reg [2:0] present, index;
+reg [2:0] present;
+reg [2:0] index;
 reg [7:0] reg_temp;
 
 assign busy = (present !=idle);
@@ -29,7 +30,6 @@ always @(posedge clk or posedge reset) begin
 		index <= 0;
 		tx <= 1;
 	end else begin
-        counter <= counter + 1'b1;
         case (present)
             // idle state.
             idle: begin
@@ -56,18 +56,16 @@ always @(posedge clk or posedge reset) begin
 
             // send message
 	    tx_msg: begin
-		    if(index < 8) begin
-			    present <= tx_msg;
-		    if(counter == CLKS_PER_BIT - 1) begin
-		    counter <= 0;
-		    end else begin
-		     tx <= reg_temp[index];
-		     if(index != 7) index <= index + 1;
-		    end
-	    end else begin
-		    index <= 0;
-		    present <= stop;
-	    end
+	     tx <= reg_temp[index];
+	     if(counter == CLKS_PER_BIT -1) begin
+	     counter <= 0;
+	      if(index == 7) begin
+		      index <= 0;
+		      present <= stop;
+	      end else begin
+	      	index <= index + 1;
+	      end
+	     end else counter <= counter + 1;
 	    end
 
             // Sending Stop Bit
