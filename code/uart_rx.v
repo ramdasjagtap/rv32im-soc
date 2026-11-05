@@ -37,6 +37,7 @@ reg_temp <= 0;
 present <= idle;
 index <= 0;
 valid <= 0;
+data <= 0;
 end else begin
 
 case(present)
