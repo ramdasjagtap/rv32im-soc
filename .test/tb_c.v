@@ -92,13 +92,34 @@ module tb_c;
   end
 
   // ---------------- run ----------------
-  reg [1023:0] text_file, data_file;
+  // file names from +text= / +data=: room for 1024 characters. A longer path would be cut
+  // off silently by $value$plusargs, so check_file() stops with a clear message instead.
+  localparam integer NAME_CHARS = 1024;
+  reg [8*NAME_CHARS-1:0] text_file, data_file;
+  task check_file(input [8*NAME_CHARS-1:0] name, input [8*4-1:0] what);
+    integer fd;
+    begin
+      if (name[8*NAME_CHARS-1 -: 8] != 0) begin
+        $display("ERROR: the +%0s= path is %0d characters or longer; use a shorter (e.g. relative) path",
+                 what, NAME_CHARS);
+        $finish;
+      end
+      fd = $fopen(name, "r");
+      if (fd == 0) begin
+        $display("ERROR: cannot open +%0s=%0s", what, name);
+        $finish;
+      end
+      $fclose(fd);
+    end
+  endtask
   integer i, max_cycles;
   initial begin
     if (!$value$plusargs("text=%s", text_file) || !$value$plusargs("data=%s", data_file)) begin
       $display("usage: vvp tb_c.vvp +text=text.hex +data=data.hex [+cycles=N] [+quiet]");
       $finish;
     end
+    check_file(text_file, "text");
+    check_file(data_file, "data");
     if (!$value$plusargs("cycles=%d", max_cycles)) max_cycles = 2000000;
     quiet = $test$plusargs("quiet");
     for (i = 0; i < 4096; i = i + 1)  rom[i] = 32'h00000013;
