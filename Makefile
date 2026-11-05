@@ -17,6 +17,8 @@
 #   make wave-uart-rx    the same with a VCD dump (tb_uart_rx.vcd), opened in GTKWave
 #   make test-uart       unit test for the UART registers (uart.v), step 8c
 #   make wave-uart       the same with a VCD dump (tb_uart.vcd), opened in GTKWave
+#   make test-soc-uart   the uart inside the soc: hi.S prints "Hi" and echoes (.test/tb_soc_uart.v)
+#   make wave-soc-uart   the same with a VCD dump (tb_soc_uart.vcd), opened in GTKWave
 #   make test-ref        the per-instruction unit tests (.test/tb.v) on the frozen
 #                        single-cycle CPU; tb.v assumes 1 instruction per cycle
 #   make run-ref         run rv32i_test.hex on the single-cycle CPU, dump registers
@@ -136,6 +138,14 @@ wave-uart:
 	-$(VVP) -n tb_uart.vvp +vcd $(ARGS)
 	$(GTKWAVE) tb_uart.vcd &
 
+# ---- the uart inside the soc: a program prints and echoes through it (step 8c) --
+test-soc-uart:
+	$(TEST_DIR)/run_soc_uart.sh $(ARGS)
+
+wave-soc-uart:
+	-$(TEST_DIR)/run_soc_uart.sh +vcd $(ARGS)
+	$(GTKWAVE) tb_soc_uart.vcd &
+
 # ---- the single-cycle reference with the per-instruction tests (.test/tb.v) --
 ifeq ($(SIM),iverilog)
 
@@ -174,7 +184,7 @@ $(error SIM must be iverilog or modelsim, got '$(SIM)')
 endif
 
 clean:
-	rm -rf tb.vvp tb.vcd tb_decoder.vvp tb_muldiv.vvp tb_divider.vvp tb_uart_tx.vvp tb_uart_tx.vcd tb_uart_rx.vvp tb_uart_rx.vcd tb_uart.vvp tb_uart.vcd tb_compare.vvp tb_compare.vcd rv32i_results.log work transcript vsim.wlf
+	rm -rf tb.vvp tb.vcd tb_decoder.vvp tb_muldiv.vvp tb_divider.vvp tb_uart_tx.vvp tb_uart_tx.vcd tb_uart_rx.vvp tb_uart_rx.vcd tb_uart.vvp tb_uart.vcd tb_soc_uart.vcd tb_compare.vvp tb_compare.vcd rv32i_results.log work transcript vsim.wlf
 
 # =============================================================================
 # Benchmarking
