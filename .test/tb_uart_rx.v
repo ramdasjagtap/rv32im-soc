@@ -5,7 +5,7 @@
 //                   output reg [7:0] data, output reg valid);
 //
 //   valid is 1 for exactly ONE clock cycle when a byte has arrived; data holds the
-//   byte from then on (until the next byte). A frame whose stop bit is 0 is not a
+//   byte from then on, unchanged until the next valid (the CPU may read it much later). A frame whose stop bit is 0 is not a
 //   byte (framing error): no valid for it.
 //
 // The test drives the rx line itself, with its own timing in nanoseconds, so it can
@@ -51,8 +51,18 @@ module tb_uart_rx;
   // ---------------- watch valid: count pulses, remember what arrived ----------------
   integer n_valid = 0, last_len = 0, run = 0, long_valid = 0;
   reg [7:0] got [0:511];
+  // data must hold the received byte until the next valid (the CPU reads it later)
+  reg [7:0] held = 0;
+  integer data_moved = 0, moved_at = -1;
+  reg [7:0] moved_from = 0, moved_to = 0;
   always @(posedge clk) begin
     #1;
+    if (!reset && n_valid > 0 && valid !== 1'b1 && data !== held) begin
+      if (data_moved == 0) begin moved_from = held; moved_to = data; moved_at = $time; end
+      data_moved = data_moved + 1;
+      held = data;
+    end
+    if (valid === 1'b1) held = data;
     if (valid === 1'b1) begin
       if (run == 0) begin
         got[n_valid % 512] = data;
@@ -149,6 +159,16 @@ module tb_uart_rx;
     for (i = 0; i < 64; i = i + 1) begin sent[i] = $random; send_frame(sent[i], slow, 1); end
     repeat (2 * CPB) @(posedge clk);
     check_received(start_n, 64, "64 bytes sent 3 % too slow");
+
+    // ---- data must not change between two valids ----
+    if (data_moved == 0) begin pass = pass + 1; $display("PASS  data holds the last byte until the next valid"); end
+    else begin
+      fail = fail + 1;
+      $display("FAIL  data changed %0d times between valid pulses (first at %0t ns: 0x%h -> 0x%h)",
+               data_moved, moved_at, moved_from, moved_to);
+      $display("      data is the working register: it changes while the next byte comes in.");
+      $display("      Copy the finished byte into data in the same cycle as valid, and only then.");
+    end
 
     // ---- valid must be a single-cycle pulse ----
     if (long_valid == 0) begin pass = pass + 1; $display("PASS  valid is always exactly one cycle long"); end
