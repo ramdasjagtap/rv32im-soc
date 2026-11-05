@@ -8,34 +8,36 @@ output [3:0] led  // led for debugging
 
 localparam CLKS_PER_BIT = 434;
 
-wire arst = btn0 ;
+wire arst; ;
 reg r1,r2;
 wire [31:0] io_addr, io_wdata, io_rdata;
 
+reg [31:0] cycles;
+reg code0, done;
+wire clk, locked;
 wire reset, io_we;
 assign reset = r2;
 assign io_rdata = 0;
+assign arst = btn0 | locked;
 
 always@(posedge clk or posedge arst) begin
 	if(arst) begin 
-	r1 <= 0; r2 <= 0;
+	r1 <= 1; r2 <= 0;
 end else begin
-r1 <= btn0; r2 <= r1;
+r1 <= 0; r2 <= r1;
 end
 end
 
 assign led[0] = cycles[HEARTBEAT_BIT];
 assign led[1] = ~reset;
-assign led[2] = io_we & (io_addr[3:0] == 4'h4);
+assign led[2] = io_we & code0;
 assign led[3] = code0;
 
-reg [31:0] cycles;
 always @(posedge clk) begin
 	if(reset) cycles <= 0;
 	else cycles <= cycles + 1;
 end
 
-reg done, code0;
 always @(posedge clk) begin
 	if(reset) begin done <= 0; code0 <= 0; end
 	else if(io_we && (io_addr[3:0] == 4'h4)) begin
@@ -45,11 +47,11 @@ always @(posedge clk) begin
 end
 
 // need to divide the clock
-wire clkfb,clk_unbuf,locked,clk;
+wire clkfb,clk_unbuf;
 MMCME2_BASE #(
 .CLKIN1_PERIOD(8),
 .DIVCLK_DIVIDE(1),
-.CLKBOUT_MULT_F(8),
+.CLKFBOUT_MULT_F(8),
 .CLKOUT0_DIVIDE_F(20)
 ) mmcm (
 .CLKIN1(sysclk),
