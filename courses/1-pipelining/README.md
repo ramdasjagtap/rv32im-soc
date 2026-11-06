@@ -84,7 +84,7 @@ shown in lesson 7, plus a script that runs it next to your single-cycle CPU and
 compares every register and memory word:
 
 ```
-cd animations/solution && ./check.sh
+cd courses/1-pipelining/solution && ./check.sh
 program                single-cycle    pipelined   ratio  result
 sum.hex                         304          504    1.66  PASS
 fib.hex                       20712        31566    1.52  PASS

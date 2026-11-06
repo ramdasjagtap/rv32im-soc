@@ -48,8 +48,11 @@ runs in.
   ```
 * **Milestones are tags**: `v1-pipeline`, `v2-soc`, `v3-rv32im`, `v4-uart`, `v5-fpga`,
   `v6-bootloader` (`git checkout v3-rv32im` shows the CPU as it was then; see
-  [`CHANGELOG.md`](CHANGELOG.md)). Branches from before this layout are kept as
-  `archive/<branch>` tags.
+  [`CHANGELOG.md`](CHANGELOG.md)).
+* **`main` is the only branch on GitHub.** The branches used before this layout
+  (`pipelined-cpu`, `c-on-cpu-course`, `m-extension-course`, `pipelined-cpu-animations`)
+  were removed on 2026-11-06; their last state is kept in the tags `archive/<name>`
+  (`git tag -l 'archive/*'`).
 * Commit messages: `feat: ...` / `fix: ...`. Rendered videos are not committed.
 
 ## Requirements

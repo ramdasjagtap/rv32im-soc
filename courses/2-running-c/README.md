@@ -43,9 +43,14 @@ output), so build and run the programs first, then render:
 
 ```
 sw/build.sh && .test/run_c.sh        # from the repository root
-cd animations && ./render.sh         # 1080p, all lessons -> videos/ and scripts/
+cd courses/2-running-c && ./render.sh   # 1080p, all lessons -> videos/ and scripts/
 ./render.sh preview 5                # quick 480p preview of lesson 5
 ```
+
+The lessons show the console of the CPU as it was then (`put_char` wrote a testbench
+console; now it goes through the UART), so to get the published videos exactly, render
+from the tag `archive/c-on-cpu-course`, where this folder is `animations/`
+(see [`../README.md`](../README.md)).
 
 `render.sh` adds the spoken narration with `add_audio.py` (the Kokoro
 text-to-speech model, run offline) when `kokoro-onnx` is installed. The MP4
