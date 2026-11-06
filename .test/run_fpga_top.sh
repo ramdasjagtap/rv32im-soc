@@ -19,4 +19,4 @@ if ! iverilog -g2012 -Wall -s tb_fpga_top -o "$OUT/fpga_top.vvp" .test/tb_fpga_t
   echo "COMPILE ERROR:"; grep -v -E "timescale|inherited" "$OUT/fpga_top_compile.log"; exit 2
 fi
 grep -v -E "timescale|inherited|implicitly|^\s*$" "$OUT/fpga_top_compile.log" | grep -i -E "warn|error" | head -5
-vvp -n "$OUT/fpga_top.vvp" +hex="$OUT/hi.hex" "$@" | grep -v -E '\$finish called|readmemh'
+vvp -n "$OUT/fpga_top.vvp" +hex="$OUT/hi.hex" "$@" | grep -a -v -E '\$finish called|readmemh'

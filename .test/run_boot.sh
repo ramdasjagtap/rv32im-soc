@@ -40,4 +40,4 @@ if ! iverilog -g2012 -Wall -s tb_boot -o "$OUT/boot.vvp" -Ptb_boot.BOOT_HEX=\""$
   echo "COMPILE ERROR:"; grep -v -E "timescale|inherited" "$OUT/boot_compile.log"; exit 2
 fi
 vvp -n "$OUT/boot.vvp" +good="$OUT/boot_good.hex" +bad="$OUT/boot_bad.hex" "$@" \
-  | grep -v -E '\$finish called|readmemh'
+  | grep -a -v -E '\$finish called|readmemh'
