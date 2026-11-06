@@ -1,10 +1,10 @@
-// tb_boot.v - step 8e-2: the bootloader (boot/boot.S) on code/soc.v
+// tb_boot.v - step 8e-2: the bootloader (boot/boot_start.S + boot/boot.c) on code/soc.v
 //
 // imem holds ONLY the bootloader, through soc's TEXT_HEX parameter (imem.v INIT_FILE), as
 // it will on the board. This testbench is the PC on the serial line. It sends:
 //   1. a few junk bytes (the bootloader must skip everything until 0x55)
 //   2. a packet with a WRONG checksum   -> the board must answer 'E' and not run it
-//   3. the good packet of boot/test_prog.S (linked at 0x100, with a string in .data)
+//   3. the good packet of boot/test_prog.S (linked at 0x200, with a string in .data)
 //                                       -> the board answers 'K', then the program prints
 //                                          "Loaded!\n" (from dmem) and stores 7 to EXIT
 // All bytes are sent back to back, at CLKS_PER_BIT = 16: the bootloader must handle each
@@ -163,7 +163,7 @@ module tb_boot #(parameter BOOT_HEX = "boot.hex");
     if (n_got >= n0 + 9 && got_is(n0 + 1, "Loaded!\n"))
       ok("then the loaded program runs and prints \"Loaded!\\n\" from its data part");
     else begin
-      bad("after 'K' the program at 0x100 should print \"Loaded!\\n\" (its string comes from the data bytes)");
+      bad("after 'K' the program at 0x200 should print \"Loaded!\\n\" (its string comes from the data bytes)");
       $write("      received after 'K': \"");
       for (i = n0 + 1; i < n_got && i < n0 + 9; i = i + 1) $write("%c", got[i % 256]);
       $display("\"; PC = %h", dut.PC);
@@ -182,7 +182,7 @@ module tb_boot #(parameter BOOT_HEX = "boot.hex");
 
   initial begin
     #(20_000_000);
-    $display("FAIL  timeout: PC = %h", dut.PC);
+    $display("FAIL  timeout: PC = %h (see .test/out/boot.dis for where that is)", dut.PC);
     $finish;
   end
 endmodule

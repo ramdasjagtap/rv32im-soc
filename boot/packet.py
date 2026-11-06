@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""packet.py - turn a program linked at 0x100 into the byte stream the bootloader expects.
+"""packet.py - turn a program linked at 0x200 into the byte stream the bootloader expects.
 
     packet.py prog.elf OUT.hex [--bad-checksum]   one byte per line (for the testbench)
 
 The format (boot/boot.S receives it):
     0x55                         sync
     text_words  u32, LSB first   number of instruction words
-    words       u32 each         stored to 0x100, 0x104, ...
+    words       u32 each         stored to 0x200, 0x204, ...
     data_bytes  u32              .rodata + .data
     bytes                        stored to 0x0001_0000, 0x0001_0001, ...
     checksum    u8               sum of every byte after 0x55, mod 256
@@ -18,7 +18,7 @@ import subprocess
 import sys
 
 PREFIX = os.environ.get("RV_PREFIX", "riscv64-unknown-elf-")
-TEXT_BASE, RAM_BASE = 0x100, 0x00010000
+TEXT_BASE, RAM_BASE = 0x200, 0x00010000
 
 
 def sections(elf):
@@ -39,7 +39,7 @@ def raw(elf, name):
 def packet(elf):
     sec = sections(elf)
     if sec.get(".text", (0, TEXT_BASE))[1] != TEXT_BASE:
-        sys.exit(f"ERROR: {elf}: .text must start at 0x100 (link it for the bootloader)")
+        sys.exit(f"ERROR: {elf}: .text must start at 0x200 (link it for the bootloader)")
     text = raw(elf, ".text")
     text += b"\0" * (-len(text) % 4)
     data = bytearray()

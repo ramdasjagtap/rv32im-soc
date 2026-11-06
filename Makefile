@@ -20,7 +20,7 @@
 #   make test-soc-uart   the uart inside the soc: hi.S prints "Hi" and echoes (.test/tb_soc_uart.v)
 #   make wave-soc-uart   the same with a VCD dump (tb_soc_uart.vcd), opened in GTKWave
 #   make test-imem-write imem's write port: a program writes code to 0x100 and runs it (step 8e-1)
-#   make test-boot       boot/boot.S receives a program over uart_rx and runs it (step 8e-2)
+#   make test-boot       boot/boot.c receives a program over uart_rx and runs it (step 8e-2)
 #   make test-fpga-top   fpga/fpga_top.v: MMCM, reset, LEDs, hi.S at 115200 baud (.test/tb_fpga_top.v)
 #   make wave-fpga-top   the same with a VCD dump (tb_fpga_top.vcd), opened in GTKWave
 #   make test-ref        the per-instruction unit tests (.test/tb.v) on the frozen

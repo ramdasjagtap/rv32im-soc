@@ -1,5 +1,5 @@
 # test_prog.S - the program that tb_boot.v sends through the bootloader (step 8e-2).
-# Linked at 0x100 (text) and 0x0001_0000 (data), exactly like a loadable C program.
+# Linked at 0x200 (text) and 0x0001_0000 (data), exactly like a loadable C program.
 # It prints the string from its DATA part, so the test sees that both parts arrived:
 # the instructions (written into imem) and the data bytes (written into dmem).
 # Then it stores 7 to EXIT.
