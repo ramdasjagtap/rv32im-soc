@@ -64,3 +64,7 @@ runs in.
 * Synthesis, each one optional (pick with `BENCH_TARGETS`): Vivado, Quartus
   Prime Lite, and Yosys with the sky130 PDK (`SKY130_LIB`).
 * Redrawing the figures: [Manim Community](https://www.manim.community/) and Pillow.
+
+## License
+
+[Apache License 2.0](LICENSE).
