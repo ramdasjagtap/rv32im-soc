@@ -5,7 +5,12 @@
 //
 //   make fpga-sim PROG=fib       (sets the parameters with iverilog -P)
 //
-// It stops when led[2] (done) turns on, or after +ms=N milliseconds (default 50).
+// It stops when led[2] (done) turns on, or after +ms=N milliseconds (default 50, 500 with +packet).
+//
+// With +packet=FILE (one byte per line, from boot/packet.py) the FPGA holds the BOOTLOADER
+// and this testbench is load.py: it sends the packet on uart_rx at 115200 baud after the
+// MMCM has locked, then shows what comes back ('K', then the program's output).
+//   make boot-sim PROG=fib
 `timescale 1ns/1ps
 
 module tb_board #(parameter TEXT_HEX = "", DATA_HEX = "");
@@ -36,9 +41,34 @@ module tb_board #(parameter TEXT_HEX = "", DATA_HEX = "");
     end
   end
 
+  // ---------------- load.py: send a packet on uart_rx ----------------
+  task pc_send(input [7:0] d);
+    integer b;
+    begin
+      uart_rx = 0; #(BIT_NS);
+      for (b = 0; b < 8; b = b + 1) begin uart_rx = d[b]; #(BIT_NS); end
+      uart_rx = 1; #(BIT_NS);
+    end
+  endtask
+  reg [7:0] pkt [0:8191];
+  reg [8*512-1:0] pkt_file;
+  integer n_pkt, k;
+  initial begin
+    if ($value$plusargs("packet=%s", pkt_file)) begin
+      for (k = 0; k < 8192; k = k + 1) pkt[k] = 8'hxx;
+      $readmemh(pkt_file, pkt);
+      n_pkt = 0; while (n_pkt < 8192 && pkt[n_pkt] !== 8'hxx) n_pkt = n_pkt + 1;
+      wait (mmcm_locked === 1'b1);
+      #(BIT_NS * 4);
+      $display("load.py: sending %0d bytes (%0d instruction words) at 115200 baud", n_pkt,
+               {pkt[4], pkt[3], pkt[2], pkt[1]});
+      for (k = 0; k < n_pkt; k = k + 1) pc_send(pkt[k]);
+    end
+  end
+
   integer ms;
   initial begin
-    if (!$value$plusargs("ms=%d", ms)) ms = 50;
+    if (!$value$plusargs("ms=%d", ms)) ms = $test$plusargs("packet") ? 500 : 50;   // sending takes time too
     fork : run
       begin wait (led[2] === 1'b1); #(BIT_NS * 12); disable run; end
       begin #(ms * 1_000_000.0); disable run; end

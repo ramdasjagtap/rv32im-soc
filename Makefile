@@ -26,6 +26,9 @@
 #   make fpga PROG=fib   C program -> bitstream for the PYNQ-Z2 (build/fpga/fib/fpga_top.bit)
 #   make fpga-sim PROG=fib  the same program on fpga_top in simulation, at 115200 baud
 #   make fpga-program PROG=fib  load the bitstream into the board
+#   make fpga-boot       bitstream with the bootloader (once); make fpga-program PROG=boot
+#   make load PROG=fib   send a C program to the bootloader over the UART, then a terminal
+#   make boot-sim PROG=fib  the same in simulation: bootloader + fib over uart_rx
 #   make test-ref        the per-instruction unit tests (.test/tb.v) on the frozen
 #                        single-cycle CPU; tb.v assumes 1 instruction per cycle
 #   make run-ref         run rv32i_test.hex on the single-cycle CPU, dump registers
@@ -76,7 +79,7 @@ VLOG     ?= vlog
 VSIM     ?= vsim
 GTKWAVE  ?= gtkwave
 
-.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart test-fpga-top wave-fpga-top fpga fpga-sim fpga-program fpga-hex test-imem-write test-boot fpga-boot boot-sim load
+.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart test-fpga-top wave-fpga-top fpga fpga-sim fpga-program fpga-hex test-imem-write test-boot fpga-boot boot-sim load boot-hex boot-prog
 .PHONY: bench bench-sim programs syn syn-vivado syn-quartus syn-yosys bench-report bench-clean
 
 all: test
@@ -208,6 +211,50 @@ fpga: fpga-sim
 	@grep -E "^(CRITICAL WARNING)" $(FPGA_OUT)/vivado.log | head -10 || true
 	@awk '/^FPGA_RESULT/ {split($$2, a, "="); printf "timing at 50 MHz: worst slack %s ns  %s\n", a[2], (a[2] >= 0 ? "(met)" : "(FAILED: the design is too slow)")}' $(FPGA_OUT)/vivado.log
 	@echo "bitstream: $(FPGA_OUT)/fpga_top.bit"
+
+# ---- the bootloader on the board (step 8e-3): ONE bitstream, programs over the UART --
+#   make boot-sim PROG=fib       simulation: fpga_top with only the bootloader in imem,
+#                                fib sent on uart_rx at 115200 baud, as load.py will do it
+#   make fpga-boot               the bitstream with boot/boot.c in imem: build/fpga/boot/
+#   make fpga-program PROG=boot  flash it (once)
+#   make load PROG=fib           build fib for 0x200 and send it (no Vivado); opens a terminal
+BOOT_OUT  = build/fpga/boot
+BOOT_SW   = build/sw-$(FPGA_MARCH)-boot/$(PROG)
+
+boot-hex:
+	@mkdir -p $(BOOT_OUT)
+	@$(RV_PREFIX)gcc -march=rv32i -mabi=ilp32 -Os -Wall -ffreestanding -fno-builtin -nostdlib -nostartfiles \
+	    -ffunction-sections -Wl,--gc-sections -Wl,--no-warn-rwx-segments -T boot/boot.ld \
+	    -o $(BOOT_OUT)/boot.elf boot/boot_start.S boot/boot.c
+	@$(RV_PREFIX)objdump -d -M no-aliases $(BOOT_OUT)/boot.elf > $(BOOT_OUT)/boot.dis
+	@$(PYTHON) $(BENCH_DIR)/scripts/mkhex.py --objdump $(RV_PREFIX)objdump $(BOOT_OUT)/boot.elf $(BOOT_OUT)/text.hex > /dev/null
+	@echo 00000000 > $(BOOT_OUT)/data_words.hex
+	@echo "bootloader: $$(( $$($(RV_PREFIX)size -A $(BOOT_OUT)/boot.elf | awk '$$1 == ".text" {print $$2}') / 4 )) of 128 words"
+
+boot-prog:
+	@BOOT=1 MARCH=$(FPGA_MARCH) sw/build.sh sw/examples/$(PROG).c
+
+boot-sim: boot-hex boot-prog
+	@$(PYTHON) -c "import sys; sys.path.insert(0, 'boot'); import packet; \
+	    open('$(BOOT_SW)/packet.hex', 'w').writelines('%02x\\n' % b for b in packet.packet('$(BOOT_SW)/prog.elf'))"
+	@$(IVERILOG) -g2012 -DTB_TOP=tb_board -s tb_board -o $(BOOT_OUT)/board.vvp \
+	    -Ptb_board.TEXT_HEX=\"$(BOOT_OUT)/text.hex\" -Ptb_board.DATA_HEX=\"$(BOOT_OUT)/data_words.hex\" \
+	    $(TEST_DIR)/tb_board.v $(TEST_DIR)/sim_models/xilinx_prims.v fpga/fpga_top.v $(CODE_DIR)/*.v
+	@echo "board simulation: bootloader in imem, $(PROG) sent over uart_rx (125 MHz in, 50 MHz CPU, 115200 baud):"
+	@$(VVP) -n $(BOOT_OUT)/board.vvp +packet=$(BOOT_SW)/packet.hex $(ARGS) | grep -a -v -E '\$$finish|readmemh|^MMCM'
+
+fpga-boot: boot-sim
+	@test -f $(FPGA_XDC) || { echo "$(FPGA_XDC) does not exist"; exit 1; }
+	@echo "Vivado: $(FPGA_PART), bootloader ... (log: $(BOOT_OUT)/vivado.log, about 2 minutes)"
+	@PART=$(FPGA_PART) XDC=$(FPGA_XDC) OUT=$(BOOT_OUT) \
+	    TEXT_HEX=$(abspath $(BOOT_OUT)/text.hex) DATA_HEX=$(abspath $(BOOT_OUT)/data_words.hex) \
+	    $(VIVADO) -mode batch -nojournal -log $(BOOT_OUT)/vivado.log -source fpga/build.tcl > /dev/null \
+	    || { grep -E "^(ERROR|CRITICAL WARNING)" $(BOOT_OUT)/vivado.log | head -20; exit 1; }
+	@awk '/^FPGA_RESULT/ {split($$2, a, "="); printf "timing at 50 MHz: worst slack %s ns  %s\n", a[2], (a[2] >= 0 ? "(met)" : "(FAILED: the design is too slow)")}' $(BOOT_OUT)/vivado.log
+	@echo "bitstream: $(BOOT_OUT)/fpga_top.bit   next: make fpga-program PROG=boot, then make load PROG=..."
+
+load: boot-prog
+	@$(PYTHON) sw/load.py $(BOOT_SW)/prog.elf $(if $(PORT),--port $(PORT)) $(ARGS)
 
 fpga-program:
 	@test -f $(FPGA_OUT)/fpga_top.bit || { echo "no $(FPGA_OUT)/fpga_top.bit: run make fpga PROG=$(PROG) first"; exit 1; }

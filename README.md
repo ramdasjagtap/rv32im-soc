@@ -193,6 +193,23 @@ With fib: the simulation of the board build finishes after 3.76 ms (42 character
 forwarding mux into the multiplier); the design uses 3,906 LUTs (2,092 of them as memory)
 and 1,005 flip-flops of the Zynq-7020.
 
+### With the bootloader: one bitstream, programs over the UART
+
+`boot/boot.c` is a bootloader: it sits in imem at 0x000..0x1FF (put there by the bitstream),
+receives a program over `uart_rx`, stores its code at 0x200 (imem's write port) and its
+data at 0x0001_0000, answers `K` and jumps to it (`E` if the checksum is wrong).
+
+```
+make boot-sim PROG=fib         simulation: the bootloader in fpga_top, fib sent at 115200 baud
+make fpga-boot                 the bitstream with the bootloader (once, about 2 minutes)
+make fpga-program PROG=boot    flash it
+make load PROG=fib             build fib for 0x200 (BOOT=1, sw/link_boot.ld) and send it with
+                               sw/load.py; then the terminal stays open (Ctrl-] to quit)
+```
+To load the next program, press BTN0 (back to the bootloader), then `make load PROG=...`.
+Loadable programs have 384 words of imem (0x200..0x7FF). The packet format is in
+`boot/packet.py`; `make test-boot` checks the bootloader on its own.
+
 ## Running C programs
 
 The CPU runs C. Nothing in the core had to change for that: C needs bigger
