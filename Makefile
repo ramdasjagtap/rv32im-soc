@@ -20,6 +20,7 @@
 #   make test-soc-uart   the uart inside the soc: hi.S prints "Hi" and echoes (.test/tb_soc_uart.v)
 #   make wave-soc-uart   the same with a VCD dump (tb_soc_uart.vcd), opened in GTKWave
 #   make test-imem-write imem's write port: a program writes code to 0x100 and runs it (step 8e-1)
+#   make test-boot       boot/boot.S receives a program over uart_rx and runs it (step 8e-2)
 #   make test-fpga-top   fpga/fpga_top.v: MMCM, reset, LEDs, hi.S at 115200 baud (.test/tb_fpga_top.v)
 #   make wave-fpga-top   the same with a VCD dump (tb_fpga_top.vcd), opened in GTKWave
 #   make test-ref        the per-instruction unit tests (.test/tb.v) on the frozen
@@ -71,7 +72,7 @@ VLOG     ?= vlog
 VSIM     ?= vsim
 GTKWAVE  ?= gtkwave
 
-.PHONY: all test run wave test-ref run-ref gui compile clean test-decoder test-muldiv test-m test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart test-fpga-top wave-fpga-top test-imem-write
+.PHONY: all test run wave test-ref run-ref gui compile clean test-decoder test-muldiv test-m test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart test-fpga-top wave-fpga-top test-imem-write test-boot
 .PHONY: bench bench-sim programs syn syn-vivado syn-quartus syn-yosys bench-report bench-clean
 
 all: test
@@ -152,6 +153,10 @@ wave-soc-uart:
 # ---- imem gets a write port, for the bootloader (step 8e-1) --------------------
 test-imem-write:
 	$(TEST_DIR)/run_imem_write.sh $(ARGS)
+
+# ---- the bootloader: load a program over the UART (step 8e-2) -------------------
+test-boot:
+	$(TEST_DIR)/run_boot.sh $(ARGS)
 
 # ---- the PYNQ-Z2 top level: MMCM, reset, LEDs, 115200 baud (step 8d-2) --------
 test-fpga-top:
