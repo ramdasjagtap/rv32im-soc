@@ -204,7 +204,8 @@ fpga-program:
 	@BIT=$(abspath $(FPGA_OUT)/fpga_top.bit) $(VIVADO) -mode batch -nojournal -log $(FPGA_OUT)/program.log \
 	    -source fpga/program.tcl > /dev/null || { grep -E "^ERROR" $(FPGA_OUT)/program.log | head -5; \
 	    echo "is the PYNQ-Z2 on, its USB (PROG/UART) cable in, and boot jumper JP1 on JTAG?"; exit 1; }
-	@echo "programmed: $(PROG). Open the terminal: screen /dev/ttyUSB0 115200 (press BTN0 to run again)"
+	@echo "programmed: $(PROG). Terminal: python3 -m serial.tools.miniterm /dev/serial/by-id/<your adapter> 115200"
+	@echo "(the adapter is NOT one of the two Xilinx_TUL entries; press BTN0 to run the program again)"
 
 # ---- the single-cycle reference with the per-instruction tests (.test/tb.v) --
 ifeq ($(SIM),iverilog)

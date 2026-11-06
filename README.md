@@ -172,13 +172,21 @@ make test-fpga-top             fpga_top in simulation: clock, reset, LEDs, 11520
 make fpga-sim PROG=fib         the board build of fib.c in simulation, exactly as Vivado gets it
 make fpga PROG=fib             the same, then Vivado: build/fpga/fib/fpga_top.bit (about 2 minutes)
 make fpga-program PROG=fib     load it over the board's USB cable (boot jumper JP1 on JTAG)
-screen /dev/ttyUSB0 115200     the console, through a 3.3 V USB-serial adapter (CP2102)
+python3 -m serial.tools.miniterm /dev/serial/by-id/<adapter> 115200    the console
 ```
 
 Wiring (`fpga/pynq_z2.xdc`): Pmod JA pin 1 (`uart_tx`) to the adapter's RXD, JA pin 2
 (`uart_rx`) to its TXD, JA pin 5 (GND) to its GND. Do not connect the adapter's power pin.
 Press BTN0 to run the program again. Global variables are not reset by BTN0: `.data` is
 loaded only when the FPGA is configured.
+
+Any USB-serial adapter works: a 3.3 V CP2102, or an Arduino Nano with its RST pin tied to
+GND (then the FPGA's `uart_tx` goes to the Nano's pin labelled TX1, which feeds its USB chip).
+A 5 V adapter such as the Nano must NOT drive `uart_rx` directly: use a resistor divider
+(e.g. 1 kOhm in series, 2 kOhm to GND) or a level shifter on that line.
+
+First run on the board (2026-11-06): fib printed `0 1 1 2 ... 377` through an Arduino Nano.
+Pressing BTN0 restarts it; the button bounces, so a run can be cut off mid-character.
 
 With fib: the simulation of the board build finishes after 3.76 ms (42 characters at
 115200 baud); Vivado meets timing at 50 MHz with 1.7 ns slack (the longest path is the
