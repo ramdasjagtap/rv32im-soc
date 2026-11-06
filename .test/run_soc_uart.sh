@@ -18,4 +18,4 @@ if ! iverilog -g2012 -Wall -o "$OUT/soc_uart.vvp" .test/tb_soc_uart.v code/*.v 2
   echo "COMPILE ERROR:"; grep -v -E "timescale|inherited" "$OUT/soc_uart_compile.log"; exit 2
 fi
 vvp -n "$OUT/soc_uart.vvp" +hex="$OUT/hi.hex" +putc=$(sym putc) +getc=$(sym getc) +echo=$(sym echo) \
-    +waittx=$(sym waittx) +done=$(sym done) "$@" | grep -v '\$finish called'
+    +waittx=$(sym waittx) +done=$(sym done) "$@" | grep -a -v '\$finish called'
