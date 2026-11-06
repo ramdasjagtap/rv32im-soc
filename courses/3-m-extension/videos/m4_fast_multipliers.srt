@@ -1,0 +1,296 @@
+1
+00:00:05,500 --> 00:00:09,916
+The array multiplier from the last lesson has two problems.
+
+2
+00:00:09,916 --> 00:00:17,866
+It makes thirty two partial products, and it adds them one after the other, in a long chain.
+
+3
+00:00:17,866 --> 00:00:23,554
+So there are two ways to make it faster. Make fewer partial products.
+
+4
+00:00:23,554 --> 00:00:30,116
+And add them in a tree, so that many additions happen at the same time.
+
+5
+00:00:30,116 --> 00:00:31,866
+Fast multipliers do both.
+
+6
+00:00:32,966 --> 00:00:37,425
+Look at the multiplier 0111 1100, one hundred twenty four.
+
+7
+00:00:37,425 --> 00:00:43,666
+Normal multiplication makes one partial product for each of its five ones: five additions.
+
+8
+00:00:43,666 --> 00:00:47,218
+But a run of ones has a shortcut.
+
+9
+00:00:47,218 --> 00:00:54,766
+0111 1100 is the same as 1000 0000 minus 0000 0100. One hundred twenty eight minus four.
+
+10
+00:00:54,766 --> 00:00:59,225
+So instead of five additions, one addition and one subtraction.
+
+11
+00:00:59,225 --> 00:01:05,466
+Andrew Booth found this in 1950, and every fast multiplier since builds on it.
+
+12
+00:01:06,566 --> 00:01:14,771
+To find the add and subtract positions, Booth looks at each bit together with the bit to its right.
+
+13
+00:01:14,771 --> 00:01:20,385
+A one after a zero, reading from the right, starts a run: subtract.
+
+14
+00:01:20,385 --> 00:01:26,000
+A zero after a one ends a run: add. Two equal bits: nothing.
+
+15
+00:01:26,000 --> 00:01:36,086
+For our example, the digits come out as plus one in the top position and minus one at position two, zero everywhere else.
+
+16
+00:01:36,086 --> 00:01:40,033
+That is exactly one hundred twenty eight minus four.
+
+17
+00:01:40,033 --> 00:01:47,884
+A nice bonus: Booth recoding handles signed numbers directly. No separate fix for the sign bit is needed.
+
+18
+00:01:47,884 --> 00:01:55,300
+But radix two has a weakness: a pattern like 0101 0101 still gives one digit per bit.
+
+19
+00:01:56,400 --> 00:02:00,348
+The modified Booth algorithm, called radix four, fixes that.
+
+20
+00:02:00,348 --> 00:02:10,000
+It steps two bits at a time, and looks at three bits: the two new ones plus the one to the right.
+
+21
+00:02:10,000 --> 00:02:14,825
+Each group gives a digit between minus two and plus two.
+
+22
+00:02:14,825 --> 00:02:23,600
+And every one of those partial products is easy: zero, the multiplicand, or the multiplicand shifted by one, possibly negated.
+
+23
+00:02:23,600 --> 00:02:31,236
+Our example needs just two nonzero digits: plus two times sixty four, and minus one times four.
+
+24
+00:02:31,236 --> 00:02:33,033
+One hundred twenty four.
+
+25
+00:02:33,033 --> 00:02:36,532
+The important part: one digit per two bits.
+
+26
+00:02:36,532 --> 00:02:42,655
+A thirty two bit multiply now has sixteen partial products instead of thirty two.
+
+27
+00:02:42,655 --> 00:02:47,466
+Seventeen for unsigned numbers, because of one extra digit on top.
+
+28
+00:02:48,566 --> 00:02:50,321
+Now the second trick.
+
+29
+00:02:50,321 --> 00:02:58,218
+Normally an adder takes two numbers and makes one, and the carry has to ripple through all bits.
+
+30
+00:02:58,218 --> 00:03:02,166
+A carry-save adder takes three numbers and makes two.
+
+31
+00:03:02,166 --> 00:03:10,434
+It is just a row of full adders, one per bit position, that are not connected to each other.
+
+32
+00:03:10,434 --> 00:03:18,266
+Each one adds the three bits of its column, and outputs a sum bit and a carry bit.
+
+33
+00:03:18,266 --> 00:03:20,447
+The sums form one number.
+
+34
+00:03:20,447 --> 00:03:27,425
+The carries form another, shifted one place left, because a carry is worth twice as much.
+
+35
+00:03:27,425 --> 00:03:33,966
+Nothing ripples, so it is as fast as a single full adder, for any width.
+
+36
+00:03:33,966 --> 00:03:38,790
+Check: the sum is zero and the carry vector is fourteen.
+
+37
+00:03:38,790 --> 00:03:42,737
+Zero plus fourteen is five plus six plus three.
+
+38
+00:03:42,737 --> 00:03:48,000
+We still owe one real addition at the end, but only one.
+
+39
+00:03:49,100 --> 00:03:56,033
+Now put many carry-save adders together. Start with the sixteen partial products from radix-four Booth.
+
+40
+00:03:56,033 --> 00:04:01,356
+Group them in threes and send each group through a carry-save adder.
+
+41
+00:04:01,356 --> 00:04:07,566
+Every three rows become two, all at the same time. Sixteen rows become 11.
+
+42
+00:04:07,566 --> 00:04:14,933
+Repeat. 8, 6, 4, 3, and finally two. Each step costs only one full adder delay.
+
+43
+00:04:14,933 --> 00:04:19,719
+That is 6 levels instead of fifteen additions in a chain.
+
+44
+00:04:19,719 --> 00:04:24,940
+Then one fast adder, with carry lookahead, adds the last two numbers.
+
+45
+00:04:24,940 --> 00:04:31,466
+This shape is called a Wallace tree, after Chris Wallace, who proposed it in 1964.
+
+46
+00:04:31,466 --> 00:04:39,512
+A close relative, the Dadda tree, reduces the rows a bit more lazily and needs slightly fewer adders.
+
+47
+00:04:39,512 --> 00:04:41,300
+Same speed, same idea.
+
+48
+00:04:42,400 --> 00:04:49,347
+Put together, a fast multiplier looks like this. The recoder turns the multiplier into Booth digits.
+
+49
+00:04:49,347 --> 00:04:53,254
+Each digit selects a partial product of the multiplicand.
+
+50
+00:04:53,254 --> 00:04:59,333
+The tree squeezes them into two numbers, and the final adder makes the product.
+
+51
+00:04:59,333 --> 00:05:05,389
+The delay now grows with the logarithm of the width, not with the width.
+
+52
+00:05:05,389 --> 00:05:11,012
+Fast CPUs go one step further: they put pipeline registers inside the multiplier.
+
+53
+00:05:11,012 --> 00:05:17,933
+A multiply then takes two to four cycles, but a new one can start every cycle.
+
+54
+00:05:19,033 --> 00:05:24,666
+On an FPGA you do not build any of this from logic cells.
+
+55
+00:05:24,666 --> 00:05:27,266
+The chip already contains hard-wired multipliers.
+
+56
+00:05:27,266 --> 00:05:36,366
+On your Artix-7 they are called DSP48 blocks: a twenty five by eighteen bit multiplier with an adder and optional registers.
+
+57
+00:05:36,366 --> 00:05:49,533
+A thirty two by thirty two product does not fit in one block, so the synthesis tool splits it into pieces and uses several blocks, plus adders to combine them.
+
+58
+00:05:49,533 --> 00:05:52,124
+We tried it on your pipeline.
+
+59
+00:05:52,124 --> 00:05:59,897
+Adding a one-cycle multiply in the execute stage takes the maximum clock from 81.9 megahertz down to 67.0.
+
+60
+00:05:59,897 --> 00:06:05,080
+The test unit had three separate products and used twelve DSP blocks.
+
+61
+00:06:05,080 --> 00:06:08,966
+One shared thirty three bit product would need fewer.
+
+62
+00:06:08,966 --> 00:06:13,724
+That is a real cost, about eighteen percent of clock speed.
+
+63
+00:06:13,724 --> 00:06:20,213
+But it buys a four to seven times speedup on programs that multiply and divide.
+
+64
+00:06:20,213 --> 00:06:27,566
+And the DSP registers give us a way back, if we ever need it: a two-cycle multiply.
+
+65
+00:06:28,666 --> 00:06:32,666
+Here is the whole family side by side.
+
+66
+00:06:32,666 --> 00:06:35,700
+For your CPU the choice is easy.
+
+67
+00:06:35,700 --> 00:06:42,633
+You write a star b in Verilog, and the synthesis tool maps it onto DSP blocks.
+
+68
+00:06:42,633 --> 00:06:50,000
+One cycle in the execute stage, no state machine, no stall. Lesson eight shows the Verilog pattern.
+
+69
+00:06:51,100 --> 00:06:58,433
+Booth radix 2: a run of ones = one add and one subtract; signed for free.
+
+70
+00:06:58,433 --> 00:07:03,266
+Radix-4 Booth: digits -2..+2, 16 partial products instead of 32.
+
+71
+00:07:03,266 --> 00:07:08,100
+Carry-save adder: 3 numbers in, 2 out, one full-adder delay.
+
+72
+00:07:08,100 --> 00:07:14,200
+Wallace tree: 16 rows to 2 in 6 levels, then one fast adder.
+
+73
+00:07:14,200 --> 00:07:20,700
+On an FPGA: DSP blocks; one-cycle multiply on your pipeline: 81.9 → 67.0 MHz.
+
+74
+00:07:20,700 --> 00:07:25,533
+In the next lesson: Binary division and the RISC-V rules.
+

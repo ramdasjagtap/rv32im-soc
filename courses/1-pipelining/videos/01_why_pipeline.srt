@@ -1,0 +1,220 @@
+1
+00:00:05,500 --> 00:00:09,958
+This is the CPU you built: a single-cycle RISC-V processor.
+
+2
+00:00:09,958 --> 00:00:16,200
+Single-cycle means that every instruction starts and finishes inside one tick of the clock.
+
+3
+00:00:16,200 --> 00:00:24,366
+Before we change anything, let us name the parts, because we will talk about them all the time.
+
+4
+00:00:24,366 --> 00:00:30,866
+The PC, the program counter, holds the address of the instruction we are running.
+
+5
+00:00:31,166 --> 00:00:36,833
+The instruction memory gives us the 32-bit instruction stored at that address.
+
+6
+00:00:37,133 --> 00:00:42,833
+This adder computes PC plus 4, the address of the next instruction.
+
+7
+00:00:43,133 --> 00:00:50,066
+The control unit looks at the opcode and decides what every other part must do.
+
+8
+00:00:50,366 --> 00:00:57,733
+The register file holds the 32 registers, x0 to x31. It reads the two source registers.
+
+9
+00:00:58,033 --> 00:01:04,133
+The extend unit builds the 32-bit immediate from the bits inside the instruction.
+
+10
+00:01:04,433 --> 00:01:08,866
+The ALU does the math: add, subtract, compare, shift.
+
+11
+00:01:09,166 --> 00:01:14,433
+This second adder computes the branch target: PC plus the immediate.
+
+12
+00:01:14,733 --> 00:01:19,600
+The data memory is used only by loads and stores.
+
+13
+00:01:19,900 --> 00:01:26,000
+And this multiplexer picks which value is written back into the register file.
+
+14
+00:01:26,900 --> 00:01:32,556
+Let us follow one instruction: load word, l w x5, 8 of x6.
+
+15
+00:01:32,556 --> 00:01:39,952
+It reads x6, adds 8, reads data memory at that address and puts the value into x5.
+
+16
+00:01:39,952 --> 00:01:43,433
+It is the longest trip any instruction makes.
+
+17
+00:01:43,433 --> 00:01:50,087
+We will use simple textbook numbers for how long each part takes, measured in picoseconds.
+
+18
+00:01:50,087 --> 00:01:54,966
+One picosecond is a millionth of a millionth of a second.
+
+19
+00:01:55,366 --> 00:02:03,133
+Step one, fetch: the PC goes into the instruction memory and the instruction comes out. 200 picoseconds.
+
+20
+00:02:03,433 --> 00:02:10,800
+Step two, decode: the control unit decodes it and the register file reads x6. 100 picoseconds.
+
+21
+00:02:11,100 --> 00:02:18,466
+Step three, execute: the ALU adds x6 plus 8 to make the memory address. 200 picoseconds.
+
+22
+00:02:18,766 --> 00:02:25,300
+Step four, memory: the data memory reads the word at that address. 200 picoseconds.
+
+23
+00:02:25,600 --> 00:02:32,533
+Step five, write back: the value travels back and is written into x5. 100 picoseconds.
+
+24
+00:02:33,833 --> 00:02:40,360
+Add it up: 800 picoseconds. So the clock period must be at least 800 picoseconds.
+
+25
+00:02:40,360 --> 00:02:49,933
+If the clock ticked any faster, the load would not have finished when the next tick arrives, and x5 would get garbage.
+
+26
+00:02:53,533 --> 00:03:00,066
+Different instructions need different parts of the CPU. A load uses all five steps.
+
+27
+00:03:00,066 --> 00:03:07,645
+A store does not write a register: 700 picoseconds. An add does not touch data memory: 600.
+
+28
+00:03:07,645 --> 00:03:10,766
+A branch only compares two registers: 500.
+
+29
+00:03:10,766 --> 00:03:18,791
+But a clock has only one speed. It must be slow enough for the slowest instruction, the load.
+
+30
+00:03:18,791 --> 00:03:21,466
+So every instruction gets 800 picoseconds.
+
+31
+00:03:21,466 --> 00:03:28,653
+The store, the add and the branch finish early and then simply wait for the clock.
+
+32
+00:03:28,653 --> 00:03:30,900
+That waiting time is wasted.
+
+33
+00:03:30,900 --> 00:03:43,666
+This is the first problem of a single-cycle CPU: the clock is set by the single worst path in the whole design, even if that path is rarely used.
+
+34
+00:03:45,266 --> 00:03:49,640
+Now look at the real numbers your own benchmark measured.
+
+35
+00:03:49,640 --> 00:03:59,700
+On the Cyclone 4 FPGA, your CPU needs a clock period of 26.4 nanoseconds, so the maximum clock frequency is only 37.9 megahertz.
+
+36
+00:03:59,700 --> 00:04:10,800
+And this is the critical path Quartus reported: instruction memory, register file, SrcB mux, ALU, data memory, result mux, and back into the register file.
+
+37
+00:04:10,800 --> 00:04:15,684
+That is exactly the load path we just traced by hand.
+
+38
+00:04:15,684 --> 00:04:21,900
+Your CPU runs every add and every branch at the speed of a load.
+
+39
+00:04:24,500 --> 00:04:31,160
+There is a second, hidden problem. Watch which parts are busy while the load runs.
+
+40
+00:04:31,160 --> 00:04:35,600
+A part lights up only while it is actually working.
+
+41
+00:04:44,700 --> 00:04:52,550
+See it? While the data memory works, the instruction memory, the register file and the ALU do nothing.
+
+42
+00:04:52,550 --> 00:05:00,400
+Each part is busy only for a small slice of the 800 picoseconds, and idle for the rest.
+
+43
+00:05:00,900 --> 00:05:13,082
+It is like a restaurant with one cook who takes your order, cooks the food, serves it and washes the plate, and only then takes the next order.
+
+44
+00:05:13,082 --> 00:05:17,433
+The stove stands cold while the plate is being washed.
+
+45
+00:05:18,033 --> 00:05:20,624
+So here is the big idea.
+
+46
+00:05:20,624 --> 00:05:26,238
+What if every part worked on a different instruction at the same time?
+
+47
+00:05:26,238 --> 00:05:37,466
+While the data memory handles one instruction, the ALU could already work on the next one, and the instruction memory could fetch the one after that.
+
+48
+00:05:37,466 --> 00:05:39,712
+That idea is called pipelining.
+
+49
+00:05:39,712 --> 00:05:46,900
+It does not make one instruction faster, but it lets many more instructions finish every second.
+
+50
+00:05:48,000 --> 00:05:53,266
+Single-cycle: every instruction finishes in one clock cycle (CPI = 1).
+
+51
+00:05:53,266 --> 00:05:58,933
+The clock period must fit the slowest instruction, the load: 800 ps.
+
+52
+00:05:58,933 --> 00:06:03,766
+Faster instructions (add, branch) just wait. That time is wasted.
+
+53
+00:06:03,766 --> 00:06:09,866
+Each hardware part is busy only for a small part of the cycle.
+
+54
+00:06:09,866 --> 00:06:14,700
+Pipelining keeps every part busy, each on a different instruction.
+
+55
+00:06:14,700 --> 00:06:18,300
+In the next lesson: What is pipelining?.
+

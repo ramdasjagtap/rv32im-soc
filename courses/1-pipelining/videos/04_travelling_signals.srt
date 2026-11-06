@@ -1,0 +1,204 @@
+1
+00:00:05,500 --> 00:00:10,285
+We cut the datapath into five stages with four pipeline registers.
+
+2
+00:00:10,285 --> 00:00:15,071
+But if you build exactly this, it will not work yet.
+
+3
+00:00:15,071 --> 00:00:22,033
+Three kinds of information still use plain wires that skip the registers. Let us find them.
+
+4
+00:00:22,633 --> 00:00:25,328
+The control unit sits in decode.
+
+5
+00:00:25,328 --> 00:00:32,066
+It looks at the opcode and produces signals like ALUSrc, ALUControl, MemWrite, RegWrite and ResultSrc.
+
+6
+00:00:32,066 --> 00:00:41,500
+But look where these signals are used: ALUSrc and ALUControl in execute, MemWrite in memory, ResultSrc and RegWrite in write back.
+
+7
+00:00:41,500 --> 00:00:48,433
+Suppose the load is in decode. The control unit says: memory read, write a register.
+
+8
+00:00:48,433 --> 00:00:54,056
+One cycle later, the load is in execute and needs its ALU signals.
+
+9
+00:00:54,056 --> 00:00:59,247
+But the control unit is already decoding the next instruction, the add.
+
+10
+00:00:59,247 --> 00:01:07,033
+Its outputs now describe the add, not the load. The load would be executed with the wrong signals.
+
+11
+00:01:11,033 --> 00:01:23,800
+The fix: decode once, in the decode stage, and then let the control signals ride along with their instruction, through the pipeline registers, until the stage that uses them.
+
+12
+00:01:23,800 --> 00:01:32,400
+We sort the control signals into three bundles: E for execute, M for memory, and W for write back.
+
+13
+00:01:32,400 --> 00:01:38,960
+Clock edge: all three bundles are saved in ID slash EX together with the load.
+
+14
+00:01:38,960 --> 00:01:46,833
+In execute, the E bundle is used by the SrcB mux and the ALU. Its job is done.
+
+15
+00:01:47,633 --> 00:01:52,150
+Next edge: M and W move into EX slash MEM.
+
+16
+00:01:52,150 --> 00:01:56,666
+The data memory uses M to decide whether to write.
+
+17
+00:01:57,466 --> 00:02:07,333
+Last edge: W arrives in write back, and tells the result mux what to pick and the register file whether to write.
+
+18
+00:02:08,133 --> 00:02:12,507
+So the control unit itself does not change at all.
+
+19
+00:02:12,507 --> 00:02:16,443
+We only add flip-flops to carry its outputs along.
+
+20
+00:02:16,443 --> 00:02:22,566
+The bundles get smaller as they go, because each stage takes what it needs.
+
+21
+00:02:24,166 --> 00:02:30,308
+The second problem is sneaky, and almost everyone gets it wrong the first time.
+
+22
+00:02:30,308 --> 00:02:37,766
+Here is the pipeline in cycle five. The load is in write back, ready to write x1.
+
+23
+00:02:37,766 --> 00:02:40,891
+Which register does the register file write?
+
+24
+00:02:40,891 --> 00:02:48,033
+Its write address comes from bits 11 to 7 of the instruction, through this short wire.
+
+25
+00:02:48,033 --> 00:02:56,684
+But in the pipeline, that wire comes out of IF slash ID, which holds the instruction in decode: the or.
+
+26
+00:02:56,684 --> 00:03:02,740
+So the load's data would be written into x9 instead of x1. Wrong register!
+
+27
+00:03:02,740 --> 00:03:06,633
+The or just gave the load its own address.
+
+28
+00:03:08,633 --> 00:03:12,114
+The fix: carry rd along with the instruction.
+
+29
+00:03:12,114 --> 00:03:24,733
+Bits 11 to 7 go into ID slash EX, then EX slash MEM, then MEM slash WB, and only that last copy, RdW, is used as the write address.
+
+30
+00:03:24,733 --> 00:03:35,389
+Now when the load reaches write back, the register file gets both the data and the register number from the same instruction: write x1.
+
+31
+00:03:35,389 --> 00:03:35,833
+Correct!
+
+32
+00:03:35,833 --> 00:03:38,062
+The same goes for RegWrite.
+
+33
+00:03:38,062 --> 00:03:46,533
+The write enable and the write address and the write data must all come from the write back stage.
+
+34
+00:03:47,133 --> 00:03:53,633
+The third one: the branch target adder in execute computes PC plus immediate. Which PC?
+
+35
+00:03:53,633 --> 00:03:57,966
+Not the PC register; that already points two instructions further.
+
+36
+00:03:57,966 --> 00:04:05,333
+It must be the PC of the branch itself, so the PC also travels: PCF, PCD, PCE.
+
+37
+00:04:05,333 --> 00:04:11,075
+Likewise, jal and jalr write PC plus 4 into rd in write back.
+
+38
+00:04:11,075 --> 00:04:17,700
+So PC plus 4 travels all the way to the end: PCPlus4D, E, M, W.
+
+39
+00:04:20,300 --> 00:04:25,933
+With so many copies of the same signal, we need a naming rule.
+
+40
+00:04:25,933 --> 00:04:37,633
+Harris and Harris, the book your design follows, adds one letter at the end: F, D, E, M or W, for the stage where that copy lives.
+
+41
+00:04:37,633 --> 00:04:43,023
+For example, the instruction is InstrF in fetch and InstrD in decode.
+
+42
+00:04:43,023 --> 00:04:47,066
+The destination register is RdD, RdE, RdM and RdW.
+
+43
+00:04:47,066 --> 00:04:56,087
+This gives you a golden rule for debugging: logic in the execute stage may only use signals that end in E.
+
+44
+00:04:56,087 --> 00:05:04,678
+If you see an E signal mixed with a D signal in the same expression, you probably found a bug.
+
+45
+00:05:04,678 --> 00:05:09,833
+The only exceptions are the hazard signals of the next two lessons.
+
+46
+00:05:10,933 --> 00:05:17,033
+Control signals are decoded once in ID, then ride along in the registers.
+
+47
+00:05:17,033 --> 00:05:23,133
+They are grouped by where they are used: E, M and W bundles.
+
+48
+00:05:23,133 --> 00:05:28,800
+rd must travel to WB; the register file writes RdW, not Instr[11:7].
+
+49
+00:05:28,800 --> 00:05:34,900
+PC travels to EX (branch target), PC + 4 travels to WB (jal/jalr).
+
+50
+00:05:34,900 --> 00:05:39,733
+Name every signal by stage: F, D, E, M, W.
+
+51
+00:05:39,733 --> 00:05:43,733
+In the next lesson: Data hazards and forwarding.
+

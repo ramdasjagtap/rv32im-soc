@@ -1,0 +1,308 @@
+1
+00:00:05,500 --> 00:00:13,700
+Where in your pipeline should multiply and divide happen? Think about what they need and what they produce.
+
+2
+00:00:13,700 --> 00:00:21,113
+They need two register values, exactly like add. Those are ready in execute, after the forwarding muxes.
+
+3
+00:00:21,113 --> 00:00:25,038
+They produce a result for rd, exactly like add.
+
+4
+00:00:25,038 --> 00:00:29,400
+So they belong in execute, right next to the ALU.
+
+5
+00:00:30,500 --> 00:00:35,828
+Start in decode. Your controller only receives bit five of funct7 today.
+
+6
+00:00:35,828 --> 00:00:41,600
+It needs all seven bits, so that it can recognise funct7 equals 0000001.
+
+7
+00:00:41,600 --> 00:00:45,066
+Then one comparison makes the new control bit.
+
+8
+00:00:45,066 --> 00:00:49,833
+Call it MulDiv: one for any of the eight M instructions.
+
+9
+00:00:49,833 --> 00:00:59,800
+Everything else the main decoder already does for R-type stays the same: RegWrite is one, ALUSrc is zero, ResultSrc picks the ALU result.
+
+10
+00:01:00,900 --> 00:01:08,855
+The bit is needed in execute, so it travels through the ID/EX register with the other control signals.
+
+11
+00:01:08,855 --> 00:01:12,833
+Your regE_ctrl is sixteen bits wide. It becomes seventeen.
+
+12
+00:01:12,833 --> 00:01:18,534
+Good news: funct3 already travels to execute, because your branch unit needs it.
+
+13
+00:01:18,534 --> 00:01:23,358
+So funct3E will select which of the eight operations to do.
+
+14
+00:01:23,358 --> 00:01:26,866
+No other new signal is needed in decode.
+
+15
+00:01:27,966 --> 00:01:31,518
+Now the heart of it, the execute stage.
+
+16
+00:01:31,518 --> 00:01:39,066
+The two forwarding muxes deliver rs1 and rs2: SrcA and WriteDataE. Today they feed only the ALU.
+
+17
+00:01:39,066 --> 00:01:46,044
+Add the multiplier and the divider next to the ALU, fed by the same two values.
+
+18
+00:01:46,044 --> 00:01:51,277
+Use WriteDataE, the forwarded rs2, not SrcB, which can be an immediate.
+
+19
+00:01:51,277 --> 00:01:54,766
+funct3E tells both units which operation to do.
+
+20
+00:01:54,766 --> 00:02:02,163
+A new mux after them picks the result. If MulDivE is zero, the ALU result as before.
+
+21
+00:02:02,163 --> 00:02:10,866
+If it is one, funct3E bit two tells multiply from divide: zero means a mul, one means div or rem.
+
+22
+00:02:10,866 --> 00:02:18,786
+The chosen value, call it ExResultE, goes into the EX/MEM register in the place where ALUResultE goes today.
+
+23
+00:02:18,786 --> 00:02:24,066
+From there on, the pipeline cannot tell a multiply from an add.
+
+24
+00:02:25,166 --> 00:02:32,100
+What about hazards? Take a multiply, and an add that needs its result right away.
+
+25
+00:02:32,100 --> 00:02:38,178
+In cycle four the add is in execute and the mul is in memory.
+
+26
+00:02:38,178 --> 00:02:45,125
+Its product sits in the EX/MEM register, in the slot where an ALU result would be.
+
+27
+00:02:45,125 --> 00:02:49,466
+Your hazard unit already forwards from there. Nothing to change.
+
+28
+00:02:49,466 --> 00:02:56,642
+So a one-cycle multiply is free: one new control bit, one new unit, one new mux.
+
+29
+00:02:56,642 --> 00:02:59,333
+The divider is the hard part.
+
+30
+00:03:00,433 --> 00:03:01,741
+Now a divide.
+
+31
+00:03:01,741 --> 00:03:09,593
+Its result needs many cycles, so the divide has to stay in execute until the divider is done.
+
+32
+00:03:09,593 --> 00:03:15,700
+Here I drew a five-cycle divider so that the chart fits on the screen.
+
+33
+00:03:15,700 --> 00:03:18,375
+Everything behind it must wait too.
+
+34
+00:03:18,375 --> 00:03:26,400
+The add stays in decode, and the or stays in fetch, exactly like a load-use stall, only longer.
+
+35
+00:03:26,400 --> 00:03:31,166
+And the stage after execute must not see a half-finished divide.
+
+36
+00:03:31,166 --> 00:03:36,800
+While the divide waits, a bubble, a do-nothing, goes into memory every cycle.
+
+37
+00:03:36,800 --> 00:03:44,600
+When the divider is done, the divide moves on, and the add gets the quotient through normal forwarding.
+
+38
+00:03:45,700 --> 00:03:50,073
+In the hazard unit this becomes a handful of equations.
+
+39
+00:03:50,073 --> 00:03:57,071
+divStall is one while a divide is in execute and the divider is not done yet.
+
+40
+00:03:57,071 --> 00:04:00,133
+DivE means MulDivE and funct3E bit two.
+
+41
+00:04:00,133 --> 00:04:03,726
+While divStall is one, fetch and decode freeze.
+
+42
+00:04:03,726 --> 00:04:09,566
+You already have StallF and StallD for loads: just OR the divider in.
+
+43
+00:04:09,566 --> 00:04:16,254
+Two outputs are new. StallE freezes the ID/EX register, so the divide stays in execute.
+
+44
+00:04:16,254 --> 00:04:20,266
+FlushM clears the EX/MEM register, which is the bubble.
+
+45
+00:04:20,266 --> 00:04:22,011
+FlushE needs no change.
+
+46
+00:04:22,011 --> 00:04:30,735
+A load-use stall cannot happen while a divide sits in execute, because the instruction in execute is not a load.
+
+47
+00:04:30,735 --> 00:04:35,533
+And PCSrcE is zero, because it is not a branch either.
+
+48
+00:04:36,633 --> 00:04:40,157
+Those two new signals need somewhere to go.
+
+49
+00:04:40,157 --> 00:04:45,442
+Your ID/EX registers are floprc today: they can clear, but not hold.
+
+50
+00:04:45,442 --> 00:04:48,966
+They need an enable, driven by not StallE.
+
+51
+00:04:48,966 --> 00:04:57,133
+Your EX/MEM registers are plain flopr today: they cannot clear. They need a clear input, driven by FlushM.
+
+52
+00:04:57,133 --> 00:05:04,155
+You already have both kinds of flip-flop. flopenrc, with enable and clear, is your IF/ID register.
+
+53
+00:05:04,155 --> 00:05:10,300
+floprc is your ID/EX register. It is mostly a matter of swapping module names.
+
+54
+00:05:11,400 --> 00:05:14,975
+How does the divider talk to the pipeline?
+
+55
+00:05:14,975 --> 00:05:21,233
+With a small handshake, the same idea as the state machine from lesson three.
+
+56
+00:05:21,233 --> 00:05:24,809
+When a divide reaches execute, DivE goes high.
+
+57
+00:05:24,809 --> 00:05:31,066
+In that first cycle the divider sees start, copies its operands, and becomes busy.
+
+58
+00:05:31,066 --> 00:05:37,173
+After the last step, DivDone is high for exactly one cycle, with the result.
+
+59
+00:05:37,173 --> 00:05:46,333
+divStall is DivE and not DivDone, so the stall ends right in that cycle, and the divide moves on to memory.
+
+60
+00:05:46,333 --> 00:05:51,091
+One trap. The operands are valid in the first cycle only.
+
+61
+00:05:51,091 --> 00:05:58,877
+If an operand was forwarded from the memory stage, that instruction leaves the pipeline while the divide waits.
+
+62
+00:05:58,877 --> 00:06:04,933
+So the divider must copy both operands into its own registers when start comes.
+
+63
+00:06:06,033 --> 00:06:13,546
+Here is every new signal in one table, with where it comes from and where it goes.
+
+64
+00:06:13,546 --> 00:06:17,966
+Keep this next to you while you write the RTL.
+
+65
+00:06:17,966 --> 00:06:27,833
+Notice what is not in the table: nothing in fetch, nothing in memory, nothing in write back, and no change to forwarding.
+
+66
+00:06:28,933 --> 00:06:37,297
+Before you write any code, think these cases through on paper, cycle by cycle, with the chart from before.
+
+67
+00:06:37,297 --> 00:06:41,700
+Each one tests a different corner of the stall logic.
+
+68
+00:06:41,700 --> 00:06:45,616
+Two divides back to back is a good example.
+
+69
+00:06:45,616 --> 00:06:51,274
+The second one arrives in execute in the cycle after the first leaves.
+
+70
+00:06:51,274 --> 00:06:57,366
+DivDone must be low again by then, or the second divide would not start.
+
+71
+00:06:57,366 --> 00:07:03,466
+The test programs in the next lesson contain every one of these cases.
+
+72
+00:07:04,566 --> 00:07:10,666
+M lives in EX, next to the ALU, fed by SrcA and WriteDataE.
+
+73
+00:07:10,666 --> 00:07:17,166
+Decode: MulDiv = (op == 0110011) && (funct7 == 0000001); carry it in regE_ctrl.
+
+74
+00:07:17,166 --> 00:07:22,433
+A result mux picks ALU, multiplier or divider; forwarding is unchanged.
+
+75
+00:07:22,433 --> 00:07:27,266
+Divider: divStall = DivE & ~DivDone; new StallE and FlushM.
+
+76
+00:07:27,266 --> 00:07:33,366
+ID/EX gets an enable, EX/MEM gets a clear; copy the operands at start.
+
+77
+00:07:33,366 --> 00:07:38,200
+In the next lesson: Verilog patterns, testing, and your steps.
+

@@ -1,24 +1,58 @@
-# 5-stage pipelined RV32I RISC-V CPU
+# A RISC-V CPU, from single cycle to running C on an FPGA
 
-This is a RISC-V processor written in Verilog. It runs all 37 instructions of
-the RV32I base set on a classic five-stage pipeline, with forwarding, load-use
-stalls and branch flushes.
+A RISC-V processor written in Verilog: a five-stage pipelined **RV32IM** core
+(forwarding, load-use stalls, branch flushes, multiply and an iterative divider), inside a
+small SoC with a 16 KB data memory, an address decoder and a UART. It runs C programs
+without an operating system, in simulation and on a **PYNQ-Z2** board, and a bootloader
+loads new programs over the serial line.
 
-It started life as a single-cycle CPU. That version is still in the repo, frozen
-in [`ref/single_cycle/`](ref/single_cycle), and it does an important job: every
-test runs the same program on both CPUs and checks that the two end with exactly
-the same registers and the same data memory. If the pipeline gets anything
-wrong, even one bit, the test fails.
+The single-cycle CPU it started from is frozen in [`ref/single_cycle/`](ref/single_cycle)
+and is the golden reference: every test runs the same program on both CPUs and compares
+the final registers and memory, bit for bit.
 
-There is also a benchmark flow that synthesizes the CPU for an Artix-7 FPGA, a
-Cyclone IV FPGA and sky130 standard cells, and puts the results (Fmax, area,
-power, execution time) next to the single-cycle numbers further down this page.
+## Start here
 
 ```
-make test     # all test programs on the pipeline and on the single-cycle CPU, then compare
-make run      # the same check for rv32i_test.hex
-make bench    # simulation + synthesis + report, refreshes the results in this README
+make test                      the pipeline against the single-cycle reference (all programs)
+make c                         every C program in sw/examples, on both CPUs and on the SoC
+make test-m test-uart test-boot   more unit tests (see "Testing" below and the Makefile header)
+make fpga PROG=fib             a bitstream with fib.c inside, for the PYNQ-Z2
+make fpga-boot && make load PROG=fib   one bitstream with the bootloader, programs over the UART
+make bench                     simulation + synthesis + report (refreshes the tables below)
 ```
+
+| Where | What |
+|---|---|
+| [`code/`](code) | the CPU (`riscv.v`) and the SoC around it (`soc.v`, `uart.v`, `addr_decoder.v`, ...) |
+| [`ref/single_cycle/`](ref/single_cycle) | the frozen single-cycle CPU, the reference |
+| [`.test/`](.test) | testbenches and test programs (`make test-*`) |
+| [`sw/`](sw) | C runtime, examples, build script, `load.py` ([`sw/README.md`](sw/README.md)) |
+| [`boot/`](boot) | the bootloader (`boot.c`) and its packet format |
+| [`fpga/`](fpga) | PYNQ-Z2 top level, pin constraints, Vivado scripts |
+| [`bench/`](bench), [`logs/`](logs) | benchmark flow and its results |
+| [`courses/`](courses) | the narrated video courses: Manim sources, reading scripts, subtitles |
+| [`docs/`](docs) | figures for this README |
+
+## How this repository is maintained
+
+* **`main` is always the current, working project.** Every test passes on it.
+* New work happens on a short-lived branch (`feat/<topic>` or `fix/<topic>`), is tested,
+  merged into `main`, and the branch is deleted.
+* **Milestones are tags**, so any earlier state can be checked out:
+
+  | Tag | State |
+  |---|---|
+  | `v1-pipeline` | five-stage pipelined RV32I, benchmarked |
+  | `v2-soc` | SoC: 16 KB dmem, address decoder |
+  | `v3-rv32im` | M extension: multiplier, iterative divider |
+  | `v4-uart` | UART in the SoC |
+  | `v5-fpga` | PYNQ-Z2 bitstream; fib runs on the board |
+  | `v6-bootloader` | bootloader, programs over the UART |
+
+  `git checkout v3-rv32im` shows the CPU as it was then. The branches used before this
+  layout are kept as `archive/<branch>` tags. [`CHANGELOG.md`](CHANGELOG.md) lists the changes.
+* GitHub Actions runs the simulation tests on every push ([`.github/workflows/tests.yml`](.github/workflows/tests.yml)).
+* Rendered course videos are not in git: they are on the course page (see `courses/`).
 
 ## How the pipeline works
 
@@ -270,7 +304,7 @@ benchmark, which uses 64 words, see "Benchmark results").
 
 The memory map, the start-up code and how to write your own program are in
 [`sw/README.md`](sw/README.md). There is also a narrated six-part video course
-about all of this in [`animations/`](animations).
+about all of this in [`courses/2-running-c/`](courses/2-running-c).
 
 ## Benchmark results
 
@@ -476,7 +510,11 @@ ref/single_cycle/      the frozen single-cycle CPU, used as the reference. Leave
 .test/tb_divider.v     unit test for the iterative divider (make test-divider)
 .test/m/mtest.S        self-checking M-extension program for the pipeline (make test-m)
 sw/                    C runtime (crt0.S, link.ld, runtime.c), build script and examples
-animations/            course 2: running C on the CPU (Manim sources, scripts, subtitles)
+sw/load.py             sends a program to the bootloader over the UART (make load PROG=...)
+boot/                  the bootloader: boot.c, boot_start.S, boot.ld, packet.py (format + test program)
+fpga/                  fpga_top.v (PYNQ-Z2), pynq_z2.xdc, build.tcl, program.tcl
+courses/               the video courses, one folder each (Manim sources, scripts, subtitles)
+.github/workflows/     the automatic tests on GitHub
 rv32i_test.hex         demo program loaded by imem.v. It stays at the top level because
                        imem.v reads it from the directory the simulator runs in.
 Makefile               simulation, benchmark and synthesis targets

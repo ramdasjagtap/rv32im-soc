@@ -1,0 +1,252 @@
+1
+00:00:05,500 --> 00:00:08,141
+Here is your single-cycle datapath again.
+
+2
+00:00:08,141 --> 00:00:15,625
+Our first job is only to look at it and decide which part belongs to which stage.
+
+3
+00:00:15,625 --> 00:00:18,266
+We do not change anything yet.
+
+4
+00:00:18,266 --> 00:00:24,766
+Fetch owns the PC, the PC multiplexer, the instruction memory and the plus-4 adder.
+
+5
+00:00:24,766 --> 00:00:31,266
+Decode owns the control unit, the register file read ports, and the extend unit.
+
+6
+00:00:31,266 --> 00:00:36,533
+Execute owns the SrcB multiplexer, the ALU and the branch-target adder.
+
+7
+00:00:36,533 --> 00:00:39,300
+Memory owns the data memory.
+
+8
+00:00:39,300 --> 00:00:48,733
+Write back owns the result multiplexer, and the wire that goes back to the register file to write the destination register.
+
+9
+00:00:48,733 --> 00:00:55,336
+One special case: the register file is drawn in decode, but it is used twice.
+
+10
+00:00:55,336 --> 00:01:01,500
+Decode reads it, and write back writes it. Remember that; it will matter later.
+
+11
+00:01:02,100 --> 00:01:09,342
+Now, the naive idea: just start a new instruction every 200 picoseconds, without changing any hardware.
+
+12
+00:01:09,342 --> 00:01:10,700
+What goes wrong?
+
+13
+00:01:10,700 --> 00:01:18,466
+Say the add is in the ALU. Its numbers came from the register file through plain wires.
+
+14
+00:01:18,466 --> 00:01:25,000
+Now we fetch the next instruction, a subtract. The instruction memory output changes immediately.
+
+15
+00:01:25,000 --> 00:01:28,907
+A wire holds only one value at a time.
+
+16
+00:01:28,907 --> 00:01:38,025
+The subtract's register numbers rush through the register file and change the ALU inputs while the add is still being computed.
+
+17
+00:01:38,025 --> 00:01:41,933
+The add gets the wrong numbers. Everything mixes up.
+
+18
+00:01:42,933 --> 00:01:50,700
+We need something that holds each instruction's values steady while the next instruction moves in behind it.
+
+19
+00:01:52,300 --> 00:01:59,696
+That something is a register: a row of flip-flops, exactly like your PC register, just much wider.
+
+20
+00:01:59,696 --> 00:02:05,352
+A register changes its output only at the rising edge of the clock.
+
+21
+00:02:05,352 --> 00:02:08,833
+Between edges it holds its value perfectly still.
+
+22
+00:02:08,833 --> 00:02:15,366
+Between every two stages we place one. This one is called IF slash ID.
+
+23
+00:02:15,366 --> 00:02:21,900
+Between every two stages we place one. This one is called ID slash EX.
+
+24
+00:02:21,900 --> 00:02:28,433
+Between every two stages we place one. This one is called EX slash MEM.
+
+25
+00:02:28,433 --> 00:02:34,966
+Between every two stages we place one. This one is called MEM slash WB.
+
+26
+00:02:34,966 --> 00:02:41,479
+Now every wire that crosses from one stage to the next goes through a register.
+
+27
+00:02:41,479 --> 00:02:51,900
+Each stage works only on what is stored in the register on its left, and puts its answer into the register on its right.
+
+28
+00:02:51,900 --> 00:02:55,786
+Think of trays between workers on an assembly line.
+
+29
+00:02:55,786 --> 00:03:05,288
+A worker takes the part from the tray in front of them, works on it, and puts it in the next tray.
+
+30
+00:03:05,288 --> 00:03:11,766
+When the bell rings, which is the clock edge, all trays move forward at once.
+
+31
+00:03:11,766 --> 00:03:18,103
+And notice: the PC register you already have is really the first pipeline register.
+
+32
+00:03:18,103 --> 00:03:20,366
+It feeds the fetch stage.
+
+33
+00:03:21,966 --> 00:03:33,066
+Each register must store everything that the later stages will still need, because the earlier stage will be busy with a different instruction next cycle.
+
+34
+00:03:33,066 --> 00:03:37,933
+IF slash ID holds the fetched instruction and its PC.
+
+35
+00:03:37,933 --> 00:03:48,200
+ID slash EX holds the two register values, the immediate, the PC, the register numbers, and the control signals for the later stages.
+
+36
+00:03:48,200 --> 00:03:57,233
+EX slash MEM holds the ALU result, the data to store, the destination register number, and the remaining control signals.
+
+37
+00:03:57,233 --> 00:04:06,666
+MEM slash WB holds the value read from memory, the ALU result, the destination register number and the write-back control signals.
+
+38
+00:04:06,666 --> 00:04:09,748
+Do not worry about memorising this list.
+
+39
+00:04:09,748 --> 00:04:19,433
+In the next lesson we will see why each of these must travel along, especially the destination register and the control signals.
+
+40
+00:04:21,033 --> 00:04:26,316
+Let us run five instructions that do not depend on each other.
+
+41
+00:04:26,316 --> 00:04:33,800
+Each coloured tag shows which instruction is inside a stage. Watch what happens at every clock edge.
+
+42
+00:04:33,800 --> 00:04:37,400
+Clock edge one: the load is fetched.
+
+43
+00:04:37,400 --> 00:04:44,138
+Edge two: the load moves into decode, its values were caught by IF slash ID.
+
+44
+00:04:44,138 --> 00:04:46,833
+The add is fetched behind it.
+
+45
+00:04:46,833 --> 00:04:51,666
+Edge three: three instructions are inside the CPU at once.
+
+46
+00:04:51,666 --> 00:04:53,600
+Edge four: four.
+
+47
+00:04:53,600 --> 00:05:00,100
+Edge five: every stage is busy. Five instructions, five stages, one clock cycle each.
+
+48
+00:05:00,100 --> 00:05:07,033
+Edge six: the load has written its result and leaves. One instruction finishes every cycle.
+
+49
+00:05:14,133 --> 00:05:22,061
+What did we gain? Before, one clock period had to fit the whole path through all five stages.
+
+50
+00:05:22,061 --> 00:05:26,466
+Now it only has to fit the slowest single stage.
+
+51
+00:05:26,466 --> 00:05:30,800
+Your own Quartus report splits the critical path into parts.
+
+52
+00:05:30,800 --> 00:05:43,800
+Without the wires, the instruction memory took about 3.2 nanoseconds, the register file 1, the mux and ALU about 2.9, the data memory 2.2, and the write back about 1.
+
+53
+00:05:43,800 --> 00:05:52,392
+In the single-cycle CPU, all of these add up in one clock period, plus all the wire delay between them.
+
+54
+00:05:52,392 --> 00:05:56,688
+After pipelining, each clock period holds only one of them.
+
+55
+00:05:56,688 --> 00:06:03,133
+You can realistically expect the maximum clock frequency to go up two to four times.
+
+56
+00:06:03,133 --> 00:06:07,000
+You will measure the real number with make bench.
+
+57
+00:06:07,000 --> 00:06:20,600
+The price is a little extra hardware: about 400 more flip-flops for the four registers, and a few cycles lost to hazards, which we will fix in lessons 5 and 6.
+
+58
+00:06:21,700 --> 00:06:26,966
+Mark which hardware belongs to IF, ID, EX, MEM and WB.
+
+59
+00:06:26,966 --> 00:06:32,233
+Without registers, a new instruction would overwrite the old one's signals.
+
+60
+00:06:32,233 --> 00:06:36,233
+Insert 4 pipeline registers: IF/ID, ID/EX, EX/MEM, MEM/WB.
+
+61
+00:06:36,233 --> 00:06:40,233
+Each register stores everything later stages still need.
+
+62
+00:06:40,233 --> 00:06:45,900
+At every clock edge, every instruction moves one stage to the right.
+
+63
+00:06:45,900 --> 00:06:51,166
+In the next lesson: Signals that must travel with the instruction.
+

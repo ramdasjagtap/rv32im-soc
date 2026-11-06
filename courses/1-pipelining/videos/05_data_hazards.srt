@@ -1,0 +1,296 @@
+1
+00:00:05,500 --> 00:00:11,710
+Real programs are full of instructions that need the result of an earlier instruction.
+
+2
+00:00:11,710 --> 00:00:17,033
+Here, add writes x1, and the next four instructions all read x1.
+
+3
+00:00:18,833 --> 00:00:25,766
+When does x1 really get its new value? Only in write back, in cycle 5.
+
+4
+00:00:25,766 --> 00:00:28,911
+And when do the others read x1?
+
+5
+00:00:28,911 --> 00:00:35,200
+In decode, when they read the register file: cycles 3, 4, 5 and 6.
+
+6
+00:00:35,200 --> 00:00:40,797
+Draw an arrow from where x1 is written to where it is read.
+
+7
+00:00:40,797 --> 00:00:48,118
+The sub and the or read x1 in cycles 3 and 4. That is before cycle 5.
+
+8
+00:00:48,118 --> 00:00:53,285
+Their arrows go backwards in time! They would read the old x1.
+
+9
+00:00:53,285 --> 00:00:56,300
+The xor, in cycle 6, is fine.
+
+10
+00:00:56,300 --> 00:01:05,417
+This is called a data hazard: an instruction wants to read a value that an older instruction has not written yet.
+
+11
+00:01:05,417 --> 00:01:13,233
+In the single-cycle CPU it could never happen, because each instruction was completely finished before the next began.
+
+12
+00:01:14,833 --> 00:01:17,511
+Look at the and instruction first.
+
+13
+00:01:17,511 --> 00:01:25,100
+It reads x1 in cycle 5, the very same cycle in which add writes it. Who wins?
+
+14
+00:01:25,100 --> 00:01:31,753
+Your register file writes on the rising clock edge, at the end of the cycle.
+
+15
+00:01:31,753 --> 00:01:36,633
+So during cycle 5 the and still reads the old value.
+
+16
+00:01:36,633 --> 00:01:44,484
+The trick from Harris and Harris: write on the falling edge instead, in the middle of the cycle.
+
+17
+00:01:44,484 --> 00:01:51,900
+The write happens in the first half, the read sees the new value in the second half.
+
+18
+00:01:51,900 --> 00:01:59,666
+In Verilog that is one word in regfile.v: negedge instead of posedge. Now the and is safe.
+
+19
+00:02:01,266 --> 00:02:10,767
+For the sub and the or, the simplest fix is to wait: hold them in decode until the add has written x1.
+
+20
+00:02:10,767 --> 00:02:15,949
+Every waiting cycle puts a bubble, an empty slot, into the pipeline.
+
+21
+00:02:15,949 --> 00:02:20,700
+A compiler could also insert nop instructions to do the same.
+
+22
+00:02:20,700 --> 00:02:31,800
+It works, but it is slow: two lost cycles after every instruction that produces a value for its neighbour, and that happens all the time.
+
+23
+00:02:34,400 --> 00:02:39,209
+Think again. When is x1 actually computed? Not in write back.
+
+24
+00:02:39,209 --> 00:02:44,894
+The ALU computes x2 plus x3 in the execute stage, in cycle 3.
+
+25
+00:02:44,894 --> 00:02:49,266
+Write back only copies it into the register file later.
+
+26
+00:02:49,266 --> 00:02:54,004
+In cycle 4, the sub needs x1 at its ALU input.
+
+27
+00:02:54,004 --> 00:03:00,894
+And at that moment the answer is sitting right there, in the EX slash MEM register.
+
+28
+00:03:00,894 --> 00:03:08,216
+So instead of waiting, we build a short-cut wire that sends it straight back to the ALU.
+
+29
+00:03:08,216 --> 00:03:10,800
+This is called forwarding, or bypassing.
+
+30
+00:03:10,800 --> 00:03:15,586
+In cycle 5, the or needs x1 at its ALU input.
+
+31
+00:03:15,586 --> 00:03:23,418
+By then the add is in write back and the value is in the MEM slash WB register.
+
+32
+00:03:23,418 --> 00:03:26,900
+A second short-cut sends it back from there.
+
+33
+00:03:26,900 --> 00:03:32,166
+Both arrows now point forward in time. No waiting at all!
+
+34
+00:03:33,766 --> 00:03:36,860
+Here is the execute stage, zoomed in.
+
+35
+00:03:36,860 --> 00:03:45,700
+Without forwarding, the ALU inputs come only from the ID slash EX register: the values read from the register file.
+
+36
+00:03:45,700 --> 00:03:53,900
+We add a three-input multiplexer in front of each ALU input. Input zero zero: the normal register value.
+
+37
+00:03:53,900 --> 00:04:02,500
+Input one zero: ALUResultM, the result of the instruction one step ahead, taken from the EX slash MEM register.
+
+38
+00:04:02,500 --> 00:04:10,700
+Input zero one: ResultW, the result of the instruction two steps ahead, coming from the write back stage.
+
+39
+00:04:10,700 --> 00:04:16,120
+Who controls these muxes? A new small block called the hazard unit.
+
+40
+00:04:16,120 --> 00:04:19,733
+It produces two select signals, ForwardAE and ForwardBE.
+
+41
+00:04:19,733 --> 00:04:25,483
+Example: sub is in execute and add is one step ahead in memory.
+
+42
+00:04:25,483 --> 00:04:31,233
+The hazard unit selects ALUResultM, and the right value flows into the ALU.
+
+43
+00:04:32,833 --> 00:04:37,774
+Here is the whole rule for ALU input A, in Verilog.
+
+44
+00:04:37,774 --> 00:04:42,266
+Rs1E is the source register of the instruction in execute.
+
+45
+00:04:42,266 --> 00:04:48,766
+First condition: the instruction in memory writes the very register we want to read.
+
+46
+00:04:49,066 --> 00:04:51,748
+Second: it really writes a register.
+
+47
+00:04:51,748 --> 00:04:58,900
+A store or a branch also has bits in the rd field, but they mean nothing.
+
+48
+00:04:59,200 --> 00:05:07,366
+Third: the register is not x0. x0 is always zero, even if some instruction tries to write it.
+
+49
+00:05:07,666 --> 00:05:10,361
+Why check memory before write back?
+
+50
+00:05:10,361 --> 00:05:17,100
+If both stages write x1, the one in memory is newer, so its value wins.
+
+51
+00:05:17,400 --> 00:05:24,837
+For ALU input B, copy the same rule and use Rs2E. That is the entire forwarding unit.
+
+52
+00:05:24,837 --> 00:05:31,400
+Note that Rs1 and Rs2 must now also travel into the ID slash EX register.
+
+53
+00:05:32,500 --> 00:05:40,666
+Forwarding has one weak spot: loads. Here a load writes x1 and the very next instruction uses x1.
+
+54
+00:05:40,666 --> 00:05:50,138
+A load gets its value from data memory, so the value exists only at the end of the memory stage, cycle 4.
+
+55
+00:05:50,138 --> 00:05:56,597
+But the add needs it at the start of its execute stage, also cycle 4.
+
+56
+00:05:56,597 --> 00:06:01,333
+We would have to send the data back in time. Impossible.
+
+57
+00:06:02,333 --> 00:06:08,433
+The only fix is to wait one cycle. This is called a stall.
+
+58
+00:06:08,433 --> 00:06:14,600
+In cycle 4, the add stays in decode, and the or stays in fetch.
+
+59
+00:06:14,600 --> 00:06:20,766
+They simply repeat their stage. A bubble, which does nothing, goes into execute instead.
+
+60
+00:06:20,766 --> 00:06:31,433
+One cycle later the load has its data, and normal forwarding from the write back stage delivers it to the add just in time.
+
+61
+00:06:31,433 --> 00:06:43,766
+The hazard unit detects it like this: if the instruction in execute is a load, and its destination is a source of the instruction in decode, then stall.
+
+62
+00:06:43,766 --> 00:06:45,484
+Stalling means three things.
+
+63
+00:06:45,484 --> 00:06:51,928
+Turn off the enable of the PC register, so the same instruction is fetched again.
+
+64
+00:06:51,928 --> 00:06:57,942
+Turn off the enable of IF slash ID, so the add stays in decode.
+
+65
+00:06:57,942 --> 00:07:00,949
+And clear ID slash EX to zero.
+
+66
+00:07:00,949 --> 00:07:06,533
+All control signals zero means a bubble: no register write, no memory write.
+
+67
+00:07:06,533 --> 00:07:13,511
+In your design, the instruction in execute is a load when ResultSrcE equals zero zero one.
+
+68
+00:07:13,511 --> 00:07:22,233
+A good compiler can often hide this cost by moving an unrelated instruction in between the load and its use.
+
+69
+00:07:23,333 --> 00:07:29,433
+Data hazard: an instruction reads a register before an older one wrote it.
+
+70
+00:07:29,433 --> 00:07:34,700
+Register file writes on the falling edge: same-cycle read is fine.
+
+71
+00:07:34,700 --> 00:07:39,966
+Forwarding: send ALUResultM or ResultW straight back to the ALU inputs.
+
+72
+00:07:39,966 --> 00:07:44,400
+Hazard unit compares Rs1E/Rs2E with RdM/RdW to set ForwardAE/BE.
+
+73
+00:07:44,400 --> 00:07:48,833
+Load-use: stall 1 cycle (StallF, StallD, FlushE), then forward.
+
+74
+00:07:48,833 --> 00:07:53,266
+In the next lesson: Control hazards: branches and jumps.
+

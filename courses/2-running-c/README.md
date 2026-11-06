@@ -28,7 +28,7 @@ time it starts in the video, plus all the code shown on screen. The subtitles
 
 ## Doing it yourself
 
-The C runtime, the examples and the build script are in [`../sw/`](../sw), and
+The C runtime, the examples and the build script are in [`../../sw/`](../../sw), and
 its README explains the memory map. The short version:
 
 ```

@@ -3,7 +3,7 @@ import os
 
 from common import *
 
-REPO = os.path.dirname(HERE)
+REPO = os.path.dirname(os.path.dirname(HERE))   # courses/<n>/ -> repository root
 IMG = os.path.join(REPO, "docs", "img")
 TERM_BG = "#0b0f14"
 

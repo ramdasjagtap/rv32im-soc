@@ -1,6 +1,6 @@
 # Lesson 2: From C to instructions: the compiler
 
-Video: [watch online](https://claude.ai/artifact/PW7yCG2yHg3Wqupkjkna99#c-lesson-2) (length 05:28), or `videos/c2_compiler.mp4` after `./render.sh`. Subtitles: `videos/c2_compiler.srt`.
+Video: [watch online](https://claude.ai/artifact/PW7yCG2yHg3Wqupkjkna99#c-lesson-2) (length 05:29), or `videos/c2_compiler.mp4` after `./render.sh`. Subtitles: `videos/c2_compiler.srt`.
 
 Read each paragraph while the video shows the matching picture. The time in brackets is where it starts in the video, so you can pause, rewind or jump straight to a part.
 
@@ -14,7 +14,7 @@ Read each paragraph while the video shows the matching picture. The time in brac
 
 ## Talking to the compiler
 
-**[00:05]** Everything starts with one command. This is gcc, the GNU C compiler, built for RISC-V. The long name says what it makes: code for a RISC-V machine with no operating system, an elf file.
+**[00:06]** Everything starts with one command. This is gcc, the GNU C compiler, built for RISC-V. The long name says what it makes: code for a RISC-V machine with no operating system, an elf file.
 
 **[00:20]** march means machine architecture. rv32i is exactly what your CPU has: 32-bit RISC-V, base integer instructions only. No multiply, no divide, no floating point. The compiler must not use anything else.
 
@@ -59,15 +59,15 @@ int main(void)
 compiles to (`build/sw/sum10_exit/prog.dis`):
 
 ```
- 40: lui a5,0x10
- 44: addi a5,a5,0
- 48: addi a3,a5,40
- 4c: addi a0,zero,0
- 50: lw a4,0(a5)
- 54: addi a5,a5,4
- 58: add a0,a0,a4
- 5c: bne a5,a3,50 <main+0x10>
- 60: jalr zero,0(ra)
+ 54: lui a5,0x10
+ 58: addi a5,a5,0
+ 5c: addi a3,a5,40
+ 60: addi a0,zero,0
+ 64: lw a4,0(a5)
+ 68: addi a5,a5,4
+ 6c: add a0,a0,a4
+ 70: bne a5,a3,64 <main+0x10>
+ 74: jalr zero,0(ra)
 ```
 
 **[01:34]** Let's take the smallest program in the course: add ten numbers and return the sum. On the left the C code, on the right exactly what gcc made of main. Nine instructions.
@@ -80,7 +80,7 @@ compiles to (`build/sw/sum10_exit/prog.dis`):
 
 **[02:15]** And the loop itself. Clever: gcc does not count i from 0 to 10. It moves a pointer four bytes at a time and stops when it reaches the end of the array, forty bytes further. Same result, fewer instructions.
 
-**[02:32]** return sum: the sum is already in a0, so all that is left is to jump back to whoever called main. That is jalr with the return address register, ra.
+**[02:33]** return sum: the sum is already in a0, so all that is left is to jump back to whoever called main. That is jalr with the return address register, ra.
 
 ## Registers get names
 
@@ -103,15 +103,15 @@ compiles to (`build/sw/sum10_exit/prog.dis`):
 **[04:06]** So when gcc sees a multiplication, it calls a function instead: underscore underscore mulsi3, multiply single integers. It comes from libgcc, the helper library we linked with l gcc.
 
 ```
-1ec: addi a2,a0,0
-1f0: addi a0,zero,0
-1f4: andi a3,a1,1
-1f8: beq a3,zero,200 <__mulsi3+0x14>
-1fc: add a0,a0,a2
-200: srli a1,a1,0x1
-204: slli a2,a2,0x1
-208: bne a1,zero,1f4 <__mulsi3+0x8>
-20c: jalr zero,0(ra)
+240: addi a2,a0,0
+244: addi a0,zero,0
+248: andi a3,a1,1
+24c: beq a3,zero,254 <__mulsi3+0x14>
+250: add a0,a0,a2
+254: srli a1,a1,0x1
+258: slli a2,a2,0x1
+25c: bne a1,zero,248 <__mulsi3+0x8>
+260: jalr zero,0(ra)
 ```
 
 **[04:20]** Here is that helper, from the real program. It is long multiplication like you learned in school, but in binary. For every bit of the second number, add the first one if the bit is set, then shift. Built only from instructions your CPU has.

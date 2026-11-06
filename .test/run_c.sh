@@ -28,7 +28,12 @@ iverilog -g2012 -Wno-timescale -s tb_c -o "$OUT/c_dut.vvp" .test/tb_c.v code/*.v
 iverilog -g2012 -Wno-timescale -s tb_soc -o "$OUT/c_soc.vvp" .test/tb_soc.v code/*.v || exit 2
 
 names=("$@")
-[ ${#names[@]} -eq 0 ] && names=($(ls sw/examples/*.c | xargs -n1 basename | sed 's/\.c$//'))
+if [ ${#names[@]} -eq 0 ]; then
+  # programs that read the keyboard (get_char) would wait forever here: run those on the board
+  names=($(grep -L 'get_char *(' sw/examples/*.c | xargs -n1 basename | sed 's/\.c$//'))
+  skipped=$(grep -l 'get_char *(' sw/examples/*.c | xargs -r -n1 basename | sed 's/\.c$//' | tr '\n' ' ')
+  [ -n "$skipped" ] && echo "skipped (they read the keyboard, run them on the board): $skipped"
+fi
 
 # console text = everything before the RESULT line, minus $readmemh notes
 console() { sed -n '/^RESULT/q;p' "$1" | grep -v -i readmem; }

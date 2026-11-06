@@ -21,3 +21,15 @@ __pycache__/
 # compare.sh output
 .test/out/
 *.vvp
+
+# Vivado leftovers when it is started from the top folder
+.Xil/
+clockInfo.txt
+*.jou
+vivado*.log
+# waveforms from make wave-*
+*.vcd
+# course renders: the videos live on the course page, not in git
+courses/*/media/
+courses/*/logs/
+courses/*/videos/*.mp4

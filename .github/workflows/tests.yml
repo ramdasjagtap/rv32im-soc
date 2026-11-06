@@ -1,0 +1,17 @@
+# Runs the simulation tests on every push and pull request.
+# Synthesis (Vivado/Quartus) and the board are not part of it: they need licenses/hardware.
+name: tests
+on:
+  push:
+  pull_request:
+jobs:
+  simulation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus Verilog and the RISC-V toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog gcc-riscv64-unknown-elf binutils-riscv64-unknown-elf python3
+      - name: All simulation tests (pipeline, units, SoC, bootloader, C programs)
+        run: .test/ci.sh

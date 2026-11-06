@@ -1,0 +1,276 @@
+1
+00:00:05,500 --> 00:00:11,200
+Let's start with something you learned in school. Twenty three times fourteen.
+
+2
+00:00:11,200 --> 00:00:17,305
+You multiply twenty three by each digit of fourteen, one digit at a time.
+
+3
+00:00:17,305 --> 00:00:19,486
+Times four gives ninety two.
+
+4
+00:00:19,486 --> 00:00:26,900
+Times one gives twenty three, written one place to the left, because that digit is worth ten.
+
+5
+00:00:26,900 --> 00:00:34,855
+Those rows are called partial products. Add them up and you have the answer, three hundred twenty two.
+
+6
+00:00:34,855 --> 00:00:38,833
+A hardware multiplier does exactly this, only in binary.
+
+7
+00:00:39,933 --> 00:00:45,289
+Now in binary. Eleven, which is 1011, times thirteen, which is 1101.
+
+8
+00:00:45,289 --> 00:00:50,200
+The first number is the multiplicand, the second is the multiplier.
+
+9
+00:00:50,200 --> 00:00:54,273
+The lowest bit of the multiplier is a one.
+
+10
+00:00:54,273 --> 00:00:58,800
+So the first partial product is just the multiplicand: 1011.
+
+11
+00:00:59,000 --> 00:01:01,678
+The next bit is a zero.
+
+12
+00:01:01,678 --> 00:01:09,266
+Zero times anything is zero, so this row is all zeros, shifted one place to the left.
+
+13
+00:01:09,466 --> 00:01:15,566
+The next bit is one again: another copy of 1011, shifted two places.
+
+14
+00:01:15,766 --> 00:01:21,033
+And the top bit is one: a copy shifted three places.
+
+15
+00:01:21,233 --> 00:01:24,826
+Add the four rows and you get 10001111.
+
+16
+00:01:24,826 --> 00:01:30,666
+That is one hundred forty three, which is eleven times thirteen. It works.
+
+17
+00:01:30,666 --> 00:01:35,994
+Binary makes it much easier than decimal. There is no times table.
+
+18
+00:01:35,994 --> 00:01:41,766
+Every partial product is either zero, or a copy of the multiplicand, shifted.
+
+19
+00:01:42,866 --> 00:01:46,402
+Look at one bit of a partial product.
+
+20
+00:01:46,402 --> 00:01:53,032
+It is bit i of the multiplicand, if bit j of the multiplier is one.
+
+21
+00:01:53,032 --> 00:01:54,800
+Otherwise it is zero.
+
+22
+00:01:54,800 --> 00:02:02,283
+One times one is one, anything with a zero is zero. That is exactly an AND gate.
+
+23
+00:02:02,283 --> 00:02:07,566
+So making all partial products is cheap: one AND gate per bit.
+
+24
+00:02:07,566 --> 00:02:11,027
+For four bits that is sixteen AND gates.
+
+25
+00:02:11,027 --> 00:02:15,785
+For thirty two bits it is one thousand and twenty four.
+
+26
+00:02:15,785 --> 00:02:23,139
+The hard part is not making the rows. The hard part is adding thirty two rows quickly.
+
+27
+00:02:23,139 --> 00:02:26,600
+Lessons three and four are all about that.
+
+28
+00:02:27,700 --> 00:02:33,050
+How many bits does the answer need? Try the biggest four-bit numbers.
+
+29
+00:02:33,050 --> 00:02:38,400
+Fifteen times fifteen is two hundred twenty five, which needs eight bits.
+
+30
+00:02:38,400 --> 00:02:43,211
+In general, n bits times n bits gives two n bits.
+
+31
+00:02:43,211 --> 00:02:52,833
+Your registers are thirty two bits, so the full product is sixty four bits, and it does not fit in one register.
+
+32
+00:02:52,833 --> 00:02:58,519
+That is why RISC-V splits it. mul writes the low thirty two bits.
+
+33
+00:02:58,519 --> 00:03:02,455
+The mulh instructions write the high thirty two bits.
+
+34
+00:03:02,455 --> 00:03:07,266
+A program that needs all sixty four bits simply does both.
+
+35
+00:03:08,366 --> 00:03:11,960
+Now signed numbers. Your CPU uses two's complement.
+
+36
+00:03:11,960 --> 00:03:17,800
+The bits are the same, only the meaning of the top bit changes.
+
+37
+00:03:17,800 --> 00:03:22,658
+Unsigned, 1111 is eight plus four plus two plus one, fifteen.
+
+38
+00:03:22,658 --> 00:03:30,166
+Signed, the top bit is worth minus eight instead of plus eight, so 1111 is minus one.
+
+39
+00:03:30,166 --> 00:03:36,700
+So the same bits can be fifteen or minus one. Does the multiplier care?
+
+40
+00:03:37,800 --> 00:03:44,049
+Try it. Take 1111 times 0011. Unsigned, that is fifteen times three, forty five.
+
+41
+00:03:44,049 --> 00:03:48,066
+Signed, it is minus one times three, minus three.
+
+42
+00:03:48,066 --> 00:03:52,486
+Look at the low four bits: 1101 in both cases.
+
+43
+00:03:52,486 --> 00:04:00,000
+The low half of a product is the same whether you call the numbers signed or unsigned.
+
+44
+00:04:00,000 --> 00:04:03,925
+The high half is different: 0010 unsigned, 1111 signed.
+
+45
+00:04:03,925 --> 00:04:12,211
+So one mul instruction is enough for the low half, but the high half needs to know the signs.
+
+46
+00:04:12,211 --> 00:04:15,700
+That is why there are three mulh instructions.
+
+47
+00:04:16,800 --> 00:04:23,327
+Here is the trick that fixes it. Before multiplying, make both numbers twice as wide.
+
+48
+00:04:23,327 --> 00:04:30,725
+A signed number is extended by copying its sign bit. An unsigned number is extended with zeros.
+
+49
+00:04:30,725 --> 00:04:32,466
+Neither changes the value.
+
+50
+00:04:32,466 --> 00:04:38,192
+Then multiply them like unsigned numbers and keep the low two n bits.
+
+51
+00:04:38,192 --> 00:04:44,800
+The answer is the correct product, signed or unsigned, because the low half never cares.
+
+52
+00:04:45,900 --> 00:04:54,066
+So the four multiply instructions differ only in how each operand is extended, and which half is kept.
+
+53
+00:04:54,066 --> 00:04:57,927
+A neat consequence: you do not need four multipliers.
+
+54
+00:04:57,927 --> 00:05:09,940
+Add just one extra bit on the left of each operand, the sign bit or a zero, and use one signed thirty three by thirty three bit multiplier.
+
+55
+00:05:09,940 --> 00:05:17,233
+Bits thirty one to zero give mul, bits sixty three to thirty two give the mulh family.
+
+56
+00:05:18,333 --> 00:05:26,100
+One last example with real thirty two bit values. rs1 is all ones and rs2 is two.
+
+57
+00:05:26,100 --> 00:05:33,433
+mul gives the low half, all ones except the last bit, the same for every sign.
+
+58
+00:05:33,433 --> 00:05:39,512
+For mulh, rs1 is minus one, and minus one times two is minus two.
+
+59
+00:05:39,512 --> 00:05:45,157
+The sixty four bit minus two has a high half of all ones.
+
+60
+00:05:45,157 --> 00:05:49,933
+mulhsu gives the same here, because rs2 is positive either way.
+
+61
+00:05:49,933 --> 00:05:52,979
+For mulhu, rs1 is about four billion.
+
+62
+00:05:52,979 --> 00:05:58,637
+Times two needs thirty three bits, so the high half is just one.
+
+63
+00:05:58,637 --> 00:06:05,600
+Same bits in, three different answers. The tests in lesson eight use cases exactly like these.
+
+64
+00:06:06,700 --> 00:06:12,800
+Partial products: each row is 0 or a shifted copy of the multiplicand.
+
+65
+00:06:12,800 --> 00:06:19,300
+One partial-product bit = an AND gate; the hard part is adding the rows.
+
+66
+00:06:19,300 --> 00:06:26,633
+n × n bits = 2n bits: mul keeps the low half, mulh* the high half.
+
+67
+00:06:26,633 --> 00:06:31,900
+The low half is the same for signed and unsigned operands.
+
+68
+00:06:31,900 --> 00:06:37,566
+Sign- or zero-extend to 33 bits: one signed multiplier does all four.
+
+69
+00:06:37,566 --> 00:06:41,566
+In the next lesson: Shift-and-add and array multipliers.
+
