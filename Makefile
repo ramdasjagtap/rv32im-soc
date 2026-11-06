@@ -47,7 +47,7 @@
 #   make syn-quartus     Quartus, Cyclone IV E    (QUARTUS_DEVICE)
 #   make syn-yosys       Yosys, sky130 HD cells   (SKY130_LIB)
 #   make bench-report    combine sim + synthesis results into logs/benchmark_report.txt
-#                        and regenerate the results section of README.md
+#                        and regenerate the results section of bench/README.md
 #   make bench-clean     remove build/ and the logs (keeps the report and history)
 # Knobs: CLK_PERIOD_NS=10 BENCH_TARGETS="vivado quartus yosys" SYN_IMEM=ram|rom
 #        BENCH_PROGS="sum fib fact sort bytes" TOGGLE_RATE=12.5% VIVADO_FLATTEN=rebuilt|none
@@ -464,7 +464,7 @@ bench-report:
 	    --asic-lib "$(SKY130_LIB)" --asic-tcq-ns $(ASIC_TCQ_NS) --asic-tsu-ns $(ASIC_TSU_NS) \
 	    --cpu-name "5-stage pipelined RV32IM" --stages 5 \
 	    --compare $(LOGS)/single_cycle/benchmark_report.json --compare-name single-cycle \
-	    --readme README.md
+	    --readme bench/README.md
 
 # logs/benchmark_report.txt, logs/history.csv and logs/single_cycle/ (the frozen
 # single-cycle results used for the comparison table) are tracked in git, keep them

@@ -26,6 +26,54 @@ prints the SoC's console output and checks that all four runs printed the same
 text and returned the same exit code. Lines containing `[cycles]` are
 measurements, so they are shown but not compared.
 
+## How the programs are run and checked
+
+The CPU runs C. Nothing in the core had to change for that: C needs bigger
+memories, a memory map, a little start-up code and a way to print, and all of
+that lives around the core.
+
+It started out in a testbench (`.test/tb_c.v`), which had its own memories and
+decoded the addresses itself. Now there is also `code/soc.v`: the core with
+`imem.v`, a 16 KB `dmem.v` and `addr_decoder.v`, which sends RAM addresses to
+dmem, `0x1000_1xxx` to the UART (`uart.v`, with `uart_tx.v` and `uart_rx.v`) and
+the rest of `0x1xxx_xxxx` out of an I/O port. `put_char` in the runtime writes the
+UART, so the console is the real `uart_tx` pin: `.test/tb_soc.v` loads the program,
+decodes that pin like a PC terminal, and plays the exit and cycle registers on the
+I/O port. The same binary prints through a USB-serial adapter on the FPGA board.
+
+```
+make c                         # build every program in sw/examples both ways, run it everywhere
+.test/run_c.sh sum10           # just one
+```
+
+```
+=== sum10  (console of the SoC, rv32im build)
+sum of 1..10 = 55
+```
+
+The pipeline has the M extension (`mul`, `div`, `rem` and the rest), so every
+program is built twice: with `-march=rv32i`, where `*`, `/` and `%` are calls
+into libgcc, and with `-march=rv32im`. The rv32i build runs on the single-cycle
+CPU, which is the golden reference and has no M, and on the pipeline. The rv32im
+build runs on the pipeline and on the SoC. All four runs must print the same
+text and return the same exit code. Console lines marked `[cycles]` are
+measurements read from the `CYCLES` register, so they are shown but not compared.
+
+
+Where the speedup comes from, measured by `opcost` on the pipeline:
+
+| One operation | rv32i (libgcc) | rv32im |
+|---|---|---|
+| `a * b` | about 64 extra cycles (`__mulsi3`) | none, `mul` takes one cycle like `add` |
+| `a / b`, `a % b` | about 215 extra cycles (`__divsi3`, `__modsi3`) | 32 extra cycles: the divider works one bit per cycle and the pipeline waits |
+
+`matmul` shows it best: its 512 multiply-adds take 55,467 cycles with libgcc and
+5,120 with `mul`, almost eleven times fewer. The divider is iterative on purpose:
+a divide in one cycle made the whole CPU run at 9.9 MHz on the Artix-7, the
+iterative one keeps it at 66.9 MHz with the 16 KB data memory (73.4 MHz in the
+benchmark, which uses 64 words, see [`bench/README.md`](../bench/README.md)).
+
+
 ## Memory map
 
 | Address | What | Size |

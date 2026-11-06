@@ -12,7 +12,7 @@ Outputs:
   benchmark_report.json  every number in machine-readable form
   history.csv            one line appended per run, to track changes over time
   --readme FILE          regenerates the <!-- BENCH:START --> ... <!-- BENCH:END -->
-                         section of FILE (the results table in README.md)
+                         section of FILE (the results table in bench/README.md)
   --compare JSON         a benchmark_report.json of another CPU (e.g. the frozen
                          single-cycle results): adds a side-by-side comparison
 
