@@ -1,16 +1,30 @@
 
-module imem #(parameter DATA_WIDTH = 32, ADDR_WIDTH = 32,
-	MEM_SIZE = 512, INIT_FILE = "rv32i_test.hex")(
-  input [ADDR_WIDTH-1:0] instr_addr,
-  output [DATA_WIDTH-1:0] instr
+module imem #(
+    parameter DATA_WIDTH = 32,
+    ADDR_WIDTH = 32,
+    MEM_SIZE = 512,
+    INIT_FILE = "rv32i_test.hex"
+) (
+    input                   clk,
+    input                   we,
+    input  [ADDR_WIDTH-1:0] waddr,
+    input  [DATA_WIDTH-1:0] wdata,
+    input  [ADDR_WIDTH-1:0] instr_addr,
+    output [DATA_WIDTH-1:0] instr
 );
 
-  reg [DATA_WIDTH-1:0] instr_ram [0:MEM_SIZE-1];
+    localparam AW = $clog2(MEM_SIZE);
 
- initial begin
-   $readmemh(INIT_FILE, instr_ram);
- end
+    reg [DATA_WIDTH-1:0] instr_ram[0:MEM_SIZE-1];
 
-  assign instr = instr_ram[instr_addr[31:2]];
+    initial begin
+        $readmemh(INIT_FILE, instr_ram);
+    end
+
+    assign instr = instr_ram[instr_addr[31:2]];
+
+    always @(posedge clk) begin
+        if (we) instr_ram[waddr[AW+1:2]] <= wdata;
+    end
 
 endmodule
