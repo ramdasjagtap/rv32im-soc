@@ -1,73 +1,86 @@
-module soc #(parameter CLKS_PER_BIT = 868,
-	TEXT_HEX = "rv32i_test.hex", DATA_HEX =""
-	)(
-	input wire clk,
-	input wire reset,
-	output wire io_we,
-	output wire [31:0] io_addr,
-	output wire [31:0] io_wdata,
-	input wire [31:0] io_rdata,
-	output uart_tx,
-	input uart_rx
+module soc #(
+    parameter CLKS_PER_BIT = 868,
+    TEXT_HEX = "rv32i_test.hex",
+    DATA_HEX = ""
+) (
+    input  wire        clk,
+    input  wire        reset,
+    output wire        io_we,
+    output wire [31:0] io_addr,
+    output wire [31:0] io_wdata,
+    input  wire [31:0] io_rdata,
+    output             uart_tx,
+    input              uart_rx
 );
 
-wire [31:0] Instr, ReadData;
-wire [2:0]MemFunct3;
-wire [31:0] ram_data;
-wire [31:0]PC;
-wire [31:0] ALUResult;
-wire MemWrite;
-wire [31:0] WriteData, rdata;
-wire is_io,is_ram, is_uart;
+    wire [31:0] Instr, ReadData;
+    wire [ 2:0] MemFunct3;
+    wire [31:0] ram_data;
+    wire [31:0] PC;
+    wire [31:0] ALUResult;
+    wire        MemWrite;
+    wire [31:0] WriteData, rdata;
+    wire is_io, is_ram, is_uart, is_imem;
 
-assign ReadData = is_ram ? ram_data : is_uart ? rdata : is_io ? io_rdata : 32'b0;
-assign io_wdata = WriteData;
-assign io_addr = ALUResult;
-assign io_we = MemWrite & is_io;
+    assign ReadData = is_ram ? ram_data : is_uart ? rdata : is_io ? io_rdata : 32'b0;
+    assign io_wdata = WriteData;
+    assign io_addr  = ALUResult;
+    assign io_we    = MemWrite & is_io;
 
-riscv cpu(
-.clk(clk),
-.reset(reset),
-.PC(PC),
-.Instr(Instr),
-.MemWrite(MemWrite),
-.ALUResult(ALUResult),
-.WriteData(WriteData),
-.ReadData(ReadData),
-.MemFunct3(MemFunct3)
-);
+    riscv cpu (
+        .clk(clk),
+        .reset(reset),
+        .PC(PC),
+        .Instr(Instr),
+        .MemWrite(MemWrite),
+        .ALUResult(ALUResult),
+        .WriteData(WriteData),
+        .ReadData(ReadData),
+        .MemFunct3(MemFunct3)
+    );
 
-imem #(.INIT_FILE(TEXT_HEX))imem_u(
-.instr_addr(PC),
-.instr(Instr)
-);
+    imem #(
+        .INIT_FILE(TEXT_HEX)
+    ) imem_u (
+        .clk(clk),
+        .we(MemWrite & is_imem),
+        .waddr(ALUResult),
+        .wdata(WriteData),
+        .instr_addr(PC),
+        .instr(Instr)
+    );
 
-dmem #(.INIT_FILE(DATA_HEX)) dmem_u(
-.clk(clk),
-.wr_en((is_ram & MemWrite)),
-.funct3(MemFunct3),
-.addr(ALUResult),
-.wr_data(WriteData),
-.rd_data(ram_data)
-);
+    dmem #(
+        .INIT_FILE(DATA_HEX)
+    ) dmem_u (
+        .clk(clk),
+        .wr_en((is_ram & MemWrite)),
+        .funct3(MemFunct3),
+        .addr(ALUResult),
+        .wr_data(WriteData),
+        .rd_data(ram_data)
+    );
 
-addr_decoder dec(
-.addr(io_addr),
-.is_ram(is_ram),
-.is_io(is_io),
-.is_uart(is_uart)
-);
+    addr_decoder dec (
+        .addr(io_addr),
+        .is_ram(is_ram),
+        .is_io(is_io),
+        .is_uart(is_uart),
+        .is_imem(is_imem)
+    );
 
-uart #(.CLKS_PER_BIT(CLKS_PER_BIT)) ut(
-.clk(clk),
-.reset(reset),
-.sel(is_uart),
-.we(MemWrite),
-.addr(io_addr[3:0]),
-.wdata(io_wdata),
-.rdata(rdata),
-.tx(uart_tx),
-.rx(uart_rx)
-);
+    uart #(
+        .CLKS_PER_BIT(CLKS_PER_BIT)
+    ) ut (
+        .clk(clk),
+        .reset(reset),
+        .sel(is_uart),
+        .we(MemWrite),
+        .addr(io_addr[3:0]),
+        .wdata(io_wdata),
+        .rdata(rdata),
+        .tx(uart_tx),
+        .rx(uart_rx)
+    );
 
 endmodule
