@@ -24,7 +24,7 @@ if ! iverilog -g2012 -Wall -o "$OUT/csr_dut.vvp" .test/tb_compare.v "$CODE"/*.v 
   echo "COMPILE ERROR in $CODE/ :"; grep -v -E "timescale|inherited" "$OUT/csr_compile.log"; exit 2
 fi
 # warnings about your code (a port left unconnected, a width mismatch) are easy to miss
-warn=$(grep -E "^$CODE/.*warning" "$OUT/csr_compile.log" | sort -u)
+warn=$(grep -E "^$CODE/.*warning" "$OUT/csr_compile.log" | grep -v -E "timescale|inherited" | sort -u)
 [ -n "$warn" ] && { echo "WARNINGS in $CODE/ :"; echo "$warn" | sed 's/^/  /'; echo; }
 vvp -n "$OUT/csr_dut.vvp" +hex="$OUT/csrtest.hex" +cycles=5000 +haltpc="$done_pc" > "$OUT/csrtest.log"
 
