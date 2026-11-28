@@ -29,9 +29,19 @@ module riscv (
     wire [1:0] ForwardAE, ForwardBE;
     wire MulDivD, MulDivE;
     wire DivE, DivDone, StallE, FlushM;
+    wire ValidD, ValidE, ValidM, ValidW;
 
     assign MemFunct3 = funct3M;
     assign MemWrite  = MemWriteM;
+
+    flopenrc #(1) regD_valid (
+        .clk(clk),
+        .reset(reset),
+        .en(~StallD),
+        .clear(FlushD),
+        .d(1'b1),
+        .q(ValidD)
+    );
 
     hazard hu (
         .Rs1E(Rs1E),
@@ -58,20 +68,20 @@ module riscv (
     );
 
     // EX/MEM register (control side)
-    floprc #(8) regM_ctrl (
+    floprc #(9) regM_ctrl (
         .clk(clk),
         .reset(reset),
         .clear(FlushM),
-        .d({RegWriteE, ResultSrcE, MemWriteE, funct3E}),
-        .q({RegWriteM, ResultSrcM, MemWriteM, funct3M})
+        .d({RegWriteE, ResultSrcE, MemWriteE, funct3E, ValidE}),
+        .q({RegWriteM, ResultSrcM, MemWriteM, funct3M, ValidM})
     );
 
     //MEM/WB register (control side)
-    flopr #(4) regW_ctrl (
+    flopr #(5) regW_ctrl (
         .clk(clk),
         .reset(reset),
-        .d({RegWriteM, ResultSrcM}),
-        .q({RegWriteW, ResultSrcW})
+        .d({RegWriteM, ResultSrcM, ValidM}),
+        .q({RegWriteW, ResultSrcW, ValidW})
     );
 
     // --- Controller (Brain) ---
@@ -94,7 +104,7 @@ module riscv (
     );
 
     //ID/EX pipeline register (control side)
-    flopenrc #(18) regE_ctrl (
+    flopenrc #(19) regE_ctrl (
         .clk(clk),
         .reset(reset),
         .en(~StallE),
@@ -110,7 +120,8 @@ module riscv (
             JalrD,
             InstrD[14:12],
             MulDivD,
-            CsrD
+            CsrD,
+            ValidD
         }),
         .q({
             RegWriteE,
@@ -123,7 +134,8 @@ module riscv (
             JalrE,
             funct3E,
             MulDivE,
-            CsrE
+            CsrE,
+            ValidE
         })
     );
 
@@ -174,7 +186,8 @@ module riscv (
         .FlushM(FlushM),
         .DivE(DivE),
         .DivDone(DivDone),
-        .CsrE(CsrE)
+        .CsrE(CsrE),
+        .ValidW(ValidW)
     );
 
 endmodule

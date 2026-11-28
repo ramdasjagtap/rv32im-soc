@@ -36,7 +36,8 @@ module datapath (
     FlushM,
     output wire        DivE,
     DivDone,
-    input  wire        CsrE
+    input  wire        CsrE,
+    input  wire        ValidW
 );
 
     wire [31:0] ALUResultW, ReadDataW, PCPlus4W, ImmExtW, PCTargetW;
@@ -66,7 +67,8 @@ module datapath (
         .funct3E(funct3E),
         .Rs1E(Rs1E),
         .SrcAE(SrcA),
-        .rdata(CsrRdataE)
+        .rdata(CsrRdataE),
+        .ValidW(ValidW)
     );
 
     // --- Next PC Logic ---
