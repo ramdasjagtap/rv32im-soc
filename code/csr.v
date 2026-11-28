@@ -14,12 +14,18 @@ module csr (
     reg  [31:0] wdata;
     wire [31:0] src;
     wire        we;
+    reg  [63:0] mcycle;
+    wire [31:0] mcyclel, mcycleh;
+    wire [31:0] cycle, cycleh;
 
     always @(*) begin
         case (addr)
-            12'h340: rdata = mscratch;  // old value 
+            12'hB00, 12'hC00: rdata = mcycle[31:0];
+            12'hB80, 12'hC80: rdata = mcycle[63:32];
+            12'h340: rdata = mscratch;
             default: rdata = 32'b0;
         endcase
+
     end
 
     assign src = funct3E[2] ? {{27{1'b0}}, Rs1E} : SrcAE;
@@ -39,6 +45,13 @@ module csr (
     always @(posedge clk or posedge reset) begin
         if (reset) mscratch <= 32'b0;
         else if (we && addr == 12'h340) mscratch <= wdata;
+    end
+
+    always @(posedge clk or posedge reset) begin
+        if (reset) mcycle <= 64'b0;
+        else if (we && addr == 12'hB00) mcycle[31:0] <= wdata;
+        else if (we && addr == 12'hB80) mcycle[63:32] <= wdata;
+        else mcycle <= mcycle + 1'b1;
     end
 
 endmodule
