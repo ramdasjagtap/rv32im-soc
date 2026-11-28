@@ -61,7 +61,7 @@ TEST_DIR = .test
 SRCS = $(addprefix $(CODE_DIR)/, \
        adder.v alu.v aludec.v branchunit.v controller.v datapath.v dmem.v extend.v \
        flopenr.v flopenrc.v flopr.v floprc.v hazard.v imem.v maindec.v mux2.v mux3.v \
-       regfile.v riscv.v muldiv.v divider.v)
+       regfile.v riscv.v muldiv.v divider.v csr.v)
 # the frozen single-cycle CPU: golden reference for every comparison
 REF_DIR  = ref/single_cycle
 REF_SRCS = $(addprefix $(REF_DIR)/, \
