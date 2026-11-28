@@ -11,6 +11,7 @@ module riscv (
     output wire [ 2:0] MemFunct3
 );
 
+    wire CsrD, CsrE;
     wire [4:0] Rs1D, Rs2D, RdE;
     wire StallF, StallD, FlushE, FlushD;
     wire       RegWriteW;
@@ -88,11 +89,12 @@ module riscv (
         .ALUControl(ALUControlD),
         .Jalr(JalrD),
         .funct7(InstrD[31:25]),
-        .MulDiv(MulDivD)
+        .MulDiv(MulDivD),
+        .Csr(CsrD)
     );
 
     //ID/EX pipeline register (control side)
-    flopenrc #(17) regE_ctrl (
+    flopenrc #(18) regE_ctrl (
         .clk(clk),
         .reset(reset),
         .en(~StallE),
@@ -107,7 +109,8 @@ module riscv (
             JumpD,
             JalrD,
             InstrD[14:12],
-            MulDivD
+            MulDivD,
+            CsrD
         }),
         .q({
             RegWriteE,
@@ -119,7 +122,8 @@ module riscv (
             JumpE,
             JalrE,
             funct3E,
-            MulDivE
+            MulDivE,
+            CsrE
         })
     );
 
@@ -169,7 +173,8 @@ module riscv (
         .StallE(StallE),
         .FlushM(FlushM),
         .DivE(DivE),
-        .DivDone(DivDone)
+        .DivDone(DivDone),
+        .CsrE(CsrE)
     );
 
 endmodule

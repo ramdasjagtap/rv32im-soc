@@ -1,0 +1,1608 @@
+Manim Community v0.22.1
+
+Animation 0: FadeIn(Text('Lesson 7')), etc.:   0%|          | 0/36 [00:00<?, ?it/s]Animation 0: FadeIn(Text('Lesson 7')), etc.:  33%|███▎      | 12/36 [00:00<00:00, 118.27it/s]Animation 0: FadeIn(Text('Lesson 7')), etc.:  69%|██████▉   | 25/36 [00:00<00:00, 122.03it/s]                                                                                             [10/31/26 21:17:32] INFO     Animation 0 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/95750ee6ae1ae5                         
+                             40a97556ac75f0b1d684f027ad                         
+                             9f451b24e23e96af0ad9d5c0.m                         
+                             p4'                                                
+Animation 1: FadeIn(Text('From a single-cycle CPU to a pipelined CPU')), etc.:   0%|          | 0/54 [00:00<?, ?it/s]Animation 1: FadeIn(Text('From a single-cycle CPU to a pipelined CPU')), etc.:  26%|██▌       | 14/54 [00:00<00:00, 136.07it/s]Animation 1: FadeIn(Text('From a single-cycle CPU to a pipelined CPU')), etc.:  54%|█████▎    | 29/54 [00:00<00:00, 140.84it/s]Animation 1: FadeIn(Text('From a single-cycle CPU to a pipelined CPU')), etc.:  81%|████████▏ | 44/54 [00:00<00:00, 141.18it/s]                                                                                                                               [10/31/26 21:17:33] INFO     Animation 1 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/beba01e802f559                         
+                             6c83c6d1a9d01ac71402bdcc97                         
+                             f9be29dca1e5f5a189bbfcf3.m                         
+                             p4'                                                
+                    INFO     Animation 2 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/3946ba6171da59                         
+                             994d21f0e5fee609210c9483de                         
+                             16e2b6c0df168b588455946c.m                         
+                             p4'                                                
+Animation 3: FadeOut(VGroup of 2 submobjects):   0%|          | 0/30 [00:00<?, ?it/s]Animation 3: FadeOut(VGroup of 2 submobjects):  30%|███       | 9/30 [00:00<00:00, 83.13it/s]Animation 3: FadeOut(VGroup of 2 submobjects):  67%|██████▋   | 20/30 [00:00<00:00, 98.30it/s]                                                                                              [10/31/26 21:17:34] INFO     Animation 3 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/9cbc21ec4d3cf2                         
+                             f18d7c0c7295feb3950739a338                         
+                             4460c672344c9566587fbf69.m                         
+                             p4'                                                
+Animation 4: FadeIn(Text('Before you start')):   0%|          | 0/15 [00:00<?, ?it/s]                                                                                                         INFO     Animation 4 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/890036b53ee5d1                         
+                             15e425f709f0706cad3b1f8679                         
+                             41dbc3b3550d257f7d8f5a66.m                         
+                             p4'                                                
+[10/31/26 21:17:36] INFO     Animation 5 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/3b9e1ab5972846                         
+                             9d38b29664baa8df2852ec3440                         
+                             33c6aca2f2402b74839b7123.m                         
+                             p4'                                                
+Animation 6: LaggedStart(Group):   0%|          | 0/75 [00:00<?, ?it/s]Animation 6: LaggedStart(Group):   8%|▊         | 6/75 [00:00<00:01, 58.78it/s]Animation 6: LaggedStart(Group):  17%|█▋        | 13/75 [00:00<00:00, 62.62it/s]Animation 6: LaggedStart(Group):  27%|██▋       | 20/75 [00:00<00:00, 59.46it/s]Animation 6: LaggedStart(Group):  35%|███▍      | 26/75 [00:00<00:00, 57.25it/s]Animation 6: LaggedStart(Group):  43%|████▎     | 32/75 [00:00<00:00, 56.20it/s]Animation 6: LaggedStart(Group):  51%|█████     | 38/75 [00:00<00:00, 55.84it/s]Animation 6: LaggedStart(Group):  59%|█████▊    | 44/75 [00:00<00:00, 53.94it/s]Animation 6: LaggedStart(Group):  67%|██████▋   | 50/75 [00:00<00:00, 50.60it/s]Animation 6: LaggedStart(Group):  75%|███████▍  | 56/75 [00:01<00:00, 45.54it/s]Animation 6: LaggedStart(Group):  81%|████████▏ | 61/75 [00:01<00:00, 45.61it/s]Animation 6: LaggedStart(Group):  88%|████████▊ | 66/75 [00:01<00:00, 46.04it/s]Animation 6: LaggedStart(Group):  96%|█████████▌| 72/75 [00:01<00:00, 47.23it/s]                                                                                [10/31/26 21:17:38] INFO     Animation 6 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/3316435e37d0b7                         
+                             528df063630b21260d54f34a1c                         
+                             91846ed58a4ca24979bde11c.m                         
+                             p4'                                                
+[10/31/26 21:17:42] INFO     Animation 7 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/1cbceb35e8c840                         
+                             53ca8df2102dd5f856625bb9c6                         
+                             0e6c02c2e481096974c9a25c.m                         
+                             p4'                                                
+Animation 8: FadeIn(Text('Work in this order and simulate after every step that compiles.')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 8: FadeIn(Text('Work in this order and simulate after every step that compiles.')):  37%|███▋      | 11/30 [00:00<00:00, 108.77it/s]Animation 8: FadeIn(Text('Work in this order and simulate after every step that compiles.')):  73%|███████▎  | 22/30 [00:00<00:00, 109.27it/s]                                                                                                                                              [10/31/26 21:17:43] INFO     Animation 8 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/72561d9c79a965                         
+                             9b2cbc7ead061b3361adcf75b3                         
+                             a4595973050f293012492ccf.m                         
+                             p4'                                                
+[10/31/26 21:17:45] INFO     Animation 9 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/54eebdaae6bd02                         
+                             c4492b7ec17626ea8349f19d70                         
+                             405377a6e7db4640692ec01b.m                         
+                             p4'                                                
+Animation 10: FadeOut(Group), etc.:   0%|          | 0/18 [00:00<?, ?it/s]Animation 10: FadeOut(Group), etc.:  33%|███▎      | 6/18 [00:00<00:00, 50.75it/s]Animation 10: FadeOut(Group), etc.:  67%|██████▋   | 12/18 [00:00<00:00, 48.62it/s]Animation 10: FadeOut(Group), etc.:  94%|█████████▍| 17/18 [00:00<00:00, 48.22it/s]                                                                                   [10/31/26 21:17:46] INFO     Animation 10 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/b775f85c6d08f9                         
+                             25af20b5323e1fd049863c2646                         
+                             1a9f1460f2350a33b080d842.m                         
+                             p4'                                                
+Animation 11: Transform(Text('Before you start')):   0%|          | 0/18 [00:00<?, ?it/s]Animation 11: Transform(Text('Before you start')): 100%|██████████| 18/18 [00:00<00:00, 176.95it/s]                                                                                                   [10/31/26 21:17:47] INFO     Animation 11 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/1fcef852045aa3                         
+                             4057912a3fa886a9e01e1fe726                         
+                             b70ed05b676ee8baa35230cf.m                         
+                             p4'                                                
+Animation 12: FadeIn(Code):   0%|          | 0/30 [00:00<?, ?it/s]Animation 12: FadeIn(Code):  10%|█         | 3/30 [00:00<00:01, 19.79it/s]Animation 12: FadeIn(Code):  17%|█▋        | 5/30 [00:00<00:01, 19.19it/s]Animation 12: FadeIn(Code):  23%|██▎       | 7/30 [00:00<00:01, 18.42it/s]Animation 12: FadeIn(Code):  30%|███       | 9/30 [00:00<00:01, 18.34it/s]Animation 12: FadeIn(Code):  37%|███▋      | 11/30 [00:00<00:01, 18.14it/s]Animation 12: FadeIn(Code):  43%|████▎     | 13/30 [00:00<00:00, 18.18it/s]Animation 12: FadeIn(Code):  50%|█████     | 15/30 [00:00<00:00, 18.52it/s]Animation 12: FadeIn(Code):  57%|█████▋    | 17/30 [00:00<00:00, 18.65it/s]Animation 12: FadeIn(Code):  63%|██████▎   | 19/30 [00:01<00:00, 18.12it/s]Animation 12: FadeIn(Code):  73%|███████▎  | 22/30 [00:01<00:00, 20.64it/s]Animation 12: FadeIn(Code):  83%|████████▎ | 25/30 [00:01<00:00, 21.99it/s]Animation 12: FadeIn(Code):  93%|█████████▎| 28/30 [00:01<00:00, 23.05it/s]                                                                           [10/31/26 21:17:51] INFO     Animation 12 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/bda4f7caaa71b1                         
+                             6e69a220ad9ed1116507405112                         
+                             42b8eaa7f939203409c51b12.m                         
+                             p4'                                                
+[10/31/26 21:17:53] INFO     Animation 13 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/a9730bce4805df                         
+                             7e722aa025c5b86d3aa73aec75                         
+                             0222f831bc8cb85083571abd.m                         
+                             p4'                                                
+Animation 14: Create(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                  [10/31/26 21:17:54] INFO     Animation 14 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/f5614fac57a111                         
+                             f155682589c3b2cfabc46a94fc                         
+                             294cdbedcbc78084aa46222d.m                         
+                             p4'                                                
+[10/31/26 21:17:58] INFO     Animation 15 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/8903e7094ad76b                         
+                             69f970c889f7c232d564464bd1                         
+                             12d8b7eb3ed08b611d27f976.m                         
+                             p4'                                                
+Animation 16: ReplacementTransform(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                [10/31/26 21:17:59] INFO     Animation 16 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/d29d3ec7169779                         
+                             cabf955250ae6dcd564380c307                         
+                             1b2c85548825f82f6dac538f.m                         
+                             p4'                                                
+[10/31/26 21:18:03] INFO     Animation 17 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/ca38ea8376a7a9                         
+                             6fdff215b6797b13d0538bf096                         
+                             d29ad58f05c59ece688d003a.m                         
+                             p4'                                                
+Animation 18: FadeOut(Code), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 18: FadeOut(Code), etc.:  10%|█         | 3/30 [00:00<00:01, 19.86it/s]Animation 18: FadeOut(Code), etc.:  17%|█▋        | 5/30 [00:00<00:01, 19.06it/s]Animation 18: FadeOut(Code), etc.:  23%|██▎       | 7/30 [00:00<00:01, 18.68it/s]Animation 18: FadeOut(Code), etc.:  30%|███       | 9/30 [00:00<00:01, 18.68it/s]Animation 18: FadeOut(Code), etc.:  37%|███▋      | 11/30 [00:00<00:01, 18.55it/s]Animation 18: FadeOut(Code), etc.:  43%|████▎     | 13/30 [00:00<00:00, 18.36it/s]Animation 18: FadeOut(Code), etc.:  50%|█████     | 15/30 [00:00<00:00, 18.55it/s]Animation 18: FadeOut(Code), etc.:  57%|█████▋    | 17/30 [00:00<00:00, 18.74it/s]Animation 18: FadeOut(Code), etc.:  63%|██████▎   | 19/30 [00:01<00:00, 19.02it/s]Animation 18: FadeOut(Code), etc.:  70%|███████   | 21/30 [00:01<00:00, 19.04it/s]Animation 18: FadeOut(Code), etc.:  77%|███████▋  | 23/30 [00:01<00:00, 19.05it/s]Animation 18: FadeOut(Code), etc.:  83%|████████▎ | 25/30 [00:01<00:00, 18.80it/s]Animation 18: FadeOut(Code), etc.:  90%|█████████ | 27/30 [00:01<00:00, 18.58it/s]Animation 18: FadeOut(Code), etc.:  97%|█████████▋| 29/30 [00:01<00:00, 18.42it/s]                                                                                  [10/31/26 21:18:07] INFO     Animation 18 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/f089f7290c063c                         
+                             0fe0f27882a090b9971eb60675                         
+                             b2c2925d8dc056ee534191ce.m                         
+                             p4'                                                
+Animation 19: Transform(Text('Before you start')):   0%|          | 0/18 [00:00<?, ?it/s]Animation 19: Transform(Text('Before you start')):  94%|█████████▍| 17/18 [00:00<00:00, 164.97it/s]                                                                                                                       INFO     Animation 19 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/66a263ab8f8ad8                         
+                             a9022d7d39fee98f58d9c0754e                         
+                             6e91950b691efa83d80cc545.m                         
+                             p4'                                                
+Animation 20: FadeIn(Code):   0%|          | 0/30 [00:00<?, ?it/s]Animation 20: FadeIn(Code):  10%|█         | 3/30 [00:00<00:01, 25.92it/s]Animation 20: FadeIn(Code):  20%|██        | 6/30 [00:00<00:01, 23.43it/s]Animation 20: FadeIn(Code):  30%|███       | 9/30 [00:00<00:00, 22.94it/s]Animation 20: FadeIn(Code):  40%|████      | 12/30 [00:00<00:00, 22.42it/s]Animation 20: FadeIn(Code):  53%|█████▎    | 16/30 [00:00<00:00, 25.86it/s]Animation 20: FadeIn(Code):  67%|██████▋   | 20/30 [00:00<00:00, 27.68it/s]Animation 20: FadeIn(Code):  80%|████████  | 24/30 [00:00<00:00, 28.86it/s]Animation 20: FadeIn(Code):  90%|█████████ | 27/30 [00:01<00:00, 28.91it/s]Animation 20: FadeIn(Code): 100%|██████████| 30/30 [00:01<00:00, 28.62it/s]                                                                           [10/31/26 21:18:10] INFO     Animation 20 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/387074148e1de1                         
+                             925144dcb8a8ee2fb2296b81c7                         
+                             d7b59dd3ace3e80fcf4e0420.m                         
+                             p4'                                                
+[10/31/26 21:18:11] INFO     Animation 21 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/d84d133f810f53                         
+                             f516fa62978773c3029d30d569                         
+                             655ec02124238dd10adf46ca.m                         
+                             p4'                                                
+Animation 22: Create(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                  [10/31/26 21:18:12] INFO     Animation 22 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/1452dcffd28178                         
+                             04b5145911938b5272729a1875                         
+                             baa2d2075333027719b603c1.m                         
+                             p4'                                                
+[10/31/26 21:18:15] INFO     Animation 23 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/cebbc1c4763cd6                         
+                             6deb84a464424fed7de7b4a54f                         
+                             c63d8616e1fcc3e7a1b7526e.m                         
+                             p4'                                                
+Animation 24: ReplacementTransform(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                                    INFO     Animation 24 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/f4cccf196d9cc6                         
+                             8ee4ed4de645ff0d143545da7c                         
+                             842e12b00c16a89722e0e58c.m                         
+                             p4'                                                
+[10/31/26 21:18:19] INFO     Animation 25 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/2578b94e1bf175                         
+                             bf303f8ff40d44d52c6a4f7651                         
+                             76ae08e318f72052151ca897.m                         
+                             p4'                                                
+Animation 26: FadeOut(Code), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 26: FadeOut(Code), etc.:  10%|█         | 3/30 [00:00<00:01, 24.42it/s]Animation 26: FadeOut(Code), etc.:  20%|██        | 6/30 [00:00<00:00, 26.94it/s]Animation 26: FadeOut(Code), etc.:  33%|███▎      | 10/30 [00:00<00:00, 28.51it/s]Animation 26: FadeOut(Code), etc.:  43%|████▎     | 13/30 [00:00<00:00, 28.39it/s]Animation 26: FadeOut(Code), etc.:  53%|█████▎    | 16/30 [00:00<00:00, 26.12it/s]Animation 26: FadeOut(Code), etc.:  63%|██████▎   | 19/30 [00:00<00:00, 24.80it/s]Animation 26: FadeOut(Code), etc.:  73%|███████▎  | 22/30 [00:00<00:00, 23.46it/s]Animation 26: FadeOut(Code), etc.:  83%|████████▎ | 25/30 [00:01<00:00, 23.24it/s]Animation 26: FadeOut(Code), etc.:  93%|█████████▎| 28/30 [00:01<00:00, 23.09it/s]                                                                                  [10/31/26 21:18:22] INFO     Animation 26 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/3e50a3b52dbb11                         
+                             a890fab790fae3f3752c7fdf05                         
+                             09de0769784d1a778d4b37f7.m                         
+                             p4'                                                
+Animation 27: Transform(Text('Before you start')):   0%|          | 0/18 [00:00<?, ?it/s]Animation 27: Transform(Text('Before you start')):  94%|█████████▍| 17/18 [00:00<00:00, 167.25it/s]                                                                                                                       INFO     Animation 27 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/2a3c0334cca824                         
+                             a702ae1485cdb7295d72cefab9                         
+                             42bebb29e2ce86ae4660eb69.m                         
+                             p4'                                                
+Animation 28: FadeIn(Code):   0%|          | 0/30 [00:00<?, ?it/s]Animation 28: FadeIn(Code):  13%|█▎        | 4/30 [00:00<00:00, 32.09it/s]Animation 28: FadeIn(Code):  27%|██▋       | 8/30 [00:00<00:00, 28.62it/s]Animation 28: FadeIn(Code):  37%|███▋      | 11/30 [00:00<00:00, 24.84it/s]Animation 28: FadeIn(Code):  47%|████▋     | 14/30 [00:00<00:00, 22.94it/s]Animation 28: FadeIn(Code):  57%|█████▋    | 17/30 [00:00<00:00, 21.68it/s]Animation 28: FadeIn(Code):  67%|██████▋   | 20/30 [00:00<00:00, 21.05it/s]Animation 28: FadeIn(Code):  77%|███████▋  | 23/30 [00:01<00:00, 20.98it/s]Animation 28: FadeIn(Code):  87%|████████▋ | 26/30 [00:01<00:00, 20.87it/s]Animation 28: FadeIn(Code):  97%|█████████▋| 29/30 [00:01<00:00, 20.95it/s]                                                                           [10/31/26 21:18:25] INFO     Animation 28 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/3955e761497f26                         
+                             7c020a455549a5b25b5f7120d6                         
+                             776b3acebf43f1ce7d621375.m                         
+                             p4'                                                
+[10/31/26 21:18:27] INFO     Animation 29 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/af9c59fcb84d9c                         
+                             7beb37201bd548a6beb4e7754e                         
+                             1fc0cce9553429f844e35ce2.m                         
+                             p4'                                                
+Animation 30: Create(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                  [10/31/26 21:18:28] INFO     Animation 30 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/0599a6437aa716                         
+                             43284f19263c686efa53896c44                         
+                             eb5a5c48bb73b17f924be750.m                         
+                             p4'                                                
+[10/31/26 21:18:32] INFO     Animation 31 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/9377e08cba8883                         
+                             42f815973870ee5f24358b6bcc                         
+                             7e059c6af7db96cdfc93dcd8.m                         
+                             p4'                                                
+Animation 32: ReplacementTransform(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                [10/31/26 21:18:33] INFO     Animation 32 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/f4d80b80c328b0                         
+                             42fae343c4856c24b2ae043126                         
+                             3e4195f5963bf2f1b798953e.m                         
+                             p4'                                                
+[10/31/26 21:18:35] INFO     Animation 33 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/2424849b7f1f59                         
+                             6971084843108381bc1d030a9d                         
+                             ac22cd87aa951ffd98869ed8.m                         
+                             p4'                                                
+Animation 34: ReplacementTransform(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                [10/31/26 21:18:36] INFO     Animation 34 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/b75847b6e61a34                         
+                             73a14c71fd61e084ae391f69d1                         
+                             f8f11001c38c632af4006813.m                         
+                             p4'                                                
+[10/31/26 21:18:39] INFO     Animation 35 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/8636f222e62613                         
+                             ec57a32d7aa0ff0795360087d7                         
+                             c563dbe0f8fcf245bf990434.m                         
+                             p4'                                                
+Animation 36: ReplacementTransform(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                [10/31/26 21:18:40] INFO     Animation 36 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/e6c942aae8f848                         
+                             160cc394b0cd218dbbebe20c78                         
+                             d17cad4ab2d42a42908087da.m                         
+                             p4'                                                
+[10/31/26 21:18:43] INFO     Animation 37 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/dea3339f773778                         
+                             a01aa8e1546f804236a2e84ec8                         
+                             2495cfcb4af09cb0fe27a689.m                         
+                             p4'                                                
+Animation 38: FadeOut(Code), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 38: FadeOut(Code), etc.:  10%|█         | 3/30 [00:00<00:01, 22.88it/s]Animation 38: FadeOut(Code), etc.:  20%|██        | 6/30 [00:00<00:00, 26.29it/s]Animation 38: FadeOut(Code), etc.:  33%|███▎      | 10/30 [00:00<00:00, 29.16it/s]Animation 38: FadeOut(Code), etc.:  47%|████▋     | 14/30 [00:00<00:00, 29.57it/s]Animation 38: FadeOut(Code), etc.:  57%|█████▋    | 17/30 [00:00<00:00, 28.71it/s]Animation 38: FadeOut(Code), etc.:  67%|██████▋   | 20/30 [00:00<00:00, 26.58it/s]Animation 38: FadeOut(Code), etc.:  77%|███████▋  | 23/30 [00:00<00:00, 24.40it/s]Animation 38: FadeOut(Code), etc.:  87%|████████▋ | 26/30 [00:01<00:00, 23.47it/s]Animation 38: FadeOut(Code), etc.:  97%|█████████▋| 29/30 [00:01<00:00, 22.28it/s]                                                                                  [10/31/26 21:18:46] INFO     Animation 38 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/52e071e5cb6b2a                         
+                             c3507ab6e0984db5b0c7462281                         
+                             1fd4cbacf5e8fe6b84262d8b.m                         
+                             p4'                                                
+Animation 39: Transform(Text('Before you start')):   0%|          | 0/18 [00:00<?, ?it/s]Animation 39: Transform(Text('Before you start')):  94%|█████████▍| 17/18 [00:00<00:00, 166.62it/s]                                                                                                                       INFO     Animation 39 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/b4124f71f67042                         
+                             5c3958662c927e04169228cf01                         
+                             2d3f2f111900401554403bae.m                         
+                             p4'                                                
+Animation 40: FadeIn(Code):   0%|          | 0/30 [00:00<?, ?it/s]Animation 40: FadeIn(Code):  13%|█▎        | 4/30 [00:00<00:00, 32.25it/s]Animation 40: FadeIn(Code):  27%|██▋       | 8/30 [00:00<00:00, 27.78it/s]Animation 40: FadeIn(Code):  37%|███▋      | 11/30 [00:00<00:00, 25.87it/s]Animation 40: FadeIn(Code):  47%|████▋     | 14/30 [00:00<00:00, 25.49it/s]Animation 40: FadeIn(Code):  57%|█████▋    | 17/30 [00:00<00:00, 25.24it/s]Animation 40: FadeIn(Code):  67%|██████▋   | 20/30 [00:00<00:00, 25.23it/s]Animation 40: FadeIn(Code):  77%|███████▋  | 23/30 [00:00<00:00, 25.25it/s]Animation 40: FadeIn(Code):  87%|████████▋ | 26/30 [00:01<00:00, 25.20it/s]Animation 40: FadeIn(Code):  97%|█████████▋| 29/30 [00:01<00:00, 25.23it/s]                                                                           [10/31/26 21:18:49] INFO     Animation 40 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/da9320003b853d                         
+                             4bd61352b15b8382e24133e265                         
+                             caf8c04e5ac738652d9b4780.m                         
+                             p4'                                                
+[10/31/26 21:18:50] INFO     Animation 41 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/d23c7b9c96ff2f                         
+                             f40e845f6ff65f99119368150b                         
+                             f2cfe69254370d264aa6d59e.m                         
+                             p4'                                                
+Animation 42: Create(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                      INFO     Animation 42 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/acb70ca0da8257                         
+                             7e66271dbdfd5285646069dad7                         
+                             d728e1f0177c43a0ddb2b053.m                         
+                             p4'                                                
+[10/31/26 21:18:52] INFO     Animation 43 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/05d4413bf3c80f                         
+                             749daec5ba68ac6cb6a4741eaf                         
+                             3ddd08dad72fa1f9054f6689.m                         
+                             p4'                                                
+Animation 44: ReplacementTransform(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                                    INFO     Animation 44 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/d9e0704132334b                         
+                             38c926cf20fd27e4fcf35083a7                         
+                             2e08171a9b911d8b7e8dbedf.m                         
+                             p4'                                                
+[10/31/26 21:18:56] INFO     Animation 45 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/1d82e9ce8648a9                         
+                             124a110b8a1e3a6e20832a405b                         
+                             227b1ffff98dd19143dc07a0.m                         
+                             p4'                                                
+Animation 46: ReplacementTransform(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                [10/31/26 21:18:57] INFO     Animation 46 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/6daabdf534425e                         
+                             e62629701c2db677864e100945                         
+                             074a76ffda17709ec5c9ed65.m                         
+                             p4'                                                
+[10/31/26 21:19:01] INFO     Animation 47 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/52e7be87175ca1                         
+                             eb15238387412804ba3db7122e                         
+                             4cc3a5347f40475a83750c50.m                         
+                             p4'                                                
+Animation 48: FadeOut(Code), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 48: FadeOut(Code), etc.:  10%|█         | 3/30 [00:00<00:00, 28.81it/s]Animation 48: FadeOut(Code), etc.:  23%|██▎       | 7/30 [00:00<00:00, 34.48it/s]Animation 48: FadeOut(Code), etc.:  37%|███▋      | 11/30 [00:00<00:00, 36.60it/s]Animation 48: FadeOut(Code), etc.:  50%|█████     | 15/30 [00:00<00:00, 37.34it/s]Animation 48: FadeOut(Code), etc.:  63%|██████▎   | 19/30 [00:00<00:00, 37.64it/s]Animation 48: FadeOut(Code), etc.:  77%|███████▋  | 23/30 [00:00<00:00, 38.01it/s]Animation 48: FadeOut(Code), etc.:  90%|█████████ | 27/30 [00:00<00:00, 38.35it/s]                                                                                  [10/31/26 21:19:03] INFO     Animation 48 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/6c8b1682972fae                         
+                             8227ca90222163f2f79ed5be10                         
+                             fc0efda48aa56d7f83e1d40e.m                         
+                             p4'                                                
+Animation 49: Transform(Text('Before you start')):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                             INFO     Animation 49 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/3b32c1a8fcb315                         
+                             fcd3400fca17bed4faa3084ee9                         
+                             7bcf61a4173e7d7e45263d16.m                         
+                             p4'                                                
+Animation 50: FadeIn(Code):   0%|          | 0/30 [00:00<?, ?it/s]Animation 50: FadeIn(Code):  13%|█▎        | 4/30 [00:00<00:00, 34.57it/s]Animation 50: FadeIn(Code):  27%|██▋       | 8/30 [00:00<00:00, 30.29it/s]Animation 50: FadeIn(Code):  40%|████      | 12/30 [00:00<00:00, 28.01it/s]Animation 50: FadeIn(Code):  50%|█████     | 15/30 [00:00<00:00, 25.73it/s]Animation 50: FadeIn(Code):  60%|██████    | 18/30 [00:00<00:00, 26.72it/s]Animation 50: FadeIn(Code):  73%|███████▎  | 22/30 [00:00<00:00, 27.58it/s]Animation 50: FadeIn(Code):  83%|████████▎ | 25/30 [00:00<00:00, 25.50it/s]Animation 50: FadeIn(Code):  93%|█████████▎| 28/30 [00:01<00:00, 23.69it/s]                                                                           [10/31/26 21:19:06] INFO     Animation 50 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/45830e10f0f816                         
+                             7ae072d1353ae42653f01521f4                         
+                             6636b3f9a276b5fbec2c219c.m                         
+                             p4'                                                
+[10/31/26 21:19:09] INFO     Animation 51 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/830fc73061b304                         
+                             c836057b240ee74f5f0addffc4                         
+                             10e8fca761199e6c657b9325.m                         
+                             p4'                                                
+Animation 52: Create(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                  [10/31/26 21:19:10] INFO     Animation 52 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/1ce0509b5e7271                         
+                             fb23c64d1db5a14c2aa5fcbc7d                         
+                             222491789ac1a468e7ba0508.m                         
+                             p4'                                                
+[10/31/26 21:19:13] INFO     Animation 53 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/2b1ecaed615e46                         
+                             716ffd42e063f1ed30e7dadcc2                         
+                             932df35353cea81ded740827.m                         
+                             p4'                                                
+Animation 54: ReplacementTransform(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                                    INFO     Animation 54 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/31095d70b7e241                         
+                             760cba94bdf58a5e0f79a305f2                         
+                             13b5dd70f53543a672b0c04e.m                         
+                             p4'                                                
+[10/31/26 21:19:17] INFO     Animation 55 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/ba832a064e0568                         
+                             6a7ee99e5af76baa58052dc8f3                         
+                             4da2806e05992b190ee5836f.m                         
+                             p4'                                                
+Animation 56: ReplacementTransform(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                [10/31/26 21:19:18] INFO     Animation 56 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/68b43cb456d6ba                         
+                             0dd48589d07052e980e5bf021f                         
+                             6a8581113ca76b887873d5f0.m                         
+                             p4'                                                
+[10/31/26 21:19:21] INFO     Animation 57 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/56c3783da238b9                         
+                             9385685c7cf78f2fb9102aeb17                         
+                             2af834d7dd33a454259e5325.m                         
+                             p4'                                                
+Animation 58: FadeOut(Code), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 58: FadeOut(Code), etc.:  13%|█▎        | 4/30 [00:00<00:00, 29.94it/s]Animation 58: FadeOut(Code), etc.:  23%|██▎       | 7/30 [00:00<00:00, 28.96it/s]Animation 58: FadeOut(Code), etc.:  33%|███▎      | 10/30 [00:00<00:00, 28.69it/s]Animation 58: FadeOut(Code), etc.:  43%|████▎     | 13/30 [00:00<00:00, 28.63it/s]Animation 58: FadeOut(Code), etc.:  53%|█████▎    | 16/30 [00:00<00:00, 27.71it/s]Animation 58: FadeOut(Code), etc.:  63%|██████▎   | 19/30 [00:00<00:00, 24.95it/s]Animation 58: FadeOut(Code), etc.:  73%|███████▎  | 22/30 [00:00<00:00, 25.15it/s]Animation 58: FadeOut(Code), etc.:  83%|████████▎ | 25/30 [00:00<00:00, 25.92it/s]Animation 58: FadeOut(Code), etc.:  97%|█████████▋| 29/30 [00:01<00:00, 27.47it/s]                                                                                  [10/31/26 21:19:23] INFO     Animation 58 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/6fe8d45fa231c6                         
+                             52464c144d7acc9eab426c89db                         
+                             a59737bff5a5bd1383bde56e.m                         
+                             p4'                                                
+Animation 59: Transform(Text('Before you start')):   0%|          | 0/18 [00:00<?, ?it/s]Animation 59: Transform(Text('Before you start')):  72%|███████▏  | 13/18 [00:00<00:00, 126.09it/s]                                                                                                   [10/31/26 21:19:24] INFO     Animation 59 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/799b288ef755d9                         
+                             1c3f659a3947b4be3744012129                         
+                             7dcbc12ac042f16161f961ed.m                         
+                             p4'                                                
+Animation 60: FadeIn(Code):   0%|          | 0/30 [00:00<?, ?it/s]Animation 60: FadeIn(Code):  10%|█         | 3/30 [00:00<00:00, 28.27it/s]Animation 60: FadeIn(Code):  20%|██        | 6/30 [00:00<00:01, 23.71it/s]Animation 60: FadeIn(Code):  30%|███       | 9/30 [00:00<00:00, 21.18it/s]Animation 60: FadeIn(Code):  40%|████      | 12/30 [00:00<00:00, 18.13it/s]Animation 60: FadeIn(Code):  47%|████▋     | 14/30 [00:00<00:00, 16.77it/s]Animation 60: FadeIn(Code):  53%|█████▎    | 16/30 [00:00<00:00, 16.02it/s]Animation 60: FadeIn(Code):  60%|██████    | 18/30 [00:01<00:00, 15.54it/s]Animation 60: FadeIn(Code):  67%|██████▋   | 20/30 [00:01<00:00, 15.23it/s]Animation 60: FadeIn(Code):  73%|███████▎  | 22/30 [00:01<00:00, 14.86it/s]Animation 60: FadeIn(Code):  80%|████████  | 24/30 [00:01<00:00, 14.66it/s]Animation 60: FadeIn(Code):  87%|████████▋ | 26/30 [00:01<00:00, 14.55it/s]Animation 60: FadeIn(Code):  93%|█████████▎| 28/30 [00:01<00:00, 15.69it/s]                                                                           [10/31/26 21:19:28] INFO     Animation 60 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/311ee471ff623e                         
+                             ac755a449e70eb2f47b1bd8937                         
+                             02836883a2a005f33b5620f6.m                         
+                             p4'                                                
+[10/31/26 21:19:29] INFO     Animation 61 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/f277ee02dd3f40                         
+                             b7ee430e4b82ec7f357601ab2f                         
+                             ec09c7f183e389822cd3d892.m                         
+                             p4'                                                
+Animation 62: Create(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                  [10/31/26 21:19:30] INFO     Animation 62 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/586c33ff34ea98                         
+                             aeb8fe422f9f880a9dbfb95189                         
+                             639b62dee5e63a25e5a1ec32.m                         
+                             p4'                                                
+[10/31/26 21:19:32] INFO     Animation 63 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/ad8d249c3546fa                         
+                             258216143cf488d850f65a6687                         
+                             28f5fb9c8bcf6527e6a45028.m                         
+                             p4'                                                
+Animation 64: ReplacementTransform(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                [10/31/26 21:19:33] INFO     Animation 64 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/89040e4d7850c9                         
+                             e9b0bbfdb4ceb7d058899e8fee                         
+                             02682dd234c580ecd2f2cedf.m                         
+                             p4'                                                
+[10/31/26 21:19:35] INFO     Animation 65 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/5282e588267b31                         
+                             138d20cc1beb6dcaa0f65ce711                         
+                             71bf4f1dd3e9bfcd1f6771bb.m                         
+                             p4'                                                
+Animation 66: ReplacementTransform(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                [10/31/26 21:19:36] INFO     Animation 66 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/5d84cc37547abc                         
+                             3f68e4db12b5a01c107a9882bd                         
+                             78df9cae135586a56b17aadc.m                         
+                             p4'                                                
+[10/31/26 21:19:38] INFO     Animation 67 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/5af3b660dd881b                         
+                             a9266f4f4e33d23fff0faa3f44                         
+                             bb698e443cea3b4f8a2d7387.m                         
+                             p4'                                                
+Animation 68: ReplacementTransform(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                [10/31/26 21:19:39] INFO     Animation 68 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/b54f495145303f                         
+                             5799d3cf4fd22d043f334b0d1f                         
+                             c9445e410ef040ef3603ed68.m                         
+                             p4'                                                
+[10/31/26 21:19:41] INFO     Animation 69 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/3f333be735ca9b                         
+                             2acca5ae453d1618ff69864a8f                         
+                             2ced2c0649433f7cd5396506.m                         
+                             p4'                                                
+Animation 70: FadeOut(Code), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 70: FadeOut(Code), etc.:   7%|▋         | 2/30 [00:00<00:01, 15.56it/s]Animation 70: FadeOut(Code), etc.:  13%|█▎        | 4/30 [00:00<00:01, 15.57it/s]Animation 70: FadeOut(Code), etc.:  20%|██        | 6/30 [00:00<00:01, 15.86it/s]Animation 70: FadeOut(Code), etc.:  27%|██▋       | 8/30 [00:00<00:01, 15.89it/s]Animation 70: FadeOut(Code), etc.:  33%|███▎      | 10/30 [00:00<00:01, 15.80it/s]Animation 70: FadeOut(Code), etc.:  40%|████      | 12/30 [00:00<00:01, 15.72it/s]Animation 70: FadeOut(Code), etc.:  47%|████▋     | 14/30 [00:00<00:01, 15.71it/s]Animation 70: FadeOut(Code), etc.:  53%|█████▎    | 16/30 [00:01<00:00, 15.75it/s]Animation 70: FadeOut(Code), etc.:  60%|██████    | 18/30 [00:01<00:00, 15.56it/s]Animation 70: FadeOut(Code), etc.:  67%|██████▋   | 20/30 [00:01<00:00, 15.38it/s]Animation 70: FadeOut(Code), etc.:  73%|███████▎  | 22/30 [00:01<00:00, 14.98it/s]Animation 70: FadeOut(Code), etc.:  80%|████████  | 24/30 [00:01<00:00, 15.15it/s]Animation 70: FadeOut(Code), etc.:  87%|████████▋ | 26/30 [00:01<00:00, 14.85it/s]Animation 70: FadeOut(Code), etc.:  93%|█████████▎| 28/30 [00:01<00:00, 14.67it/s]Animation 70: FadeOut(Code), etc.: 100%|██████████| 30/30 [00:01<00:00, 15.36it/s]                                                                                  [10/31/26 21:19:45] INFO     Animation 70 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/b8bf1b1a27a546                         
+                             125d9aa4b13fec6e7d25904460                         
+                             9f186c7a1e2a5d96ec84971d.m                         
+                             p4'                                                
+Animation 71: Transform(Text('Before you start')):   0%|          | 0/18 [00:00<?, ?it/s]Animation 71: Transform(Text('Before you start')):  72%|███████▏  | 13/18 [00:00<00:00, 128.77it/s]                                                                                                   [10/31/26 21:19:46] INFO     Animation 71 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/852f883492e198                         
+                             3ed5f3abe7bb06a735961b67a2                         
+                             50aac252bce254714cafe765.m                         
+                             p4'                                                
+Animation 72: FadeIn(Code):   0%|          | 0/30 [00:00<?, ?it/s]Animation 72: FadeIn(Code):  10%|█         | 3/30 [00:00<00:01, 18.61it/s]Animation 72: FadeIn(Code):  17%|█▋        | 5/30 [00:00<00:01, 17.27it/s]Animation 72: FadeIn(Code):  23%|██▎       | 7/30 [00:00<00:01, 16.00it/s]Animation 72: FadeIn(Code):  30%|███       | 9/30 [00:00<00:01, 16.24it/s]Animation 72: FadeIn(Code):  37%|███▋      | 11/30 [00:00<00:01, 16.22it/s]Animation 72: FadeIn(Code):  43%|████▎     | 13/30 [00:00<00:01, 15.66it/s]Animation 72: FadeIn(Code):  50%|█████     | 15/30 [00:00<00:00, 15.35it/s]Animation 72: FadeIn(Code):  57%|█████▋    | 17/30 [00:01<00:00, 15.60it/s]Animation 72: FadeIn(Code):  63%|██████▎   | 19/30 [00:01<00:00, 15.85it/s]Animation 72: FadeIn(Code):  70%|███████   | 21/30 [00:01<00:00, 15.82it/s]Animation 72: FadeIn(Code):  77%|███████▋  | 23/30 [00:01<00:00, 15.74it/s]Animation 72: FadeIn(Code):  83%|████████▎ | 25/30 [00:01<00:00, 15.59it/s]Animation 72: FadeIn(Code):  90%|█████████ | 27/30 [00:01<00:00, 15.73it/s]Animation 72: FadeIn(Code):  97%|█████████▋| 29/30 [00:01<00:00, 15.81it/s]                                                                           [10/31/26 21:19:50] INFO     Animation 72 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/08bd8d4f645153                         
+                             b588d20da11552eb3af5e5f994                         
+                             ae14871ba3cb74ce6a2f52db.m                         
+                             p4'                                                
+[10/31/26 21:19:51] INFO     Animation 73 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/923037319f30cc                         
+                             7457e431844e1006c62ab67e5e                         
+                             ab4c7a581ac117b4a1c6e27d.m                         
+                             p4'                                                
+Animation 74: Create(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                  [10/31/26 21:19:52] INFO     Animation 74 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/2b4dd3f1883b7a                         
+                             b222e1f375e1a8efeb15aa2458                         
+                             036c86e9f054eb2ac632ba96.m                         
+                             p4'                                                
+[10/31/26 21:19:56] INFO     Animation 75 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/dcb75560aa8eb1                         
+                             9f6b31817aa8b836f5ddd0daf4                         
+                             1ba51a91c5d5a91755c3acf2.m                         
+                             p4'                                                
+Animation 76: ReplacementTransform(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                                    INFO     Animation 76 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/38c5d24603506a                         
+                             2212698ecb859759b73996834a                         
+                             654ced0a29d8ef80e73bdb06.m                         
+                             p4'                                                
+[10/31/26 21:20:00] INFO     Animation 77 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/caac8e0b4aa468                         
+                             1befd3c73c3871f8838593352c                         
+                             0e8cd42d9fe4bf9b091054d0.m                         
+                             p4'                                                
+Animation 78: ReplacementTransform(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                [10/31/26 21:20:01] INFO     Animation 78 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/c5ce78c4abedf6                         
+                             f7ee2aa49846f189c9139f8df4                         
+                             0a49dd7a1f84ecc446852825.m                         
+                             p4'                                                
+[10/31/26 21:20:07] INFO     Animation 79 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/e2487effbb9f04                         
+                             36212847106794b352eccdb8fe                         
+                             9d08cbf97aa34ad69fd7d8fb.m                         
+                             p4'                                                
+Animation 80: FadeOut(Code), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 80: FadeOut(Code), etc.:  10%|█         | 3/30 [00:00<00:01, 25.48it/s]Animation 80: FadeOut(Code), etc.:  20%|██        | 6/30 [00:00<00:01, 23.21it/s]Animation 80: FadeOut(Code), etc.:  30%|███       | 9/30 [00:00<00:00, 21.02it/s]Animation 80: FadeOut(Code), etc.:  40%|████      | 12/30 [00:00<00:00, 19.13it/s]Animation 80: FadeOut(Code), etc.:  50%|█████     | 15/30 [00:00<00:00, 20.82it/s]Animation 80: FadeOut(Code), etc.:  60%|██████    | 18/30 [00:00<00:00, 22.20it/s]Animation 80: FadeOut(Code), etc.:  70%|███████   | 21/30 [00:00<00:00, 23.22it/s]Animation 80: FadeOut(Code), etc.:  80%|████████  | 24/30 [00:01<00:00, 23.45it/s]Animation 80: FadeOut(Code), etc.:  90%|█████████ | 27/30 [00:01<00:00, 24.42it/s]Animation 80: FadeOut(Code), etc.: 100%|██████████| 30/30 [00:01<00:00, 25.24it/s]                                                                                  [10/31/26 21:20:10] INFO     Animation 80 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/4a68f44ed3223d                         
+                             1c7e5c6a33fd97cd285228e0e0                         
+                             23de3e9c2c95338a0e3af49d.m                         
+                             p4'                                                
+Animation 81: Transform(Text('Before you start')):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                             INFO     Animation 81 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/efbc8596660509                         
+                             2466830eb04632217841e5537b                         
+                             dcb8391cb8678b6e46c2ba13.m                         
+                             p4'                                                
+Animation 82: FadeIn(Code):   0%|          | 0/30 [00:00<?, ?it/s]Animation 82: FadeIn(Code):  13%|█▎        | 4/30 [00:00<00:00, 38.06it/s]Animation 82: FadeIn(Code):  27%|██▋       | 8/30 [00:00<00:00, 35.71it/s]Animation 82: FadeIn(Code):  40%|████      | 12/30 [00:00<00:00, 35.11it/s]Animation 82: FadeIn(Code):  53%|█████▎    | 16/30 [00:00<00:00, 34.39it/s]Animation 82: FadeIn(Code):  67%|██████▋   | 20/30 [00:00<00:00, 33.82it/s]Animation 82: FadeIn(Code):  80%|████████  | 24/30 [00:00<00:00, 33.57it/s]Animation 82: FadeIn(Code):  93%|█████████▎| 28/30 [00:00<00:00, 33.12it/s]                                                                           [10/31/26 21:20:12] INFO     Animation 82 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/273b9489d39f43                         
+                             f1a941d78917b81ee8a6678b87                         
+                             09d396c5367a613abaab6b55.m                         
+                             p4'                                                
+[10/31/26 21:20:13] INFO     Animation 83 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/d984d216b36655                         
+                             78dd1f6e638f607c2f8666591b                         
+                             2dffed28d428232ddd6bbca1.m                         
+                             p4'                                                
+Animation 84: Create(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                  [10/31/26 21:20:14] INFO     Animation 84 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/3a0cfb7ba3ef64                         
+                             ac579fd625f9e55fb14a8f5b09                         
+                             97af02353d4540d3653d1bc3.m                         
+                             p4'                                                
+[10/31/26 21:20:15] INFO     Animation 85 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/9a1506458ce77b                         
+                             da40e5ace107430ce2fb80dfcf                         
+                             ff080e5a056d74b7322eb4ad.m                         
+                             p4'                                                
+Animation 86: ReplacementTransform(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                [10/31/26 21:20:16] INFO     Animation 86 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/fc0ade65fa5afc                         
+                             db23a45d0efbe81780815226b8                         
+                             4d72f36f6e16ae32bed62b76.m                         
+                             p4'                                                
+[10/31/26 21:20:18] INFO     Animation 87 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/1db0551272d479                         
+                             ff6c33c1ad42492310fd391ea9                         
+                             f8c40e4fca9512915a0d9a9d.m                         
+                             p4'                                                
+Animation 88: FadeOut(Code), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 88: FadeOut(Code), etc.:  13%|█▎        | 4/30 [00:00<00:00, 36.05it/s]Animation 88: FadeOut(Code), etc.:  27%|██▋       | 8/30 [00:00<00:00, 35.16it/s]Animation 88: FadeOut(Code), etc.:  40%|████      | 12/30 [00:00<00:00, 34.78it/s]Animation 88: FadeOut(Code), etc.:  53%|█████▎    | 16/30 [00:00<00:00, 34.61it/s]Animation 88: FadeOut(Code), etc.:  67%|██████▋   | 20/30 [00:00<00:00, 34.42it/s]Animation 88: FadeOut(Code), etc.:  80%|████████  | 24/30 [00:00<00:00, 34.48it/s]Animation 88: FadeOut(Code), etc.:  93%|█████████▎| 28/30 [00:00<00:00, 34.19it/s]                                                                                  [10/31/26 21:20:20] INFO     Animation 88 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/8d924718d87d96                         
+                             e59903443b8e0ddc4e74f589b9                         
+                             92f627b0cc310d9d69a42a50.m                         
+                             p4'                                                
+Animation 89: Transform(Text('Before you start')):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                             INFO     Animation 89 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/ad1624a958edfc                         
+                             ac8563352105ea118f03725b99                         
+                             b3a59f63139717aca5e850dc.m                         
+                             p4'                                                
+Animation 90: FadeIn(Code):   0%|          | 0/30 [00:00<?, ?it/s]Animation 90: FadeIn(Code):  10%|█         | 3/30 [00:00<00:00, 29.41it/s]Animation 90: FadeIn(Code):  20%|██        | 6/30 [00:00<00:00, 26.60it/s]Animation 90: FadeIn(Code):  30%|███       | 9/30 [00:00<00:00, 25.80it/s]Animation 90: FadeIn(Code):  40%|████      | 12/30 [00:00<00:00, 25.37it/s]Animation 90: FadeIn(Code):  50%|█████     | 15/30 [00:00<00:00, 25.23it/s]Animation 90: FadeIn(Code):  60%|██████    | 18/30 [00:00<00:00, 25.00it/s]Animation 90: FadeIn(Code):  70%|███████   | 21/30 [00:00<00:00, 24.81it/s]Animation 90: FadeIn(Code):  80%|████████  | 24/30 [00:00<00:00, 24.80it/s]Animation 90: FadeIn(Code):  90%|█████████ | 27/30 [00:01<00:00, 24.79it/s]Animation 90: FadeIn(Code): 100%|██████████| 30/30 [00:01<00:00, 24.91it/s]                                                                           [10/31/26 21:20:23] INFO     Animation 90 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/e388b8e582b6a1                         
+                             8a4c0e82f801460a9440cb2c48                         
+                             b8e7c5523749689281503971.m                         
+                             p4'                                                
+[10/31/26 21:20:25] INFO     Animation 91 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/d7e888f2047bac                         
+                             cc1a8e198fe8474e661053899a                         
+                             794bc1036d5b8833e47bee69.m                         
+                             p4'                                                
+Animation 92: Create(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                      INFO     Animation 92 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/56079297a4faa4                         
+                             b0f43b7f5157dc5ae47b121e69                         
+                             3d6021daf19affde622d5af1.m                         
+                             p4'                                                
+[10/31/26 21:20:28] INFO     Animation 93 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/4c042ceadef915                         
+                             692c8d89ea073a62c8f191124c                         
+                             86dae7e5c889a861b9792722.m                         
+                             p4'                                                
+Animation 94: ReplacementTransform(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                [10/31/26 21:20:29] INFO     Animation 94 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/7a8582d2fc09a0                         
+                             00a171c67cd049bc9be24b034f                         
+                             8e8aa283ca254ad07fb40d86.m                         
+                             p4'                                                
+[10/31/26 21:20:30] INFO     Animation 95 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/1b4f2bbdbd015f                         
+                             570c9352acc0cac274f45b7055                         
+                             e650ad3f90824e4d08f5b6f4.m                         
+                             p4'                                                
+Animation 96: ReplacementTransform(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                [10/31/26 21:20:31] INFO     Animation 96 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/53e0bf11958227                         
+                             e66acb51d83d0e0ad2f4ec5991                         
+                             32f3ead39f3dcff859f13433.m                         
+                             p4'                                                
+[10/31/26 21:20:32] INFO     Animation 97 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/0d40e5a50a9824                         
+                             7407902c6ade05116c7e18b8cb                         
+                             b6556885deda6bc1ae4ba7ae.m                         
+                             p4'                                                
+Animation 98: ReplacementTransform(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                                    INFO     Animation 98 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/f3f5423d6a90e7                         
+                             98a8227e2ca639bf39b526f595                         
+                             444883afefdb2123957ec5c3.m                         
+                             p4'                                                
+[10/31/26 21:20:34] INFO     Animation 99 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/cb58deaca0289d                         
+                             c2bfb83af43f84632d7b3cbcab                         
+                             04d9f2701a919dc8be69ad81.m                         
+                             p4'                                                
+Animation 100: FadeOut(Code), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 100: FadeOut(Code), etc.:  10%|█         | 3/30 [00:00<00:01, 26.00it/s]Animation 100: FadeOut(Code), etc.:  20%|██        | 6/30 [00:00<00:00, 25.12it/s]Animation 100: FadeOut(Code), etc.:  30%|███       | 9/30 [00:00<00:00, 24.64it/s]Animation 100: FadeOut(Code), etc.:  40%|████      | 12/30 [00:00<00:00, 24.66it/s]Animation 100: FadeOut(Code), etc.:  50%|█████     | 15/30 [00:00<00:00, 24.59it/s]Animation 100: FadeOut(Code), etc.:  60%|██████    | 18/30 [00:00<00:00, 24.43it/s]Animation 100: FadeOut(Code), etc.:  70%|███████   | 21/30 [00:00<00:00, 24.41it/s]Animation 100: FadeOut(Code), etc.:  80%|████████  | 24/30 [00:00<00:00, 24.49it/s]Animation 100: FadeOut(Code), etc.:  90%|█████████ | 27/30 [00:01<00:00, 24.49it/s]Animation 100: FadeOut(Code), etc.: 100%|██████████| 30/30 [00:01<00:00, 24.99it/s]                                                                                   [10/31/26 21:20:36] INFO     Animation 100 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/b7491e37241bf3                         
+                             eb77d9517978b40a888353c519                         
+                             5b379b717794f97b7b100142.m                         
+                             p4'                                                
+Animation 101: Transform(Text('Before you start')):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                          [10/31/26 21:20:37] INFO     Animation 101 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/bfcc09f7406de0                         
+                             7937c5cdd2b40dfa5a0688249c                         
+                             8d6710c22064d8c9afb481ef.m                         
+                             p4'                                                
+Animation 102: FadeIn(Code):   0%|          | 0/30 [00:00<?, ?it/s]Animation 102: FadeIn(Code):  13%|█▎        | 4/30 [00:00<00:00, 35.44it/s]Animation 102: FadeIn(Code):  27%|██▋       | 8/30 [00:00<00:00, 32.90it/s]Animation 102: FadeIn(Code):  40%|████      | 12/30 [00:00<00:00, 32.16it/s]Animation 102: FadeIn(Code):  53%|█████▎    | 16/30 [00:00<00:00, 31.68it/s]Animation 102: FadeIn(Code):  67%|██████▋   | 20/30 [00:00<00:00, 31.56it/s]Animation 102: FadeIn(Code):  80%|████████  | 24/30 [00:00<00:00, 31.47it/s]Animation 102: FadeIn(Code):  93%|█████████▎| 28/30 [00:00<00:00, 31.39it/s]                                                                            [10/31/26 21:20:39] INFO     Animation 102 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/17fe6083133012                         
+                             5ad8682b897df55e0eb7caf2f1                         
+                             e1474ce2a7abe0dc0e2f661f.m                         
+                             p4'                                                
+[10/31/26 21:20:40] INFO     Animation 103 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/006bb42611b047                         
+                             d724c2053807a8797de3e3a69b                         
+                             5677d1c57f017bc7e0aa8110.m                         
+                             p4'                                                
+Animation 104: Create(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                       INFO     Animation 104 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/228ec7b851683d                         
+                             251713003630621188064b2018                         
+                             24a75dfacba73d91c161a107.m                         
+                             p4'                                                
+[10/31/26 21:20:42] INFO     Animation 105 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/fe3bb06ba4dd7a                         
+                             2d44e41655cef3662e8c6f43fa                         
+                             888f2db68c9f447b0677426d.m                         
+                             p4'                                                
+Animation 106: ReplacementTransform(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                                     INFO     Animation 106 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/139f7d92629b29                         
+                             62fda87a767db23e9cfd91ae0f                         
+                             338db012851a5b5f1058c70e.m                         
+                             p4'                                                
+[10/31/26 21:20:43] INFO     Animation 107 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/a5cbcd090e190f                         
+                             e2d3c2060563241f1766867ba4                         
+                             b6e97b5c83a0a540682d5599.m                         
+                             p4'                                                
+Animation 108: ReplacementTransform(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                 [10/31/26 21:20:44] INFO     Animation 108 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/af2edc88a00be4                         
+                             0c425241b85d3bd265d6a426f8                         
+                             b06b3fe276d441aedf167db1.m                         
+                             p4'                                                
+[10/31/26 21:20:49] INFO     Animation 109 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/4f339ec26b817c                         
+                             1954d4d8b65f0fca5cb6fb0134                         
+                             636bcd63d40d150c7c8a216b.m                         
+                             p4'                                                
+Animation 110: ReplacementTransform(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                                     INFO     Animation 110 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/f56460406b7dc8                         
+                             713e316f47d36d0079cea7ae1d                         
+                             fbf2db647e8426ca37c3294e.m                         
+                             p4'                                                
+[10/31/26 21:20:52] INFO     Animation 111 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/3ab6fb67861c83                         
+                             5a978ee9c2a9c6aaabb137fc39                         
+                             0a7b653ff4c5efa95b2dc095.m                         
+                             p4'                                                
+Animation 112: FadeOut(Code), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 112: FadeOut(Code), etc.:  13%|█▎        | 4/30 [00:00<00:00, 33.23it/s]Animation 112: FadeOut(Code), etc.:  27%|██▋       | 8/30 [00:00<00:00, 32.29it/s]Animation 112: FadeOut(Code), etc.:  40%|████      | 12/30 [00:00<00:00, 31.90it/s]Animation 112: FadeOut(Code), etc.:  53%|█████▎    | 16/30 [00:00<00:00, 32.03it/s]Animation 112: FadeOut(Code), etc.:  67%|██████▋   | 20/30 [00:00<00:00, 32.28it/s]Animation 112: FadeOut(Code), etc.:  80%|████████  | 24/30 [00:00<00:00, 32.28it/s]Animation 112: FadeOut(Code), etc.:  93%|█████████▎| 28/30 [00:00<00:00, 31.96it/s]                                                                                   [10/31/26 21:20:54] INFO     Animation 112 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/9a4f039730799c                         
+                             ea99720437347e9bb769b47c76                         
+                             91349d3787e9c0a30739bae2.m                         
+                             p4'                                                
+Animation 113: Transform(Text('Before you start')):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                              INFO     Animation 113 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/c82ff7044d401c                         
+                             d853fde9388fae22d1ce4f6dc1                         
+                             8990d82528e55520b19e738e.m                         
+                             p4'                                                
+Animation 114: FadeIn(Text('•  testbench: dmem funct3 = funct3M; unit tests must run ~5 more cycles per instruction')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 114: FadeIn(Text('•  testbench: dmem funct3 = funct3M; unit tests must run ~5 more cycles per instruction')):  53%|█████▎    | 16/30 [00:00<00:00, 152.64it/s]                                                                                                                                                                        [10/31/26 21:20:55] INFO     Animation 114 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/4bf464600db097                         
+                             8879b03e8c6a83a0041e6fd4b7                         
+                             2e6151b13d58fb17101587f9.m                         
+                             p4'                                                
+[10/31/26 21:20:56] INFO     Animation 115 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/fc094fd4a78fb1                         
+                             babdceef444eed75b8c07ad6e4                         
+                             0a48fab8e0bc48217363e00f.m                         
+                             p4'                                                
+Animation 116: FadeIn(Text("•  halt: 'j .' no longer freezes the PC; detect PCSrcE && !JalrE && PCTargetE == PCE")):   0%|          | 0/30 [00:00<?, ?it/s]Animation 116: FadeIn(Text("•  halt: 'j .' no longer freezes the PC; detect PCSrcE && !JalrE && PCTargetE == PCE")):  53%|█████▎    | 16/30 [00:00<00:00, 157.95it/s]                                                                                                                                                                                         INFO     Animation 116 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/a04359c8fc8a98                         
+                             944505e5001a04e908569569fe                         
+                             b54e1a1cd7fbd66579f70798.m                         
+                             p4'                                                
+[10/31/26 21:21:00] INFO     Animation 117 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/31caa26b8f4d1c                         
+                             8b3fa05e2014828223eb485b4f                         
+                             f739312f9d011c2aa5e8a584.m                         
+                             p4'                                                
+Animation 118: FadeIn(Text('•  write tiny programs for each hazard:  add->use,  add->_->use,  lw->use,')), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 118: FadeIn(Text('•  write tiny programs for each hazard:  add->use,  add->_->use,  lw->use,')), etc.:  43%|████▎     | 13/30 [00:00<00:00, 122.05it/s]Animation 118: FadeIn(Text('•  write tiny programs for each hazard:  add->use,  add->_->use,  lw->use,')), etc.:  87%|████████▋ | 26/30 [00:00<00:00, 116.97it/s]                                                                                                                                                                                     INFO     Animation 118 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/4d166e55e0e3dd                         
+                             46ec4028054b6dc69c14fc4941                         
+                             888a11146a4ace8cfa2725b8.m                         
+                             p4'                                                
+[10/31/26 21:21:03] INFO     Animation 119 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/110f9af5180b6e                         
+                             69807a29e96a770579908e74ce                         
+                             9db6a38cacac8cc897d9bddc.m                         
+                             p4'                                                
+Animation 120: FadeIn(Text('•  compare registers with your single-cycle CPU: they must be identical')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 120: FadeIn(Text('•  compare registers with your single-cycle CPU: they must be identical')):  53%|█████▎    | 16/30 [00:00<00:00, 158.77it/s]                                                                                                                                                        [10/31/26 21:21:04] INFO     Animation 120 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/f14ac8496d6828                         
+                             032420ca10f3038858e52df6e9                         
+                             ca7d2401773d88044b6a3456.m                         
+                             p4'                                                
+[10/31/26 21:21:06] INFO     Animation 121 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/89dff136116cb8                         
+                             ae15ba16b7e198b0c3c14af123                         
+                             f06909453b5c19a0f0458829.m                         
+                             p4'                                                
+Animation 122: FadeIn(Text('•  make bench: CPI goes above 1, Fmax goes up. Write the numbers down!')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 122: FadeIn(Text('•  make bench: CPI goes above 1, Fmax goes up. Write the numbers down!')):  57%|█████▋    | 17/30 [00:00<00:00, 163.99it/s]                                                                                                                                                                           INFO     Animation 122 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/cbc841b9942802                         
+                             9bc79fbbf6a140a1d532bd688e                         
+                             16e8887a9b186970373b417b.m                         
+                             p4'                                                
+[10/31/26 21:21:08] INFO     Animation 123 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/f0c1d4cbf2082e                         
+                             e873010e405d72a0f3d2c9c974                         
+                             c7a8f5c7dee6d829a0d39e00.m                         
+                             p4'                                                
+Animation 124: FadeOut(Mobject), etc.:   0%|          | 0/18 [00:00<?, ?it/s]Animation 124: FadeOut(Mobject), etc.:  28%|██▊       | 5/18 [00:00<00:00, 46.31it/s]Animation 124: FadeOut(Mobject), etc.:  56%|█████▌    | 10/18 [00:00<00:00, 45.49it/s]Animation 124: FadeOut(Mobject), etc.:  83%|████████▎ | 15/18 [00:00<00:00, 45.26it/s]                                                                                      [10/31/26 21:21:09] INFO     Animation 124 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/98c158c9295916                         
+                             8b34c7eb446b32d552ebeef5e2                         
+                             80e344cd7b36dd133e0bb271.m                         
+                             p4'                                                
+Animation 125: LaggedStart(Group):   0%|          | 0/90 [00:00<?, ?it/s]Animation 125: LaggedStart(Group):  10%|█         | 9/90 [00:00<00:00, 88.84it/s]Animation 125: LaggedStart(Group):  20%|██        | 18/90 [00:00<00:00, 81.28it/s]Animation 125: LaggedStart(Group):  30%|███       | 27/90 [00:00<00:00, 78.46it/s]Animation 125: LaggedStart(Group):  39%|███▉      | 35/90 [00:00<00:00, 75.64it/s]Animation 125: LaggedStart(Group):  48%|████▊     | 43/90 [00:00<00:00, 70.58it/s]Animation 125: LaggedStart(Group):  57%|█████▋    | 51/90 [00:00<00:00, 60.51it/s]Animation 125: LaggedStart(Group):  64%|██████▍   | 58/90 [00:00<00:00, 57.53it/s]Animation 125: LaggedStart(Group):  71%|███████   | 64/90 [00:00<00:00, 56.87it/s]Animation 125: LaggedStart(Group):  78%|███████▊  | 70/90 [00:01<00:00, 56.52it/s]Animation 125: LaggedStart(Group):  84%|████████▍ | 76/90 [00:01<00:00, 54.54it/s]Animation 125: LaggedStart(Group):  91%|█████████ | 82/90 [00:01<00:00, 54.19it/s]Animation 125: LaggedStart(Group):  98%|█████████▊| 88/90 [00:01<00:00, 54.67it/s]                                                                                  [10/31/26 21:21:12] INFO     Animation 125 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/4abab87b44fe21                         
+                             b29ae49c78fb069720e1e9a78c                         
+                             213727a44ffa6a5c1643e729.m                         
+                             p4'                                                
+[10/31/26 21:21:15] INFO     Animation 126 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/0e30401611a6d8                         
+                             5f9b811aa8bd5770f6173b47f8                         
+                             ccb37315792051c3a802d9d6.m                         
+                             p4'                                                
+[10/31/26 21:21:18] INFO     Animation 127 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/343f19f05dc4f8                         
+                             77ae0da04f4a9dca0bfe1faf79                         
+                             68eeb17a8996e08dbf95ca22.m                         
+                             p4'                                                
+Animation 128: FadeOut(Text('Before you start')), etc.:   0%|          | 0/18 [00:00<?, ?it/s]Animation 128: FadeOut(Text('Before you start')), etc.:  33%|███▎      | 6/18 [00:00<00:00, 56.11it/s]Animation 128: FadeOut(Text('Before you start')), etc.:  67%|██████▋   | 12/18 [00:00<00:00, 55.76it/s]Animation 128: FadeOut(Text('Before you start')), etc.: 100%|██████████| 18/18 [00:00<00:00, 55.51it/s]                                                                                                       [10/31/26 21:21:19] INFO     Animation 128 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/11528f269809af                         
+                             6c6dfd80f953b28a4427e27475                         
+                             be51ecfd6c1c2c4bfeca5455.m                         
+                             p4'                                                
+Animation 129: FadeIn(Text('Recap')):   0%|          | 0/15 [00:00<?, ?it/s]                                                                                                INFO     Animation 129 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/14e385823bb0c2                         
+                             ba9e8d135420b71fbf3e0d95b5                         
+                             80c10fd3176cac976d81f106.m                         
+                             p4'                                                
+Animation 130: FadeIn(Text('•  New blocks: flopenr, flopenrc, floprc, mux3, hazard.')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 130: FadeIn(Text('•  New blocks: flopenr, flopenrc, floprc, mux3, hazard.')):  63%|██████▎   | 19/30 [00:00<00:00, 182.15it/s]                                                                                                                                                            INFO     Animation 130 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/58224b8529fa6c                         
+                             e55fa0d8a1acaad63c131133eb                         
+                             378b86713253f3f824214d54.m                         
+                             p4'                                                
+[10/31/26 21:21:20] INFO     Animation 131 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/fbd1a2d6d48cfd                         
+                             5e34ed086657eed1f19ccc0a79                         
+                             fc0af983ad9ddb0f8d02b6fd.m                         
+                             p4'                                                
+Animation 132: FadeIn(Text('•  Datapath split into F, D, E, M, W sections with 4 pipeline registers.')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 132: FadeIn(Text('•  Datapath split into F, D, E, M, W sections with 4 pipeline registers.')):  57%|█████▋    | 17/30 [00:00<00:00, 168.83it/s]                                                                                                                                                                             INFO     Animation 132 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/050b2f0a3d632e                         
+                             3c3e652741ca151067de4b3eea                         
+                             eb9db521b3ba5b4de6e868a4.m                         
+                             p4'                                                
+[10/31/26 21:21:21] INFO     Animation 133 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/81d7a63d9eccb2                         
+                             a6ce8ae27845db4cc0cd5f3157                         
+                             e5501ff30374928ec4bfad5d.m                         
+                             p4'                                                
+Animation 134: FadeIn(Text('•  Register file: write from WB (RegWriteW, RdW, ResultW) on negedge.')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 134: FadeIn(Text('•  Register file: write from WB (RegWriteW, RdW, ResultW) on negedge.')):  57%|█████▋    | 17/30 [00:00<00:00, 162.47it/s]                                                                                                                                                      [10/31/26 21:21:22] INFO     Animation 134 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/ff34472949b66d                         
+                             877ce4c3377c9c4750561bffd3                         
+                             ee573410c6501979b699cceb.m                         
+                             p4'                                                
+                    INFO     Animation 135 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/e31dd712b9ea9a                         
+                             72ae8a9cf0972ae4894e4b00e7                         
+                             b931c6ba4e395471503fe52d.m                         
+                             p4'                                                
+Animation 136: FadeIn(Text('•  Branch decision moves to Execute; FwdM handles lui/auipc/jal forwarding.')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 136: FadeIn(Text('•  Branch decision moves to Execute; FwdM handles lui/auipc/jal forwarding.')):  50%|█████     | 15/30 [00:00<00:00, 149.83it/s]Animation 136: FadeIn(Text('•  Branch decision moves to Execute; FwdM handles lui/auipc/jal forwarding.')): 100%|██████████| 30/30 [00:00<00:00, 149.31it/s]                                                                                                                                                            [10/31/26 21:21:23] INFO     Animation 136 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/fe2e8353a043bc                         
+                             73cad635e1b43014ef0ff0d902                         
+                             521e00c28b984dc542da1453.m                         
+                             p4'                                                
+[10/31/26 21:21:24] INFO     Animation 137 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/3ea2d8d0160f8d                         
+                             d01d18c1d87772c9081abeae80                         
+                             edc8c9471595ac8f2110121b.m                         
+                             p4'                                                
+Animation 138: FadeIn(Text('•  maindec: no x values. Halt check: PCSrcE && !JalrE && PCTargetE == PCE.')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 138: FadeIn(Text('•  maindec: no x values. Halt check: PCSrcE && !JalrE && PCTargetE == PCE.')):  53%|█████▎    | 16/30 [00:00<00:00, 157.61it/s]                                                                                                                                                                               INFO     Animation 138 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/3edbdc51584303                         
+                             d64dabb4d274cd1e01ef538baf                         
+                             49b6cf32d317ebbae84244b3.m                         
+                             p4'                                                
+[10/31/26 21:21:25] INFO     Animation 139 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/130d6508a1ed14                         
+                             81d73c636e79879736542fadba                         
+                             2fdddc57246012dcc2ea203a.m                         
+                             p4'                                                
+Animation 140: FadeIn(Text('•  Test every hazard and compare against the single-cycle CPU.')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 140: FadeIn(Text('•  Test every hazard and compare against the single-cycle CPU.')):  57%|█████▋    | 17/30 [00:00<00:00, 165.34it/s]                                                                                                                                               [10/31/26 21:21:26] INFO     Animation 140 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/6a2f6984910dbe                         
+                             16910613fde65a67229fd6d116                         
+                             da4b3b146e40eaa9970bdd4a.m                         
+                             p4'                                                
+                    INFO     Animation 141 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/8c19bf10fda55a                         
+                             73e3511d643c4b2f2978cdadc5                         
+                             cb01a89e40463592417d4b0c.m                         
+                             p4'                                                
+[10/31/26 21:21:27] INFO     Animation 142 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/399c1f9d4dfde1                         
+                             06a827c196d26a52149e732e9a                         
+                             4a4f54dc637265634c4b1472.m                         
+                             p4'                                                
+[10/31/26 21:21:28] INFO     Animation 143 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /partial_movie_files/L7_Ve                         
+                             rilogRecipe/e0096a726c43e1                         
+                             6da1648985278f1aa7c0024da1                         
+                             448d4f884c8ce81f4bca5c83.m                         
+                             p4'                                                
+                    INFO     Combining to Movie file.   scene_file_writer.py:877
+[10/31/26 21:21:29] INFO                                scene_file_writer.py:999
+                             File ready at                                      
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/07_verilog_recipe/videos                         
+                             /l7_verilog_recipe/1080p30                         
+                             /L7_VerilogRecipe.mp4'                             
+                                                                                
+                    INFO     The segment cache exceeded 100 files; caching.py:61
+                             removed 44 least recently used                     
+                             segment(s). Change max_files_cached                
+                             to adjust this limit.                              
+                    INFO     Subcaption file has been   scene_file_writer.py:994
+                             written as                                         
+                             /home/ramdas/erts/Sandbox/                         
+                             riscv-cpu/animations/media                         
+                             /07_verilog_recipe/videos/                         
+                             l7_verilog_recipe/1080p30/                         
+                             L7_VerilogRecipe.srt                               
+                    INFO     Rendered L7_VerilogRecipe            manager.py:226
+                             Played 144 animations                              

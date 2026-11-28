@@ -1,0 +1,1252 @@
+Manim Community v0.22.1
+
+Animation 0: FadeIn(Text('Lesson 1')), etc.:   0%|          | 0/36 [00:00<?, ?it/s]Animation 0: FadeIn(Text('Lesson 1')), etc.:  17%|█▋        | 6/36 [00:00<00:00, 56.27it/s]Animation 0: FadeIn(Text('Lesson 1')), etc.:  33%|███▎      | 12/36 [00:00<00:00, 49.52it/s]Animation 0: FadeIn(Text('Lesson 1')), etc.:  50%|█████     | 18/36 [00:00<00:00, 53.75it/s]Animation 0: FadeIn(Text('Lesson 1')), etc.:  72%|███████▏  | 26/36 [00:00<00:00, 61.64it/s]Animation 0: FadeIn(Text('Lesson 1')), etc.:  94%|█████████▍| 34/36 [00:00<00:00, 67.21it/s]                                                                                            [10/31/26 21:09:51] INFO     Animation 0 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/608db1590e                         
+                             4c198972bf02838b7453367ce8                         
+                             ed0dcc961974f09a3b883142ce                         
+                             db.mp4'                                            
+Animation 1: FadeIn(Text('From a single-cycle CPU to a pipelined CPU')), etc.:   0%|          | 0/54 [00:00<?, ?it/s]Animation 1: FadeIn(Text('From a single-cycle CPU to a pipelined CPU')), etc.:  15%|█▍        | 8/54 [00:00<00:00, 77.66it/s]Animation 1: FadeIn(Text('From a single-cycle CPU to a pipelined CPU')), etc.:  30%|██▉       | 16/54 [00:00<00:00, 78.11it/s]Animation 1: FadeIn(Text('From a single-cycle CPU to a pipelined CPU')), etc.:  44%|████▍     | 24/54 [00:00<00:00, 74.37it/s]Animation 1: FadeIn(Text('From a single-cycle CPU to a pipelined CPU')), etc.:  61%|██████    | 33/54 [00:00<00:00, 78.10it/s]Animation 1: FadeIn(Text('From a single-cycle CPU to a pipelined CPU')), etc.:  76%|███████▌  | 41/54 [00:00<00:00, 77.50it/s]Animation 1: FadeIn(Text('From a single-cycle CPU to a pipelined CPU')), etc.:  91%|█████████ | 49/54 [00:00<00:00, 75.59it/s]                                                                                                                              [10/31/26 21:09:53] INFO     Animation 1 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/b2900db93f                         
+                             aac78ccb82443ebe447e608337                         
+                             759e87e636853b172fd4e78417                         
+                             e2.mp4'                                            
+[10/31/26 21:09:54] INFO     Animation 2 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/65c18da121                         
+                             4adfad00919ac7e9d620a4a6cb                         
+                             8121f9af249642373bd232cf29                         
+                             14.mp4'                                            
+Animation 3: FadeOut(VGroup of 2 submobjects):   0%|          | 0/30 [00:00<?, ?it/s]Animation 3: FadeOut(VGroup of 2 submobjects):  20%|██        | 6/30 [00:00<00:00, 57.55it/s]Animation 3: FadeOut(VGroup of 2 submobjects):  43%|████▎     | 13/30 [00:00<00:00, 62.25it/s]Animation 3: FadeOut(VGroup of 2 submobjects):  67%|██████▋   | 20/30 [00:00<00:00, 62.41it/s]Animation 3: FadeOut(VGroup of 2 submobjects):  90%|█████████ | 27/30 [00:00<00:00, 55.05it/s]                                                                                              [10/31/26 21:09:55] INFO     Animation 3 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/2eb65b0f96                         
+                             1bb9e9de2c10ab0224e6d80546                         
+                             761c8734c27114198d030c3c82                         
+                             0c.mp4'                                            
+Animation 4: FadeIn(Text('The CPU you already built')):   0%|          | 0/15 [00:00<?, ?it/s]Animation 4: FadeIn(Text('The CPU you already built')):  73%|███████▎  | 11/15 [00:00<00:00, 105.39it/s]                                                                                                        [10/31/26 21:09:56] INFO     Animation 4 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/e70aed3a17                         
+                             e82169b9d3d0430139e259db16                         
+                             0366216c57c6c36a42272b6c7d                         
+                             f8.mp4'                                            
+Animation 5: FadeIn(VGroup of 40 submobjects):   0%|          | 0/60 [00:00<?, ?it/s]Animation 5: FadeIn(VGroup of 40 submobjects):   8%|▊         | 5/60 [00:00<00:01, 41.43it/s]Animation 5: FadeIn(VGroup of 40 submobjects):  17%|█▋        | 10/60 [00:00<00:01, 38.89it/s]Animation 5: FadeIn(VGroup of 40 submobjects):  23%|██▎       | 14/60 [00:00<00:01, 35.58it/s]Animation 5: FadeIn(VGroup of 40 submobjects):  30%|███       | 18/60 [00:00<00:01, 33.12it/s]Animation 5: FadeIn(VGroup of 40 submobjects):  37%|███▋      | 22/60 [00:00<00:01, 31.41it/s]Animation 5: FadeIn(VGroup of 40 submobjects):  43%|████▎     | 26/60 [00:00<00:01, 30.22it/s]Animation 5: FadeIn(VGroup of 40 submobjects):  50%|█████     | 30/60 [00:00<00:00, 30.12it/s]Animation 5: FadeIn(VGroup of 40 submobjects):  57%|█████▋    | 34/60 [00:01<00:00, 31.06it/s]Animation 5: FadeIn(VGroup of 40 submobjects):  63%|██████▎   | 38/60 [00:01<00:00, 30.52it/s]Animation 5: FadeIn(VGroup of 40 submobjects):  70%|███████   | 42/60 [00:01<00:00, 29.89it/s]Animation 5: FadeIn(VGroup of 40 submobjects):  77%|███████▋  | 46/60 [00:01<00:00, 30.88it/s]Animation 5: FadeIn(VGroup of 40 submobjects):  83%|████████▎ | 50/60 [00:01<00:00, 32.36it/s]Animation 5: FadeIn(VGroup of 40 submobjects):  90%|█████████ | 54/60 [00:01<00:00, 21.73it/s]Animation 5: FadeIn(VGroup of 40 submobjects):  95%|█████████▌| 57/60 [00:01<00:00, 22.88it/s]Animation 5: FadeIn(VGroup of 40 submobjects): 100%|██████████| 60/60 [00:02<00:00, 23.41it/s]                                                                                              [10/31/26 21:09:59] INFO     Animation 5 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/b45771bdaa                         
+                             9f19b71ef605670f492673efde                         
+                             f4720a9e7dddfa6cfc4a03c9da                         
+                             b4.mp4'                                            
+[10/31/26 21:10:05] INFO     Animation 6 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/29aa31a3cf                         
+                             c0ed6b16501328b929f4fd889f                         
+                             074efb00d9c2d4b312116cdae4                         
+                             0f.mp4'                                            
+[10/31/26 21:10:11] INFO     Animation 7 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/e352a63b50                         
+                             4b61b661aebe44017781b3988d                         
+                             af58afab18eeb792874531febb                         
+                             a7.mp4'                                            
+Animation 8: Create(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]Animation 8: Create(SurroundingRectangle):  89%|████████▉ | 16/18 [00:00<00:00, 149.50it/s]                                                                                           [10/31/26 21:10:12] INFO     Animation 8 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/6c7bb3089a                         
+                             1493535a3acee9b7bb775b0870                         
+                             034be0c72e14d0c2f49241c055                         
+                             6d.mp4'                                            
+[10/31/26 21:10:16] INFO     Animation 9 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/64a7e79ab6                         
+                             d2917900c0d3b4009f5203036d                         
+                             dea93a8050f289317dd727c34a                         
+                             77.mp4'                                            
+Animation 10: FadeOut(SurroundingRectangle):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                  [10/31/26 21:10:17] INFO     Animation 10 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/c99d3624c6                         
+                             d348cf6b6951431ea0c52d838d                         
+                             6e05686dd40c7cbf1c429aeae2                         
+                             94.mp4'                                            
+Animation 11: Create(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]Animation 11: Create(SurroundingRectangle):  89%|████████▉ | 16/18 [00:00<00:00, 158.05it/s]                                                                                                                INFO     Animation 11 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/8a9e38fd7f                         
+                             5a2be1d5c144c94d013ba1499c                         
+                             6feb30d3e139459d9e8ab0a05a                         
+                             49.mp4'                                            
+[10/31/26 21:10:21] INFO     Animation 12 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/1229186003                         
+                             2b3363421bbd0ec0b9265392dc                         
+                             1f69261a55625fe7c4537f861d                         
+                             26.mp4'                                            
+Animation 13: FadeOut(SurroundingRectangle):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                  [10/31/26 21:10:22] INFO     Animation 13 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/8fdfad73f6                         
+                             1ffa8c309636cc80aa5bb6fe37                         
+                             fe517d97b2c3d30bad020727bd                         
+                             ce.mp4'                                            
+Animation 14: Create(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]Animation 14: Create(SurroundingRectangle):  94%|█████████▍| 17/18 [00:00<00:00, 162.77it/s]                                                                                                                INFO     Animation 14 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/d6b2b07cd6                         
+                             4b6975c2986382e1663d2ef1a8                         
+                             7ce472a8868e92f78340270759                         
+                             64.mp4'                                            
+[10/31/26 21:10:26] INFO     Animation 15 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/c38b472104                         
+                             e6b309d8acc02d3f583e2ff88b                         
+                             6470d7cb1c25908844e96cf04f                         
+                             38.mp4'                                            
+Animation 16: FadeOut(SurroundingRectangle):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                      INFO     Animation 16 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/f768d444da                         
+                             18b9e6b4dc5223b95ba3c66e99                         
+                             a6ca51a1ace10d245c79158b97                         
+                             f1.mp4'                                            
+Animation 17: Create(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]Animation 17: Create(SurroundingRectangle):  89%|████████▉ | 16/18 [00:00<00:00, 158.44it/s]                                                                                            [10/31/26 21:10:27] INFO     Animation 17 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/185003da54                         
+                             6d93be43be704f948115beda0f                         
+                             b414eb20603a54ad67700a961e                         
+                             64.mp4'                                            
+[10/31/26 21:10:31] INFO     Animation 18 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/1059a65a55                         
+                             ca40ab397f7426d0b21493f816                         
+                             44e200fed2e49e44df16337b07                         
+                             c3.mp4'                                            
+Animation 19: FadeOut(SurroundingRectangle):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                  [10/31/26 21:10:32] INFO     Animation 19 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/8341ac58ec                         
+                             a8d1eccc87b50faf37e6f91c21                         
+                             95427d58e0aa1d3476150b4505                         
+                             02.mp4'                                            
+Animation 20: Create(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]Animation 20: Create(SurroundingRectangle):  94%|█████████▍| 17/18 [00:00<00:00, 164.72it/s]                                                                                                                INFO     Animation 20 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/4ad5163e92                         
+                             a1ddc5364eda7161861a8bd911                         
+                             ad32f6dcdea9b7a9b6c3094583                         
+                             c8.mp4'                                            
+[10/31/26 21:10:37] INFO     Animation 21 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/221c2a17d9                         
+                             e9c9aa767d3a37a0e66779be39                         
+                             0b0cd9cd21be047d43d3490a11                         
+                             1d.mp4'                                            
+Animation 22: FadeOut(SurroundingRectangle):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                  [10/31/26 21:10:38] INFO     Animation 22 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/c963558298                         
+                             e65253a3c05b7cad0c62751797                         
+                             ecd661de7ad6687f831c960fb5                         
+                             f5.mp4'                                            
+Animation 23: Create(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]Animation 23: Create(SurroundingRectangle):  89%|████████▉ | 16/18 [00:00<00:00, 155.08it/s]                                                                                                                INFO     Animation 23 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/c65254197c                         
+                             8981e17eee30e0c6faa01f86c3                         
+                             e3916a2c8a855e0fe8d11ba1b9                         
+                             ac.mp4'                                            
+[10/31/26 21:10:42] INFO     Animation 24 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/591b1d6133                         
+                             a690a9a3c63fbb1f27dcba4380                         
+                             226fa6a099c38e8e83f3e8a375                         
+                             c4.mp4'                                            
+Animation 25: FadeOut(SurroundingRectangle):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                  [10/31/26 21:10:43] INFO     Animation 25 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/3591852c53                         
+                             273507228f5def21af26229940                         
+                             e6e55e512e85a3ec37ac937100                         
+                             0d.mp4'                                            
+Animation 26: Create(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                  [10/31/26 21:10:44] INFO     Animation 26 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/2d2b30aebd                         
+                             ffdb820c5053e37cb81f0b803c                         
+                             5892bc96387688841cd2b6fdaf                         
+                             db.mp4'                                            
+[10/31/26 21:10:47] INFO     Animation 27 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/ba41e2f9db                         
+                             808d6a7d7b07f2d33d48a9a2cb                         
+                             45f25b466edfb3194cfc2f5eb9                         
+                             1e.mp4'                                            
+Animation 28: FadeOut(SurroundingRectangle):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                      INFO     Animation 28 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/9887a977f9                         
+                             004c36cd91ae0797a493e67331                         
+                             35505d1b25c54d51c8b7ce42e5                         
+                             a6.mp4'                                            
+Animation 29: Create(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]Animation 29: Create(SurroundingRectangle): 100%|██████████| 18/18 [00:00<00:00, 175.35it/s]                                                                                            [10/31/26 21:10:48] INFO     Animation 29 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/3e8a44cc3b                         
+                             fc767ec33c3aeaab4940104a9a                         
+                             95962a77f9ba11804336c2ae21                         
+                             a4.mp4'                                            
+[10/31/26 21:10:52] INFO     Animation 30 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/108b581d7b                         
+                             46385406e84ac96eeaa72ea861                         
+                             1b88997ea9a0ca21749fcb33ce                         
+                             85.mp4'                                            
+Animation 31: FadeOut(SurroundingRectangle):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                      INFO     Animation 31 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/6e22e40f83                         
+                             3dccef42b242acaebe0bb1de91                         
+                             06c09bcb53a35d4348eaa96daf                         
+                             61.mp4'                                            
+Animation 32: Create(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]Animation 32: Create(SurroundingRectangle): 100%|██████████| 18/18 [00:00<00:00, 174.47it/s]                                                                                            [10/31/26 21:10:53] INFO     Animation 32 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/f78e1bfde6                         
+                             d3ac61ff6bff55a3a3062c3694                         
+                             6d56c1708eacd9505c0ec92d30                         
+                             67.mp4'                                            
+[10/31/26 21:10:56] INFO     Animation 33 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/10583472ff                         
+                             eba264d2876052aee169182b50                         
+                             2309fe28b4fa27987449807996                         
+                             8d.mp4'                                            
+Animation 34: FadeOut(SurroundingRectangle):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                      INFO     Animation 34 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/bb14e9be4a                         
+                             2a4e2e05ca0af2803b8b5f9c02                         
+                             2d70a37b86b2f8d8619ee6b273                         
+                             3f.mp4'                                            
+Animation 35: Create(SurroundingRectangle):   0%|          | 0/18 [00:00<?, ?it/s]Animation 35: Create(SurroundingRectangle):  89%|████████▉ | 16/18 [00:00<00:00, 148.38it/s]                                                                                            [10/31/26 21:10:57] INFO     Animation 35 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/9e55a78cac                         
+                             b65c33ba960a82aa803883fa78                         
+                             6dfd98b0203ea6cde5c7b5ab51                         
+                             2a.mp4'                                            
+[10/31/26 21:11:01] INFO     Animation 36 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/a89a6f5217                         
+                             c7dbbcf9652123ee2875191806                         
+                             b29b8b67a9e6e9a872067586e1                         
+                             b9.mp4'                                            
+Animation 37: FadeOut(SurroundingRectangle):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                      INFO     Animation 37 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/4b22d9a61a                         
+                             13d0ec39ca15835975a6d4ec3b                         
+                             68ef22a9ea0570249d48970ec8                         
+                             60.mp4'                                            
+Animation 38: Transform(Text('The CPU you already built')):   0%|          | 0/18 [00:00<?, ?it/s]Animation 38: Transform(Text('The CPU you already built')):  22%|██▏       | 4/18 [00:00<00:00, 38.90it/s]Animation 38: Transform(Text('The CPU you already built')):  44%|████▍     | 8/18 [00:00<00:00, 38.39it/s]Animation 38: Transform(Text('The CPU you already built')):  67%|██████▋   | 12/18 [00:00<00:00, 35.53it/s]Animation 38: Transform(Text('The CPU you already built')):  89%|████████▉ | 16/18 [00:00<00:00, 33.95it/s]                                                                                                           [10/31/26 21:11:03] INFO     Animation 38 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/9199694cf3                         
+                             36136162f82e73267aa58827f1                         
+                             fa0bd27c86a059477f4beb278a                         
+                             23.mp4'                                            
+Animation 39: FadeIn(Text('lw  x5, 8(x6)')), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 39: FadeIn(Text('lw  x5, 8(x6)')), etc.:   7%|▋         | 2/30 [00:00<00:02, 11.20it/s]Animation 39: FadeIn(Text('lw  x5, 8(x6)')), etc.:  13%|█▎        | 4/30 [00:00<00:02,  9.93it/s]Animation 39: FadeIn(Text('lw  x5, 8(x6)')), etc.:  20%|██        | 6/30 [00:00<00:02, 10.54it/s]Animation 39: FadeIn(Text('lw  x5, 8(x6)')), etc.:  27%|██▋       | 8/30 [00:00<00:02, 10.77it/s]Animation 39: FadeIn(Text('lw  x5, 8(x6)')), etc.:  33%|███▎      | 10/30 [00:00<00:01, 11.04it/s]Animation 39: FadeIn(Text('lw  x5, 8(x6)')), etc.:  40%|████      | 12/30 [00:01<00:01, 10.90it/s]Animation 39: FadeIn(Text('lw  x5, 8(x6)')), etc.:  47%|████▋     | 14/30 [00:01<00:01, 10.66it/s]Animation 39: FadeIn(Text('lw  x5, 8(x6)')), etc.:  53%|█████▎    | 16/30 [00:01<00:01, 10.90it/s]Animation 39: FadeIn(Text('lw  x5, 8(x6)')), etc.:  60%|██████    | 18/30 [00:01<00:01, 11.06it/s]Animation 39: FadeIn(Text('lw  x5, 8(x6)')), etc.:  67%|██████▋   | 20/30 [00:01<00:00, 10.81it/s]Animation 39: FadeIn(Text('lw  x5, 8(x6)')), etc.:  73%|███████▎  | 22/30 [00:02<00:00, 10.98it/s]Animation 39: FadeIn(Text('lw  x5, 8(x6)')), etc.:  80%|████████  | 24/30 [00:02<00:00, 11.58it/s]Animation 39: FadeIn(Text('lw  x5, 8(x6)')), etc.:  87%|████████▋ | 26/30 [00:02<00:00, 12.18it/s]Animation 39: FadeIn(Text('lw  x5, 8(x6)')), etc.:  93%|█████████▎| 28/30 [00:02<00:00, 12.68it/s]Animation 39: FadeIn(Text('lw  x5, 8(x6)')), etc.: 100%|██████████| 30/30 [00:02<00:00, 13.17it/s]                                                                                                  [10/31/26 21:11:06] INFO     Animation 39 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/dee23cf6bc                         
+                             652bf75dc01ec739462214843b                         
+                             b92c893868741bf42b98a730f1                         
+                             ca.mp4'                                            
+[10/31/26 21:11:16] INFO     Animation 40 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/b129e87a1d                         
+                             b4781a364c0a9c6c56440d26c2                         
+                             772ac4ab7a6fbd6d157cd9517f                         
+                             ad.mp4'                                            
+[10/31/26 21:11:25] INFO     Animation 41 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/b66e75218f                         
+                             940b8a324a4d5d4b6d0741316f                         
+                             ffc2def5d6d6f3f43d7bd79065                         
+                             7d.mp4'                                            
+Animation 42: FadeIn(Dot):   0%|          | 0/12 [00:00<?, ?it/s]Animation 42: FadeIn(Dot):  17%|█▋        | 2/12 [00:00<00:00, 14.30it/s]Animation 42: FadeIn(Dot):  33%|███▎      | 4/12 [00:00<00:00, 16.75it/s]Animation 42: FadeIn(Dot):  58%|█████▊    | 7/12 [00:00<00:00, 18.71it/s]Animation 42: FadeIn(Dot):  83%|████████▎ | 10/12 [00:00<00:00, 18.86it/s]Animation 42: FadeIn(Dot): 100%|██████████| 12/12 [00:00<00:00, 18.55it/s]                                                                          [10/31/26 21:11:26] INFO     Animation 42 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/d8de81662d                         
+                             2f543b9ceff8baeda08479a02e                         
+                             a1aaeedef2327df695b0b97231                         
+                             a2.mp4'                                            
+Animation 43: MoveAlongPath(Dot), etc.:   0%|          | 0/48 [00:00<?, ?it/s]Animation 43: MoveAlongPath(Dot), etc.:   6%|▋         | 3/48 [00:00<00:02, 20.75it/s]Animation 43: MoveAlongPath(Dot), etc.:  12%|█▎        | 6/48 [00:00<00:02, 19.90it/s]Animation 43: MoveAlongPath(Dot), etc.:  17%|█▋        | 8/48 [00:00<00:02, 19.56it/s]Animation 43: MoveAlongPath(Dot), etc.:  21%|██        | 10/48 [00:00<00:01, 19.39it/s]Animation 43: MoveAlongPath(Dot), etc.:  27%|██▋       | 13/48 [00:00<00:01, 19.88it/s]Animation 43: MoveAlongPath(Dot), etc.:  31%|███▏      | 15/48 [00:00<00:01, 19.65it/s]Animation 43: MoveAlongPath(Dot), etc.:  35%|███▌      | 17/48 [00:00<00:01, 18.97it/s]Animation 43: MoveAlongPath(Dot), etc.:  40%|███▉      | 19/48 [00:00<00:01, 18.91it/s]Animation 43: MoveAlongPath(Dot), etc.:  44%|████▍     | 21/48 [00:01<00:01, 18.42it/s]Animation 43: MoveAlongPath(Dot), etc.:  48%|████▊     | 23/48 [00:01<00:01, 18.22it/s]Animation 43: MoveAlongPath(Dot), etc.:  52%|█████▏    | 25/48 [00:01<00:01, 18.38it/s]Animation 43: MoveAlongPath(Dot), etc.:  56%|█████▋    | 27/48 [00:01<00:01, 17.82it/s]Animation 43: MoveAlongPath(Dot), etc.:  60%|██████    | 29/48 [00:01<00:01, 17.00it/s]Animation 43: MoveAlongPath(Dot), etc.:  65%|██████▍   | 31/48 [00:01<00:01, 16.70it/s]Animation 43: MoveAlongPath(Dot), etc.:  69%|██████▉   | 33/48 [00:01<00:00, 17.14it/s]Animation 43: MoveAlongPath(Dot), etc.:  73%|███████▎  | 35/48 [00:01<00:00, 16.97it/s]Animation 43: MoveAlongPath(Dot), etc.:  77%|███████▋  | 37/48 [00:02<00:00, 17.33it/s]Animation 43: MoveAlongPath(Dot), etc.:  83%|████████▎ | 40/48 [00:02<00:00, 18.09it/s]Animation 43: MoveAlongPath(Dot), etc.:  88%|████████▊ | 42/48 [00:02<00:00, 18.55it/s]Animation 43: MoveAlongPath(Dot), etc.:  92%|█████████▏| 44/48 [00:02<00:00, 17.30it/s]Animation 43: MoveAlongPath(Dot), etc.:  96%|█████████▌| 46/48 [00:02<00:00, 17.58it/s]Animation 43: MoveAlongPath(Dot), etc.: 100%|██████████| 48/48 [00:02<00:00, 17.67it/s]                                                                                       [10/31/26 21:11:29] INFO     Animation 43 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/f284d1900d                         
+                             99acc95d66fede66b1fddf9c6b                         
+                             f6bdeef04940d560bdc810936c                         
+                             f1.mp4'                                            
+[10/31/26 21:11:34] INFO     Animation 44 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/8a8409be64                         
+                             03b38007ac4f17ad50f1d92d45                         
+                             02e5824c57ae05fc715a534747                         
+                             39.mp4'                                            
+Animation 45: FadeOut(RoundedRectangle):   0%|          | 0/9 [00:00<?, ?it/s]Animation 45: FadeOut(RoundedRectangle):  22%|██▏       | 2/9 [00:00<00:00, 16.14it/s]Animation 45: FadeOut(RoundedRectangle):  44%|████▍     | 4/9 [00:00<00:00, 16.55it/s]Animation 45: FadeOut(RoundedRectangle):  67%|██████▋   | 6/9 [00:00<00:00, 17.11it/s]Animation 45: FadeOut(RoundedRectangle):  89%|████████▉ | 8/9 [00:00<00:00, 16.24it/s]                                                                                      [10/31/26 21:11:35] INFO     Animation 45 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/6c12d5bde4                         
+                             e49656e02ff6605eaf5a9a2184                         
+                             47a438cc6ac39b669c9ba1152d                         
+                             50.mp4'                                            
+Animation 46: MoveAlongPath(Dot), etc.:   0%|          | 0/48 [00:00<?, ?it/s]Animation 46: MoveAlongPath(Dot), etc.:   4%|▍         | 2/48 [00:00<00:02, 17.42it/s]Animation 46: MoveAlongPath(Dot), etc.:   8%|▊         | 4/48 [00:00<00:02, 17.82it/s]Animation 46: MoveAlongPath(Dot), etc.:  12%|█▎        | 6/48 [00:00<00:02, 18.15it/s]Animation 46: MoveAlongPath(Dot), etc.:  17%|█▋        | 8/48 [00:00<00:02, 16.12it/s]Animation 46: MoveAlongPath(Dot), etc.:  21%|██        | 10/48 [00:00<00:02, 16.23it/s]Animation 46: MoveAlongPath(Dot), etc.:  25%|██▌       | 12/48 [00:00<00:02, 16.46it/s]Animation 46: MoveAlongPath(Dot), etc.:  29%|██▉       | 14/48 [00:00<00:02, 16.63it/s]Animation 46: MoveAlongPath(Dot), etc.:  33%|███▎      | 16/48 [00:00<00:01, 16.67it/s]Animation 46: MoveAlongPath(Dot), etc.:  38%|███▊      | 18/48 [00:01<00:01, 16.74it/s]Animation 46: MoveAlongPath(Dot), etc.:  42%|████▏     | 20/48 [00:01<00:01, 17.35it/s]Animation 46: MoveAlongPath(Dot), etc.:  46%|████▌     | 22/48 [00:01<00:01, 15.20it/s]Animation 46: MoveAlongPath(Dot), etc.:  50%|█████     | 24/48 [00:01<00:01, 15.66it/s]Animation 46: MoveAlongPath(Dot), etc.:  54%|█████▍    | 26/48 [00:01<00:01, 15.85it/s]Animation 46: MoveAlongPath(Dot), etc.:  58%|█████▊    | 28/48 [00:01<00:01, 15.18it/s]Animation 46: MoveAlongPath(Dot), etc.:  62%|██████▎   | 30/48 [00:01<00:01, 15.82it/s]Animation 46: MoveAlongPath(Dot), etc.:  67%|██████▋   | 32/48 [00:01<00:00, 16.16it/s]Animation 46: MoveAlongPath(Dot), etc.:  71%|███████   | 34/48 [00:02<00:00, 16.78it/s]Animation 46: MoveAlongPath(Dot), etc.:  75%|███████▌  | 36/48 [00:02<00:00, 16.94it/s]Animation 46: MoveAlongPath(Dot), etc.:  79%|███████▉  | 38/48 [00:02<00:00, 16.83it/s]Animation 46: MoveAlongPath(Dot), etc.:  83%|████████▎ | 40/48 [00:02<00:00, 16.40it/s]Animation 46: MoveAlongPath(Dot), etc.:  88%|████████▊ | 42/48 [00:02<00:00, 16.82it/s]Animation 46: MoveAlongPath(Dot), etc.:  92%|█████████▏| 44/48 [00:02<00:00, 17.07it/s]Animation 46: MoveAlongPath(Dot), etc.:  98%|█████████▊| 47/48 [00:02<00:00, 18.17it/s]                                                                                       [10/31/26 21:11:38] INFO     Animation 46 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/a065d4a739                         
+                             a232631fab0fe23c2226628fe9                         
+                             0aab484d7d6d055e8000f51c32                         
+                             a4.mp4'                                            
+[10/31/26 21:11:42] INFO     Animation 47 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/af1a3ed670                         
+                             a8a17a46261d15d0894722944f                         
+                             9fcd17c54ee9b8518087ee1ab0                         
+                             17.mp4'                                            
+Animation 48: FadeOut(RoundedRectangle):   0%|          | 0/9 [00:00<?, ?it/s]Animation 48: FadeOut(RoundedRectangle):  22%|██▏       | 2/9 [00:00<00:00, 17.64it/s]Animation 48: FadeOut(RoundedRectangle):  44%|████▍     | 4/9 [00:00<00:00, 17.76it/s]Animation 48: FadeOut(RoundedRectangle):  67%|██████▋   | 6/9 [00:00<00:00, 17.69it/s]Animation 48: FadeOut(RoundedRectangle):  89%|████████▉ | 8/9 [00:00<00:00, 17.24it/s]                                                                                      [10/31/26 21:11:43] INFO     Animation 48 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/b75acac13c                         
+                             9374a61c5234b824019c2ec8bb                         
+                             ee14483926b7ceb83da35d26a8                         
+                             68.mp4'                                            
+Animation 49: MoveAlongPath(Dot), etc.:   0%|          | 0/48 [00:00<?, ?it/s]Animation 49: MoveAlongPath(Dot), etc.:   4%|▍         | 2/48 [00:00<00:02, 15.54it/s]Animation 49: MoveAlongPath(Dot), etc.:   8%|▊         | 4/48 [00:00<00:02, 15.72it/s]Animation 49: MoveAlongPath(Dot), etc.:  12%|█▎        | 6/48 [00:00<00:02, 15.30it/s]Animation 49: MoveAlongPath(Dot), etc.:  17%|█▋        | 8/48 [00:00<00:02, 16.09it/s]Animation 49: MoveAlongPath(Dot), etc.:  21%|██        | 10/48 [00:00<00:02, 16.55it/s]Animation 49: MoveAlongPath(Dot), etc.:  25%|██▌       | 12/48 [00:00<00:02, 17.46it/s]Animation 49: MoveAlongPath(Dot), etc.:  29%|██▉       | 14/48 [00:00<00:01, 17.28it/s]Animation 49: MoveAlongPath(Dot), etc.:  33%|███▎      | 16/48 [00:00<00:01, 17.50it/s]Animation 49: MoveAlongPath(Dot), etc.:  38%|███▊      | 18/48 [00:01<00:01, 17.37it/s]Animation 49: MoveAlongPath(Dot), etc.:  42%|████▏     | 20/48 [00:01<00:01, 17.34it/s]Animation 49: MoveAlongPath(Dot), etc.:  46%|████▌     | 22/48 [00:01<00:01, 17.36it/s]Animation 49: MoveAlongPath(Dot), etc.:  50%|█████     | 24/48 [00:01<00:01, 17.46it/s]Animation 49: MoveAlongPath(Dot), etc.:  54%|█████▍    | 26/48 [00:01<00:01, 17.79it/s]Animation 49: MoveAlongPath(Dot), etc.:  58%|█████▊    | 28/48 [00:01<00:01, 17.13it/s]Animation 49: MoveAlongPath(Dot), etc.:  62%|██████▎   | 30/48 [00:01<00:01, 17.21it/s]Animation 49: MoveAlongPath(Dot), etc.:  67%|██████▋   | 32/48 [00:01<00:00, 17.28it/s]Animation 49: MoveAlongPath(Dot), etc.:  71%|███████   | 34/48 [00:01<00:00, 17.28it/s]Animation 49: MoveAlongPath(Dot), etc.:  75%|███████▌  | 36/48 [00:02<00:00, 17.27it/s]Animation 49: MoveAlongPath(Dot), etc.:  79%|███████▉  | 38/48 [00:02<00:00, 16.50it/s]Animation 49: MoveAlongPath(Dot), etc.:  83%|████████▎ | 40/48 [00:02<00:00, 15.20it/s]Animation 49: MoveAlongPath(Dot), etc.:  90%|████████▉ | 43/48 [00:02<00:00, 16.68it/s]Animation 49: MoveAlongPath(Dot), etc.:  94%|█████████▍| 45/48 [00:02<00:00, 17.25it/s]Animation 49: MoveAlongPath(Dot), etc.:  98%|█████████▊| 47/48 [00:02<00:00, 17.83it/s]                                                                                       [10/31/26 21:11:47] INFO     Animation 49 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/d4b1175c66                         
+                             6f3bd2a6e393c058b24a0310f1                         
+                             6342200ca7e7763b9a9d1c7073                         
+                             39.mp4'                                            
+[10/31/26 21:11:51] INFO     Animation 50 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/43efd39d43                         
+                             f02730eb2b0eb537d65bd94386                         
+                             a4d28265425aea037c9933340f                         
+                             61.mp4'                                            
+Animation 51: FadeOut(Polygon):   0%|          | 0/9 [00:00<?, ?it/s]Animation 51: FadeOut(Polygon):  22%|██▏       | 2/9 [00:00<00:00, 17.22it/s]Animation 51: FadeOut(Polygon):  44%|████▍     | 4/9 [00:00<00:00, 17.90it/s]Animation 51: FadeOut(Polygon):  67%|██████▋   | 6/9 [00:00<00:00, 17.13it/s]Animation 51: FadeOut(Polygon):  89%|████████▉ | 8/9 [00:00<00:00, 16.11it/s]                                                                             [10/31/26 21:11:52] INFO     Animation 51 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/0f041fc3a9                         
+                             c44c271606b263ae706b35a982                         
+                             132643e28fb4f9587b1b3c54c7                         
+                             e1.mp4'                                            
+Animation 52: MoveAlongPath(Dot), etc.:   0%|          | 0/48 [00:00<?, ?it/s]Animation 52: MoveAlongPath(Dot), etc.:   4%|▍         | 2/48 [00:00<00:02, 17.10it/s]Animation 52: MoveAlongPath(Dot), etc.:   8%|▊         | 4/48 [00:00<00:02, 15.98it/s]Animation 52: MoveAlongPath(Dot), etc.:  12%|█▎        | 6/48 [00:00<00:02, 16.21it/s]Animation 52: MoveAlongPath(Dot), etc.:  17%|█▋        | 8/48 [00:00<00:02, 15.21it/s]Animation 52: MoveAlongPath(Dot), etc.:  21%|██        | 10/48 [00:00<00:02, 15.25it/s]Animation 52: MoveAlongPath(Dot), etc.:  25%|██▌       | 12/48 [00:00<00:02, 16.01it/s]Animation 52: MoveAlongPath(Dot), etc.:  29%|██▉       | 14/48 [00:00<00:02, 16.03it/s]Animation 52: MoveAlongPath(Dot), etc.:  33%|███▎      | 16/48 [00:01<00:01, 16.24it/s]Animation 52: MoveAlongPath(Dot), etc.:  38%|███▊      | 18/48 [00:01<00:01, 16.66it/s]Animation 52: MoveAlongPath(Dot), etc.:  42%|████▏     | 20/48 [00:01<00:01, 17.22it/s]Animation 52: MoveAlongPath(Dot), etc.:  46%|████▌     | 22/48 [00:01<00:01, 16.43it/s]Animation 52: MoveAlongPath(Dot), etc.:  50%|█████     | 24/48 [00:01<00:01, 16.97it/s]Animation 52: MoveAlongPath(Dot), etc.:  54%|█████▍    | 26/48 [00:01<00:01, 17.16it/s]Animation 52: MoveAlongPath(Dot), etc.:  58%|█████▊    | 28/48 [00:01<00:01, 17.45it/s]Animation 52: MoveAlongPath(Dot), etc.:  62%|██████▎   | 30/48 [00:01<00:01, 16.99it/s]Animation 52: MoveAlongPath(Dot), etc.:  67%|██████▋   | 32/48 [00:01<00:00, 16.78it/s]Animation 52: MoveAlongPath(Dot), etc.:  71%|███████   | 34/48 [00:02<00:00, 16.76it/s]Animation 52: MoveAlongPath(Dot), etc.:  75%|███████▌  | 36/48 [00:02<00:00, 17.06it/s]Animation 52: MoveAlongPath(Dot), etc.:  79%|███████▉  | 38/48 [00:02<00:00, 17.09it/s]Animation 52: MoveAlongPath(Dot), etc.:  83%|████████▎ | 40/48 [00:02<00:00, 17.20it/s]Animation 52: MoveAlongPath(Dot), etc.:  90%|████████▉ | 43/48 [00:02<00:00, 18.20it/s]Animation 52: MoveAlongPath(Dot), etc.:  96%|█████████▌| 46/48 [00:02<00:00, 18.95it/s]                                                                                       [10/31/26 21:11:55] INFO     Animation 52 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/c936544137                         
+                             acc028e4da4ea7882d57c852fe                         
+                             b5fa38ac908ddeb90f86dd0f6e                         
+                             f0.mp4'                                            
+[10/31/26 21:11:59] INFO     Animation 53 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/b89b311ec1                         
+                             e5801ff71a8a4309c66e421a7b                         
+                             3abaadebe67a086c14fdf43ef1                         
+                             b0.mp4'                                            
+Animation 54: FadeOut(RoundedRectangle):   0%|          | 0/9 [00:00<?, ?it/s]Animation 54: FadeOut(RoundedRectangle):  22%|██▏       | 2/9 [00:00<00:00, 17.95it/s]Animation 54: FadeOut(RoundedRectangle):  44%|████▍     | 4/9 [00:00<00:00, 18.51it/s]Animation 54: FadeOut(RoundedRectangle):  67%|██████▋   | 6/9 [00:00<00:00, 17.72it/s]Animation 54: FadeOut(RoundedRectangle):  89%|████████▉ | 8/9 [00:00<00:00, 18.10it/s]                                                                                      [10/31/26 21:12:00] INFO     Animation 54 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/148d7d16b8                         
+                             bca9859ed3b0ae2d5561ebee59                         
+                             392238e3fd8d9b9e798bad63aa                         
+                             af.mp4'                                            
+Animation 55: MoveAlongPath(Dot), etc.:   0%|          | 0/48 [00:00<?, ?it/s]Animation 55: MoveAlongPath(Dot), etc.:   4%|▍         | 2/48 [00:00<00:02, 18.23it/s]Animation 55: MoveAlongPath(Dot), etc.:   8%|▊         | 4/48 [00:00<00:02, 16.94it/s]Animation 55: MoveAlongPath(Dot), etc.:  12%|█▎        | 6/48 [00:00<00:02, 16.07it/s]Animation 55: MoveAlongPath(Dot), etc.:  17%|█▋        | 8/48 [00:00<00:02, 16.20it/s]Animation 55: MoveAlongPath(Dot), etc.:  21%|██        | 10/48 [00:00<00:02, 15.97it/s]Animation 55: MoveAlongPath(Dot), etc.:  25%|██▌       | 12/48 [00:00<00:02, 16.19it/s]Animation 55: MoveAlongPath(Dot), etc.:  29%|██▉       | 14/48 [00:00<00:02, 16.53it/s]Animation 55: MoveAlongPath(Dot), etc.:  33%|███▎      | 16/48 [00:00<00:01, 17.26it/s]Animation 55: MoveAlongPath(Dot), etc.:  38%|███▊      | 18/48 [00:01<00:01, 17.41it/s]Animation 55: MoveAlongPath(Dot), etc.:  42%|████▏     | 20/48 [00:01<00:01, 16.90it/s]Animation 55: MoveAlongPath(Dot), etc.:  46%|████▌     | 22/48 [00:01<00:01, 16.84it/s]Animation 55: MoveAlongPath(Dot), etc.:  50%|█████     | 24/48 [00:01<00:01, 17.14it/s]Animation 55: MoveAlongPath(Dot), etc.:  54%|█████▍    | 26/48 [00:01<00:01, 15.94it/s]Animation 55: MoveAlongPath(Dot), etc.:  58%|█████▊    | 28/48 [00:01<00:01, 15.61it/s]Animation 55: MoveAlongPath(Dot), etc.:  62%|██████▎   | 30/48 [00:01<00:01, 16.23it/s]Animation 55: MoveAlongPath(Dot), etc.:  67%|██████▋   | 32/48 [00:01<00:00, 16.14it/s]Animation 55: MoveAlongPath(Dot), etc.:  71%|███████   | 34/48 [00:02<00:00, 16.18it/s]Animation 55: MoveAlongPath(Dot), etc.:  75%|███████▌  | 36/48 [00:02<00:00, 15.08it/s]Animation 55: MoveAlongPath(Dot), etc.:  79%|███████▉  | 38/48 [00:02<00:00, 14.59it/s]Animation 55: MoveAlongPath(Dot), etc.:  83%|████████▎ | 40/48 [00:02<00:00, 14.64it/s]Animation 55: MoveAlongPath(Dot), etc.:  88%|████████▊ | 42/48 [00:02<00:00, 14.55it/s]Animation 55: MoveAlongPath(Dot), etc.:  92%|█████████▏| 44/48 [00:02<00:00, 15.42it/s]Animation 55: MoveAlongPath(Dot), etc.:  96%|█████████▌| 46/48 [00:02<00:00, 16.30it/s]Animation 55: MoveAlongPath(Dot), etc.: 100%|██████████| 48/48 [00:02<00:00, 16.16it/s]                                                                                       [10/31/26 21:12:04] INFO     Animation 55 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/842abfab56                         
+                             f720d677fda1219bc4076f1128                         
+                             aa53b6b3253c93effd28753e02                         
+                             1f.mp4'                                            
+[10/31/26 21:12:08] INFO     Animation 56 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/fbedf1f9b1                         
+                             5a73c39e59f5b97f22c5d1c7d6                         
+                             1d10f6b00cb9aeaf1b4e7eaa70                         
+                             e5.mp4'                                            
+Animation 57: FadeOut(RoundedRectangle):   0%|          | 0/9 [00:00<?, ?it/s]Animation 57: FadeOut(RoundedRectangle):  22%|██▏       | 2/9 [00:00<00:00, 16.81it/s]Animation 57: FadeOut(RoundedRectangle):  44%|████▍     | 4/9 [00:00<00:00, 12.38it/s]Animation 57: FadeOut(RoundedRectangle):  67%|██████▋   | 6/9 [00:00<00:00, 12.71it/s]Animation 57: FadeOut(RoundedRectangle):  89%|████████▉ | 8/9 [00:00<00:00, 13.70it/s]                                                                                      [10/31/26 21:12:09] INFO     Animation 57 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/5ecb62fc48                         
+                             00573e79a560bc2c451583851a                         
+                             b2138d65b656893565582e05b4                         
+                             16.mp4'                                            
+Animation 58: FadeOut(Dot):   0%|          | 0/30 [00:00<?, ?it/s]Animation 58: FadeOut(Dot):   7%|▋         | 2/30 [00:00<00:01, 17.23it/s]Animation 58: FadeOut(Dot):  13%|█▎        | 4/30 [00:00<00:01, 16.88it/s]Animation 58: FadeOut(Dot):  20%|██        | 6/30 [00:00<00:01, 15.63it/s]Animation 58: FadeOut(Dot):  27%|██▋       | 8/30 [00:00<00:01, 16.18it/s]Animation 58: FadeOut(Dot):  33%|███▎      | 10/30 [00:00<00:01, 15.55it/s]Animation 58: FadeOut(Dot):  40%|████      | 12/30 [00:00<00:01, 15.04it/s]Animation 58: FadeOut(Dot):  47%|████▋     | 14/30 [00:00<00:01, 15.31it/s]Animation 58: FadeOut(Dot):  53%|█████▎    | 16/30 [00:01<00:00, 16.04it/s]Animation 58: FadeOut(Dot):  60%|██████    | 18/30 [00:01<00:00, 15.48it/s]Animation 58: FadeOut(Dot):  67%|██████▋   | 20/30 [00:01<00:00, 15.50it/s]Animation 58: FadeOut(Dot):  73%|███████▎  | 22/30 [00:01<00:00, 15.18it/s]Animation 58: FadeOut(Dot):  80%|████████  | 24/30 [00:01<00:00, 14.35it/s]Animation 58: FadeOut(Dot):  87%|████████▋ | 26/30 [00:01<00:00, 14.64it/s]Animation 58: FadeOut(Dot):  93%|█████████▎| 28/30 [00:01<00:00, 14.54it/s]Animation 58: FadeOut(Dot): 100%|██████████| 30/30 [00:01<00:00, 14.49it/s]                                                                           [10/31/26 21:12:12] INFO     Animation 58 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/5328bc8ab0                         
+                             c757d62fe52ed0669868fa363f                         
+                             2efae7daa8c2b12da9c28fc301                         
+                             df.mp4'                                            
+Animation 59: Create(SurroundingRectangle):   0%|          | 0/30 [00:00<?, ?it/s]Animation 59: Create(SurroundingRectangle):  67%|██████▋   | 20/30 [00:00<00:00, 193.43it/s]                                                                                            [10/31/26 21:12:13] INFO     Animation 59 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/b6a62a8c82                         
+                             df78f8f5095fd2020f072b2994                         
+                             38de5e80806e44b23d1a9049d6                         
+                             2a.mp4'                                            
+[10/31/26 21:12:23] INFO     Animation 60 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/c0f2696331                         
+                             133109fa3f6ed2d49272da0af1                         
+                             a65bfa68cf98d4bf45f801384b                         
+                             b3.mp4'                                            
+Animation 61: FadeOut(SurroundingRectangle):   0%|          | 0/30 [00:00<?, ?it/s]Animation 61: FadeOut(SurroundingRectangle):  50%|█████     | 15/30 [00:00<00:00, 144.79it/s]Animation 61: FadeOut(SurroundingRectangle): 100%|██████████| 30/30 [00:00<00:00, 144.93it/s]                                                                                             [10/31/26 21:12:24] INFO     Animation 61 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/98d8e8a351                         
+                             a483ce35534a5bfae302395e1b                         
+                             d4ca42ebbeeca747567bba37f8                         
+                             22.mp4'                                            
+Animation 62: Transform(Text('The CPU you already built')):   0%|          | 0/18 [00:00<?, ?it/s]Animation 62: Transform(Text('The CPU you already built')):  17%|█▋        | 3/18 [00:00<00:00, 24.85it/s]Animation 62: Transform(Text('The CPU you already built')):  33%|███▎      | 6/18 [00:00<00:00, 27.42it/s]Animation 62: Transform(Text('The CPU you already built')):  50%|█████     | 9/18 [00:00<00:00, 27.22it/s]Animation 62: Transform(Text('The CPU you already built')):  67%|██████▋   | 12/18 [00:00<00:00, 27.44it/s]Animation 62: Transform(Text('The CPU you already built')):  89%|████████▉ | 16/18 [00:00<00:00, 29.85it/s]                                                                                                           [10/31/26 21:12:26] INFO     Animation 62 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/e7972f475b                         
+                             82b8aff0d97b8ce32f08109179                         
+                             f0f1931e9523495a4e07855155                         
+                             a7.mp4'                                            
+Animation 63: FadeOut(VGroup of 40 submobjects), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 63: FadeOut(VGroup of 40 submobjects), etc.:  10%|█         | 3/30 [00:00<00:01, 26.92it/s]Animation 63: FadeOut(VGroup of 40 submobjects), etc.:  20%|██        | 6/30 [00:00<00:00, 26.97it/s]Animation 63: FadeOut(VGroup of 40 submobjects), etc.:  30%|███       | 9/30 [00:00<00:00, 27.47it/s]Animation 63: FadeOut(VGroup of 40 submobjects), etc.:  40%|████      | 12/30 [00:00<00:00, 26.09it/s]Animation 63: FadeOut(VGroup of 40 submobjects), etc.:  50%|█████     | 15/30 [00:00<00:00, 25.33it/s]Animation 63: FadeOut(VGroup of 40 submobjects), etc.:  60%|██████    | 18/30 [00:00<00:00, 25.90it/s]Animation 63: FadeOut(VGroup of 40 submobjects), etc.:  70%|███████   | 21/30 [00:00<00:00, 26.65it/s]Animation 63: FadeOut(VGroup of 40 submobjects), etc.:  80%|████████  | 24/30 [00:00<00:00, 26.01it/s]Animation 63: FadeOut(VGroup of 40 submobjects), etc.:  90%|█████████ | 27/30 [00:01<00:00, 24.73it/s]Animation 63: FadeOut(VGroup of 40 submobjects), etc.: 100%|██████████| 30/30 [00:01<00:00, 25.59it/s]                                                                                                      [10/31/26 21:12:28] INFO     Animation 63 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/3c846a5552                         
+                             b736ff71e6e565cda73be4069e                         
+                             2c12aee3d068bb76fd5bcf26d6                         
+                             e4.mp4'                                            
+Animation 64: FadeIn(VGroup of 5 submobjects):   0%|          | 0/30 [00:00<?, ?it/s]Animation 64: FadeIn(VGroup of 5 submobjects):  30%|███       | 9/30 [00:00<00:00, 80.45it/s]Animation 64: FadeIn(VGroup of 5 submobjects):  60%|██████    | 18/30 [00:00<00:00, 72.67it/s]Animation 64: FadeIn(VGroup of 5 submobjects):  87%|████████▋ | 26/30 [00:00<00:00, 66.12it/s]                                                                                              [10/31/26 21:12:30] INFO     Animation 64 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/3835b9114c                         
+                             cbff1255e5bc4eb353fc225bd6                         
+                             24a1be5d4b9155c14a1d4420d7                         
+                             34.mp4'                                            
+Animation 65: FadeIn(Text('lw   (load)')), etc.:   0%|          | 0/66 [00:00<?, ?it/s]Animation 65: FadeIn(Text('lw   (load)')), etc.:  17%|█▋        | 11/66 [00:00<00:00, 97.78it/s]Animation 65: FadeIn(Text('lw   (load)')), etc.:  32%|███▏      | 21/66 [00:00<00:00, 98.02it/s]Animation 65: FadeIn(Text('lw   (load)')), etc.:  47%|████▋     | 31/66 [00:00<00:00, 90.63it/s]Animation 65: FadeIn(Text('lw   (load)')), etc.:  62%|██████▏   | 41/66 [00:00<00:00, 91.55it/s]Animation 65: FadeIn(Text('lw   (load)')), etc.:  77%|███████▋  | 51/66 [00:01<00:00, 32.38it/s]Animation 65: FadeIn(Text('lw   (load)')), etc.:  88%|████████▊ | 58/66 [00:01<00:00, 34.55it/s]Animation 65: FadeIn(Text('lw   (load)')), etc.:  97%|█████████▋| 64/66 [00:01<00:00, 36.00it/s]                                                                                                [10/31/26 21:12:32] INFO     Animation 65 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/aea72bf75e                         
+                             3be4b6d3595c79600eb015bab5                         
+                             842d38ca658ae79ac9bd71992c                         
+                             30.mp4'                                            
+[10/31/26 21:12:35] INFO     Animation 66 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/2d53206a4b                         
+                             210bd9743a1cef33b72c0131b3                         
+                             bd8d02392ba557885b66e20d3b                         
+                             91.mp4'                                            
+Animation 67: FadeIn(VGroup of 3 submobjects), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 67: FadeIn(VGroup of 3 submobjects), etc.:  23%|██▎       | 7/30 [00:00<00:00, 69.43it/s]Animation 67: FadeIn(VGroup of 3 submobjects), etc.:  47%|████▋     | 14/30 [00:00<00:00, 63.28it/s]Animation 67: FadeIn(VGroup of 3 submobjects), etc.:  70%|███████   | 21/30 [00:00<00:00, 62.83it/s]Animation 67: FadeIn(VGroup of 3 submobjects), etc.:  93%|█████████▎| 28/30 [00:00<00:00, 60.27it/s]                                                                                                    [10/31/26 21:12:36] INFO     Animation 67 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/0a73c0146e                         
+                             d23dfe4bb849a04b8c5638e440                         
+                             a96449cd2c19a73dfd20e6dbe8                         
+                             05.mp4'                                            
+[10/31/26 21:12:43] INFO     Animation 68 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/5fe16ffc46                         
+                             b6c6a0bffb4ccbc9395ccb8994                         
+                             ea1d6a6cc6596ce6bcf2ef2911                         
+                             64.mp4'                                            
+Animation 69: Create(DashedLine), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 69: Create(DashedLine), etc.:  30%|███       | 9/30 [00:00<00:00, 87.66it/s]Animation 69: Create(DashedLine), etc.:  60%|██████    | 18/30 [00:00<00:00, 86.61it/s]Animation 69: Create(DashedLine), etc.:  90%|█████████ | 27/30 [00:00<00:00, 86.33it/s]                                                                                       [10/31/26 21:12:44] INFO     Animation 69 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/3dc8730e32                         
+                             2ba39530933a292c8b20a49d7b                         
+                             14b57e4081a9b7ac53c07cf2db                         
+                             cd.mp4'                                            
+[10/31/26 21:12:51] INFO     Animation 70 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/8c9c1f4e56                         
+                             e373e95b65b36899134fe180ab                         
+                             d5c35dca759dac950ebe463505                         
+                             1e.mp4'                                            
+Animation 71: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 71: FadeIn(VGroup of 2 submobjects), etc.:  13%|█▎        | 4/30 [00:00<00:00, 36.97it/s]Animation 71: FadeIn(VGroup of 2 submobjects), etc.:  27%|██▋       | 8/30 [00:00<00:00, 36.98it/s]Animation 71: FadeIn(VGroup of 2 submobjects), etc.:  43%|████▎     | 13/30 [00:00<00:00, 39.74it/s]Animation 71: FadeIn(VGroup of 2 submobjects), etc.:  57%|█████▋    | 17/30 [00:00<00:00, 38.18it/s]Animation 71: FadeIn(VGroup of 2 submobjects), etc.:  73%|███████▎  | 22/30 [00:00<00:00, 40.36it/s]Animation 71: FadeIn(VGroup of 2 submobjects), etc.:  90%|█████████ | 27/30 [00:00<00:00, 40.86it/s]                                                                                                    [10/31/26 21:12:53] INFO     Animation 71 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/3be47d0cb3                         
+                             0fc61e5e3a6e8144cc16dc60e6                         
+                             f19ce139d31721e546be60651d                         
+                             9b.mp4'                                            
+[10/31/26 21:12:59] INFO     Animation 72 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/a53efe2d62                         
+                             18ecf741ed2af837c53589fa85                         
+                             d93284f4517d79eb86621d0a34                         
+                             7a.mp4'                                            
+[10/31/26 21:13:08] INFO     Animation 73 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/df8905202e                         
+                             0e0211a1409446a966412e5a2c                         
+                             865d908ed8bc7ba93fd1c085ae                         
+                             55.mp4'                                            
+Animation 74: Transform(Text('The CPU you already built')):   0%|          | 0/18 [00:00<?, ?it/s]Animation 74: Transform(Text('The CPU you already built')):  17%|█▋        | 3/18 [00:00<00:00, 27.70it/s]Animation 74: Transform(Text('The CPU you already built')):  33%|███▎      | 6/18 [00:00<00:00, 26.80it/s]Animation 74: Transform(Text('The CPU you already built')):  50%|█████     | 9/18 [00:00<00:00, 26.66it/s]Animation 74: Transform(Text('The CPU you already built')):  72%|███████▏  | 13/18 [00:00<00:00, 27.47it/s]Animation 74: Transform(Text('The CPU you already built')):  89%|████████▉ | 16/18 [00:00<00:00, 27.69it/s]                                                                                                           [10/31/26 21:13:10] INFO     Animation 74 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/e6a91de6fe                         
+                             d709f74a5adc4ffb72c7e6bb4b                         
+                             cb52cf2c0b7742b0ea76dddef3                         
+                             e2.mp4'                                            
+Animation 75: FadeOut(VGroup of 4 submobjects), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 75: FadeOut(VGroup of 4 submobjects), etc.:  13%|█▎        | 4/30 [00:00<00:00, 30.63it/s]Animation 75: FadeOut(VGroup of 4 submobjects), etc.:  27%|██▋       | 8/30 [00:00<00:00, 27.88it/s]Animation 75: FadeOut(VGroup of 4 submobjects), etc.:  37%|███▋      | 11/30 [00:00<00:00, 26.47it/s]Animation 75: FadeOut(VGroup of 4 submobjects), etc.:  47%|████▋     | 14/30 [00:00<00:00, 26.58it/s]Animation 75: FadeOut(VGroup of 4 submobjects), etc.:  57%|█████▋    | 17/30 [00:00<00:00, 26.19it/s]Animation 75: FadeOut(VGroup of 4 submobjects), etc.:  67%|██████▋   | 20/30 [00:00<00:00, 27.05it/s]Animation 75: FadeOut(VGroup of 4 submobjects), etc.:  80%|████████  | 24/30 [00:00<00:00, 28.07it/s]Animation 75: FadeOut(VGroup of 4 submobjects), etc.:  90%|█████████ | 27/30 [00:00<00:00, 28.55it/s]Animation 75: FadeOut(VGroup of 4 submobjects), etc.: 100%|██████████| 30/30 [00:01<00:00, 26.40it/s]                                                                                                     [10/31/26 21:13:12] INFO     Animation 75 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/5b80419efb                         
+                             417be379be22e1cc04025fc025                         
+                             a1ea68e64db0113fa4fc3703bb                         
+                             3d.mp4'                                            
+Animation 76: FadeIn(Text('make bench, Intel Cyclone IV (Quartus)')), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 76: FadeIn(Text('make bench, Intel Cyclone IV (Quartus)')), etc.:  23%|██▎       | 7/30 [00:00<00:00, 64.75it/s]Animation 76: FadeIn(Text('make bench, Intel Cyclone IV (Quartus)')), etc.:  47%|████▋     | 14/30 [00:00<00:00, 60.53it/s]Animation 76: FadeIn(Text('make bench, Intel Cyclone IV (Quartus)')), etc.:  70%|███████   | 21/30 [00:00<00:00, 61.19it/s]Animation 76: FadeIn(Text('make bench, Intel Cyclone IV (Quartus)')), etc.:  93%|█████████▎| 28/30 [00:00<00:00, 57.29it/s]                                                                                                                           [10/31/26 21:13:14] INFO     Animation 76 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/a811709d11                         
+                             44e73d90d5985d8dbf525ca552                         
+                             a6d904c514b989967f4b808e61                         
+                             be.mp4'                                            
+[10/31/26 21:13:23] INFO     Animation 77 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/7512f37124                         
+                             e30434db2eb4f6bd0b84c71ff0                         
+                             367f9a812ebe299333e19b10c7                         
+                             e8.mp4'                                            
+Animation 78: LaggedStart(Group), etc.:   0%|          | 0/90 [00:00<?, ?it/s]Animation 78: LaggedStart(Group), etc.:   7%|▋         | 6/90 [00:00<00:01, 51.24it/s]Animation 78: LaggedStart(Group), etc.:  13%|█▎        | 12/90 [00:00<00:01, 48.42it/s]Animation 78: LaggedStart(Group), etc.:  19%|█▉        | 17/90 [00:00<00:01, 47.89it/s]Animation 78: LaggedStart(Group), etc.:  24%|██▍       | 22/90 [00:00<00:01, 46.04it/s]Animation 78: LaggedStart(Group), etc.:  30%|███       | 27/90 [00:00<00:01, 44.95it/s]Animation 78: LaggedStart(Group), etc.:  36%|███▌      | 32/90 [00:00<00:01, 43.77it/s]Animation 78: LaggedStart(Group), etc.:  41%|████      | 37/90 [00:00<00:01, 39.42it/s]Animation 78: LaggedStart(Group), etc.:  47%|████▋     | 42/90 [00:00<00:01, 40.07it/s]Animation 78: LaggedStart(Group), etc.:  52%|█████▏    | 47/90 [00:01<00:01, 41.43it/s]Animation 78: LaggedStart(Group), etc.:  58%|█████▊    | 52/90 [00:01<00:01, 28.30it/s]Animation 78: LaggedStart(Group), etc.:  62%|██████▏   | 56/90 [00:01<00:01, 30.42it/s]Animation 78: LaggedStart(Group), etc.:  67%|██████▋   | 60/90 [00:01<00:00, 30.72it/s]Animation 78: LaggedStart(Group), etc.:  71%|███████   | 64/90 [00:01<00:00, 32.08it/s]Animation 78: LaggedStart(Group), etc.:  76%|███████▌  | 68/90 [00:01<00:00, 32.47it/s]Animation 78: LaggedStart(Group), etc.:  81%|████████  | 73/90 [00:01<00:00, 34.46it/s]Animation 78: LaggedStart(Group), etc.:  86%|████████▌ | 77/90 [00:02<00:00, 33.02it/s]Animation 78: LaggedStart(Group), etc.:  90%|█████████ | 81/90 [00:02<00:00, 33.68it/s]Animation 78: LaggedStart(Group), etc.:  94%|█████████▍| 85/90 [00:02<00:00, 34.26it/s]Animation 78: LaggedStart(Group), etc.:  99%|█████████▉| 89/90 [00:02<00:00, 35.71it/s]                                                                                       [10/31/26 21:13:27] INFO     Animation 78 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/cf0e28dba5                         
+                             912165488913968de5e17b1264                         
+                             cdae307ff135a9621976f2ff95                         
+                             4b.mp4'                                            
+[10/31/26 21:13:33] INFO     Animation 79 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/fbd78d3da5                         
+                             bdf9253f0bb7f973636e083f43                         
+                             95a86673c598c87a86212e75a8                         
+                             3a.mp4'                                            
+[10/31/26 21:13:41] INFO     Animation 80 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/bcebcd5bec                         
+                             cfe17dd6fd7a8e03f543623a9f                         
+                             8575d2169008ad224b065259e2                         
+                             07.mp4'                                            
+Animation 81: FadeOut(Text('make bench, Intel Cyclone IV (Quartus)')), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 81: FadeOut(Text('make bench, Intel Cyclone IV (Quartus)')), etc.:  10%|█         | 3/30 [00:00<00:01, 21.40it/s]Animation 81: FadeOut(Text('make bench, Intel Cyclone IV (Quartus)')), etc.:  20%|██        | 6/30 [00:00<00:01, 22.13it/s]Animation 81: FadeOut(Text('make bench, Intel Cyclone IV (Quartus)')), etc.:  30%|███       | 9/30 [00:00<00:00, 23.19it/s]Animation 81: FadeOut(Text('make bench, Intel Cyclone IV (Quartus)')), etc.:  40%|████      | 12/30 [00:00<00:00, 23.75it/s]Animation 81: FadeOut(Text('make bench, Intel Cyclone IV (Quartus)')), etc.:  50%|█████     | 15/30 [00:00<00:00, 24.22it/s]Animation 81: FadeOut(Text('make bench, Intel Cyclone IV (Quartus)')), etc.:  60%|██████    | 18/30 [00:00<00:00, 23.96it/s]Animation 81: FadeOut(Text('make bench, Intel Cyclone IV (Quartus)')), etc.:  70%|███████   | 21/30 [00:00<00:00, 23.50it/s]Animation 81: FadeOut(Text('make bench, Intel Cyclone IV (Quartus)')), etc.:  80%|████████  | 24/30 [00:01<00:00, 23.74it/s]Animation 81: FadeOut(Text('make bench, Intel Cyclone IV (Quartus)')), etc.:  90%|█████████ | 27/30 [00:01<00:00, 22.52it/s]Animation 81: FadeOut(Text('make bench, Intel Cyclone IV (Quartus)')), etc.: 100%|██████████| 30/30 [00:01<00:00, 23.38it/s]                                                                                                                            [10/31/26 21:13:43] INFO     Animation 81 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/84926e8f33                         
+                             f6269eda782a77a314794b6ba2                         
+                             d2d024b2c7392ab80a146045ed                         
+                             0d.mp4'                                            
+Animation 82: Transform(Text('The CPU you already built')):   0%|          | 0/18 [00:00<?, ?it/s]Animation 82: Transform(Text('The CPU you already built')):  44%|████▍     | 8/18 [00:00<00:00, 75.53it/s]Animation 82: Transform(Text('The CPU you already built')):  89%|████████▉ | 16/18 [00:00<00:00, 70.46it/s]                                                                                                           [10/31/26 21:13:44] INFO     Animation 82 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/576977b415                         
+                             61e16c1a0d6a80133c02419f14                         
+                             bace3f16d3677ff63bb22a5452                         
+                             db.mp4'                                            
+Animation 83: FadeIn(VGroup of 40 submobjects):   0%|          | 0/30 [00:00<?, ?it/s]Animation 83: FadeIn(VGroup of 40 submobjects):  13%|█▎        | 4/30 [00:00<00:00, 37.74it/s]Animation 83: FadeIn(VGroup of 40 submobjects):  27%|██▋       | 8/30 [00:00<00:00, 33.80it/s]Animation 83: FadeIn(VGroup of 40 submobjects):  40%|████      | 12/30 [00:00<00:00, 30.43it/s]Animation 83: FadeIn(VGroup of 40 submobjects):  53%|█████▎    | 16/30 [00:00<00:00, 28.86it/s]Animation 83: FadeIn(VGroup of 40 submobjects):  67%|██████▋   | 20/30 [00:00<00:00, 29.93it/s]Animation 83: FadeIn(VGroup of 40 submobjects):  80%|████████  | 24/30 [00:00<00:00, 28.56it/s]Animation 83: FadeIn(VGroup of 40 submobjects):  90%|█████████ | 27/30 [00:00<00:00, 28.79it/s]Animation 83: FadeIn(VGroup of 40 submobjects): 100%|██████████| 30/30 [00:01<00:00, 28.89it/s]                                                                                               [10/31/26 21:13:46] INFO     Animation 83 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/aea848d415                         
+                             ba83ea14d33db17c2fd2c5403d                         
+                             27bdda5123bfe08c027f42d8ad                         
+                             5b.mp4'                                            
+[10/31/26 21:13:54] INFO     Animation 84 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/e15090cd73                         
+                             25e2862c661312bb9c78f6246f                         
+                             6d7c898ba0685e329bb7f4b235                         
+                             6c.mp4'                                            
+Animation 85: _MethodAnimation(VGroup of 12 submobjects):   0%|          | 0/18 [00:00<?, ?it/s]Animation 85: _MethodAnimation(VGroup of 12 submobjects):  28%|██▊       | 5/18 [00:00<00:00, 43.09it/s]Animation 85: _MethodAnimation(VGroup of 12 submobjects):  56%|█████▌    | 10/18 [00:00<00:00, 43.71it/s]Animation 85: _MethodAnimation(VGroup of 12 submobjects):  83%|████████▎ | 15/18 [00:00<00:00, 43.13it/s]                                                                                                         [10/31/26 21:13:55] INFO     Animation 85 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/bcad0b65ea                         
+                             5bf2a3fac99a21db805dc84b71                         
+                             83cdcde219db164c5b36193b43                         
+                             78.mp4'                                            
+Animation 86: _MethodAnimation(VGroup of 4 submobjects), etc.:   0%|          | 0/15 [00:00<?, ?it/s]Animation 86: _MethodAnimation(VGroup of 4 submobjects), etc.:  47%|████▋     | 7/15 [00:00<00:00, 65.61it/s]Animation 86: _MethodAnimation(VGroup of 4 submobjects), etc.:  93%|█████████▎| 14/15 [00:00<00:00, 59.09it/s]                                                                                                              [10/31/26 21:13:56] INFO     Animation 86 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/91e5ca86a6                         
+                             95c6184b1f1a3816180e72c426                         
+                             e824b48cb86ac9c61f434b9b37                         
+                             e6.mp4'                                            
+[10/31/26 21:13:57] INFO     Animation 87 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/573eafd528                         
+                             b67633c5b3eee36753026f4ae6                         
+                             a05cc905b84cbc73a29c823237                         
+                             6c.mp4'                                            
+Animation 88: _MethodAnimation(VGroup of 4 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 88: _MethodAnimation(VGroup of 4 submobjects), etc.:  50%|█████     | 6/12 [00:00<00:00, 54.45it/s]Animation 88: _MethodAnimation(VGroup of 4 submobjects), etc.: 100%|██████████| 12/12 [00:00<00:00, 55.17it/s]                                                                                                              [10/31/26 21:13:58] INFO     Animation 88 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/c40ff3df96                         
+                             53c93c083e45770daab51bf48f                         
+                             63d1e12117e608eb0717bdfb0e                         
+                             b5.mp4'                                            
+Animation 89: _MethodAnimation(VGroup of 3 submobjects), etc.:   0%|          | 0/15 [00:00<?, ?it/s]Animation 89: _MethodAnimation(VGroup of 3 submobjects), etc.:  40%|████      | 6/15 [00:00<00:00, 54.34it/s]Animation 89: _MethodAnimation(VGroup of 3 submobjects), etc.:  80%|████████  | 12/15 [00:00<00:00, 50.41it/s]                                                                                                              [10/31/26 21:13:59] INFO     Animation 89 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/98c024bd40                         
+                             d4b4f70552daf0f9549b0c92e2                         
+                             ee2673ddc9e16a73484a417608                         
+                             c1.mp4'                                            
+[10/31/26 21:14:00] INFO     Animation 90 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/4ddcd32ecf                         
+                             4fbb88d7a16377446fe3df9fbd                         
+                             285bb2374e532474178dd2b39c                         
+                             a7.mp4'                                            
+Animation 91: _MethodAnimation(VGroup of 3 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 91: _MethodAnimation(VGroup of 3 submobjects), etc.:  58%|█████▊    | 7/12 [00:00<00:00, 67.25it/s]                                                                                                             [10/31/26 21:14:01] INFO     Animation 91 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/aa42564104                         
+                             3aa9ffa05f1d430217b8465c41                         
+                             94432ed30f90d0d2d045a73904                         
+                             96.mp4'                                            
+Animation 92: _MethodAnimation(VGroup of 3 submobjects), etc.:   0%|          | 0/15 [00:00<?, ?it/s]Animation 92: _MethodAnimation(VGroup of 3 submobjects), etc.:  53%|█████▎    | 8/15 [00:00<00:00, 73.10it/s]                                                                                                             [10/31/26 21:14:02] INFO     Animation 92 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/c487a3af71                         
+                             c46b60154b39f7d5bda6fd7dfc                         
+                             123f392498017f9d85d7e74dec                         
+                             6d.mp4'                                            
+[10/31/26 21:14:03] INFO     Animation 93 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/9afafb5957                         
+                             9f3202f8e106a32ce7ad5ac2fd                         
+                             1769693e08f32ed9deefa74948                         
+                             61.mp4'                                            
+Animation 94: _MethodAnimation(VGroup of 3 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 94: _MethodAnimation(VGroup of 3 submobjects), etc.:  58%|█████▊    | 7/12 [00:00<00:00, 64.80it/s]                                                                                                                                 INFO     Animation 94 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/444c61d971                         
+                             63034b4442e81ec7425670f571                         
+                             b254d7d1e19dbac108e781e9e2                         
+                             0e.mp4'                                            
+Animation 95: _MethodAnimation(VGroup of 1 submobject), etc.:   0%|          | 0/15 [00:00<?, ?it/s]Animation 95: _MethodAnimation(VGroup of 1 submobject), etc.:  53%|█████▎    | 8/15 [00:00<00:00, 69.84it/s]Animation 95: _MethodAnimation(VGroup of 1 submobject), etc.: 100%|██████████| 15/15 [00:00<00:00, 64.70it/s]                                                                                                             [10/31/26 21:14:04] INFO     Animation 95 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/92975cc821                         
+                             c7f0a72ff39151d76c6d64375a                         
+                             09f7dd407bb0438c2137027057                         
+                             f2.mp4'                                            
+[10/31/26 21:14:05] INFO     Animation 96 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/4ae73f8b80                         
+                             0957b11c6b5f29cc10a1b88e8d                         
+                             4da0aea3ffa0366f947c5b917e                         
+                             bb.mp4'                                            
+Animation 97: _MethodAnimation(VGroup of 1 submobject), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 97: _MethodAnimation(VGroup of 1 submobject), etc.:  67%|██████▋   | 8/12 [00:00<00:00, 68.61it/s]                                                                                                            [10/31/26 21:14:06] INFO     Animation 97 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/bf6a4d2d02                         
+                             e72f4cd8f7df3793a84ed78ccd                         
+                             da8870b6bdfcaf4627c1cb8867                         
+                             67.mp4'                                            
+Animation 98: _MethodAnimation(VGroup of 2 submobjects), etc.:   0%|          | 0/15 [00:00<?, ?it/s]Animation 98: _MethodAnimation(VGroup of 2 submobjects), etc.:  53%|█████▎    | 8/15 [00:00<00:00, 69.00it/s]Animation 98: _MethodAnimation(VGroup of 2 submobjects), etc.: 100%|██████████| 15/15 [00:00<00:00, 68.89it/s]                                                                                                              [10/31/26 21:14:07] INFO     Animation 98 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/0d0bdeed05                         
+                             47c414a3ab01ae7bac96339269                         
+                             d9fe0bf8db6331103f18dd027f                         
+                             0f.mp4'                                            
+[10/31/26 21:14:08] INFO     Animation 99 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/45b6276507                         
+                             2b85b5e1e2e1724d6a4e51f8de                         
+                             bb2d219dbd0ae256370b9505b7                         
+                             9b.mp4'                                            
+Animation 100: _MethodAnimation(VGroup of 2 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 100: _MethodAnimation(VGroup of 2 submobjects), etc.:  58%|█████▊    | 7/12 [00:00<00:00, 60.92it/s]                                                                                                              [10/31/26 21:14:09] INFO     Animation 100 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/b17e14eb54                         
+                             107a8a9be8d244a13d980fef47                         
+                             4a436e83196eaddd4b471a5a8b                         
+                             bd.mp4'                                            
+[10/31/26 21:14:19] INFO     Animation 101 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/0cd6b9d450                         
+                             b3d5b9cce26ac8477554315b1c                         
+                             00b943a0d0d34b4c1c6d8cac2f                         
+                             bd.mp4'                                            
+Animation 102: _MethodAnimation(VGroup of 12 submobjects):   0%|          | 0/15 [00:00<?, ?it/s]Animation 102: _MethodAnimation(VGroup of 12 submobjects):  40%|████      | 6/15 [00:00<00:00, 49.43it/s]Animation 102: _MethodAnimation(VGroup of 12 submobjects):  80%|████████  | 12/15 [00:00<00:00, 50.19it/s]                                                                                                          [10/31/26 21:14:20] INFO     Animation 102 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/6eab8492e6                         
+                             d293f6fb00e7831ccd28512eeb                         
+                             5345261857cf143b82a99dae81                         
+                             a6.mp4'                                            
+[10/31/26 21:14:29] INFO     Animation 103 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/f41ab74dbd                         
+                             d3dc67eed46e2fbdb93a89d5cf                         
+                             90d84094be342a611316da2224                         
+                             f6.mp4'                                            
+Animation 104: Transform(Text('The CPU you already built')):   0%|          | 0/18 [00:00<?, ?it/s]Animation 104: Transform(Text('The CPU you already built')):  22%|██▏       | 4/18 [00:00<00:00, 35.69it/s]Animation 104: Transform(Text('The CPU you already built')):  44%|████▍     | 8/18 [00:00<00:00, 30.65it/s]Animation 104: Transform(Text('The CPU you already built')):  67%|██████▋   | 12/18 [00:00<00:00, 32.43it/s]Animation 104: Transform(Text('The CPU you already built')):  89%|████████▉ | 16/18 [00:00<00:00, 34.29it/s]                                                                                                            [10/31/26 21:14:31] INFO     Animation 104 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/6fa9cdbe52                         
+                             366555178785398267b8b74ecd                         
+                             e60c5627ea086e098753a178e8                         
+                             00.mp4'                                            
+Animation 105: FadeIn(BackgroundRectangle), etc.:   0%|          | 0/60 [00:00<?, ?it/s]Animation 105: FadeIn(BackgroundRectangle), etc.:  13%|█▎        | 8/60 [00:00<00:00, 77.57it/s]Animation 105: FadeIn(BackgroundRectangle), etc.:  27%|██▋       | 16/60 [00:00<00:00, 68.70it/s]Animation 105: FadeIn(BackgroundRectangle), etc.:  38%|███▊      | 23/60 [00:00<00:00, 67.68it/s]Animation 105: FadeIn(BackgroundRectangle), etc.:  52%|█████▏    | 31/60 [00:00<00:00, 68.90it/s]Animation 105: FadeIn(BackgroundRectangle), etc.:  63%|██████▎   | 38/60 [00:00<00:00, 68.20it/s]Animation 105: FadeIn(BackgroundRectangle), etc.:  75%|███████▌  | 45/60 [00:00<00:00, 64.10it/s]Animation 105: FadeIn(BackgroundRectangle), etc.:  87%|████████▋ | 52/60 [00:00<00:00, 42.71it/s]Animation 105: FadeIn(BackgroundRectangle), etc.:  97%|█████████▋| 58/60 [00:01<00:00, 40.88it/s]                                                                                                 [10/31/26 21:14:33] INFO     Animation 105 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/4bf65f50d4                         
+                             a91d9cb07c0a480e8d7ce5c396                         
+                             c78793e18438cec60882b7b0fc                         
+                             57.mp4'                                            
+[10/31/26 21:14:44] INFO     Animation 106 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/701c85b587                         
+                             44a3b646a38da9eb3456ea159e                         
+                             c07425652f309f87ae7bc36808                         
+                             1f.mp4'                                            
+[10/31/26 21:14:48] INFO     Animation 107 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/aa80f554e2                         
+                             07fcfd9f3f0ead0d68ad559647                         
+                             c1d1a40914ee4284402bff45dc                         
+                             1b.mp4'                                            
+Animation 108: FadeOut(Group), etc.:   0%|          | 0/18 [00:00<?, ?it/s]Animation 108: FadeOut(Group), etc.:  17%|█▋        | 3/18 [00:00<00:00, 25.41it/s]Animation 108: FadeOut(Group), etc.:  33%|███▎      | 6/18 [00:00<00:00, 24.80it/s]Animation 108: FadeOut(Group), etc.:  50%|█████     | 9/18 [00:00<00:00, 23.12it/s]Animation 108: FadeOut(Group), etc.:  67%|██████▋   | 12/18 [00:00<00:00, 23.63it/s]Animation 108: FadeOut(Group), etc.:  83%|████████▎ | 15/18 [00:00<00:00, 24.29it/s]Animation 108: FadeOut(Group), etc.: 100%|██████████| 18/18 [00:00<00:00, 24.40it/s]                                                                                    [10/31/26 21:14:50] INFO     Animation 108 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/f0ddd9a449                         
+                             18de91920397e0a44882bf272b                         
+                             13c629cf708797c57dbc6cad8c                         
+                             e1.mp4'                                            
+Animation 109: FadeIn(Text('Recap')):   0%|          | 0/15 [00:00<?, ?it/s]                                                                                                INFO     Animation 109 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/14e385823b                         
+                             b0c2ba9e8d135420b71fbf3e0d                         
+                             95b580c10fd3176cac976d81f1                         
+                             06.mp4'                                            
+Animation 110: FadeIn(Text('•  Single-cycle: every instruction finishes in one clock cycle (CPI = 1).')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 110: FadeIn(Text('•  Single-cycle: every instruction finishes in one clock cycle (CPI = 1).')):  33%|███▎      | 10/30 [00:00<00:00, 92.91it/s]Animation 110: FadeIn(Text('•  Single-cycle: every instruction finishes in one clock cycle (CPI = 1).')):  67%|██████▋   | 20/30 [00:00<00:00, 87.39it/s]Animation 110: FadeIn(Text('•  Single-cycle: every instruction finishes in one clock cycle (CPI = 1).')):  97%|█████████▋| 29/30 [00:00<00:00, 88.04it/s]                                                                                                                                                         [10/31/26 21:14:51] INFO     Animation 110 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/f160662a35                         
+                             e5e1192b0f7b9c3ab2895757d6                         
+                             e993cba58ca57e32c8f515392c                         
+                             f8.mp4'                                            
+[10/31/26 21:14:53] INFO     Animation 111 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/e7f7c7c334                         
+                             2a9a03b051aa8acd8ca898c5a4                         
+                             88bbb15ec73ae9b367750e77f0                         
+                             8e.mp4'                                            
+Animation 112: FadeIn(Text('•  The clock period must fit the slowest instruction, the load: 800 ps.')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 112: FadeIn(Text('•  The clock period must fit the slowest instruction, the load: 800 ps.')):  40%|████      | 12/30 [00:00<00:00, 109.64it/s]Animation 112: FadeIn(Text('•  The clock period must fit the slowest instruction, the load: 800 ps.')):  77%|███████▋  | 23/30 [00:00<00:00, 105.17it/s]                                                                                                                                                                            INFO     Animation 112 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/1930594bea                         
+                             1e877c99259d796b5796f7231d                         
+                             94de097f7e3018e46a6c995942                         
+                             2a.mp4'                                            
+[10/31/26 21:14:55] INFO     Animation 113 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/030190217d                         
+                             308f44350ad9c39e7d365bed3f                         
+                             a82e13608704e388950da3f47e                         
+                             5d.mp4'                                            
+Animation 114: FadeIn(Text('•  Faster instructions (add, branch) just wait. That time is wasted.')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 114: FadeIn(Text('•  Faster instructions (add, branch) just wait. That time is wasted.')):  33%|███▎      | 10/30 [00:00<00:00, 86.75it/s]Animation 114: FadeIn(Text('•  Faster instructions (add, branch) just wait. That time is wasted.')):  63%|██████▎   | 19/30 [00:00<00:00, 87.34it/s]Animation 114: FadeIn(Text('•  Faster instructions (add, branch) just wait. That time is wasted.')):  93%|█████████▎| 28/30 [00:00<00:00, 84.90it/s]                                                                                                                                                    [10/31/26 21:14:56] INFO     Animation 114 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/e48eac070b                         
+                             1bef8740362635a62fb706e929                         
+                             2e32dfe7786c458fc143e3e4bb                         
+                             7b.mp4'                                            
+[10/31/26 21:14:57] INFO     Animation 115 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/77285759ef                         
+                             6887dc36c9e877a4834f02191c                         
+                             e7a980975f40190f1a32ca43ec                         
+                             09.mp4'                                            
+Animation 116: FadeIn(Text('•  Each hardware part is busy only for a small part of the cycle.')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 116: FadeIn(Text('•  Each hardware part is busy only for a small part of the cycle.')):  33%|███▎      | 10/30 [00:00<00:00, 98.67it/s]Animation 116: FadeIn(Text('•  Each hardware part is busy only for a small part of the cycle.')):  67%|██████▋   | 20/30 [00:00<00:00, 92.92it/s]Animation 116: FadeIn(Text('•  Each hardware part is busy only for a small part of the cycle.')): 100%|██████████| 30/30 [00:00<00:00, 93.85it/s]                                                                                                                                                 [10/31/26 21:14:58] INFO     Animation 116 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/b920efdd10                         
+                             078ccf65aaace2143b7f94ab75                         
+                             8d79542f5259cc989a36befbcb                         
+                             28.mp4'                                            
+[10/31/26 21:15:00] INFO     Animation 117 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/559718f2d5                         
+                             f2168c9aa136523afd249251d0                         
+                             5e1a4fdd1df42dd424c2a9a4bc                         
+                             31.mp4'                                            
+Animation 118: FadeIn(Text('•  Pipelining keeps every part busy, each on a different instruction.')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 118: FadeIn(Text('•  Pipelining keeps every part busy, each on a different instruction.')):  27%|██▋       | 8/30 [00:00<00:00, 79.10it/s]Animation 118: FadeIn(Text('•  Pipelining keeps every part busy, each on a different instruction.')):  57%|█████▋    | 17/30 [00:00<00:00, 79.50it/s]Animation 118: FadeIn(Text('•  Pipelining keeps every part busy, each on a different instruction.')):  83%|████████▎ | 25/30 [00:00<00:00, 78.46it/s]                                                                                                                                                     [10/31/26 21:15:01] INFO     Animation 118 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/bfa233b8e9                         
+                             e5803396a2cc3839df574143df                         
+                             0bc6ac68fd2067400d36e7ff9d                         
+                             33.mp4'                                            
+[10/31/26 21:15:03] INFO     Animation 119 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/ecaf82ab39                         
+                             d61ec0c7f69fc30d7e91732efc                         
+                             22e190e581e03b25ffe919327d                         
+                             92.mp4'                                            
+Animation 120: FadeIn(Text('Next: What is pipelining?')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 120: FadeIn(Text('Next: What is pipelining?')):  57%|█████▋    | 17/30 [00:00<00:00, 163.99it/s]                                                                                                          [10/31/26 21:15:04] INFO     Animation 120 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/08a5391ebf                         
+                             20d144680f0e6a07489e5a466e                         
+                             783c49af0d01a95c17fa3e8979                         
+                             70.mp4'                                            
+[10/31/26 21:15:05] INFO     Animation 121 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/982e5483cf                         
+                             92f2a09fbe287648c710fd6329                         
+                             ed5148b7eb36a818c3e946510c                         
+                             f5.mp4'                                            
+[10/31/26 21:15:06] INFO     Animation 122 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/partial_movie_files                         
+                             /L1_WhyPipeline/659dfd7198                         
+                             3971ccb57433d69eca6e2a679d                         
+                             5d7e95d1562b29115ebbce1ef3                         
+                             33.mp4'                                            
+                    INFO     Combining to Movie file.   scene_file_writer.py:877
+[10/31/26 21:15:07] INFO                                scene_file_writer.py:999
+                             File ready at                                      
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l1_why_pipeline/1                         
+                             080p30/L1_WhyPipeline.mp4'                         
+                                                                                
+                    INFO     The segment cache exceeded 100 files; caching.py:61
+                             removed 23 least recently used                     
+                             segment(s). Change max_files_cached                
+                             to adjust this limit.                              
+                    INFO     Subcaption file has been   scene_file_writer.py:994
+                             written as                                         
+                             /home/ramdas/erts/Sandbox/                         
+                             riscv-cpu/animations/media                         
+                             /videos/l1_why_pipeline/10                         
+                             80p30/L1_WhyPipeline.srt                           
+                    INFO     Rendered L1_WhyPipeline              manager.py:226
+                             Played 123 animations                              

@@ -1,0 +1,1084 @@
+Manim Community v0.22.1
+
+Animation 0: FadeIn(Text('Lesson 5')), etc.:   0%|          | 0/36 [00:00<?, ?it/s]Animation 0: FadeIn(Text('Lesson 5')), etc.:  47%|████▋     | 17/36 [00:00<00:00, 162.38it/s]Animation 0: FadeIn(Text('Lesson 5')), etc.:  97%|█████████▋| 35/36 [00:00<00:00, 169.56it/s]                                                                                             [10/31/26 21:24:16] INFO     Animation 0 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/6d635351d737a092cf3e                         
+                             c7dde3c0543d90c168eda803d4                         
+                             92c3a1308d478160cb.mp4'                            
+Animation 1: FadeIn(Text('From a single-cycle CPU to a pipelined CPU')), etc.:   0%|          | 0/54 [00:00<?, ?it/s]Animation 1: FadeIn(Text('From a single-cycle CPU to a pipelined CPU')), etc.:  35%|███▌      | 19/54 [00:00<00:00, 183.09it/s]Animation 1: FadeIn(Text('From a single-cycle CPU to a pipelined CPU')), etc.:  72%|███████▏  | 39/54 [00:00<00:00, 188.47it/s]                                                                                                                               [10/31/26 21:24:17] INFO     Animation 1 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/52897de316c06643ebda                         
+                             8ccd6131409634319cf6ebeff3                         
+                             297c1a935841c66edc.mp4'                            
+                    INFO     Animation 2 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/d0944110bc0ca730e2fa                         
+                             4c84245c64204536ef4ee82d27                         
+                             dc58bf04748018d1ef.mp4'                            
+Animation 3: FadeOut(VGroup of 2 submobjects):   0%|          | 0/30 [00:00<?, ?it/s]Animation 3: FadeOut(VGroup of 2 submobjects):  43%|████▎     | 13/30 [00:00<00:00, 127.74it/s]Animation 3: FadeOut(VGroup of 2 submobjects):  87%|████████▋ | 26/30 [00:00<00:00, 127.57it/s]                                                                                               [10/31/26 21:24:18] INFO     Animation 3 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/41047ce74386f3cb532c                         
+                             95670fd2d43a11badde4d41be1                         
+                             5356381f14a491ede9.mp4'                            
+Animation 4: FadeIn(Text('Instructions that depend on each other')):   0%|          | 0/15 [00:00<?, ?it/s]                                                                                                                               INFO     Animation 4 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/08609018d2a473806d29                         
+                             ac12960840cccff8e6034c1112                         
+                             e7bdce9a059011a653.mp4'                            
+Animation 5: FadeIn(PipeChart of 4 submobjects), etc.:   0%|          | 0/60 [00:00<?, ?it/s]Animation 5: FadeIn(PipeChart of 4 submobjects), etc.:  15%|█▌        | 9/60 [00:00<00:00, 86.83it/s]Animation 5: FadeIn(PipeChart of 4 submobjects), etc.:  30%|███       | 18/60 [00:00<00:00, 82.38it/s]Animation 5: FadeIn(PipeChart of 4 submobjects), etc.:  45%|████▌     | 27/60 [00:00<00:00, 80.10it/s]Animation 5: FadeIn(PipeChart of 4 submobjects), etc.:  60%|██████    | 36/60 [00:00<00:00, 77.71it/s]Animation 5: FadeIn(PipeChart of 4 submobjects), etc.:  73%|███████▎  | 44/60 [00:00<00:00, 74.76it/s]Animation 5: FadeIn(PipeChart of 4 submobjects), etc.:  87%|████████▋ | 52/60 [00:00<00:00, 67.06it/s]Animation 5: FadeIn(PipeChart of 4 submobjects), etc.:  98%|█████████▊| 59/60 [00:00<00:00, 66.82it/s]                                                                                                      [10/31/26 21:24:19] INFO     Animation 5 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/a550ed913fa422a1cd1e                         
+                             2169d966849afae79bee892282                         
+                             b828a516026fc49562.mp4'                            
+[10/31/26 21:24:21] INFO     Animation 6 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/1b9b4739d804dca11cbc                         
+                             2f1c4a9e99ab604b2946501476                         
+                             b5b7816f7999f03dc7.mp4'                            
+Animation 7: Create(VGroup of 5 submobjects):   0%|          | 0/24 [00:00<?, ?it/s]Animation 7: Create(VGroup of 5 submobjects): 100%|██████████| 24/24 [00:00<00:00, 234.63it/s]                                                                                                                  INFO     Animation 7 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/66db2eff937052eef404                         
+                             e5db937abfc4fec7ee8d678bfb                         
+                             926f3d2a32a09c7b41.mp4'                            
+Animation 8: FadeOut(VGroup of 5 submobjects):   0%|          | 0/30 [00:00<?, ?it/s]Animation 8: FadeOut(VGroup of 5 submobjects):  87%|████████▋ | 26/30 [00:00<00:00, 256.96it/s]                                                                                               [10/31/26 21:24:22] INFO     Animation 8 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/06a212ba62863464c586                         
+                             04783a5f1a5a03406658e5171a                         
+                             eebc0a3d38bae6156a.mp4'                            
+Animation 9: Create(SurroundingRectangle):   0%|          | 0/30 [00:00<?, ?it/s]Animation 9: Create(SurroundingRectangle):  93%|█████████▎| 28/30 [00:00<00:00, 270.81it/s]                                                                                                               INFO     Animation 9 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/3630f167cc959d85e7f0                         
+                             5aecb7cb0ac0fed26cb19886b4                         
+                             53e0cc75706a8e8afe.mp4'                            
+[10/31/26 21:24:23] INFO     Animation 10 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/71bee4a6fbd3f2a74f6e                         
+                             318884f0d5e30b4e190a6c3e41                         
+                             19b7b3926dea6006dd.mp4'                            
+Animation 11: Create(VGroup of 4 submobjects):   0%|          | 0/30 [00:00<?, ?it/s]Animation 11: Create(VGroup of 4 submobjects):  80%|████████  | 24/30 [00:00<00:00, 239.45it/s]                                                                                               [10/31/26 21:24:24] INFO     Animation 11 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/342f39926547c63aad88                         
+                             b4881e8ca41528a02285213188                         
+                             0a495a169d3d897d2d.mp4'                            
+[10/31/26 21:24:25] INFO     Animation 12 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/c28dd2b70a85cd7045c1                         
+                             3fd9f206e7f01d174923d5e54e                         
+                             a5edc3b1e2ce951dd6.mp4'                            
+Animation 13: LaggedStart(Group):   0%|          | 0/60 [00:00<?, ?it/s]Animation 13: LaggedStart(Group):  40%|████      | 24/60 [00:00<00:00, 239.68it/s]Animation 13: LaggedStart(Group):  80%|████████  | 48/60 [00:00<00:00, 230.19it/s]                                                                                  [10/31/26 21:24:26] INFO     Animation 13 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/8766de43e212121c2189                         
+                             991b926e0c9a7f4e64c07feb8f                         
+                             0f62a371d362cb67e1.mp4'                            
+[10/31/26 21:24:29] INFO     Animation 14 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/64cfdbcfcb9201a193c6                         
+                             a8600e8115b914a4751a0e3621                         
+                             9f2271c6fecfd416f8.mp4'                            
+Animation 15: Write(Text('This is a data hazard (read after write)')):   0%|          | 0/60 [00:00<?, ?it/s]Animation 15: Write(Text('This is a data hazard (read after write)')):  32%|███▏      | 19/60 [00:00<00:00, 184.76it/s]Animation 15: Write(Text('This is a data hazard (read after write)')):  63%|██████▎   | 38/60 [00:00<00:00, 179.31it/s]Animation 15: Write(Text('This is a data hazard (read after write)')):  93%|█████████▎| 56/60 [00:00<00:00, 161.77it/s]                                                                                                                       [10/31/26 21:24:30] INFO     Animation 15 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/a1750b0ffb38c0bfba83                         
+                             ab6a1b67823f9ed987636218ba                         
+                             1a2df7a28240a5bdfb.mp4'                            
+[10/31/26 21:24:33] INFO     Animation 16 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/1b65ed0207b31202ebbd                         
+                             e27d3fdae786d63e63a228f0f3                         
+                             3b31c9262f7bdc87eb.mp4'                            
+Animation 17: FadeOut(Text('This is a data hazard (read after write)')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 17: FadeOut(Text('This is a data hazard (read after write)')):  67%|██████▋   | 20/30 [00:00<00:00, 195.21it/s]                                                                                                                                             INFO     Animation 17 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/d2578f8bdcbfa200ce4d                         
+                             abd26858a1e6c8653b9dfe8b23                         
+                             4bc488164807f2dedb.mp4'                            
+Animation 18: Transform(Text('Instructions that depend on each other')):   0%|          | 0/18 [00:00<?, ?it/s]Animation 18: Transform(Text('Instructions that depend on each other')):  44%|████▍     | 8/18 [00:00<00:00, 76.05it/s]Animation 18: Transform(Text('Instructions that depend on each other')):  89%|████████▉ | 16/18 [00:00<00:00, 74.50it/s]                                                                                                                        [10/31/26 21:24:34] INFO     Animation 18 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/7ec6c0e3a41d909f3f76                         
+                             df7714763b69942d4a0b9cf9f9                         
+                             b3d05e60d34afa23f7.mp4'                            
+Animation 19: Indicate(Arrow):   0%|          | 0/30 [00:00<?, ?it/s]Animation 19: Indicate(Arrow):  87%|████████▋ | 26/30 [00:00<00:00, 259.85it/s]                                                                                                   INFO     Animation 19 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/319debce0bfbd88952dc                         
+                             759a90fedf0190c0e056be6d6a                         
+                             bca6f1e8182e449c15.mp4'                            
+[10/31/26 21:24:36] INFO     Animation 20 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/d66e1a7c6257de3a64ba                         
+                             98a680013616c852d3d45947f7                         
+                             bed90e80964a84f0d6.mp4'                            
+[10/31/26 21:24:38] INFO     Animation 21 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/175686f9ce8cba41d418                         
+                             e645224d30761518ef2724651d                         
+                             524ef59cf8118750d3.mp4'                            
+Animation 22: FadeIn(BackgroundRectangle), etc.:   0%|          | 0/60 [00:00<?, ?it/s]Animation 22: FadeIn(BackgroundRectangle), etc.:  30%|███       | 18/60 [00:00<00:00, 179.16it/s]Animation 22: FadeIn(BackgroundRectangle), etc.:  60%|██████    | 36/60 [00:00<00:00, 172.97it/s]Animation 22: FadeIn(BackgroundRectangle), etc.:  90%|█████████ | 54/60 [00:00<00:00, 148.49it/s]                                                                                                 [10/31/26 21:24:39] INFO     Animation 22 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/edbbbc0dd98e0384ee6b                         
+                             34abde6af0e9fd8c45fe975199                         
+                             d3f607715796d2dea4.mp4'                            
+[10/31/26 21:24:41] INFO     Animation 23 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/4b7f4d325661fcbdebfe                         
+                             263e838bad3e2ae12f13822e71                         
+                             282d11138116bb5e37.mp4'                            
+Animation 24: FadeIn(Text('always @(negedge clk)   // was: posedge')), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 24: FadeIn(Text('always @(negedge clk)   // was: posedge')), etc.:  47%|████▋     | 14/30 [00:00<00:00, 132.62it/s]Animation 24: FadeIn(Text('always @(negedge clk)   // was: posedge')), etc.:  93%|█████████▎| 28/30 [00:00<00:00, 130.92it/s]                                                                                                                             [10/31/26 21:24:42] INFO     Animation 24 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/24cc59c74ec79dd16987                         
+                             7dd317f5bcf3316550be8226f1                         
+                             1e413725b6e5eb318c.mp4'                            
+[10/31/26 21:24:43] INFO     Animation 25 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/b8d28028e081384ce2a8                         
+                             10e13d0be08d6fc9f82324346a                         
+                             e1432a02b8d05d8404.mp4'                            
+Animation 26: FadeOut(VGroup of 3 submobjects):   0%|          | 0/30 [00:00<?, ?it/s]Animation 26: FadeOut(VGroup of 3 submobjects):  40%|████      | 12/30 [00:00<00:00, 117.46it/s]Animation 26: FadeOut(VGroup of 3 submobjects):  80%|████████  | 24/30 [00:00<00:00, 114.97it/s]                                                                                                [10/31/26 21:24:44] INFO     Animation 26 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/b3ddf4dbc25209b94f5f                         
+                             66b4fd637c9e41d30b7dd69d03                         
+                             74dfa00b219b70ab3b.mp4'                            
+Animation 27: Transform(Text('Instructions that depend on each other')):   0%|          | 0/18 [00:00<?, ?it/s]Animation 27: Transform(Text('Instructions that depend on each other')):  44%|████▍     | 8/18 [00:00<00:00, 79.11it/s]Animation 27: Transform(Text('Instructions that depend on each other')):  89%|████████▉ | 16/18 [00:00<00:00, 78.59it/s]                                                                                                                                            INFO     Animation 27 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/99f494e3f01c97180ee7                         
+                             62085337063d4517429e19d046                         
+                             30c4872f1b3268f803.mp4'                            
+[10/31/26 21:24:48] INFO     Animation 28 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/78c5fc07b68cfc029c0b                         
+                             51384d72940b82ec91d17c15d7                         
+                             7460730b7e81058e36.mp4'                            
+Animation 29: FadeIn(BackgroundRectangle), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 29: FadeIn(BackgroundRectangle), etc.:  33%|███▎      | 10/30 [00:00<00:00, 91.28it/s]Animation 29: FadeIn(BackgroundRectangle), etc.:  67%|██████▋   | 20/30 [00:00<00:00, 90.23it/s]Animation 29: FadeIn(BackgroundRectangle), etc.: 100%|██████████| 30/30 [00:00<00:00, 88.90it/s]                                                                                                [10/31/26 21:24:49] INFO     Animation 29 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/c85fd4c065a4b1f8dd39                         
+                             a6df2295a5524681bab3bb8989                         
+                             585607ce9bb48f8b43.mp4'                            
+[10/31/26 21:24:51] INFO     Animation 30 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/7fee1122b9e9b1114008                         
+                             e596d446108ef0b13d65bfee97                         
+                             66db88c612e8a3bb0f.mp4'                            
+Animation 31: FadeOut(VGroup of 3 submobjects):   0%|          | 0/30 [00:00<?, ?it/s]Animation 31: FadeOut(VGroup of 3 submobjects):  30%|███       | 9/30 [00:00<00:00, 87.35it/s]Animation 31: FadeOut(VGroup of 3 submobjects):  60%|██████    | 18/30 [00:00<00:00, 86.53it/s]Animation 31: FadeOut(VGroup of 3 submobjects):  90%|█████████ | 27/30 [00:00<00:00, 86.12it/s]                                                                                               [10/31/26 21:24:52] INFO     Animation 31 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/842f3b5214b81e38a993                         
+                             0b67d32ee77b530fdf845cff7c                         
+                             64077d2d57515af81a.mp4'                            
+Animation 32: Transform(Text('Instructions that depend on each other')):   0%|          | 0/18 [00:00<?, ?it/s]Animation 32: Transform(Text('Instructions that depend on each other')):  50%|█████     | 9/18 [00:00<00:00, 80.37it/s]Animation 32: Transform(Text('Instructions that depend on each other')): 100%|██████████| 18/18 [00:00<00:00, 78.90it/s]                                                                                                                                            INFO     Animation 32 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/8b382e03ff51f4468e37                         
+                             9ae0168f29dc7326b24fbc64ce                         
+                             7347c39b2baa50921e.mp4'                            
+Animation 33: FadeOut(Arrow), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 33: FadeOut(Arrow), etc.:  83%|████████▎ | 25/30 [00:00<00:00, 244.75it/s]                                                                                                        INFO     Animation 33 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/29eecc62f40b237e09e4                         
+                             65aea4264508765dcd1687c207                         
+                             e1780aeb2d9b081fe8.mp4'                            
+Animation 34: Create(SurroundingRectangle):   0%|          | 0/30 [00:00<?, ?it/s]Animation 34: Create(SurroundingRectangle):  87%|████████▋ | 26/30 [00:00<00:00, 257.58it/s]                                                                                            [10/31/26 21:24:53] INFO     Animation 34 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/7a6ffdf201617189dd61                         
+                             89a779d674350abcfe68befb6b                         
+                             3dcd2ba34a3628dbb2.mp4'                            
+[10/31/26 21:24:55] INFO     Animation 35 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/fb27192a7b694003748a                         
+                             08cd6304f4d199ecb87e1bcc38                         
+                             bcc9dd94d42d5a9a2d.mp4'                            
+Animation 36: FadeOut(Arrow), etc.:   0%|          | 0/45 [00:00<?, ?it/s]Animation 36: FadeOut(Arrow), etc.:  47%|████▋     | 21/45 [00:00<00:00, 208.91it/s]Animation 36: FadeOut(Arrow), etc.:  93%|█████████▎| 42/45 [00:00<00:00, 207.94it/s]                                                                                    [10/31/26 21:24:56] INFO     Animation 36 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/26431534839d38f1fcab                         
+                             1c99681c3f5dfe3ed87ea3ffed                         
+                             60ad7e221ca0305e69.mp4'                            
+[10/31/26 21:24:59] INFO     Animation 37 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/98427a15c6422b1c39d3                         
+                             e19cd2eab3650877ef37abb3c0                         
+                             21596a143b421fa51f.mp4'                            
+Animation 38: FadeOut(Arrow), etc.:   0%|          | 0/45 [00:00<?, ?it/s]Animation 38: FadeOut(Arrow), etc.:  56%|█████▌    | 25/45 [00:00<00:00, 241.34it/s]                                                                                    [10/31/26 21:25:00] INFO     Animation 38 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/f3de046756ae81a77816                         
+                             047153c5d381a6f1fa855fa93d                         
+                             a89e78beb1f654726b.mp4'                            
+[10/31/26 21:25:02] INFO     Animation 39 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/3b618edccf4997f568b1                         
+                             7fcad0fe5e664f83d7b72e451e                         
+                             233483329358f0f99f.mp4'                            
+[10/31/26 21:25:03] INFO     Animation 40 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/1841d987cc80fb751e3b                         
+                             4c4163f92158add6e2b5ce14d0                         
+                             179e5ad7c4f97ec0d1.mp4'                            
+Animation 41: FadeOut(PipeChart of 4 submobjects), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 41: FadeOut(PipeChart of 4 submobjects), etc.:  27%|██▋       | 8/30 [00:00<00:00, 71.68it/s]Animation 41: FadeOut(PipeChart of 4 submobjects), etc.:  53%|█████▎    | 16/30 [00:00<00:00, 70.17it/s]Animation 41: FadeOut(PipeChart of 4 submobjects), etc.:  80%|████████  | 24/30 [00:00<00:00, 70.42it/s]                                                                                                        [10/31/26 21:25:04] INFO     Animation 41 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/3134f13a31fa2d63fdfc                         
+                             a7121d2097b1d4039f53474d7e                         
+                             c10bcdf55391503f9f.mp4'                            
+Animation 42: Transform(Text('Instructions that depend on each other')):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                               [10/31/26 21:25:05] INFO     Animation 42 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/0493fa307acae013fe14                         
+                             a2577bd2006c89d254845eae43                         
+                             5a066767680c0396eb.mp4'                            
+Animation 43: FadeIn(VGroup of 11 submobjects):   0%|          | 0/45 [00:00<?, ?it/s]Animation 43: FadeIn(VGroup of 11 submobjects):  27%|██▋       | 12/45 [00:00<00:00, 113.85it/s]Animation 43: FadeIn(VGroup of 11 submobjects):  53%|█████▎    | 24/45 [00:00<00:00, 110.99it/s]Animation 43: FadeIn(VGroup of 11 submobjects):  80%|████████  | 36/45 [00:00<00:00, 109.60it/s]                                                                                                                    INFO     Animation 43 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/eb7f38c16595ee275c40                         
+                             38909810de83b44d0897ef5e04                         
+                             cec6333ef68c9b8a02.mp4'                            
+[10/31/26 21:25:07] INFO     Animation 44 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/7eb6eaf7edea9e8c7016                         
+                             daf2af2f2e5f169637cc28eb40                         
+                             fef5e17af6c953b070.mp4'                            
+Animation 45: FadeIn(VGroup of 2 submobjects):   0%|          | 0/30 [00:00<?, ?it/s]Animation 45: FadeIn(VGroup of 2 submobjects):  77%|███████▋  | 23/30 [00:00<00:00, 220.62it/s]                                                                                               [10/31/26 21:25:08] INFO     Animation 45 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/1f024e82d2ff5a6200aa                         
+                             6b06570c32f1aeee3b3f4275da                         
+                             8bdc9bb06ba3683277.mp4'                            
+[10/31/26 21:25:09] INFO     Animation 46 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/c588ebac2a071bab822f                         
+                             2959f075067a56d44d925eb122                         
+                             d9f831395cabf4e28d.mp4'                            
+Animation 47: Create(VGroup of 3 submobjects):   0%|          | 0/45 [00:00<?, ?it/s]Animation 47: Create(VGroup of 3 submobjects):  58%|█████▊    | 26/45 [00:00<00:00, 253.55it/s]                                                                                               [10/31/26 21:25:10] INFO     Animation 47 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/7ae0406fe75218b60a9d                         
+                             8e190c377d3c4e16285336cdf4                         
+                             b37e237466bd33416b.mp4'                            
+[10/31/26 21:25:11] INFO     Animation 48 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/be047b10b482a8adb62f                         
+                             1e038d5a3757372b1282edd961                         
+                             116658980adab4d24b.mp4'                            
+Animation 49: Create(VGroup of 3 submobjects):   0%|          | 0/45 [00:00<?, ?it/s]Animation 49: Create(VGroup of 3 submobjects):  58%|█████▊    | 26/45 [00:00<00:00, 259.54it/s]                                                                                                                   INFO     Animation 49 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/d6c4d61943293a8cf0e0                         
+                             87298659f4dbdd04d1d9b35bc5                         
+                             13b3a5dc5d00f0982b.mp4'                            
+[10/31/26 21:25:13] INFO     Animation 50 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/3db4c58e0f8eef14994f                         
+                             d2cf304c28d44e27f83a83bcb6                         
+                             008603f140248c31e6.mp4'                            
+Animation 51: FadeIn(VGroup of 2 submobjects):   0%|          | 0/30 [00:00<?, ?it/s]Animation 51: FadeIn(VGroup of 2 submobjects):  53%|█████▎    | 16/30 [00:00<00:00, 152.61it/s]                                                                                                                   INFO     Animation 51 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/47c74d905f1601558f90                         
+                             a96f624fe7c19afe3f7f27f15e                         
+                             33288c1a06e1101e90.mp4'                            
+[10/31/26 21:25:15] INFO     Animation 52 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/558dd3791e58cd42ec3a                         
+                             be786d3e233efc39df0fdf2744                         
+                             b5c9461196c34236de.mp4'                            
+Animation 53: ShowPassingFlash(VMobject):   0%|          | 0/60 [00:00<?, ?it/s]Animation 53: ShowPassingFlash(VMobject):  47%|████▋     | 28/60 [00:00<00:00, 273.24it/s]Animation 53: ShowPassingFlash(VMobject):  93%|█████████▎| 56/60 [00:00<00:00, 193.35it/s]                                                                                                              INFO     Animation 53 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/6d2bcd4ab7da2bd85c1f                         
+                             d31a4ffbed12c729c08cc7202a                         
+                             aed2005662ce62c0e7.mp4'                            
+[10/31/26 21:25:17] INFO     Animation 54 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/7242ca8f703c2dc43ac5                         
+                             08b53514055ce8624c82631551                         
+                             273b27d43a66fc1350.mp4'                            
+Animation 55: FadeOut(VGroup of 5 submobjects):   0%|          | 0/30 [00:00<?, ?it/s]Animation 55: FadeOut(VGroup of 5 submobjects):  23%|██▎       | 7/30 [00:00<00:00, 66.47it/s]Animation 55: FadeOut(VGroup of 5 submobjects):  47%|████▋     | 14/30 [00:00<00:00, 65.67it/s]Animation 55: FadeOut(VGroup of 5 submobjects):  70%|███████   | 21/30 [00:00<00:00, 64.93it/s]Animation 55: FadeOut(VGroup of 5 submobjects):  93%|█████████▎| 28/30 [00:00<00:00, 64.20it/s]                                                                                               [10/31/26 21:25:18] INFO     Animation 55 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/720270f2e401e5e623c1                         
+                             b258d4df67f908fb9be489a874                         
+                             d01482ba684fe2c1c2.mp4'                            
+Animation 56: Transform(Text('Instructions that depend on each other')):   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                                                   INFO     Animation 56 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/80a301b4e6e87ef9f205                         
+                             c1e8e6ae494fc90438b0b3e118                         
+                             f07a3469516e5e85f4.mp4'                            
+Animation 57: FadeIn(VGroup of 5 submobjects):   0%|          | 0/30 [00:00<?, ?it/s]Animation 57: FadeIn(VGroup of 5 submobjects):  27%|██▋       | 8/30 [00:00<00:00, 79.54it/s]Animation 57: FadeIn(VGroup of 5 submobjects):  53%|█████▎    | 16/30 [00:00<00:00, 75.84it/s]Animation 57: FadeIn(VGroup of 5 submobjects):  80%|████████  | 24/30 [00:00<00:00, 75.37it/s]                                                                                              [10/31/26 21:25:19] INFO     Animation 57 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/5e055cddebda4a47027a                         
+                             1f7bf9b882af3ac1c81781bf41                         
+                             ad5a8168114e8d27bf.mp4'                            
+[10/31/26 21:25:21] INFO     Animation 58 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/134f2dac0b75b09a9ba8                         
+                             9ced651bffa0ea4e6e56ac1b77                         
+                             a1348d61b294a1d2b2.mp4'                            
+Animation 59: Create(SurroundingRectangle):   0%|          | 0/30 [00:00<?, ?it/s]Animation 59: Create(SurroundingRectangle):  97%|█████████▋| 29/30 [00:00<00:00, 278.59it/s]                                                                                                                INFO     Animation 59 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/aa97877db65a8f6c2de7                         
+                             50c0789244429d146a4b92066a                         
+                             97029403d5074bc111.mp4'                            
+[10/31/26 21:25:22] INFO     Animation 60 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/e7ef47e826d1e6f4850b                         
+                             8975f9c86449f0d2ddaa1e9177                         
+                             54c61aa235181ca84c.mp4'                            
+Animation 61: FadeOut(SurroundingRectangle):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                      INFO     Animation 61 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/a1974c07d8aad46750d1                         
+                             f1703cd80b757d54f3f14ece5c                         
+                             d5b598c2c968777e92.mp4'                            
+Animation 62: Create(SurroundingRectangle):   0%|          | 0/30 [00:00<?, ?it/s]Animation 62: Create(SurroundingRectangle):  87%|████████▋ | 26/30 [00:00<00:00, 258.48it/s]                                                                                            [10/31/26 21:25:23] INFO     Animation 62 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/6af0a8f685af9ba4021d                         
+                             f73918b39799c277185c581b2e                         
+                             150bfc70e41ee53ae3.mp4'                            
+[10/31/26 21:25:24] INFO     Animation 63 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/c2d9f67d89a0ba1ebec5                         
+                             be669c9f3b530a3bdfab6d3a4f                         
+                             bb7d75bceda8a93b90.mp4'                            
+Animation 64: FadeOut(SurroundingRectangle):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                  [10/31/26 21:25:25] INFO     Animation 64 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/5e2173db8a8c629a7396                         
+                             3ab3a1452d86192216e1a0759b                         
+                             50b4e90372a282eb78.mp4'                            
+Animation 65: Create(SurroundingRectangle):   0%|          | 0/30 [00:00<?, ?it/s]Animation 65: Create(SurroundingRectangle): 100%|██████████| 30/30 [00:00<00:00, 296.76it/s]                                                                                                                INFO     Animation 65 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/f25b3c060ce28d541466                         
+                             20b8533fcfb38300f0652daa0c                         
+                             70e71138bc613eaff6.mp4'                            
+[10/31/26 21:25:26] INFO     Animation 66 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/ed7ce543b20402c47300                         
+                             b6b888189f8c4ae4a3cd806de4                         
+                             bf0f9322cb4a7adbd1.mp4'                            
+Animation 67: FadeOut(SurroundingRectangle):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                      INFO     Animation 67 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/5dc6294ad39b2d23d2be                         
+                             8245e835b321b793a8d45d0326                         
+                             53bc753c601cf86d65.mp4'                            
+Animation 68: Create(SurroundingRectangle):   0%|          | 0/30 [00:00<?, ?it/s]Animation 68: Create(SurroundingRectangle):  87%|████████▋ | 26/30 [00:00<00:00, 253.62it/s]                                                                                            [10/31/26 21:25:27] INFO     Animation 68 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/e7e733deaa7bc395ddef                         
+                             85bed5ad81fb79a017acb21ad4                         
+                             2f57e5e89dfe65903a.mp4'                            
+[10/31/26 21:25:28] INFO     Animation 69 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/1d4e3b57c2c20f0265fc                         
+                             96f9fcb3a07c2584b035589882                         
+                             47ca6c680a9e2cbf5b.mp4'                            
+Animation 70: FadeOut(SurroundingRectangle):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                  [10/31/26 21:25:29] INFO     Animation 70 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/bce5e610e5ac29ed5449                         
+                             0b598effce8bfc478aeb369757                         
+                             d4319a371b68044b29.mp4'                            
+Animation 71: FadeIn(Text("ForwardBE is the same, with Rs2E. That's the whole forwarding unit!")):   0%|          | 0/30 [00:00<?, ?it/s]Animation 71: FadeIn(Text("ForwardBE is the same, with Rs2E. That's the whole forwarding unit!")):  53%|█████▎    | 16/30 [00:00<00:00, 154.18it/s]                                                                                                                                                                       INFO     Animation 71 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/bab6a21e00fa676ecf48                         
+                             bea93e46746331f17c2b5f56da                         
+                             dda1964165f3affeb2.mp4'                            
+[10/31/26 21:25:31] INFO     Animation 72 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/fbcbf65ffe8101d29859                         
+                             831d238506238f88e932a0eb5d                         
+                             6456c40dce713b4c7b.mp4'                            
+Animation 73: FadeOut(Group), etc.:   0%|          | 0/18 [00:00<?, ?it/s]Animation 73: FadeOut(Group), etc.:  33%|███▎      | 6/18 [00:00<00:00, 55.79it/s]Animation 73: FadeOut(Group), etc.:  67%|██████▋   | 12/18 [00:00<00:00, 56.04it/s]Animation 73: FadeOut(Group), etc.: 100%|██████████| 18/18 [00:00<00:00, 55.58it/s]                                                                                   [10/31/26 21:25:32] INFO     Animation 73 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/0465ac640ee7ad186739                         
+                             bd01fc3a58b82023be55458707                         
+                             08672be8dd63f6a628.mp4'                            
+Animation 74: FadeIn(Text('The one case forwarding cannot fix: load-use')):   0%|          | 0/15 [00:00<?, ?it/s]                                                                                                                  [10/31/26 21:25:33] INFO     Animation 74 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/8da9df06467414fa0fdd                         
+                             b2550f576c1317dfa727fd68ae                         
+                             4696803edbc435a76d.mp4'                            
+Animation 75: FadeIn(PipeChart of 4 submobjects), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 75: FadeIn(PipeChart of 4 submobjects), etc.:  47%|████▋     | 14/30 [00:00<00:00, 132.42it/s]Animation 75: FadeIn(PipeChart of 4 submobjects), etc.:  93%|█████████▎| 28/30 [00:00<00:00, 130.24it/s]                                                                                                                            INFO     Animation 75 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/89695497d3e0916a6067                         
+                             80ad8b8717a84329228b4ba87d                         
+                             2cf5922c5ee158cd47.mp4'                            
+[10/31/26 21:25:34] INFO     Animation 76 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/c3cf22a948514c607c1b                         
+                             c9673e68428f6af363d72fa044                         
+                             852a6510ecbff589b8.mp4'                            
+Animation 77: Indicate(VGroup of 2 submobjects), etc.:   0%|          | 0/45 [00:00<?, ?it/s]Animation 77: Indicate(VGroup of 2 submobjects), etc.:  44%|████▍     | 20/45 [00:00<00:00, 196.33it/s]Animation 77: Indicate(VGroup of 2 submobjects), etc.:  89%|████████▉ | 40/45 [00:00<00:00, 195.04it/s]                                                                                                       [10/31/26 21:25:35] INFO     Animation 77 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/a5ea8dd73df70fc8a218                         
+                             03d3f7d142c0fee0bba8a716ff                         
+                             2755b3c73340bc9124.mp4'                            
+[10/31/26 21:25:38] INFO     Animation 78 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/d9bb1205f9751cffbf57                         
+                             22ed1819565c608a96c467b235                         
+                             c1c93e65feb948b976.mp4'                            
+Animation 79: FadeOut(VGroup of 3 submobjects):   0%|          | 0/30 [00:00<?, ?it/s]Animation 79: FadeOut(VGroup of 3 submobjects):  43%|████▎     | 13/30 [00:00<00:00, 125.11it/s]Animation 79: FadeOut(VGroup of 3 submobjects):  87%|████████▋ | 26/30 [00:00<00:00, 124.92it/s]                                                                                                [10/31/26 21:25:39] INFO     Animation 79 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/8c1b0d5b8015e42e3864                         
+                             48d10ede241c5831300cbbd8c1                         
+                             06b22d59251bff32c5.mp4'                            
+Animation 80: FadeIn(PipeChart of 4 submobjects), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 80: FadeIn(PipeChart of 4 submobjects), etc.:  37%|███▋      | 11/30 [00:00<00:00, 103.70it/s]Animation 80: FadeIn(PipeChart of 4 submobjects), etc.:  73%|███████▎  | 22/30 [00:00<00:00, 99.27it/s]                                                                                                                            INFO     Animation 80 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/de65aa05a822024fb366                         
+                             e9d7df2736e08d34bf37aa8dfe                         
+                             de8f1f4a1cef2d687d.mp4'                            
+[10/31/26 21:25:40] INFO     Animation 81 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/2f6315fa5b32790b7933                         
+                             6e9905a1ed5f0efbca0d6efc8b                         
+                             31b5458a047a2a8785.mp4'                            
+Animation 82: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/36 [00:00<?, ?it/s]Animation 82: FadeIn(VGroup of 2 submobjects), etc.:  56%|█████▌    | 20/36 [00:00<00:00, 198.39it/s]                                                                                                     [10/31/26 21:25:41] INFO     Animation 82 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/1d33d9b8fc4340d318f9                         
+                             2627a34b58ec922e58921df401                         
+                             3b4f83a658d0bf6af8.mp4'                            
+[10/31/26 21:25:43] INFO     Animation 83 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/8fe8c0ebf7b37252edee                         
+                             4640e31af15c6ef384dfd833e7                         
+                             5bdad20d51c2e8e5b4.mp4'                            
+Animation 84: FadeIn(VGroup of 3 submobjects), etc.:   0%|          | 0/45 [00:00<?, ?it/s]Animation 84: FadeIn(VGroup of 3 submobjects), etc.:  40%|████      | 18/45 [00:00<00:00, 178.78it/s]Animation 84: FadeIn(VGroup of 3 submobjects), etc.:  80%|████████  | 36/45 [00:00<00:00, 178.35it/s]                                                                                                                         INFO     Animation 84 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/4fb1ca6d4e89b2616424                         
+                             42432a3af45053dbe3f471eecf                         
+                             181ad6c61fcd814f21.mp4'                            
+[10/31/26 21:25:45] INFO     Animation 85 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/05f81c0f468a2bdb6816                         
+                             66071831a811283dd4a718ae7b                         
+                             c528a92254dca9540e.mp4'                            
+Animation 86: FadeIn(Text('lwStall = LoadE && (Rs1D == RdE || Rs2D == RdE);')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 86: FadeIn(Text('lwStall = LoadE && (Rs1D == RdE || Rs2D == RdE);')):  57%|█████▋    | 17/30 [00:00<00:00, 165.22it/s]                                                                                                                                [10/31/26 21:25:46] INFO     Animation 86 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/420eccff7b0b25827b3e                         
+                             6ed06ace7b1a4fc5cedc05e3d0                         
+                             af73d4a17a0a8539d5.mp4'                            
+[10/31/26 21:25:48] INFO     Animation 87 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/9a3dce277c1c97b6e005                         
+                             1e9550e2622bbfda5bbbe21d19                         
+                             2f7613bb423cc04e8f.mp4'                            
+Animation 88: LaggedStart(Group):   0%|          | 0/60 [00:00<?, ?it/s]Animation 88: LaggedStart(Group):  23%|██▎       | 14/60 [00:00<00:00, 133.73it/s]Animation 88: LaggedStart(Group):  47%|████▋     | 28/60 [00:00<00:00, 127.50it/s]Animation 88: LaggedStart(Group):  68%|██████▊   | 41/60 [00:00<00:00, 121.38it/s]Animation 88: LaggedStart(Group):  90%|█████████ | 54/60 [00:00<00:00, 104.88it/s]                                                                                  [10/31/26 21:25:49] INFO     Animation 88 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/b5c90e227cd9e68f379e                         
+                             37b8265a601b0d9e25bf8bb73d                         
+                             b26eee3e577f417122.mp4'                            
+[10/31/26 21:25:53] INFO     Animation 89 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/231e2d8f37b554d72182                         
+                             072235c59e60151c0377b93dff                         
+                             d9a641345ef810dc4e.mp4'                            
+[10/31/26 21:25:55] INFO     Animation 90 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/1a233d5a55a56630df27                         
+                             3c2791499055de898b5a10f0e7                         
+                             757d7caf98e6b1ed79.mp4'                            
+Animation 91: FadeOut(Text('The one case forwarding cannot fix: load-use')), etc.:   0%|          | 0/18 [00:00<?, ?it/s]Animation 91: FadeOut(Text('The one case forwarding cannot fix: load-use')), etc.:  28%|██▊       | 5/18 [00:00<00:00, 46.23it/s]Animation 91: FadeOut(Text('The one case forwarding cannot fix: load-use')), etc.:  56%|█████▌    | 10/18 [00:00<00:00, 46.70it/s]Animation 91: FadeOut(Text('The one case forwarding cannot fix: load-use')), etc.:  83%|████████▎ | 15/18 [00:00<00:00, 46.49it/s]                                                                                                                                  [10/31/26 21:25:56] INFO     Animation 91 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/f1ba707eff081b70425a                         
+                             9ebed47ff598ba5ca07b5490de                         
+                             b0f42368c3416dbd42.mp4'                            
+Animation 92: FadeIn(Text('Recap')):   0%|          | 0/15 [00:00<?, ?it/s]                                                                           [10/31/26 21:25:57] INFO     Animation 92 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/14e385823bb0c2ba9e8d                         
+                             135420b71fbf3e0d95b580c10f                         
+                             d3176cac976d81f106.mp4'                            
+Animation 93: FadeIn(Text('•  Data hazard: an instruction reads a register before an older one wrote it.')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 93: FadeIn(Text('•  Data hazard: an instruction reads a register before an older one wrote it.')):  50%|█████     | 15/30 [00:00<00:00, 147.34it/s]Animation 93: FadeIn(Text('•  Data hazard: an instruction reads a register before an older one wrote it.')): 100%|██████████| 30/30 [00:00<00:00, 143.29it/s]                                                                                                                                                                                 INFO     Animation 93 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/1379411a942300177657                         
+                             598646917b7ff315239b931ce5                         
+                             645ac9a6f27a7c5f4b.mp4'                            
+[10/31/26 21:25:58] INFO     Animation 94 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/f187f159c439a5dca592                         
+                             382dd991a24a4867c4734c99eb                         
+                             19954f92701914331a.mp4'                            
+Animation 95: FadeIn(Text('•  Register file writes on the falling edge: same-cycle read is fine.')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 95: FadeIn(Text('•  Register file writes on the falling edge: same-cycle read is fine.')):  53%|█████▎    | 16/30 [00:00<00:00, 152.32it/s]                                                                                                                                                     [10/31/26 21:25:59] INFO     Animation 95 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/ec03593b831de1b885a6                         
+                             0bf2007ac26b7680d67f38c682                         
+                             2e518ae19a038e9435.mp4'                            
+[10/31/26 21:26:00] INFO     Animation 96 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/5e4df8ccf30a60e18c35                         
+                             dd69942ba0a30837d3ca5dfd32                         
+                             46a943146a018658a7.mp4'                            
+Animation 97: FadeIn(Text('•  Forwarding: send ALUResultM or ResultW straight back to the ALU inputs.')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 97: FadeIn(Text('•  Forwarding: send ALUResultM or ResultW straight back to the ALU inputs.')):  50%|█████     | 15/30 [00:00<00:00, 147.37it/s]Animation 97: FadeIn(Text('•  Forwarding: send ALUResultM or ResultW straight back to the ALU inputs.')): 100%|██████████| 30/30 [00:00<00:00, 143.39it/s]                                                                                                                                                                              INFO     Animation 97 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/0dcb7291eb206694520a                         
+                             ecb9835ad0c64ec4dc1374133d                         
+                             60e6415826189d9afa.mp4'                            
+[10/31/26 21:26:01] INFO     Animation 98 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/62815f7cc97202f1999f                         
+                             d1368e5a4b12e4394f3461bee7                         
+                             c43410464e6f7e1cb3.mp4'                            
+Animation 99: FadeIn(Text('•  Hazard unit compares Rs1E/Rs2E with RdM/RdW to set ForwardAE/BE.')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 99: FadeIn(Text('•  Hazard unit compares Rs1E/Rs2E with RdM/RdW to set ForwardAE/BE.')):  53%|█████▎    | 16/30 [00:00<00:00, 153.66it/s]                                                                                                                                                                       INFO     Animation 99 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/101b9ae04ea06a9708cb                         
+                             1f510633948fb46a2fcdccf4c1                         
+                             fd000edfe3b5620f4d.mp4'                            
+[10/31/26 21:26:02] INFO     Animation 100 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/4f5c5f5d0423ac2ca470                         
+                             eee44274c763c767929bfcb064                         
+                             3c2081902e24f35061.mp4'                            
+Animation 101: FadeIn(Text('•  Load-use: stall 1 cycle (StallF, StallD, FlushE), then forward.')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 101: FadeIn(Text('•  Load-use: stall 1 cycle (StallF, StallD, FlushE), then forward.')):  53%|█████▎    | 16/30 [00:00<00:00, 157.46it/s]                                                                                                                                                   [10/31/26 21:26:03] INFO     Animation 101 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/8581a981c865f012b95f                         
+                             097b12cbc370e80d7cd0640e6c                         
+                             785539b0f8b5e34fb2.mp4'                            
+[10/31/26 21:26:04] INFO     Animation 102 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/9c3702d5570382141bb7                         
+                             f50d1d3a45893fee12351af2aa                         
+                             1360adf4f9b10b3c8d.mp4'                            
+Animation 103: FadeIn(Text('Next: Control hazards: branches and jumps')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 103: FadeIn(Text('Next: Control hazards: branches and jumps')):  60%|██████    | 18/30 [00:00<00:00, 178.03it/s]                                                                                                                                              INFO     Animation 103 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/671249fc3be3283d0cca                         
+                             3adb8ecfd5bd955da95b707453                         
+                             669d65b3e5caa95e71.mp4'                            
+[10/31/26 21:26:05] INFO     Animation 104 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/dd7169669c1ea486d47d                         
+                             9eaddc9e3b1aacc835819e0d7f                         
+                             3bec889468df731340.mp4'                            
+                    INFO     Animation 105 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/par                         
+                             tial_movie_files/L5_DataHa                         
+                             zards/42b28332f3e3a80838b7                         
+                             b3d38629fa160f0370f7e5cdce                         
+                             058eea29938e10d06a.mp4'                            
+[10/31/26 21:26:06] INFO     Combining to Movie file.   scene_file_writer.py:877
+                    INFO                                scene_file_writer.py:999
+                             File ready at                                      
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/05_data_hazards/videos/l                         
+                             5_data_hazards/1080p30/L5_                         
+                             DataHazards.mp4'                                   
+                                                                                
+                    INFO     The segment cache exceeded 100 files; caching.py:61
+                             removed 6 least recently used                      
+                             segment(s). Change max_files_cached                
+                             to adjust this limit.                              
+                    INFO     Subcaption file has been   scene_file_writer.py:994
+                             written as                                         
+                             /home/ramdas/erts/Sandbox/                         
+                             riscv-cpu/animations/media                         
+                             /05_data_hazards/videos/l5                         
+                             _data_hazards/1080p30/L5_D                         
+                             ataHazards.srt                                     
+                    INFO     Rendered L5_DataHazards              manager.py:226
+                             Played 106 animations                              

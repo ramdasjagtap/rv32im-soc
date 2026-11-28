@@ -1,0 +1,1146 @@
+Manim Community v0.22.1
+
+Animation 0: FadeIn(Text('Lesson 3')), etc.:   0%|          | 0/36 [00:00<?, ?it/s]Animation 0: FadeIn(Text('Lesson 3')), etc.:  31%|███       | 11/36 [00:00<00:00, 108.46it/s]Animation 0: FadeIn(Text('Lesson 3')), etc.:  61%|██████    | 22/36 [00:00<00:00, 104.02it/s]Animation 0: FadeIn(Text('Lesson 3')), etc.:  92%|█████████▏| 33/36 [00:00<00:00, 92.52it/s]                                                                                             [10/31/26 21:17:32] INFO     Animation 0 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/a4acb52d5334                         
+                             40876c7e281097d4fe24f217fd                         
+                             4f1c48e02039ab284a8855e311                         
+                             .mp4'                                              
+Animation 1: FadeIn(Text('From a single-cycle CPU to a pipelined CPU')), etc.:   0%|          | 0/54 [00:00<?, ?it/s]Animation 1: FadeIn(Text('From a single-cycle CPU to a pipelined CPU')), etc.:  24%|██▍       | 13/54 [00:00<00:00, 129.18it/s]Animation 1: FadeIn(Text('From a single-cycle CPU to a pipelined CPU')), etc.:  50%|█████     | 27/54 [00:00<00:00, 130.78it/s]Animation 1: FadeIn(Text('From a single-cycle CPU to a pipelined CPU')), etc.:  76%|███████▌  | 41/54 [00:00<00:00, 123.89it/s]Animation 1: FadeIn(Text('From a single-cycle CPU to a pipelined CPU')), etc.: 100%|██████████| 54/54 [00:00<00:00, 105.24it/s]                                                                                                                               [10/31/26 21:17:33] INFO     Animation 1 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/9abbf8cded32                         
+                             ffb4d47ed3f1aa13eea1d7cead                         
+                             386cf666319920aef559fa9481                         
+                             .mp4'                                              
+                    INFO     Animation 2 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/12866577ad41                         
+                             9315ef17080625b0af9a936c2b                         
+                             9d171d24976933f47dd3d248e5                         
+                             .mp4'                                              
+Animation 3: FadeOut(VGroup of 2 submobjects):   0%|          | 0/30 [00:00<?, ?it/s]Animation 3: FadeOut(VGroup of 2 submobjects):  37%|███▋      | 11/30 [00:00<00:00, 98.23it/s]Animation 3: FadeOut(VGroup of 2 submobjects):  70%|███████   | 21/30 [00:00<00:00, 87.22it/s]Animation 3: FadeOut(VGroup of 2 submobjects): 100%|██████████| 30/30 [00:00<00:00, 88.15it/s]                                                                                              [10/31/26 21:17:34] INFO     Animation 3 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/a5d01c9e0bf3                         
+                             171e987e6eeed21f1d2b4183a8                         
+                             678ed97af3d6a4f30790410b14                         
+                             .mp4'                                              
+Animation 4: FadeIn(Text('Step 1: find the five stages')):   0%|          | 0/15 [00:00<?, ?it/s]Animation 4: FadeIn(Text('Step 1: find the five stages')): 100%|██████████| 15/15 [00:00<00:00, 144.21it/s]                                                                                                                               INFO     Animation 4 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/3cd2992cc3c5                         
+                             ef015d052b364fc839750ca3de                         
+                             85e189a3a89dee2286db64d33a                         
+                             .mp4'                                              
+Animation 5: FadeIn(VGroup of 40 submobjects):   0%|          | 0/45 [00:00<?, ?it/s]Animation 5: FadeIn(VGroup of 40 submobjects):  13%|█▎        | 6/45 [00:00<00:00, 54.19it/s]Animation 5: FadeIn(VGroup of 40 submobjects):  27%|██▋       | 12/45 [00:00<00:00, 52.63it/s]Animation 5: FadeIn(VGroup of 40 submobjects):  40%|████      | 18/45 [00:00<00:00, 52.62it/s]Animation 5: FadeIn(VGroup of 40 submobjects):  53%|█████▎    | 24/45 [00:00<00:00, 52.30it/s]Animation 5: FadeIn(VGroup of 40 submobjects):  67%|██████▋   | 30/45 [00:00<00:00, 52.16it/s]Animation 5: FadeIn(VGroup of 40 submobjects):  80%|████████  | 36/45 [00:00<00:00, 50.18it/s]Animation 5: FadeIn(VGroup of 40 submobjects):  93%|█████████▎| 42/45 [00:00<00:00, 50.26it/s]                                                                                              [10/31/26 21:17:36] INFO     Animation 5 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/ab13a9939846                         
+                             86856f164a4b64ad1b49305ffe                         
+                             4918ba123f487f376e50ea495c                         
+                             .mp4'                                              
+[10/31/26 21:17:39] INFO     Animation 6 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/421509e79b4c                         
+                             057d74b351d80f4bce4f0c1534                         
+                             62eb9d3d3af75c6f4ac097cf9b                         
+                             .mp4'                                              
+Animation 7: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/27 [00:00<?, ?it/s]Animation 7: FadeIn(VGroup of 2 submobjects), etc.:  26%|██▌       | 7/27 [00:00<00:00, 68.05it/s]Animation 7: FadeIn(VGroup of 2 submobjects), etc.:  52%|█████▏    | 14/27 [00:00<00:00, 67.65it/s]Animation 7: FadeIn(VGroup of 2 submobjects), etc.:  78%|███████▊  | 21/27 [00:00<00:00, 68.51it/s]                                                                                                   [10/31/26 21:17:40] INFO     Animation 7 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/b09e11d2186e                         
+                             74259f6999cf3fbf2af9d2c31c                         
+                             d627a222e9ea1cfe3b76a40346                         
+                             .mp4'                                              
+[10/31/26 21:17:42] INFO     Animation 8 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/a6e4533c66b5                         
+                             ed96b98176311ae525af50634e                         
+                             fdcf3fbdb13c70efd95c0214af                         
+                             .mp4'                                              
+Animation 9: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/27 [00:00<?, ?it/s]Animation 9: FadeIn(VGroup of 2 submobjects), etc.:  26%|██▌       | 7/27 [00:00<00:00, 64.60it/s]Animation 9: FadeIn(VGroup of 2 submobjects), etc.:  52%|█████▏    | 14/27 [00:00<00:00, 65.19it/s]Animation 9: FadeIn(VGroup of 2 submobjects), etc.:  78%|███████▊  | 21/27 [00:00<00:00, 63.43it/s]                                                                                                                       INFO     Animation 9 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/e89cf85a6782                         
+                             23a201530bfc77e9636509e7c7                         
+                             5922033b2f02ea57a82c6bc291                         
+                             .mp4'                                              
+[10/31/26 21:17:44] INFO     Animation 10 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/3b8f0fbd0f05                         
+                             5de4a6fde583c1a5562838d573                         
+                             a60bc27e6a561ce4f92d75d550                         
+                             .mp4'                                              
+Animation 11: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/27 [00:00<?, ?it/s]Animation 11: FadeIn(VGroup of 2 submobjects), etc.:  26%|██▌       | 7/27 [00:00<00:00, 61.36it/s]Animation 11: FadeIn(VGroup of 2 submobjects), etc.:  52%|█████▏    | 14/27 [00:00<00:00, 62.63it/s]Animation 11: FadeIn(VGroup of 2 submobjects), etc.:  78%|███████▊  | 21/27 [00:00<00:00, 61.96it/s]                                                                                                    [10/31/26 21:17:45] INFO     Animation 11 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/851046664b66                         
+                             4e65b9bc554cfe246f58f1442a                         
+                             13149b753ff3fb9add22308694                         
+                             .mp4'                                              
+[10/31/26 21:17:46] INFO     Animation 12 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/4370c1958a7e                         
+                             79b242c0060f2a34cfcbb6524c                         
+                             aec2f28dc10d3b5be74667ab24                         
+                             .mp4'                                              
+Animation 13: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/27 [00:00<?, ?it/s]Animation 13: FadeIn(VGroup of 2 submobjects), etc.:  33%|███▎      | 9/27 [00:00<00:00, 83.54it/s]Animation 13: FadeIn(VGroup of 2 submobjects), etc.:  67%|██████▋   | 18/27 [00:00<00:00, 83.18it/s]Animation 13: FadeIn(VGroup of 2 submobjects), etc.: 100%|██████████| 27/27 [00:00<00:00, 82.96it/s]                                                                                                                        INFO     Animation 13 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/4503d301aa88                         
+                             e540e8339a8993a98cb53c257a                         
+                             b4778df6c2d25552eafbc6c5ad                         
+                             .mp4'                                              
+[10/31/26 21:17:47] INFO     Animation 14 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/568d40d37828                         
+                             d2396cc8ab57bb1f941526cc86                         
+                             1153955e458409d2c8690cf608                         
+                             .mp4'                                              
+Animation 15: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/27 [00:00<?, ?it/s]Animation 15: FadeIn(VGroup of 2 submobjects), etc.:  33%|███▎      | 9/27 [00:00<00:00, 81.65it/s]Animation 15: FadeIn(VGroup of 2 submobjects), etc.:  67%|██████▋   | 18/27 [00:00<00:00, 84.65it/s]Animation 15: FadeIn(VGroup of 2 submobjects), etc.: 100%|██████████| 27/27 [00:00<00:00, 84.66it/s]                                                                                                    [10/31/26 21:17:48] INFO     Animation 15 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/38caa2c2b4b5                         
+                             e024277b9a2e993369fc9f450d                         
+                             91b80c82ef1c93b2747b35d4a3                         
+                             .mp4'                                              
+[10/31/26 21:17:50] INFO     Animation 16 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/735512192427                         
+                             8060729e858cd3cfd28cd74cca                         
+                             a8c469d9896f1d9cccf66a42eb                         
+                             .mp4'                                              
+Animation 17: Indicate(VGroup of 2 submobjects):   0%|          | 0/30 [00:00<?, ?it/s]Animation 17: Indicate(VGroup of 2 submobjects):  30%|███       | 9/30 [00:00<00:00, 80.72it/s]Animation 17: Indicate(VGroup of 2 submobjects):  60%|██████    | 18/30 [00:00<00:00, 81.56it/s]Animation 17: Indicate(VGroup of 2 submobjects):  90%|█████████ | 27/30 [00:00<00:00, 82.74it/s]                                                                                                                    INFO     Animation 17 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/093b9ffb1f41                         
+                             2350b11ffbcace66e659c0130d                         
+                             c77a7033b654f2ec11870bc12d                         
+                             .mp4'                                              
+[10/31/26 21:17:54] INFO     Animation 18 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/4134f12d5219                         
+                             2a0d14811b2271924875d7fa66                         
+                             8fd8aea1d4401eef455ef4dc5a                         
+                             .mp4'                                              
+Animation 19: Transform(Text('Step 1: find the five stages')):   0%|          | 0/18 [00:00<?, ?it/s]Animation 19: Transform(Text('Step 1: find the five stages')):  39%|███▉      | 7/18 [00:00<00:00, 67.62it/s]Animation 19: Transform(Text('Step 1: find the five stages')):  78%|███████▊  | 14/18 [00:00<00:00, 60.47it/s]                                                                                                                                  INFO     Animation 19 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/51027da53fa7                         
+                             42e8dea0ebacb24f63c3ee4db7                         
+                             e125142f9d2c8f0a8945a49f53                         
+                             .mp4'                                              
+[10/31/26 21:17:57] INFO     Animation 20 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/08bd77e9a00c                         
+                             db0efacf4429f952b30707e027                         
+                             51928b00cfba95676499fe2748                         
+                             .mp4'                                              
+Animation 21: FadeIn(VGroup of 2 submobjects):   0%|          | 0/30 [00:00<?, ?it/s]Animation 21: FadeIn(VGroup of 2 submobjects):  57%|█████▋    | 17/30 [00:00<00:00, 162.76it/s]                                                                                               [10/31/26 21:17:58] INFO     Animation 21 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/22a9affdf8c1                         
+                             1475c59201ddb39054c003d0be                         
+                             fce6b8092ec62b20e489c07b98                         
+                             .mp4'                                              
+[10/31/26 21:18:00] INFO     Animation 22 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/feb67e195651                         
+                             fb9041cee79e9933a1d8b21044                         
+                             05a7a804f91735d31862ab74eb                         
+                             .mp4'                                              
+Animation 23: FadeIn(VGroup of 2 submobjects):   0%|          | 0/30 [00:00<?, ?it/s]Animation 23: FadeIn(VGroup of 2 submobjects):  53%|█████▎    | 16/30 [00:00<00:00, 153.16it/s]                                                                                                                   INFO     Animation 23 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/7e7ea0932775                         
+                             621b9078e4d5decca7f21ac0ac                         
+                             31b21f4654d44eb012cc54232e                         
+                             .mp4'                                              
+[10/31/26 21:18:02] INFO     Animation 24 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/5fd72bcd123a                         
+                             30eaa60e50377b488b292444a6                         
+                             87ea72b87024a9a958daa3eb4a                         
+                             .mp4'                                              
+Animation 25: ShowPassingFlash(VMobject):   0%|          | 0/45 [00:00<?, ?it/s]Animation 25: ShowPassingFlash(VMobject):  49%|████▉     | 22/45 [00:00<00:00, 212.48it/s]Animation 25: ShowPassingFlash(VMobject):  98%|█████████▊| 44/45 [00:00<00:00, 205.90it/s]                                                                                          [10/31/26 21:18:03] INFO     Animation 25 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/84d7d82bd656                         
+                             fddd56dc64cf5932e1b24da421                         
+                             05028ef1f9ad5bf8eb92ef4ecb                         
+                             .mp4'                                              
+[10/31/26 21:18:07] INFO     Animation 26 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/f5fdb624634a                         
+                             069313cb048884bbd346ace92b                         
+                             877301bb06c547a239eda99c97                         
+                             .mp4'                                              
+Animation 27: FadeIn(Text('?!')), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 27: FadeIn(Text('?!')), etc.:  17%|█▋        | 5/30 [00:00<00:00, 44.63it/s]Animation 27: FadeIn(Text('?!')), etc.:  40%|████      | 12/30 [00:00<00:00, 54.70it/s]Animation 27: FadeIn(Text('?!')), etc.:  63%|██████▎   | 19/30 [00:00<00:00, 60.38it/s]Animation 27: FadeIn(Text('?!')), etc.:  87%|████████▋ | 26/30 [00:00<00:00, 59.49it/s]                                                                                                           INFO     Animation 27 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/0dcde0bc1606                         
+                             cec7d0bbc9ab7fddd884cf0255                         
+                             161e26038fdbfe5d52b4c96564                         
+                             .mp4'                                              
+[10/31/26 21:18:09] INFO     Animation 28 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/1114ab8dd80f                         
+                             ef938ad26c64a091ccb7a2b404                         
+                             f586418867fbf87164c6068c30                         
+                             .mp4'                                              
+Animation 29: FadeOut(Text('?!')), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 29: FadeOut(Text('?!')), etc.:  23%|██▎       | 7/30 [00:00<00:00, 68.92it/s]Animation 29: FadeOut(Text('?!')), etc.:  50%|█████     | 15/30 [00:00<00:00, 70.12it/s]Animation 29: FadeOut(Text('?!')), etc.:  77%|███████▋  | 23/30 [00:00<00:00, 67.37it/s]Animation 29: FadeOut(Text('?!')), etc.: 100%|██████████| 30/30 [00:00<00:00, 68.27it/s]                                                                                        [10/31/26 21:18:10] INFO     Animation 29 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/6dece3d36f51                         
+                             2cae633879b2de20aeafc7cb18                         
+                             064d7e789462a52bc6fad2fddf                         
+                             .mp4'                                              
+Animation 30: Transform(Text('Step 1: find the five stages')):   0%|          | 0/18 [00:00<?, ?it/s]Animation 30: Transform(Text('Step 1: find the five stages')):  28%|██▊       | 5/18 [00:00<00:00, 42.01it/s]Animation 30: Transform(Text('Step 1: find the five stages')):  67%|██████▋   | 12/18 [00:00<00:00, 56.80it/s]                                                                                                              [10/31/26 21:18:11] INFO     Animation 30 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/45033b37f3a0                         
+                             0e4ac1a76a42948e5af9d1f5fc                         
+                             ea12e0f9d80ff472a14789abed                         
+                             .mp4'                                              
+[10/31/26 21:18:15] INFO     Animation 31 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/16b8e263d7d5                         
+                             98304f741d44f1b0502f36378b                         
+                             97572af558793cfd5767cc34ac                         
+                             .mp4'                                              
+Animation 32: GrowFromEdge(VGroup of 3 submobjects):   0%|          | 0/24 [00:00<?, ?it/s]Animation 32: GrowFromEdge(VGroup of 3 submobjects):  96%|█████████▌| 23/24 [00:00<00:00, 226.15it/s]                                                                                                     [10/31/26 21:18:16] INFO     Animation 32 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/da8c90d45cc9                         
+                             3dbf461206f7c21a87c9a4ffb8                         
+                             0dd3118a862fdb0a2fd929875e                         
+                             .mp4'                                              
+[10/31/26 21:18:18] INFO     Animation 33 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/c4a66f30dae8                         
+                             b3e7da5886c6e7ccb667053568                         
+                             19e1c9027549267041091637c9                         
+                             .mp4'                                              
+Animation 34: GrowFromEdge(VGroup of 3 submobjects):   0%|          | 0/24 [00:00<?, ?it/s]Animation 34: GrowFromEdge(VGroup of 3 submobjects):  79%|███████▉  | 19/24 [00:00<00:00, 184.39it/s]                                                                                                                         INFO     Animation 34 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/6c48201cd38f                         
+                             d9e97911015f1721c63a79afe0                         
+                             ff86da5b48ec30ef1f4603710d                         
+                             .mp4'                                              
+[10/31/26 21:18:20] INFO     Animation 35 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/2137b531696f                         
+                             e3c59ccf41c29b3d994f8bdb8f                         
+                             517a939a90dee4e8d464519c0a                         
+                             .mp4'                                              
+Animation 36: GrowFromEdge(VGroup of 3 submobjects):   0%|          | 0/24 [00:00<?, ?it/s]Animation 36: GrowFromEdge(VGroup of 3 submobjects): 100%|██████████| 24/24 [00:00<00:00, 237.08it/s]                                                                                                                         INFO     Animation 36 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/f481b9ca7cae                         
+                             5a2e61f31783b1c1fb13719d21                         
+                             c1fe522d537fe77bd6c563fedf                         
+                             .mp4'                                              
+[10/31/26 21:18:22] INFO     Animation 37 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/bf56463d0457                         
+                             9ae54f77d5c3349894d41a34d7                         
+                             5dce5426a950682818338b9011                         
+                             .mp4'                                              
+Animation 38: GrowFromEdge(VGroup of 3 submobjects):   0%|          | 0/24 [00:00<?, ?it/s]Animation 38: GrowFromEdge(VGroup of 3 submobjects):  79%|███████▉  | 19/24 [00:00<00:00, 182.73it/s]                                                                                                                         INFO     Animation 38 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/df1cd4d4f591                         
+                             76acebc5caf2a2c7275d73dd55                         
+                             ecc3a802f6c92033392fc2cd4a                         
+                             .mp4'                                              
+[10/31/26 21:18:24] INFO     Animation 39 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/649fc608c224                         
+                             dfaced7c4bdab272d3152bb9bf                         
+                             7aaed1b95ab99df63fc5b41166                         
+                             .mp4'                                              
+[10/31/26 21:18:28] INFO     Animation 40 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/87daccd9afc4                         
+                             68dec40bdc07216efc530128e6                         
+                             f88b2a17cba5f94788e4c68db2                         
+                             .mp4'                                              
+[10/31/26 21:18:34] INFO     Animation 41 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/6f44b223c9b4                         
+                             fba76c2615c53168cf7b36d9ce                         
+                             a4c9b1e9388710a6e83ab4ffac                         
+                             .mp4'                                              
+Animation 42: Indicate(VGroup of 2 submobjects):   0%|          | 0/30 [00:00<?, ?it/s]Animation 42: Indicate(VGroup of 2 submobjects):  17%|█▋        | 5/30 [00:00<00:00, 47.14it/s]Animation 42: Indicate(VGroup of 2 submobjects):  37%|███▋      | 11/30 [00:00<00:00, 50.03it/s]Animation 42: Indicate(VGroup of 2 submobjects):  57%|█████▋    | 17/30 [00:00<00:00, 51.98it/s]Animation 42: Indicate(VGroup of 2 submobjects):  77%|███████▋  | 23/30 [00:00<00:00, 53.30it/s]Animation 42: Indicate(VGroup of 2 submobjects):  97%|█████████▋| 29/30 [00:00<00:00, 53.29it/s]                                                                                                [10/31/26 21:18:35] INFO     Animation 42 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/f1996d459072                         
+                             1c36ce1de2a713de0677f4e022                         
+                             9d90a5a321eb212f68372e6abf                         
+                             .mp4'                                              
+[10/31/26 21:18:37] INFO     Animation 43 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/808f8d755680                         
+                             360026fa3f2c717a401f5c8205                         
+                             2b011e05953ddf862ab08f3b92                         
+                             .mp4'                                              
+Animation 44: Transform(Text('Step 1: find the five stages')):   0%|          | 0/18 [00:00<?, ?it/s]Animation 44: Transform(Text('Step 1: find the five stages')):  28%|██▊       | 5/18 [00:00<00:00, 45.42it/s]Animation 44: Transform(Text('Step 1: find the five stages')):  56%|█████▌    | 10/18 [00:00<00:00, 44.48it/s]Animation 44: Transform(Text('Step 1: find the five stages')):  83%|████████▎ | 15/18 [00:00<00:00, 43.43it/s]                                                                                                              [10/31/26 21:18:38] INFO     Animation 44 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/64b19e83047d                         
+                             fa470ff1618b8492a256de83c1                         
+                             a0388b7ced0983ce94516e0b91                         
+                             .mp4'                                              
+Animation 45: _MethodAnimation(VGroup of 10 submobjects):   0%|          | 0/30 [00:00<?, ?it/s]Animation 45: _MethodAnimation(VGroup of 10 submobjects):  13%|█▎        | 4/30 [00:00<00:00, 37.97it/s]Animation 45: _MethodAnimation(VGroup of 10 submobjects):  33%|███▎      | 10/30 [00:00<00:00, 50.52it/s]Animation 45: _MethodAnimation(VGroup of 10 submobjects):  57%|█████▋    | 17/30 [00:00<00:00, 56.89it/s]Animation 45: _MethodAnimation(VGroup of 10 submobjects):  80%|████████  | 24/30 [00:00<00:00, 60.10it/s]                                                                                                         [10/31/26 21:18:40] INFO     Animation 45 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/33cb84676e70                         
+                             9e79df470b074a478bf465d9c6                         
+                             731af84a09cbd5ed6518ab5292                         
+                             .mp4'                                              
+[10/31/26 21:18:44] INFO     Animation 46 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/9484f2e770c7                         
+                             2a6e94b303b3a8a68f28658fc0                         
+                             05eb3c1be5df34cc27dc4d7dd1                         
+                             .mp4'                                              
+Animation 47: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 47: FadeIn(VGroup of 2 submobjects), etc.:  27%|██▋       | 8/30 [00:00<00:00, 74.06it/s]Animation 47: FadeIn(VGroup of 2 submobjects), etc.:  53%|█████▎    | 16/30 [00:00<00:00, 74.38it/s]Animation 47: FadeIn(VGroup of 2 submobjects), etc.:  80%|████████  | 24/30 [00:00<00:00, 75.30it/s]                                                                                                    [10/31/26 21:18:45] INFO     Animation 47 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/876ad7270de8                         
+                             205d0655417ffa7f18c1dfdbb1                         
+                             63d77a0ddee5fb85dae6f6a6b2                         
+                             .mp4'                                              
+[10/31/26 21:18:46] INFO     Animation 48 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/fca0312cb240                         
+                             4eb7a6f035d7127cd8cd58ec6e                         
+                             a69dcaf0fdfc34d9d416db5fad                         
+                             .mp4'                                              
+Animation 49: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 49: FadeIn(VGroup of 2 submobjects), etc.:  13%|█▎        | 4/30 [00:00<00:00, 38.77it/s]Animation 49: FadeIn(VGroup of 2 submobjects), etc.:  30%|███       | 9/30 [00:00<00:00, 43.36it/s]Animation 49: FadeIn(VGroup of 2 submobjects), etc.:  50%|█████     | 15/30 [00:00<00:00, 49.87it/s]Animation 49: FadeIn(VGroup of 2 submobjects), etc.:  70%|███████   | 21/30 [00:00<00:00, 53.26it/s]Animation 49: FadeIn(VGroup of 2 submobjects), etc.:  90%|█████████ | 27/30 [00:00<00:00, 54.97it/s]                                                                                                    [10/31/26 21:18:47] INFO     Animation 49 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/b41a8f1230b6                         
+                             00cc629cea3d75e6f749ffbac8                         
+                             1b8b77c85d5d1f58d963c2bbb2                         
+                             .mp4'                                              
+[10/31/26 21:18:49] INFO     Animation 50 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/73df5551d2b9                         
+                             69fb70245dc904700e4867a4b4                         
+                             a35d15cf790258abb0997e2a6d                         
+                             .mp4'                                              
+Animation 51: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 51: FadeIn(VGroup of 2 submobjects), etc.:  13%|█▎        | 4/30 [00:00<00:00, 36.83it/s]Animation 51: FadeIn(VGroup of 2 submobjects), etc.:  30%|███       | 9/30 [00:00<00:00, 43.97it/s]Animation 51: FadeIn(VGroup of 2 submobjects), etc.:  50%|█████     | 15/30 [00:00<00:00, 48.38it/s]Animation 51: FadeIn(VGroup of 2 submobjects), etc.:  67%|██████▋   | 20/30 [00:00<00:00, 47.46it/s]Animation 51: FadeIn(VGroup of 2 submobjects), etc.:  83%|████████▎ | 25/30 [00:00<00:00, 43.56it/s]Animation 51: FadeIn(VGroup of 2 submobjects), etc.: 100%|██████████| 30/30 [00:00<00:00, 39.97it/s]                                                                                                    [10/31/26 21:18:51] INFO     Animation 51 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/7f8ca68384de                         
+                             f9234eb1d35a60d6802f7fe218                         
+                             cabfe3eb8042a9e1ee064e8957                         
+                             .mp4'                                              
+[10/31/26 21:18:53] INFO     Animation 52 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/422b7a3be90b                         
+                             72aeb3a07ab6e06edce518043b                         
+                             637bc42db2599d7ce85f84f9dd                         
+                             .mp4'                                              
+Animation 53: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 53: FadeIn(VGroup of 2 submobjects), etc.:  13%|█▎        | 4/30 [00:00<00:00, 34.03it/s]Animation 53: FadeIn(VGroup of 2 submobjects), etc.:  27%|██▋       | 8/30 [00:00<00:00, 32.40it/s]Animation 53: FadeIn(VGroup of 2 submobjects), etc.:  40%|████      | 12/30 [00:00<00:00, 32.67it/s]Animation 53: FadeIn(VGroup of 2 submobjects), etc.:  53%|█████▎    | 16/30 [00:00<00:00, 31.41it/s]Animation 53: FadeIn(VGroup of 2 submobjects), etc.:  67%|██████▋   | 20/30 [00:00<00:00, 31.51it/s]Animation 53: FadeIn(VGroup of 2 submobjects), etc.:  80%|████████  | 24/30 [00:00<00:00, 31.45it/s]Animation 53: FadeIn(VGroup of 2 submobjects), etc.:  93%|█████████▎| 28/30 [00:00<00:00, 31.65it/s]                                                                                                    [10/31/26 21:18:55] INFO     Animation 53 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/b82a947054ee                         
+                             c33e800152016014f54ec5ebad                         
+                             7d91330a36c01f1faf7a894246                         
+                             .mp4'                                              
+[10/31/26 21:18:58] INFO     Animation 54 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/f772bec7386e                         
+                             81a732dabff7ca7146ee9ada80                         
+                             e6425a3cccab756857dbc09998                         
+                             .mp4'                                              
+[10/31/26 21:19:02] INFO     Animation 55 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/d2e79874b366                         
+                             4ce0ab5e65c25c3acd51c73598                         
+                             5455ee32002f7cd708915cd3e3                         
+                             .mp4'                                              
+Animation 56: FadeOut(VGroup of 4 submobjects), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 56: FadeOut(VGroup of 4 submobjects), etc.:  10%|█         | 3/30 [00:00<00:00, 27.87it/s]Animation 56: FadeOut(VGroup of 4 submobjects), etc.:  23%|██▎       | 7/30 [00:00<00:00, 31.90it/s]Animation 56: FadeOut(VGroup of 4 submobjects), etc.:  37%|███▋      | 11/30 [00:00<00:00, 34.31it/s]Animation 56: FadeOut(VGroup of 4 submobjects), etc.:  50%|█████     | 15/30 [00:00<00:00, 35.30it/s]Animation 56: FadeOut(VGroup of 4 submobjects), etc.:  63%|██████▎   | 19/30 [00:00<00:00, 35.65it/s]Animation 56: FadeOut(VGroup of 4 submobjects), etc.:  77%|███████▋  | 23/30 [00:00<00:00, 35.88it/s]Animation 56: FadeOut(VGroup of 4 submobjects), etc.:  90%|█████████ | 27/30 [00:00<00:00, 36.12it/s]                                                                                                     [10/31/26 21:19:04] INFO     Animation 56 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/aa560555fc5e                         
+                             c24cae36c8f325e6a694de8dbd                         
+                             8355954f9f911b2dd59b2a2d2a                         
+                             .mp4'                                              
+Animation 57: Transform(Text('Step 1: find the five stages')):   0%|          | 0/18 [00:00<?, ?it/s]Animation 57: Transform(Text('Step 1: find the five stages')):  39%|███▉      | 7/18 [00:00<00:00, 63.86it/s]Animation 57: Transform(Text('Step 1: find the five stages')):  78%|███████▊  | 14/18 [00:00<00:00, 64.52it/s]                                                                                                              [10/31/26 21:19:05] INFO     Animation 57 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/ae8185282a8d                         
+                             d5845fd680b13c98ccd254873f                         
+                             70b627d3115583ea974c097607                         
+                             .mp4'                                              
+Animation 58: FadeIn(Text('Cycle 0')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 58: FadeIn(Text('Cycle 0')):  77%|███████▋  | 23/30 [00:00<00:00, 229.77it/s]                                                                                       [10/31/26 21:19:06] INFO     Animation 58 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/7dd53814d1b2                         
+                             b35448bf3e3a0ad119849a9400                         
+                             494a6d922c63ea518356df69c1                         
+                             .mp4'                                              
+[10/31/26 21:19:09] INFO     Animation 59 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/cdaa2b21b319                         
+                             f7eb3939f9115dc5ebb63b0288                         
+                             ff97bd3f9d5d24f7534086cdaa                         
+                             .mp4'                                              
+Animation 60: Transform(Text('Cycle 0')), etc.:   0%|          | 0/27 [00:00<?, ?it/s]Animation 60: Transform(Text('Cycle 0')), etc.:  26%|██▌       | 7/27 [00:00<00:00, 66.90it/s]Animation 60: Transform(Text('Cycle 0')), etc.:  52%|█████▏    | 14/27 [00:00<00:00, 58.59it/s]Animation 60: Transform(Text('Cycle 0')), etc.:  74%|███████▍  | 20/27 [00:00<00:00, 51.68it/s]Animation 60: Transform(Text('Cycle 0')), etc.:  96%|█████████▋| 26/27 [00:00<00:00, 49.99it/s]                                                                                               [10/31/26 21:19:11] INFO     Animation 60 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/58a9146d09ff                         
+                             6f4161cd7c9517d89da6ac08dc                         
+                             3583933871a96eaf26c97397c0                         
+                             .mp4'                                              
+[10/31/26 21:19:12] INFO     Animation 61 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/01695a7312a4                         
+                             17e8bcc0c4786a8d20dd895c11                         
+                             dcdd30096bd6be74847e8408fd                         
+                             .mp4'                                              
+Animation 62: Transform(Text('Cycle 0')), etc.:   0%|          | 0/27 [00:00<?, ?it/s]Animation 62: Transform(Text('Cycle 0')), etc.:  19%|█▊        | 5/27 [00:00<00:00, 43.97it/s]Animation 62: Transform(Text('Cycle 0')), etc.:  37%|███▋      | 10/27 [00:00<00:00, 44.60it/s]Animation 62: Transform(Text('Cycle 0')), etc.:  56%|█████▌    | 15/27 [00:00<00:00, 44.14it/s]Animation 62: Transform(Text('Cycle 0')), etc.:  78%|███████▊  | 21/27 [00:00<00:00, 48.78it/s]                                                                                               [10/31/26 21:19:13] INFO     Animation 62 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/cbdffde3988c                         
+                             02538d54a9f6691ad09e55b888                         
+                             0e6b4cfa72deba7e0d89490e7c                         
+                             .mp4'                                              
+[10/31/26 21:19:16] INFO     Animation 63 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/80b45c4915c7                         
+                             98f84da337d22f5453e94a2a6a                         
+                             58142deda5ed62b899fdc8029c                         
+                             .mp4'                                              
+Animation 64: Transform(Text('Cycle 0')), etc.:   0%|          | 0/27 [00:00<?, ?it/s]Animation 64: Transform(Text('Cycle 0')), etc.:  15%|█▍        | 4/27 [00:00<00:00, 39.80it/s]Animation 64: Transform(Text('Cycle 0')), etc.:  33%|███▎      | 9/27 [00:00<00:00, 42.76it/s]Animation 64: Transform(Text('Cycle 0')), etc.:  52%|█████▏    | 14/27 [00:00<00:00, 42.31it/s]Animation 64: Transform(Text('Cycle 0')), etc.:  70%|███████   | 19/27 [00:00<00:00, 43.27it/s]Animation 64: Transform(Text('Cycle 0')), etc.:  96%|█████████▋| 26/27 [00:00<00:00, 50.30it/s]                                                                                               [10/31/26 21:19:17] INFO     Animation 64 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/ab654a0e6fa0                         
+                             b97a76f34c31a94e337095c09a                         
+                             c728f220d5279d1a29c937522f                         
+                             .mp4'                                              
+[10/31/26 21:19:19] INFO     Animation 65 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/3a680cb34660                         
+                             a567b8920a632bf0264f531af9                         
+                             1b4f2bfb00f4e5ad1612269b48                         
+                             .mp4'                                              
+Animation 66: Transform(Text('Cycle 0')), etc.:   0%|          | 0/27 [00:00<?, ?it/s]Animation 66: Transform(Text('Cycle 0')), etc.:  19%|█▊        | 5/27 [00:00<00:00, 40.90it/s]Animation 66: Transform(Text('Cycle 0')), etc.:  37%|███▋      | 10/27 [00:00<00:00, 39.93it/s]Animation 66: Transform(Text('Cycle 0')), etc.:  56%|█████▌    | 15/27 [00:00<00:00, 40.47it/s]Animation 66: Transform(Text('Cycle 0')), etc.:  74%|███████▍  | 20/27 [00:00<00:00, 39.89it/s]Animation 66: Transform(Text('Cycle 0')), etc.:  93%|█████████▎| 25/27 [00:00<00:00, 40.28it/s]                                                                                               [10/31/26 21:19:21] INFO     Animation 66 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/e3b3e458f3d0                         
+                             9275579b95ca66dcf5244e406d                         
+                             d665694f7f912691e67e9ebe53                         
+                             .mp4'                                              
+                    INFO     Animation 67 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/43ccd9291b9e                         
+                             5b04f95a02269b6e381a33ee01                         
+                             51455240d91a51e050649e510d                         
+                             .mp4'                                              
+Animation 68: Transform(Text('Cycle 0')), etc.:   0%|          | 0/27 [00:00<?, ?it/s]Animation 68: Transform(Text('Cycle 0')), etc.:  22%|██▏       | 6/27 [00:00<00:00, 55.11it/s]Animation 68: Transform(Text('Cycle 0')), etc.:  44%|████▍     | 12/27 [00:00<00:00, 54.94it/s]Animation 68: Transform(Text('Cycle 0')), etc.:  67%|██████▋   | 18/27 [00:00<00:00, 54.78it/s]Animation 68: Transform(Text('Cycle 0')), etc.:  89%|████████▉ | 24/27 [00:00<00:00, 54.99it/s]                                                                                               [10/31/26 21:19:22] INFO     Animation 68 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/343308cc4f9f                         
+                             f7647e00000094f85874cb2a18                         
+                             98bf84f53733c01ea7c43502f3                         
+                             .mp4'                                              
+[10/31/26 21:19:24] INFO     Animation 69 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/606895bcdaba                         
+                             e780427950a06a93c3497f7258                         
+                             d54089a665a7075ca343584870                         
+                             .mp4'                                              
+Animation 70: Transform(Text('Cycle 0')), etc.:   0%|          | 0/27 [00:00<?, ?it/s]Animation 70: Transform(Text('Cycle 0')), etc.:  22%|██▏       | 6/27 [00:00<00:00, 56.97it/s]Animation 70: Transform(Text('Cycle 0')), etc.:  44%|████▍     | 12/27 [00:00<00:00, 57.46it/s]Animation 70: Transform(Text('Cycle 0')), etc.:  67%|██████▋   | 18/27 [00:00<00:00, 57.52it/s]Animation 70: Transform(Text('Cycle 0')), etc.:  89%|████████▉ | 24/27 [00:00<00:00, 57.82it/s]                                                                                               [10/31/26 21:19:25] INFO     Animation 70 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/5dbc43f43eeb                         
+                             894770e1b35811e07a81e419bb                         
+                             0cfd00abda5fc4d0a4c3af137f                         
+                             .mp4'                                              
+[10/31/26 21:19:27] INFO     Animation 71 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/12e8136c1c57                         
+                             bcea18bba330f626421a8b2a84                         
+                             68b4472862dd6c2dd0c255b522                         
+                             .mp4'                                              
+Animation 72: Transform(Text('Cycle 0')), etc.:   0%|          | 0/27 [00:00<?, ?it/s]Animation 72: Transform(Text('Cycle 0')), etc.:  19%|█▊        | 5/27 [00:00<00:00, 45.66it/s]Animation 72: Transform(Text('Cycle 0')), etc.:  41%|████      | 11/27 [00:00<00:00, 52.73it/s]Animation 72: Transform(Text('Cycle 0')), etc.:  67%|██████▋   | 18/27 [00:00<00:00, 56.62it/s]Animation 72: Transform(Text('Cycle 0')), etc.:  93%|█████████▎| 25/27 [00:00<00:00, 58.18it/s]                                                                                               [10/31/26 21:19:28] INFO     Animation 72 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/09c9cbbcb9a6                         
+                             396a956aadc86faf5ddb3d2db9                         
+                             5fe9a84d84926e5e3737a1636f                         
+                             .mp4'                                              
+[10/31/26 21:19:29] INFO     Animation 73 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/39b7814df3ba                         
+                             221544edfc95a8d834af3104d1                         
+                             8e3543c9e242eb4bc080202153                         
+                             .mp4'                                              
+Animation 74: Transform(Text('Cycle 0')), etc.:   0%|          | 0/27 [00:00<?, ?it/s]Animation 74: Transform(Text('Cycle 0')), etc.:  19%|█▊        | 5/27 [00:00<00:00, 44.97it/s]Animation 74: Transform(Text('Cycle 0')), etc.:  37%|███▋      | 10/27 [00:00<00:00, 45.78it/s]Animation 74: Transform(Text('Cycle 0')), etc.:  63%|██████▎   | 17/27 [00:00<00:00, 53.53it/s]Animation 74: Transform(Text('Cycle 0')), etc.:  89%|████████▉ | 24/27 [00:00<00:00, 57.46it/s]                                                                                               [10/31/26 21:19:30] INFO     Animation 74 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/1e6ccb860a58                         
+                             7cdcde591a7203a7f191c4dd9a                         
+                             a91302413c3fc39dc8ec50c48a                         
+                             .mp4'                                              
+[10/31/26 21:19:31] INFO     Animation 75 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/565fb930c1f1                         
+                             30ac3320557eb08aa6f42f297c                         
+                             c82ec4900ddada5c987accaa2e                         
+                             .mp4'                                              
+Animation 76: Transform(Text('Cycle 0')), etc.:   0%|          | 0/27 [00:00<?, ?it/s]Animation 76: Transform(Text('Cycle 0')), etc.:  19%|█▊        | 5/27 [00:00<00:00, 44.33it/s]Animation 76: Transform(Text('Cycle 0')), etc.:  37%|███▋      | 10/27 [00:00<00:00, 42.70it/s]Animation 76: Transform(Text('Cycle 0')), etc.:  56%|█████▌    | 15/27 [00:00<00:00, 42.88it/s]Animation 76: Transform(Text('Cycle 0')), etc.:  74%|███████▍  | 20/27 [00:00<00:00, 42.57it/s]Animation 76: Transform(Text('Cycle 0')), etc.:  93%|█████████▎| 25/27 [00:00<00:00, 43.92it/s]                                                                                               [10/31/26 21:19:32] INFO     Animation 76 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/b8840e71425a                         
+                             8a4a79d62e68e2145bfec4f5df                         
+                             6a8e14335a2463daf67fe37138                         
+                             .mp4'                                              
+[10/31/26 21:19:33] INFO     Animation 77 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/cc770516d606                         
+                             11a33f58d74cac13cb5d21bcc8                         
+                             17665576c68526724f04f8bb49                         
+                             .mp4'                                              
+Animation 78: FadeOut(Text('Cycle 0')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 78: FadeOut(Text('Cycle 0')):  67%|██████▋   | 20/30 [00:00<00:00, 195.51it/s]                                                                                                            INFO     Animation 78 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/acd1f762fcc3                         
+                             b58d2d96909f84575c969eacfd                         
+                             c7046174ef37eeaede965c4bfb                         
+                             .mp4'                                              
+Animation 79: Transform(Text('Step 1: find the five stages')):   0%|          | 0/18 [00:00<?, ?it/s]Animation 79: Transform(Text('Step 1: find the five stages')):  28%|██▊       | 5/18 [00:00<00:00, 41.56it/s]Animation 79: Transform(Text('Step 1: find the five stages')):  56%|█████▌    | 10/18 [00:00<00:00, 41.47it/s]Animation 79: Transform(Text('Step 1: find the five stages')):  83%|████████▎ | 15/18 [00:00<00:00, 41.63it/s]                                                                                                              [10/31/26 21:19:34] INFO     Animation 79 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/39aefae7b22c                         
+                             aa0a24ea66f6eccf420636c661                         
+                             00a84ffc501d3ecf2599125fc0                         
+                             .mp4'                                              
+Animation 80: FadeOut(Group), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 80: FadeOut(Group), etc.:  20%|██        | 6/30 [00:00<00:00, 52.05it/s]Animation 80: FadeOut(Group), etc.:  40%|████      | 12/30 [00:00<00:00, 42.03it/s]Animation 80: FadeOut(Group), etc.:  57%|█████▋    | 17/30 [00:00<00:00, 39.66it/s]Animation 80: FadeOut(Group), etc.:  77%|███████▋  | 23/30 [00:00<00:00, 43.87it/s]Animation 80: FadeOut(Group), etc.:  97%|█████████▋| 29/30 [00:00<00:00, 46.86it/s]                                                                                   [10/31/26 21:19:36] INFO     Animation 80 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/62f5c4c57580                         
+                             8a7ec2dcff505a6169fbf1e0b4                         
+                             ba6d782bce5d3e3e94780916c6                         
+                             .mp4'                                              
+Animation 81: FadeIn(VGroup of 2 submobjects):   0%|          | 0/30 [00:00<?, ?it/s]Animation 81: FadeIn(VGroup of 2 submobjects):  27%|██▋       | 8/30 [00:00<00:00, 74.77it/s]Animation 81: FadeIn(VGroup of 2 submobjects):  57%|█████▋    | 17/30 [00:00<00:00, 78.05it/s]Animation 81: FadeIn(VGroup of 2 submobjects):  83%|████████▎ | 25/30 [00:00<00:00, 76.44it/s]                                                                                              [10/31/26 21:19:37] INFO     Animation 81 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/d754c74446c9                         
+                             e54dc5f2acf5d3245826594ba1                         
+                             2c36c2dc9296d1ba3ecac98ef5                         
+                             .mp4'                                              
+[10/31/26 21:19:40] INFO     Animation 82 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/50e5f6a17c71                         
+                             624997750d7e262cb3cfcb86b8                         
+                             e19524949b1061114ccd7c49df                         
+                             .mp4'                                              
+Animation 83: LaggedStart(Group), etc.:   0%|          | 0/54 [00:00<?, ?it/s]Animation 83: LaggedStart(Group), etc.:  17%|█▋        | 9/54 [00:00<00:00, 87.64it/s]Animation 83: LaggedStart(Group), etc.:  35%|███▌      | 19/54 [00:00<00:00, 89.10it/s]Animation 83: LaggedStart(Group), etc.:  52%|█████▏    | 28/54 [00:00<00:00, 87.19it/s]Animation 83: LaggedStart(Group), etc.:  69%|██████▊   | 37/54 [00:00<00:00, 85.86it/s]Animation 83: LaggedStart(Group), etc.:  85%|████████▌ | 46/54 [00:00<00:00, 82.52it/s]                                                                                       [10/31/26 21:19:42] INFO     Animation 83 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/d9db7207b7ee                         
+                             6ce302ac87cd286e8178b4848a                         
+                             c1035110d53cb448574ab894e5                         
+                             .mp4'                                              
+[10/31/26 21:19:46] INFO     Animation 84 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/d754282ec650                         
+                             32817bd5b6403177405d35a5b9                         
+                             823bdbc8027f7b6501a99e29e1                         
+                             .mp4'                                              
+[10/31/26 21:19:51] INFO     Animation 85 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/f60e8c8f3125                         
+                             4e2bd471ce788ef9d474af3e84                         
+                             81650f2ad7ab264101051173ef                         
+                             .mp4'                                              
+[10/31/26 21:19:55] INFO     Animation 86 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/6e189c2e42a4                         
+                             fa3767e736c0af8c6e3efaf2c7                         
+                             5c4d15209121da026abe30e12e                         
+                             .mp4'                                              
+Animation 87: FadeOut(Text('Step 1: find the five stages')), etc.:   0%|          | 0/18 [00:00<?, ?it/s]Animation 87: FadeOut(Text('Step 1: find the five stages')), etc.:  22%|██▏       | 4/18 [00:00<00:00, 38.93it/s]Animation 87: FadeOut(Text('Step 1: find the five stages')), etc.:  56%|█████▌    | 10/18 [00:00<00:00, 45.92it/s]Animation 87: FadeOut(Text('Step 1: find the five stages')), etc.:  89%|████████▉ | 16/18 [00:00<00:00, 48.20it/s]                                                                                                                  [10/31/26 21:19:56] INFO     Animation 87 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/ee8167cc26b0                         
+                             a8aa2d948319302045ba115c61                         
+                             32a93bdf33005fc925832b8635                         
+                             .mp4'                                              
+Animation 88: FadeIn(Text('Recap')):   0%|          | 0/15 [00:00<?, ?it/s]                                                                                               INFO     Animation 88 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/14e385823bb0                         
+                             c2ba9e8d135420b71fbf3e0d95                         
+                             b580c10fd3176cac976d81f106                         
+                             .mp4'                                              
+Animation 89: FadeIn(Text('•  Mark which hardware belongs to IF, ID, EX, MEM and WB.')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 89: FadeIn(Text('•  Mark which hardware belongs to IF, ID, EX, MEM and WB.')):  53%|█████▎    | 16/30 [00:00<00:00, 148.92it/s]                                                                                                                                         [10/31/26 21:19:57] INFO     Animation 89 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/26baaae9f9d5                         
+                             bef9fd7c314b81bf841e00db8c                         
+                             f43f9ce83f76d59353db7c573c                         
+                             .mp4'                                              
+[10/31/26 21:19:58] INFO     Animation 90 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/bebd751b43a6                         
+                             feb13b05abca3ef2bc37c0523e                         
+                             0d65405dbf84a7deba33a59934                         
+                             .mp4'                                              
+Animation 91: FadeIn(Text("•  Without registers, a new instruction would overwrite the old one's signals.")):   0%|          | 0/30 [00:00<?, ?it/s]Animation 91: FadeIn(Text("•  Without registers, a new instruction would overwrite the old one's signals.")):  33%|███▎      | 10/30 [00:00<00:00, 93.51it/s]Animation 91: FadeIn(Text("•  Without registers, a new instruction would overwrite the old one's signals.")):  67%|██████▋   | 20/30 [00:00<00:00, 93.66it/s]Animation 91: FadeIn(Text("•  Without registers, a new instruction would overwrite the old one's signals.")): 100%|██████████| 30/30 [00:00<00:00, 95.22it/s]                                                                                                                                                             [10/31/26 21:19:59] INFO     Animation 91 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/8e875c87ef57                         
+                             6da0d58cd890a63ae0073c7fe7                         
+                             cdf21cfc7eb1b55f29ea1c346e                         
+                             .mp4'                                              
+[10/31/26 21:20:01] INFO     Animation 92 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/cae35e9f6d2c                         
+                             19a30efdaf7d0b190298d6493d                         
+                             586b14332891aaf11dd1fa5a53                         
+                             .mp4'                                              
+Animation 93: FadeIn(Text('•  Insert 4 pipeline registers: IF/ID, ID/EX, EX/MEM, MEM/WB.')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 93: FadeIn(Text('•  Insert 4 pipeline registers: IF/ID, ID/EX, EX/MEM, MEM/WB.')):  47%|████▋     | 14/30 [00:00<00:00, 133.89it/s]Animation 93: FadeIn(Text('•  Insert 4 pipeline registers: IF/ID, ID/EX, EX/MEM, MEM/WB.')):  93%|█████████▎| 28/30 [00:00<00:00, 123.37it/s]                                                                                                                                                                 INFO     Animation 93 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/30a5b146e6f7                         
+                             a1ef5c1fc5507875dbf5bb2fd3                         
+                             16f311687c3f14ca099d7ad5ec                         
+                             .mp4'                                              
+[10/31/26 21:20:02] INFO     Animation 94 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/6426df386d8b                         
+                             4e7fdc968b60e57de0b0d24bbe                         
+                             aa807751f17f754241bba87621                         
+                             .mp4'                                              
+Animation 95: FadeIn(Text('•  Each register stores everything later stages still need.')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 95: FadeIn(Text('•  Each register stores everything later stages still need.')):  40%|████      | 12/30 [00:00<00:00, 109.97it/s]Animation 95: FadeIn(Text('•  Each register stores everything later stages still need.')):  77%|███████▋  | 23/30 [00:00<00:00, 103.65it/s]                                                                                                                                           [10/31/26 21:20:03] INFO     Animation 95 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/5f8991153300                         
+                             6906c30cd58d06d87ac45b3f5a                         
+                             7268a6c6a520f071b075872230                         
+                             .mp4'                                              
+[10/31/26 21:20:04] INFO     Animation 96 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/804fa553a863                         
+                             70020ebe3f45a18af2998d0dd5                         
+                             b8e63df8572cc145b13867b70f                         
+                             .mp4'                                              
+Animation 97: FadeIn(Text('•  At every clock edge, every instruction moves one stage to the right.')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 97: FadeIn(Text('•  At every clock edge, every instruction moves one stage to the right.')):  37%|███▋      | 11/30 [00:00<00:00, 103.83it/s]Animation 97: FadeIn(Text('•  At every clock edge, every instruction moves one stage to the right.')):  73%|███████▎  | 22/30 [00:00<00:00, 104.68it/s]                                                                                                                                                       [10/31/26 21:20:05] INFO     Animation 97 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/26fc2031f8a5                         
+                             c80c8919404798c48b4754ca28                         
+                             1156361520106c94e37cad2d68                         
+                             .mp4'                                              
+[10/31/26 21:20:06] INFO     Animation 98 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/e267dce09e8a                         
+                             b1cab4d7992624a7e5859ef5b6                         
+                             7e082b6eb8ac7b645d1f51002f                         
+                             .mp4'                                              
+Animation 99: FadeIn(Text('Next: Signals that must travel with the instruction')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 99: FadeIn(Text('Next: Signals that must travel with the instruction')):  57%|█████▋    | 17/30 [00:00<00:00, 162.18it/s]                                                                                                                                   [10/31/26 21:20:07] INFO     Animation 99 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/25bf1e95cd6b                         
+                             720c3b31a9cfea411d2072e27e                         
+                             34c2a950bda6a428dca6cf3311                         
+                             .mp4'                                              
+[10/31/26 21:20:08] INFO     Animation 100 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/b19e0b92b4bf                         
+                             89de3df5bd3a6a4db150054f13                         
+                             f133f957ee810ca4be97812798                         
+                             .mp4'                                              
+[10/31/26 21:20:09] INFO     Animation 101 : Partial    scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/partial_movie_files/L3_                         
+                             CutIntoStages/1e3695ab71b0                         
+                             cf34de5560dc33805def530772                         
+                             5e129ea69b8922db4e2a0a951f                         
+                             .mp4'                                              
+                    INFO     Combining to Movie file.   scene_file_writer.py:877
+                    INFO                                scene_file_writer.py:999
+                             File ready at                                      
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/03_cut_into_stages/video                         
+                             s/l3_cut_into_stages/1080p                         
+                             30/L3_CutIntoStages.mp4'                           
+                                                                                
+                    INFO     The segment cache exceeded 100 files; caching.py:61
+                             removed 2 least recently used                      
+                             segment(s). Change max_files_cached                
+                             to adjust this limit.                              
+                    INFO     Subcaption file has been   scene_file_writer.py:994
+                             written as                                         
+                             /home/ramdas/erts/Sandbox/                         
+                             riscv-cpu/animations/media                         
+                             /03_cut_into_stages/videos                         
+                             /l3_cut_into_stages/1080p3                         
+                             0/L3_CutIntoStages.srt                             
+                    INFO     Rendered L3_CutIntoStages            manager.py:226
+                             Played 102 animations                              

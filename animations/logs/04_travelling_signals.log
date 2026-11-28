@@ -1,0 +1,760 @@
+Manim Community v0.22.1
+
+Animation 0: FadeIn(Text('Lesson 4')), etc.:   0%|          | 0/36 [00:00<?, ?it/s]Animation 0: FadeIn(Text('Lesson 4')), etc.:  14%|█▍        | 5/36 [00:00<00:00, 45.35it/s]Animation 0: FadeIn(Text('Lesson 4')), etc.:  31%|███       | 11/36 [00:00<00:00, 51.39it/s]Animation 0: FadeIn(Text('Lesson 4')), etc.:  47%|████▋     | 17/36 [00:00<00:00, 49.53it/s]Animation 0: FadeIn(Text('Lesson 4')), etc.:  64%|██████▍   | 23/36 [00:00<00:00, 52.74it/s]Animation 0: FadeIn(Text('Lesson 4')), etc.:  81%|████████  | 29/36 [00:00<00:00, 54.96it/s]Animation 0: FadeIn(Text('Lesson 4')), etc.:  97%|█████████▋| 35/36 [00:00<00:00, 55.60it/s]                                                                                            [10/31/26 21:09:51] INFO     Animation 0 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/63ec334bce859a4b4c2a874f                         
+                             e2dd17ee874f00482a660bf1c8                         
+                             d77f158bce7371.mp4'                                
+Animation 1: FadeIn(Text('From a single-cycle CPU to a pipelined CPU')), etc.:   0%|          | 0/54 [00:00<?, ?it/s]Animation 1: FadeIn(Text('From a single-cycle CPU to a pipelined CPU')), etc.:  13%|█▎        | 7/54 [00:00<00:00, 62.53it/s]Animation 1: FadeIn(Text('From a single-cycle CPU to a pipelined CPU')), etc.:  28%|██▊       | 15/54 [00:00<00:00, 70.08it/s]Animation 1: FadeIn(Text('From a single-cycle CPU to a pipelined CPU')), etc.:  44%|████▍     | 24/54 [00:00<00:00, 76.70it/s]Animation 1: FadeIn(Text('From a single-cycle CPU to a pipelined CPU')), etc.:  59%|█████▉    | 32/54 [00:00<00:00, 75.09it/s]Animation 1: FadeIn(Text('From a single-cycle CPU to a pipelined CPU')), etc.:  74%|███████▍  | 40/54 [00:00<00:00, 73.47it/s]Animation 1: FadeIn(Text('From a single-cycle CPU to a pipelined CPU')), etc.:  89%|████████▉ | 48/54 [00:00<00:00, 75.26it/s]                                                                                                                              [10/31/26 21:09:53] INFO     Animation 1 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/95dde17176a76293d9c15779                         
+                             7baa25da6f94e128fa5fc42a3d                         
+                             e365fda121101a.mp4'                                
+[10/31/26 21:09:54] INFO     Animation 2 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/73fb3f96903357a6ede83647                         
+                             96c5e2c0d47bcd91b7034376e7                         
+                             224d73a7459c68.mp4'                                
+Animation 3: FadeOut(VGroup of 2 submobjects):   0%|          | 0/30 [00:00<?, ?it/s]Animation 3: FadeOut(VGroup of 2 submobjects):  17%|█▋        | 5/30 [00:00<00:00, 45.34it/s]Animation 3: FadeOut(VGroup of 2 submobjects):  37%|███▋      | 11/30 [00:00<00:00, 50.73it/s]Animation 3: FadeOut(VGroup of 2 submobjects):  57%|█████▋    | 17/30 [00:00<00:00, 49.96it/s]Animation 3: FadeOut(VGroup of 2 submobjects):  77%|███████▋  | 23/30 [00:00<00:00, 51.21it/s]Animation 3: FadeOut(VGroup of 2 submobjects):  97%|█████████▋| 29/30 [00:00<00:00, 49.89it/s]                                                                                              [10/31/26 21:09:55] INFO     Animation 3 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/74c021271a14e41334f81c61                         
+                             eb2b5c6a107dcf168dae88665e                         
+                             a16492145a96f2.mp4'                                
+Animation 4: FadeIn(Text('Where we are')):   0%|          | 0/15 [00:00<?, ?it/s]Animation 4: FadeIn(Text('Where we are')):  87%|████████▋ | 13/15 [00:00<00:00, 125.23it/s]                                                                                           [10/31/26 21:09:56] INFO     Animation 4 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/85168f5d1ed6f20cef5dd0dd                         
+                             e625fa80c1151158ac7d0d2998                         
+                             e86853a237087c.mp4'                                
+Animation 5: FadeIn(VGroup of 10 submobjects):   0%|          | 0/45 [00:00<?, ?it/s]Animation 5: FadeIn(VGroup of 10 submobjects):   9%|▉         | 4/45 [00:00<00:01, 29.04it/s]Animation 5: FadeIn(VGroup of 10 submobjects):  16%|█▌        | 7/45 [00:00<00:01, 29.09it/s]Animation 5: FadeIn(VGroup of 10 submobjects):  22%|██▏       | 10/45 [00:00<00:01, 26.02it/s]Animation 5: FadeIn(VGroup of 10 submobjects):  29%|██▉       | 13/45 [00:00<00:01, 24.12it/s]Animation 5: FadeIn(VGroup of 10 submobjects):  36%|███▌      | 16/45 [00:00<00:01, 24.88it/s]Animation 5: FadeIn(VGroup of 10 submobjects):  42%|████▏     | 19/45 [00:00<00:01, 24.25it/s]Animation 5: FadeIn(VGroup of 10 submobjects):  49%|████▉     | 22/45 [00:00<00:00, 24.76it/s]Animation 5: FadeIn(VGroup of 10 submobjects):  56%|█████▌    | 25/45 [00:00<00:00, 24.77it/s]Animation 5: FadeIn(VGroup of 10 submobjects):  62%|██████▏   | 28/45 [00:01<00:00, 23.40it/s]Animation 5: FadeIn(VGroup of 10 submobjects):  69%|██████▉   | 31/45 [00:01<00:00, 23.25it/s]Animation 5: FadeIn(VGroup of 10 submobjects):  76%|███████▌  | 34/45 [00:01<00:00, 22.90it/s]Animation 5: FadeIn(VGroup of 10 submobjects):  82%|████████▏ | 37/45 [00:01<00:00, 21.81it/s]Animation 5: FadeIn(VGroup of 10 submobjects):  89%|████████▉ | 40/45 [00:01<00:00, 22.63it/s]Animation 5: FadeIn(VGroup of 10 submobjects):  96%|█████████▌| 43/45 [00:01<00:00, 22.87it/s]                                                                                              [10/31/26 21:10:00] INFO     Animation 5 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/28632872d4f4b3e44d70851f                         
+                             ae8ce440190374039743be8d39                         
+                             9817f249634280.mp4'                                
+[10/31/26 21:10:11] INFO     Animation 6 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/19947ffb899b07c692a8d334                         
+                             6a98e8453473601b06b4d94d3f                         
+                             a61c4e9c51e99d.mp4'                                
+Animation 7: Transform(Text('Where we are')):   0%|          | 0/18 [00:00<?, ?it/s]Animation 7: Transform(Text('Where we are')):  22%|██▏       | 4/18 [00:00<00:00, 29.48it/s]Animation 7: Transform(Text('Where we are')):  39%|███▉      | 7/18 [00:00<00:00, 28.28it/s]Animation 7: Transform(Text('Where we are')):  56%|█████▌    | 10/18 [00:00<00:00, 27.65it/s]Animation 7: Transform(Text('Where we are')):  72%|███████▏  | 13/18 [00:00<00:00, 25.97it/s]Animation 7: Transform(Text('Where we are')):  89%|████████▉ | 16/18 [00:00<00:00, 24.96it/s]                                                                                             [10/31/26 21:10:12] INFO     Animation 7 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/588da66116f4ec8650dd757d                         
+                             a19ac51e55330703c07abdf133                         
+                             1160d5ca61400c.mp4'                                
+Animation 8: Indicate(VGroup of 2 submobjects):   0%|          | 0/30 [00:00<?, ?it/s]Animation 8: Indicate(VGroup of 2 submobjects):  13%|█▎        | 4/30 [00:00<00:00, 31.63it/s]Animation 8: Indicate(VGroup of 2 submobjects):  27%|██▋       | 8/30 [00:00<00:00, 30.78it/s]Animation 8: Indicate(VGroup of 2 submobjects):  40%|████      | 12/30 [00:00<00:00, 30.08it/s]Animation 8: Indicate(VGroup of 2 submobjects):  53%|█████▎    | 16/30 [00:00<00:00, 29.43it/s]Animation 8: Indicate(VGroup of 2 submobjects):  63%|██████▎   | 19/30 [00:00<00:00, 26.93it/s]Animation 8: Indicate(VGroup of 2 submobjects):  73%|███████▎  | 22/30 [00:00<00:00, 26.36it/s]Animation 8: Indicate(VGroup of 2 submobjects):  83%|████████▎ | 25/30 [00:00<00:00, 26.80it/s]Animation 8: Indicate(VGroup of 2 submobjects):  93%|█████████▎| 28/30 [00:00<00:00, 27.54it/s]                                                                                               [10/31/26 21:10:14] INFO     Animation 8 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/7ee77cba0587982ac1ba47ba                         
+                             920e57888df245d7d15e0c2b5f                         
+                             ba570dee07bfc6.mp4'                                
+[10/31/26 21:10:20] INFO     Animation 9 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/5f6c55af0f31ba39b9f8df9b                         
+                             808fad3a601ee1fb20cb8ee380                         
+                             dae0170ecc382a.mp4'                                
+Animation 10: Create(VGroup of 4 submobjects), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 10: Create(VGroup of 4 submobjects), etc.:  27%|██▋       | 8/30 [00:00<00:00, 73.12it/s]Animation 10: Create(VGroup of 4 submobjects), etc.:  53%|█████▎    | 16/30 [00:00<00:00, 75.22it/s]Animation 10: Create(VGroup of 4 submobjects), etc.:  80%|████████  | 24/30 [00:00<00:00, 76.66it/s]                                                                                                    [10/31/26 21:10:22] INFO     Animation 10 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/096ae8964cd6224805b6a61d                         
+                             caceed5ccb41b4b99eadf52641                         
+                             40c4d2e5d8439d.mp4'                                
+[10/31/26 21:10:28] INFO     Animation 11 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/c3acefa32ff8b96d395d2a8b                         
+                             0b702ec4f71a47d942805dbc95                         
+                             d9bd79b530b329.mp4'                                
+Animation 12: FadeIn(VGroup of 2 submobjects):   0%|          | 0/30 [00:00<?, ?it/s]Animation 12: FadeIn(VGroup of 2 submobjects):  43%|████▎     | 13/30 [00:00<00:00, 128.78it/s]Animation 12: FadeIn(VGroup of 2 submobjects):  87%|████████▋ | 26/30 [00:00<00:00, 102.28it/s]                                                                                               [10/31/26 21:10:29] INFO     Animation 12 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/9ae901d173f6e92db95a7af0                         
+                             8dd52dc3d4527ffac707f4a97b                         
+                             9c2a159982ea01.mp4'                                
+[10/31/26 21:10:33] INFO     Animation 13 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/93c561dbb533c28064233a72                         
+                             81aa5c1c3e51cbb9f324b3bd61                         
+                             47f40b8add3263.mp4'                                
+Animation 14: _MethodAnimation(VGroup of 2 submobjects), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 14: _MethodAnimation(VGroup of 2 submobjects), etc.:  30%|███       | 9/30 [00:00<00:00, 81.58it/s]Animation 14: _MethodAnimation(VGroup of 2 submobjects), etc.:  60%|██████    | 18/30 [00:00<00:00, 83.27it/s]Animation 14: _MethodAnimation(VGroup of 2 submobjects), etc.:  90%|█████████ | 27/30 [00:00<00:00, 82.95it/s]                                                                                                              [10/31/26 21:10:34] INFO     Animation 14 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/021cf84f320c7d6f21d6a467                         
+                             9d10e59a9eab92f4d61fcd374f                         
+                             cb5ca1f959f66a.mp4'                                
+[10/31/26 21:10:48] INFO     Animation 15 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/7d6f742204f5e1f28f1aa0d8                         
+                             645630db0c050ab9bf7a2ed2dd                         
+                             90a250e960eb56.mp4'                                
+Animation 16: FadeIn(Text("control unit now decodes the add,\nbut the load in EX needs the load's signals!")), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 16: FadeIn(Text("control unit now decodes the add,\nbut the load in EX needs the load's signals!")), etc.:  10%|█         | 3/30 [00:00<00:01, 22.57it/s]Animation 16: FadeIn(Text("control unit now decodes the add,\nbut the load in EX needs the load's signals!")), etc.:  20%|██        | 6/30 [00:00<00:01, 17.69it/s]Animation 16: FadeIn(Text("control unit now decodes the add,\nbut the load in EX needs the load's signals!")), etc.:  27%|██▋       | 8/30 [00:00<00:01, 18.44it/s]Animation 16: FadeIn(Text("control unit now decodes the add,\nbut the load in EX needs the load's signals!")), etc.:  37%|███▋      | 11/30 [00:00<00:00, 19.98it/s]Animation 16: FadeIn(Text("control unit now decodes the add,\nbut the load in EX needs the load's signals!")), etc.:  47%|████▋     | 14/30 [00:00<00:00, 19.51it/s]Animation 16: FadeIn(Text("control unit now decodes the add,\nbut the load in EX needs the load's signals!")), etc.:  53%|█████▎    | 16/30 [00:00<00:00, 18.85it/s]Animation 16: FadeIn(Text("control unit now decodes the add,\nbut the load in EX needs the load's signals!")), etc.:  60%|██████    | 18/30 [00:00<00:00, 18.96it/s]Animation 16: FadeIn(Text("control unit now decodes the add,\nbut the load in EX needs the load's signals!")), etc.:  70%|███████   | 21/30 [00:01<00:00, 19.81it/s]Animation 16: FadeIn(Text("control unit now decodes the add,\nbut the load in EX needs the load's signals!")), etc.:  77%|███████▋  | 23/30 [00:01<00:00, 19.79it/s]Animation 16: FadeIn(Text("control unit now decodes the add,\nbut the load in EX needs the load's signals!")), etc.:  87%|████████▋ | 26/30 [00:01<00:00, 20.18it/s]Animation 16: FadeIn(Text("control unit now decodes the add,\nbut the load in EX needs the load's signals!")), etc.:  97%|█████████▋| 29/30 [00:01<00:00, 19.09it/s]                                                                                                                                                                    [10/31/26 21:10:50] INFO     Animation 16 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/93ec059a4f570824edd80a15                         
+                             a8ceecab26e631eb20e50dc6b7                         
+                             a6a70d257e726c.mp4'                                
+[10/31/26 21:10:53] INFO     Animation 17 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/430d2ce357973027605f12e0                         
+                             cd2bc18dbe54c8c3aaeb24da19                         
+                             7d1b6c5d49e71a.mp4'                                
+Animation 18: FadeOut(Text("control unit now decodes the add,\nbut the load in EX needs the load's signals!")), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 18: FadeOut(Text("control unit now decodes the add,\nbut the load in EX needs the load's signals!")), etc.:  10%|█         | 3/30 [00:00<00:01, 20.98it/s]Animation 18: FadeOut(Text("control unit now decodes the add,\nbut the load in EX needs the load's signals!")), etc.:  20%|██        | 6/30 [00:00<00:01, 22.36it/s]Animation 18: FadeOut(Text("control unit now decodes the add,\nbut the load in EX needs the load's signals!")), etc.:  30%|███       | 9/30 [00:00<00:00, 22.09it/s]Animation 18: FadeOut(Text("control unit now decodes the add,\nbut the load in EX needs the load's signals!")), etc.:  40%|████      | 12/30 [00:00<00:00, 21.20it/s]Animation 18: FadeOut(Text("control unit now decodes the add,\nbut the load in EX needs the load's signals!")), etc.:  50%|█████     | 15/30 [00:00<00:00, 19.64it/s]Animation 18: FadeOut(Text("control unit now decodes the add,\nbut the load in EX needs the load's signals!")), etc.:  57%|█████▋    | 17/30 [00:00<00:00, 19.40it/s]Animation 18: FadeOut(Text("control unit now decodes the add,\nbut the load in EX needs the load's signals!")), etc.:  63%|██████▎   | 19/30 [00:00<00:00, 19.15it/s]Animation 18: FadeOut(Text("control unit now decodes the add,\nbut the load in EX needs the load's signals!")), etc.:  70%|███████   | 21/30 [00:01<00:00, 19.03it/s]Animation 18: FadeOut(Text("control unit now decodes the add,\nbut the load in EX needs the load's signals!")), etc.:  80%|████████  | 24/30 [00:01<00:00, 19.49it/s]Animation 18: FadeOut(Text("control unit now decodes the add,\nbut the load in EX needs the load's signals!")), etc.:  87%|████████▋ | 26/30 [00:01<00:00, 19.04it/s]Animation 18: FadeOut(Text("control unit now decodes the add,\nbut the load in EX needs the load's signals!")), etc.:  93%|█████████▎| 28/30 [00:01<00:00, 19.19it/s]Animation 18: FadeOut(Text("control unit now decodes the add,\nbut the load in EX needs the load's signals!")), etc.: 100%|██████████| 30/30 [00:01<00:00, 18.31it/s]                                                                                                                                                                     [10/31/26 21:10:55] INFO     Animation 18 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/43161f8a3509f41bb497fd98                         
+                             b59a0a26c2edd06ada6ae68f7b                         
+                             815ebc8a1e2ea4.mp4'                                
+[10/31/26 21:11:05] INFO     Animation 19 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/f860ba41c60cae8f748abad5                         
+                             9b8214f586ffb978180b0ca835                         
+                             bb9abea96adac9.mp4'                                
+Animation 20: FadeIn(VGroup of 3 submobjects), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 20: FadeIn(VGroup of 3 submobjects), etc.:  20%|██        | 6/30 [00:00<00:00, 54.33it/s]Animation 20: FadeIn(VGroup of 3 submobjects), etc.:  40%|████      | 12/30 [00:00<00:00, 46.64it/s]Animation 20: FadeIn(VGroup of 3 submobjects), etc.:  57%|█████▋    | 17/30 [00:00<00:00, 43.60it/s]Animation 20: FadeIn(VGroup of 3 submobjects), etc.:  73%|███████▎  | 22/30 [00:00<00:00, 41.63it/s]Animation 20: FadeIn(VGroup of 3 submobjects), etc.:  90%|█████████ | 27/30 [00:00<00:00, 40.64it/s]                                                                                                    [10/31/26 21:11:07] INFO     Animation 20 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/2ce10dfa2d8eb4448e66801e                         
+                             b1eebcbf5f137c92c7633f014d                         
+                             fb986a54b25a8c.mp4'                                
+[10/31/26 21:11:13] INFO     Animation 21 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/7f6238180ada8d973db09d51                         
+                             bdbbb6e0d2272c02b8d92ae9ee                         
+                             c22fc83a73d18d.mp4'                                
+Animation 22: _MethodAnimation(VGroup of 2 submobjects), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 22: _MethodAnimation(VGroup of 2 submobjects), etc.:  10%|█         | 3/30 [00:00<00:01, 22.26it/s]Animation 22: _MethodAnimation(VGroup of 2 submobjects), etc.:  20%|██        | 6/30 [00:00<00:01, 21.64it/s]Animation 22: _MethodAnimation(VGroup of 2 submobjects), etc.:  30%|███       | 9/30 [00:00<00:00, 21.28it/s]Animation 22: _MethodAnimation(VGroup of 2 submobjects), etc.:  40%|████      | 12/30 [00:00<00:00, 21.83it/s]Animation 22: _MethodAnimation(VGroup of 2 submobjects), etc.:  50%|█████     | 15/30 [00:00<00:00, 21.97it/s]Animation 22: _MethodAnimation(VGroup of 2 submobjects), etc.:  60%|██████    | 18/30 [00:00<00:00, 22.79it/s]Animation 22: _MethodAnimation(VGroup of 2 submobjects), etc.:  70%|███████   | 21/30 [00:00<00:00, 21.33it/s]Animation 22: _MethodAnimation(VGroup of 2 submobjects), etc.:  80%|████████  | 24/30 [00:01<00:00, 21.01it/s]Animation 22: _MethodAnimation(VGroup of 2 submobjects), etc.:  90%|█████████ | 27/30 [00:01<00:00, 20.52it/s]Animation 22: _MethodAnimation(VGroup of 2 submobjects), etc.: 100%|██████████| 30/30 [00:01<00:00, 20.65it/s]                                                                                                              [10/31/26 21:11:15] INFO     Animation 22 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/d9fa5bfe8bce7cd9e6fa4de5                         
+                             4de0dc62d878f0f1525fb9a83b                         
+                             0c5a9c1bfa3985.mp4'                                
+[10/31/26 21:11:25] INFO     Animation 23 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/0a01459b10183f2e975f82d6                         
+                             97f6e58d34589b1b9db07f1b2b                         
+                             176ecdef09bc4f.mp4'                                
+Animation 24: _MethodAnimation(VGroup of 2 submobjects):   0%|          | 0/24 [00:00<?, ?it/s]Animation 24: _MethodAnimation(VGroup of 2 submobjects):  21%|██        | 5/24 [00:00<00:00, 46.24it/s]Animation 24: _MethodAnimation(VGroup of 2 submobjects):  42%|████▏     | 10/24 [00:00<00:00, 40.60it/s]Animation 24: _MethodAnimation(VGroup of 2 submobjects):  62%|██████▎   | 15/24 [00:00<00:00, 40.49it/s]Animation 24: _MethodAnimation(VGroup of 2 submobjects):  83%|████████▎ | 20/24 [00:00<00:00, 43.75it/s]                                                                                                        [10/31/26 21:11:27] INFO     Animation 24 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/ea24d4f94d4367b480cacfa4                         
+                             b96d9b72e6b9fa3c9422fcfa27                         
+                             9c28203862f174.mp4'                                
+Animation 25: _MethodAnimation(VGroup of 2 submobjects), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 25: _MethodAnimation(VGroup of 2 submobjects), etc.:  10%|█         | 3/30 [00:00<00:01, 19.96it/s]Animation 25: _MethodAnimation(VGroup of 2 submobjects), etc.:  17%|█▋        | 5/30 [00:00<00:01, 18.89it/s]Animation 25: _MethodAnimation(VGroup of 2 submobjects), etc.:  27%|██▋       | 8/30 [00:00<00:01, 19.96it/s]Animation 25: _MethodAnimation(VGroup of 2 submobjects), etc.:  37%|███▋      | 11/30 [00:00<00:00, 20.18it/s]Animation 25: _MethodAnimation(VGroup of 2 submobjects), etc.:  47%|████▋     | 14/30 [00:00<00:00, 20.56it/s]Animation 25: _MethodAnimation(VGroup of 2 submobjects), etc.:  57%|█████▋    | 17/30 [00:00<00:00, 20.02it/s]Animation 25: _MethodAnimation(VGroup of 2 submobjects), etc.:  67%|██████▋   | 20/30 [00:00<00:00, 20.48it/s]Animation 25: _MethodAnimation(VGroup of 2 submobjects), etc.:  77%|███████▋  | 23/30 [00:01<00:00, 21.05it/s]Animation 25: _MethodAnimation(VGroup of 2 submobjects), etc.:  87%|████████▋ | 26/30 [00:01<00:00, 22.30it/s]Animation 25: _MethodAnimation(VGroup of 2 submobjects), etc.:  97%|█████████▋| 29/30 [00:01<00:00, 22.90it/s]                                                                                                              [10/31/26 21:11:29] INFO     Animation 25 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/6f954fd4598fd9a59dfc37c9                         
+                             5d1357e954c00fd106d93b7f6a                         
+                             3b9a054058d1ea.mp4'                                
+[10/31/26 21:11:35] INFO     Animation 26 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/0aa9869f1d91673158b3bf40                         
+                             b144380c2ff0776f058806353a                         
+                             7426da55b05c54.mp4'                                
+Animation 27: _MethodAnimation(VGroup of 2 submobjects):   0%|          | 0/24 [00:00<?, ?it/s]Animation 27: _MethodAnimation(VGroup of 2 submobjects):  25%|██▌       | 6/24 [00:00<00:00, 51.73it/s]Animation 27: _MethodAnimation(VGroup of 2 submobjects):  50%|█████     | 12/24 [00:00<00:00, 50.13it/s]Animation 27: _MethodAnimation(VGroup of 2 submobjects):  75%|███████▌  | 18/24 [00:00<00:00, 53.02it/s]Animation 27: _MethodAnimation(VGroup of 2 submobjects): 100%|██████████| 24/24 [00:00<00:00, 49.67it/s]                                                                                                        [10/31/26 21:11:36] INFO     Animation 27 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/62ccd028eee7350239674e31                         
+                             5945fda1ee5d537544aa65b741                         
+                             e220c0398a792b.mp4'                                
+Animation 28: _MethodAnimation(VGroup of 2 submobjects), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 28: _MethodAnimation(VGroup of 2 submobjects), etc.:  10%|█         | 3/30 [00:00<00:01, 21.66it/s]Animation 28: _MethodAnimation(VGroup of 2 submobjects), etc.:  20%|██        | 6/30 [00:00<00:01, 22.09it/s]Animation 28: _MethodAnimation(VGroup of 2 submobjects), etc.:  30%|███       | 9/30 [00:00<00:00, 21.01it/s]Animation 28: _MethodAnimation(VGroup of 2 submobjects), etc.:  40%|████      | 12/30 [00:00<00:00, 21.98it/s]Animation 28: _MethodAnimation(VGroup of 2 submobjects), etc.:  50%|█████     | 15/30 [00:00<00:00, 21.71it/s]Animation 28: _MethodAnimation(VGroup of 2 submobjects), etc.:  60%|██████    | 18/30 [00:00<00:00, 20.81it/s]Animation 28: _MethodAnimation(VGroup of 2 submobjects), etc.:  70%|███████   | 21/30 [00:00<00:00, 21.26it/s]Animation 28: _MethodAnimation(VGroup of 2 submobjects), etc.:  80%|████████  | 24/30 [00:01<00:00, 21.91it/s]Animation 28: _MethodAnimation(VGroup of 2 submobjects), etc.:  90%|█████████ | 27/30 [00:01<00:00, 22.30it/s]Animation 28: _MethodAnimation(VGroup of 2 submobjects), etc.: 100%|██████████| 30/30 [00:01<00:00, 22.83it/s]                                                                                                              [10/31/26 21:11:39] INFO     Animation 28 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/576075785282512ed4bdcb79                         
+                             62b5939c673e3dc7175674c9e4                         
+                             8664cdd2dc0b5c.mp4'                                
+[10/31/26 21:11:45] INFO     Animation 29 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/51ddbd85a9186d9967616067                         
+                             588ccf88e8875f4f3e14d05e7e                         
+                             06fb093c0b7328.mp4'                                
+Animation 30: _MethodAnimation(VGroup of 2 submobjects):   0%|          | 0/24 [00:00<?, ?it/s]Animation 30: _MethodAnimation(VGroup of 2 submobjects):  25%|██▌       | 6/24 [00:00<00:00, 59.95it/s]Animation 30: _MethodAnimation(VGroup of 2 submobjects):  50%|█████     | 12/24 [00:00<00:00, 53.08it/s]Animation 30: _MethodAnimation(VGroup of 2 submobjects):  75%|███████▌  | 18/24 [00:00<00:00, 51.86it/s]Animation 30: _MethodAnimation(VGroup of 2 submobjects): 100%|██████████| 24/24 [00:00<00:00, 50.08it/s]                                                                                                        [10/31/26 21:11:46] INFO     Animation 30 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/862fd327d2188342f329d112                         
+                             f84ce0c5b2797f9c4517c23171                         
+                             e5e6c4db255747.mp4'                                
+[10/31/26 21:11:57] INFO     Animation 31 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/58b64b41c8faf19971e90e99                         
+                             aa241b4064dc7d368ae10f7ab8                         
+                             601065b7f27509.mp4'                                
+Animation 32: FadeOut(BackgroundRectangle), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 32: FadeOut(BackgroundRectangle), etc.:  17%|█▋        | 5/30 [00:00<00:00, 40.99it/s]Animation 32: FadeOut(BackgroundRectangle), etc.:  33%|███▎      | 10/30 [00:00<00:00, 41.55it/s]Animation 32: FadeOut(BackgroundRectangle), etc.:  50%|█████     | 15/30 [00:00<00:00, 41.70it/s]Animation 32: FadeOut(BackgroundRectangle), etc.:  67%|██████▋   | 20/30 [00:00<00:00, 41.08it/s]Animation 32: FadeOut(BackgroundRectangle), etc.:  83%|████████▎ | 25/30 [00:00<00:00, 40.29it/s]Animation 32: FadeOut(BackgroundRectangle), etc.: 100%|██████████| 30/30 [00:00<00:00, 38.71it/s]                                                                                                 [10/31/26 21:11:59] INFO     Animation 32 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/2ede5d79301642f1c96e99bc                         
+                             c723f77ece1e9a066db173e0fb                         
+                             50ec4fba3a7d84.mp4'                                
+Animation 33: Transform(Text('Where we are')):   0%|          | 0/18 [00:00<?, ?it/s]Animation 33: Transform(Text('Where we are')):  17%|█▋        | 3/18 [00:00<00:00, 23.53it/s]Animation 33: Transform(Text('Where we are')):  33%|███▎      | 6/18 [00:00<00:00, 25.43it/s]Animation 33: Transform(Text('Where we are')):  50%|█████     | 9/18 [00:00<00:00, 26.06it/s]Animation 33: Transform(Text('Where we are')):  67%|██████▋   | 12/18 [00:00<00:00, 25.57it/s]Animation 33: Transform(Text('Where we are')):  83%|████████▎ | 15/18 [00:00<00:00, 26.83it/s]Animation 33: Transform(Text('Where we are')): 100%|██████████| 18/18 [00:00<00:00, 26.77it/s]                                                                                              [10/31/26 21:12:00] INFO     Animation 33 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/989263e7255ff8351785177a                         
+                             691102a16f520865f5be86cc76                         
+                             5789d48d7d496f.mp4'                                
+Animation 34: FadeIn(VGroup of 5 submobjects):   0%|          | 0/30 [00:00<?, ?it/s]Animation 34: FadeIn(VGroup of 5 submobjects):  20%|██        | 6/30 [00:00<00:00, 59.25it/s]Animation 34: FadeIn(VGroup of 5 submobjects):  40%|████      | 12/30 [00:00<00:00, 55.99it/s]Animation 34: FadeIn(VGroup of 5 submobjects):  60%|██████    | 18/30 [00:00<00:00, 56.31it/s]Animation 34: FadeIn(VGroup of 5 submobjects):  80%|████████  | 24/30 [00:00<00:00, 55.06it/s]Animation 34: FadeIn(VGroup of 5 submobjects): 100%|██████████| 30/30 [00:00<00:00, 55.34it/s]                                                                                              [10/31/26 21:12:02] INFO     Animation 34 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/53fe395dbddd2a73d1f8c4c3                         
+                             7aed2ecf32b509f879e07f9e04                         
+                             eabf09a6fb73e6.mp4'                                
+[10/31/26 21:12:12] INFO     Animation 35 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/c63f111e5b7d823c76dc977f                         
+                             c25135a35108ed20812a2a2514                         
+                             0a7cbd0eb32b3b.mp4'                                
+Animation 36: Create(VGroup of 2 submobjects), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 36: Create(VGroup of 2 submobjects), etc.:  10%|█         | 3/30 [00:00<00:01, 26.01it/s]Animation 36: Create(VGroup of 2 submobjects), etc.:  20%|██        | 6/30 [00:00<00:00, 26.80it/s]Animation 36: Create(VGroup of 2 submobjects), etc.:  30%|███       | 9/30 [00:00<00:00, 26.71it/s]Animation 36: Create(VGroup of 2 submobjects), etc.:  40%|████      | 12/30 [00:00<00:00, 26.17it/s]Animation 36: Create(VGroup of 2 submobjects), etc.:  50%|█████     | 15/30 [00:00<00:00, 25.16it/s]Animation 36: Create(VGroup of 2 submobjects), etc.:  60%|██████    | 18/30 [00:00<00:00, 25.66it/s]Animation 36: Create(VGroup of 2 submobjects), etc.:  70%|███████   | 21/30 [00:00<00:00, 26.15it/s]Animation 36: Create(VGroup of 2 submobjects), etc.:  80%|████████  | 24/30 [00:00<00:00, 26.90it/s]Animation 36: Create(VGroup of 2 submobjects), etc.:  90%|█████████ | 27/30 [00:01<00:00, 26.84it/s]Animation 36: Create(VGroup of 2 submobjects), etc.: 100%|██████████| 30/30 [00:01<00:00, 27.17it/s]                                                                                                    [10/31/26 21:12:13] INFO     Animation 36 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/de499fb088cce9525ca18633                         
+                             852527e43d2ab46b85803a9f3d                         
+                             878edbb751a177.mp4'                                
+[10/31/26 21:12:21] INFO     Animation 37 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/e79e1fcc2df571ec0390851c                         
+                             3e7bc3f25cdfee3d6e3cb52a47                         
+                             9c0055c085195f.mp4'                                
+Animation 38: FadeIn(BackgroundRectangle), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 38: FadeIn(BackgroundRectangle), etc.:  20%|██        | 6/30 [00:00<00:00, 53.11it/s]Animation 38: FadeIn(BackgroundRectangle), etc.:  40%|████      | 12/30 [00:00<00:00, 52.38it/s]Animation 38: FadeIn(BackgroundRectangle), etc.:  60%|██████    | 18/30 [00:00<00:00, 49.19it/s]Animation 38: FadeIn(BackgroundRectangle), etc.:  77%|███████▋  | 23/30 [00:00<00:00, 48.69it/s]Animation 38: FadeIn(BackgroundRectangle), etc.:  97%|█████████▋| 29/30 [00:00<00:00, 50.69it/s]                                                                                                [10/31/26 21:12:22] INFO     Animation 38 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/80df37a8e0f1185c32ec0e53                         
+                             1567d40f5ecc8d04a5ddd2fc35                         
+                             2168847eea1690.mp4'                                
+[10/31/26 21:12:35] INFO     Animation 39 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/7f2510ef8de4139b2fd4ede7                         
+                             f94b78e78a044b64e3cdfdc9a5                         
+                             17fd7ce2728984.mp4'                                
+[10/31/26 21:12:36] INFO     Animation 40 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/ef8fe0f8d35ad636ef6175c5                         
+                             2d7f189d8f5099abcef6692a69                         
+                             e30411e67ee102.mp4'                                
+Animation 41: FadeOut(VGroup of 5 submobjects), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 41: FadeOut(VGroup of 5 submobjects), etc.:  20%|██        | 6/30 [00:00<00:00, 50.31it/s]Animation 41: FadeOut(VGroup of 5 submobjects), etc.:  40%|████      | 12/30 [00:00<00:00, 44.24it/s]Animation 41: FadeOut(VGroup of 5 submobjects), etc.:  57%|█████▋    | 17/30 [00:00<00:00, 42.61it/s]Animation 41: FadeOut(VGroup of 5 submobjects), etc.:  77%|███████▋  | 23/30 [00:00<00:00, 45.58it/s]Animation 41: FadeOut(VGroup of 5 submobjects), etc.:  93%|█████████▎| 28/30 [00:00<00:00, 44.95it/s]                                                                                                     [10/31/26 21:12:38] INFO     Animation 41 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/c8081bafb4843fb47be51cee                         
+                             d009a0c6f4bd222801b281275a                         
+                             0ff67fe90dd8bd.mp4'                                
+Animation 42: FadeOut(VGroup of 2 submobjects), etc.:   0%|          | 0/90 [00:00<?, ?it/s]Animation 42: FadeOut(VGroup of 2 submobjects), etc.:   4%|▍         | 4/90 [00:00<00:02, 34.08it/s]Animation 42: FadeOut(VGroup of 2 submobjects), etc.:   9%|▉         | 8/90 [00:00<00:02, 30.72it/s]Animation 42: FadeOut(VGroup of 2 submobjects), etc.:  13%|█▎        | 12/90 [00:00<00:02, 31.73it/s]Animation 42: FadeOut(VGroup of 2 submobjects), etc.:  18%|█▊        | 16/90 [00:00<00:02, 30.46it/s]Animation 42: FadeOut(VGroup of 2 submobjects), etc.:  22%|██▏       | 20/90 [00:00<00:02, 29.64it/s]Animation 42: FadeOut(VGroup of 2 submobjects), etc.:  26%|██▌       | 23/90 [00:00<00:02, 27.80it/s]Animation 42: FadeOut(VGroup of 2 submobjects), etc.:  30%|███       | 27/90 [00:00<00:02, 28.19it/s]Animation 42: FadeOut(VGroup of 2 submobjects), etc.:  34%|███▍      | 31/90 [00:01<00:02, 28.85it/s]Animation 42: FadeOut(VGroup of 2 submobjects), etc.:  38%|███▊      | 34/90 [00:01<00:01, 28.93it/s]Animation 42: FadeOut(VGroup of 2 submobjects), etc.:  41%|████      | 37/90 [00:01<00:01, 28.37it/s]Animation 42: FadeOut(VGroup of 2 submobjects), etc.:  44%|████▍     | 40/90 [00:01<00:01, 28.12it/s]Animation 42: FadeOut(VGroup of 2 submobjects), etc.:  48%|████▊     | 43/90 [00:01<00:01, 28.15it/s]Animation 42: FadeOut(VGroup of 2 submobjects), etc.:  52%|█████▏    | 47/90 [00:01<00:01, 29.58it/s]Animation 42: FadeOut(VGroup of 2 submobjects), etc.:  56%|█████▌    | 50/90 [00:01<00:01, 28.94it/s]Animation 42: FadeOut(VGroup of 2 submobjects), etc.:  59%|█████▉    | 53/90 [00:01<00:01, 22.72it/s]Animation 42: FadeOut(VGroup of 2 submobjects), etc.:  62%|██████▏   | 56/90 [00:02<00:01, 23.11it/s]Animation 42: FadeOut(VGroup of 2 submobjects), etc.:  66%|██████▌   | 59/90 [00:02<00:01, 24.00it/s]Animation 42: FadeOut(VGroup of 2 submobjects), etc.:  69%|██████▉   | 62/90 [00:02<00:01, 24.85it/s]Animation 42: FadeOut(VGroup of 2 submobjects), etc.:  72%|███████▏  | 65/90 [00:02<00:00, 25.24it/s]Animation 42: FadeOut(VGroup of 2 submobjects), etc.:  76%|███████▌  | 68/90 [00:02<00:00, 25.45it/s]Animation 42: FadeOut(VGroup of 2 submobjects), etc.:  79%|███████▉  | 71/90 [00:02<00:00, 26.35it/s]Animation 42: FadeOut(VGroup of 2 submobjects), etc.:  83%|████████▎ | 75/90 [00:02<00:00, 27.98it/s]Animation 42: FadeOut(VGroup of 2 submobjects), etc.:  88%|████████▊ | 79/90 [00:02<00:00, 28.43it/s]Animation 42: FadeOut(VGroup of 2 submobjects), etc.:  91%|█████████ | 82/90 [00:02<00:00, 28.47it/s]Animation 42: FadeOut(VGroup of 2 submobjects), etc.:  96%|█████████▌| 86/90 [00:03<00:00, 28.65it/s]Animation 42: FadeOut(VGroup of 2 submobjects), etc.:  99%|█████████▉| 89/90 [00:03<00:00, 28.28it/s]                                                                                                     [10/31/26 21:12:42] INFO     Animation 42 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/e398b7742ad9d6048846e41b                         
+                             427a7ba6bb10c589a18020e0d5                         
+                             1ea351ce329638.mp4'                                
+[10/31/26 21:12:51] INFO     Animation 43 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/029c0279dd616e00cefa308c                         
+                             43cfe3c3668830c09c9ec73b7f                         
+                             3d865e9191da7e.mp4'                                
+[10/31/26 21:12:59] INFO     Animation 44 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/81eaff62dd37195f2333d032                         
+                             f73b7c17c33d8dc408bc20f8ef                         
+                             76092fcc241029.mp4'                                
+[10/31/26 21:13:07] INFO     Animation 45 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/5d6635350501fc08a0e06be9                         
+                             a708dd1d70b7577687865c2dd0                         
+                             5329ce2ef73389.mp4'                                
+Animation 46: Transform(Text('Where we are')):   0%|          | 0/18 [00:00<?, ?it/s]Animation 46: Transform(Text('Where we are')):  17%|█▋        | 3/18 [00:00<00:00, 27.93it/s]Animation 46: Transform(Text('Where we are')):  33%|███▎      | 6/18 [00:00<00:00, 26.23it/s]Animation 46: Transform(Text('Where we are')):  50%|█████     | 9/18 [00:00<00:00, 26.58it/s]Animation 46: Transform(Text('Where we are')):  67%|██████▋   | 12/18 [00:00<00:00, 25.69it/s]Animation 46: Transform(Text('Where we are')):  83%|████████▎ | 15/18 [00:00<00:00, 25.97it/s]Animation 46: Transform(Text('Where we are')): 100%|██████████| 18/18 [00:00<00:00, 25.88it/s]                                                                                              [10/31/26 21:13:09] INFO     Animation 46 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/2a58e1640f77c2863c9d655e                         
+                             db7fdffd4c26fa982268b0d1b7                         
+                             e12d8e9984cf0a.mp4'                                
+Animation 47: Create(VGroup of 2 submobjects), etc.:   0%|          | 0/60 [00:00<?, ?it/s]Animation 47: Create(VGroup of 2 submobjects), etc.:  23%|██▎       | 14/60 [00:00<00:00, 129.99it/s]Animation 47: Create(VGroup of 2 submobjects), etc.:  45%|████▌     | 27/60 [00:00<00:00, 121.80it/s]Animation 47: Create(VGroup of 2 submobjects), etc.:  67%|██████▋   | 40/60 [00:00<00:00, 118.13it/s]Animation 47: Create(VGroup of 2 submobjects), etc.:  87%|████████▋ | 52/60 [00:00<00:00, 56.06it/s]                                                                                                     [10/31/26 21:13:10] INFO     Animation 47 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/046b1a223b261429b61dfe8f                         
+                             a566aa6b5fa1fb8aa67e4e33fa                         
+                             088539c50657e1.mp4'                                
+[10/31/26 21:13:21] INFO     Animation 48 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/85c1515f309c41da029b1a79                         
+                             81ac7b17d3af90c98d57e02e39                         
+                             b62fcbd051ebac.mp4'                                
+[10/31/26 21:13:31] INFO     Animation 49 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/bb8197d4be27e4f25c811625                         
+                             9fcc3caecf338b232de08dccfb                         
+                             0f8cc28301b16e.mp4'                                
+Animation 50: FadeOut(VGroup of 2 submobjects), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 50: FadeOut(VGroup of 2 submobjects), etc.:  40%|████      | 12/30 [00:00<00:00, 118.83it/s]Animation 50: FadeOut(VGroup of 2 submobjects), etc.:  80%|████████  | 24/30 [00:00<00:00, 115.16it/s]                                                                                                      [10/31/26 21:13:32] INFO     Animation 50 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/55473fc68e6996701e6a3d58                         
+                             5a3b6e07c732ec20e49669d0a5                         
+                             7351005ba9d40c.mp4'                                
+Animation 51: Transform(Text('Where we are')):   0%|          | 0/18 [00:00<?, ?it/s]Animation 51: Transform(Text('Where we are')):  17%|█▋        | 3/18 [00:00<00:00, 25.76it/s]Animation 51: Transform(Text('Where we are')):  33%|███▎      | 6/18 [00:00<00:00, 27.52it/s]Animation 51: Transform(Text('Where we are')):  50%|█████     | 9/18 [00:00<00:00, 25.10it/s]Animation 51: Transform(Text('Where we are')):  67%|██████▋   | 12/18 [00:00<00:00, 26.07it/s]Animation 51: Transform(Text('Where we are')):  89%|████████▉ | 16/18 [00:00<00:00, 27.11it/s]                                                                                              [10/31/26 21:13:34] INFO     Animation 51 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/bba61a6cf78d3c9f79aea567                         
+                             d3292f6ec1f6a9e8e63e68a64d                         
+                             4ee88e2b3e604f.mp4'                                
+Animation 52: FadeOut(Group), etc.:   0%|          | 0/30 [00:00<?, ?it/s]Animation 52: FadeOut(Group), etc.:  10%|█         | 3/30 [00:00<00:01, 23.44it/s]Animation 52: FadeOut(Group), etc.:  20%|██        | 6/30 [00:00<00:01, 19.64it/s]Animation 52: FadeOut(Group), etc.:  30%|███       | 9/30 [00:00<00:01, 20.37it/s]Animation 52: FadeOut(Group), etc.:  40%|████      | 12/30 [00:00<00:00, 19.76it/s]Animation 52: FadeOut(Group), etc.:  50%|█████     | 15/30 [00:00<00:00, 20.72it/s]Animation 52: FadeOut(Group), etc.:  60%|██████    | 18/30 [00:00<00:00, 21.38it/s]Animation 52: FadeOut(Group), etc.:  70%|███████   | 21/30 [00:01<00:00, 20.75it/s]Animation 52: FadeOut(Group), etc.:  80%|████████  | 24/30 [00:01<00:00, 21.44it/s]Animation 52: FadeOut(Group), etc.:  90%|█████████ | 27/30 [00:01<00:00, 21.54it/s]Animation 52: FadeOut(Group), etc.: 100%|██████████| 30/30 [00:01<00:00, 21.66it/s]                                                                                   [10/31/26 21:13:37] INFO     Animation 52 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/19c4a93cfa2b2717056498eb                         
+                             0949a6bd79cf0de498ea6d697c                         
+                             d2ccf18a150171.mp4'                                
+Animation 53: FadeIn(VGroup of 3 submobjects):   0%|          | 0/30 [00:00<?, ?it/s]Animation 53: FadeIn(VGroup of 3 submobjects):  37%|███▋      | 11/30 [00:00<00:00, 102.32it/s]Animation 53: FadeIn(VGroup of 3 submobjects):  73%|███████▎  | 22/30 [00:00<00:00, 101.18it/s]                                                                                               [10/31/26 21:13:38] INFO     Animation 53 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/f23c5ff123678faf1248d17f                         
+                             9c9f3284cccba616e2bc4499a2                         
+                             5916a493329eb1.mp4'                                
+[10/31/26 21:13:49] INFO     Animation 54 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/7b2fe0a4d1f76877824fd255                         
+                             866bc0a31533e53f6f7bc1344b                         
+                             9ad497c60e3c8c.mp4'                                
+Animation 55: LaggedStart(Group):   0%|          | 0/90 [00:00<?, ?it/s]Animation 55: LaggedStart(Group):   4%|▍         | 4/90 [00:00<00:02, 37.47it/s]Animation 55: LaggedStart(Group):   9%|▉         | 8/90 [00:00<00:02, 33.59it/s]Animation 55: LaggedStart(Group):  13%|█▎        | 12/90 [00:00<00:02, 34.26it/s]Animation 55: LaggedStart(Group):  18%|█▊        | 16/90 [00:00<00:02, 35.93it/s]Animation 55: LaggedStart(Group):  22%|██▏       | 20/90 [00:00<00:02, 33.38it/s]Animation 55: LaggedStart(Group):  27%|██▋       | 24/90 [00:00<00:01, 33.87it/s]Animation 55: LaggedStart(Group):  31%|███       | 28/90 [00:00<00:01, 34.81it/s]Animation 55: LaggedStart(Group):  36%|███▌      | 32/90 [00:00<00:01, 33.39it/s]Animation 55: LaggedStart(Group):  40%|████      | 36/90 [00:01<00:01, 31.25it/s]Animation 55: LaggedStart(Group):  44%|████▍     | 40/90 [00:01<00:01, 28.29it/s]Animation 55: LaggedStart(Group):  48%|████▊     | 43/90 [00:01<00:01, 26.73it/s]Animation 55: LaggedStart(Group):  52%|█████▏    | 47/90 [00:01<00:01, 28.11it/s]Animation 55: LaggedStart(Group):  56%|█████▌    | 50/90 [00:01<00:01, 28.52it/s]Animation 55: LaggedStart(Group):  59%|█████▉    | 53/90 [00:01<00:01, 19.07it/s]Animation 55: LaggedStart(Group):  62%|██████▏   | 56/90 [00:02<00:01, 21.07it/s]Animation 55: LaggedStart(Group):  67%|██████▋   | 60/90 [00:02<00:01, 23.52it/s]Animation 55: LaggedStart(Group):  70%|███████   | 63/90 [00:02<00:01, 23.90it/s]Animation 55: LaggedStart(Group):  74%|███████▍  | 67/90 [00:02<00:00, 25.09it/s]Animation 55: LaggedStart(Group):  78%|███████▊  | 70/90 [00:02<00:00, 25.18it/s]Animation 55: LaggedStart(Group):  81%|████████  | 73/90 [00:02<00:00, 24.43it/s]Animation 55: LaggedStart(Group):  84%|████████▍ | 76/90 [00:02<00:00, 25.64it/s]Animation 55: LaggedStart(Group):  88%|████████▊ | 79/90 [00:02<00:00, 25.58it/s]Animation 55: LaggedStart(Group):  91%|█████████ | 82/90 [00:02<00:00, 26.48it/s]Animation 55: LaggedStart(Group):  94%|█████████▍| 85/90 [00:03<00:00, 27.00it/s]Animation 55: LaggedStart(Group):  99%|█████████▉| 89/90 [00:03<00:00, 29.38it/s]                                                                                 [10/31/26 21:13:53] INFO     Animation 55 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/39c04e716dc05c4942064e77                         
+                             8c84a92d4d9297c8bc492994f0                         
+                             9554078ae856eb.mp4'                                
+[10/31/26 21:13:58] INFO     Animation 56 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/99e22eb158d49af06d80641c                         
+                             4fc3afd1fbaba15cc93e4c70f3                         
+                             acbd5d697a6dd8.mp4'                                
+Animation 57: Write(Text('Golden rule: logic in stage X uses only signals ending in X.')):   0%|          | 0/60 [00:00<?, ?it/s]Animation 57: Write(Text('Golden rule: logic in stage X uses only signals ending in X.')):  12%|█▏        | 7/60 [00:00<00:00, 64.07it/s]Animation 57: Write(Text('Golden rule: logic in stage X uses only signals ending in X.')):  23%|██▎       | 14/60 [00:00<00:00, 64.86it/s]Animation 57: Write(Text('Golden rule: logic in stage X uses only signals ending in X.')):  35%|███▌      | 21/60 [00:00<00:00, 58.19it/s]Animation 57: Write(Text('Golden rule: logic in stage X uses only signals ending in X.')):  45%|████▌     | 27/60 [00:00<00:00, 57.98it/s]Animation 57: Write(Text('Golden rule: logic in stage X uses only signals ending in X.')):  57%|█████▋    | 34/60 [00:00<00:00, 59.84it/s]Animation 57: Write(Text('Golden rule: logic in stage X uses only signals ending in X.')):  68%|██████▊   | 41/60 [00:00<00:00, 60.63it/s]Animation 57: Write(Text('Golden rule: logic in stage X uses only signals ending in X.')):  83%|████████▎ | 50/60 [00:00<00:00, 67.62it/s]Animation 57: Write(Text('Golden rule: logic in stage X uses only signals ending in X.')):  95%|█████████▌| 57/60 [00:01<00:00, 38.81it/s]                                                                                                                                          [10/31/26 21:14:00] INFO     Animation 57 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/bb5d64188093c860b3bdee31                         
+                             b2523a3d6c13fb07d32907a024                         
+                             9490ee4dda1065.mp4'                                
+[10/31/26 21:14:14] INFO     Animation 58 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/24c9159ee072ad3d0302163f                         
+                             1a95ac9afc1f7ad7f0a6d56328                         
+                             0f2cdb15b266bc.mp4'                                
+Animation 59: FadeOut(Text('Where we are')), etc.:   0%|          | 0/18 [00:00<?, ?it/s]Animation 59: FadeOut(Text('Where we are')), etc.:  11%|█         | 2/18 [00:00<00:00, 19.84it/s]Animation 59: FadeOut(Text('Where we are')), etc.:  22%|██▏       | 4/18 [00:00<00:00, 16.50it/s]Animation 59: FadeOut(Text('Where we are')), etc.:  33%|███▎      | 6/18 [00:00<00:00, 17.29it/s]Animation 59: FadeOut(Text('Where we are')), etc.:  44%|████▍     | 8/18 [00:00<00:00, 16.80it/s]Animation 59: FadeOut(Text('Where we are')), etc.:  56%|█████▌    | 10/18 [00:00<00:00, 16.13it/s]Animation 59: FadeOut(Text('Where we are')), etc.:  67%|██████▋   | 12/18 [00:00<00:00, 16.24it/s]Animation 59: FadeOut(Text('Where we are')), etc.:  78%|███████▊  | 14/18 [00:00<00:00, 16.06it/s]Animation 59: FadeOut(Text('Where we are')), etc.:  89%|████████▉ | 16/18 [00:00<00:00, 16.08it/s]Animation 59: FadeOut(Text('Where we are')), etc.: 100%|██████████| 18/18 [00:01<00:00, 15.92it/s]                                                                                                  [10/31/26 21:14:17] INFO     Animation 59 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/1b6f79af615566a7b67e1257                         
+                             054f00308491ec0ba79511ccd2                         
+                             b31e380e44fa1a.mp4'                                
+Animation 60: FadeIn(Text('Recap')):   0%|          | 0/15 [00:00<?, ?it/s]Animation 60: FadeIn(Text('Recap')): 100%|██████████| 15/15 [00:00<00:00, 144.70it/s]                                                                                                         INFO     Animation 60 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/14e385823bb0c2ba9e8d1354                         
+                             20b71fbf3e0d95b580c10fd317                         
+                             6cac976d81f106.mp4'                                
+Animation 61: FadeIn(Text('•  Control signals are decoded once in ID, then ride along in the registers.')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 61: FadeIn(Text('•  Control signals are decoded once in ID, then ride along in the registers.')):  23%|██▎       | 7/30 [00:00<00:00, 67.69it/s]Animation 61: FadeIn(Text('•  Control signals are decoded once in ID, then ride along in the registers.')):  50%|█████     | 15/30 [00:00<00:00, 67.10it/s]Animation 61: FadeIn(Text('•  Control signals are decoded once in ID, then ride along in the registers.')):  73%|███████▎  | 22/30 [00:00<00:00, 64.82it/s]Animation 61: FadeIn(Text('•  Control signals are decoded once in ID, then ride along in the registers.')):  97%|█████████▋| 29/30 [00:00<00:00, 65.43it/s]                                                                                                                                                           [10/31/26 21:14:19] INFO     Animation 61 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/561767280e9e6c5a62a882a6                         
+                             69e0d0bf0a2977a735c00d5059                         
+                             14b165cbfe7158.mp4'                                
+[10/31/26 21:14:22] INFO     Animation 62 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/4d8aac6662777bdb76bf7a99                         
+                             0be2b480fb9c337a85f08c922c                         
+                             a123e86319d894.mp4'                                
+Animation 63: FadeIn(Text('•  They are grouped by where they are used: E, M and W bundles.')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 63: FadeIn(Text('•  They are grouped by where they are used: E, M and W bundles.')):  27%|██▋       | 8/30 [00:00<00:00, 76.67it/s]Animation 63: FadeIn(Text('•  They are grouped by where they are used: E, M and W bundles.')):  53%|█████▎    | 16/30 [00:00<00:00, 74.71it/s]Animation 63: FadeIn(Text('•  They are grouped by where they are used: E, M and W bundles.')):  80%|████████  | 24/30 [00:00<00:00, 75.06it/s]                                                                                                                                              [10/31/26 21:14:23] INFO     Animation 63 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/7b04711ee27a885f5a8937fd                         
+                             95919226a9f2de01ddb48a8882                         
+                             abd44c3f99fcda.mp4'                                
+[10/31/26 21:14:26] INFO     Animation 64 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/e9890e13ea0cb45ca6d1583a                         
+                             91930f3afc1d275b7f34293b34                         
+                             5f3e23ced2d027.mp4'                                
+Animation 65: FadeIn(Text('•  rd must travel to WB; the register file writes RdW, not Instr[11:7].')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 65: FadeIn(Text('•  rd must travel to WB; the register file writes RdW, not Instr[11:7].')):  27%|██▋       | 8/30 [00:00<00:00, 75.08it/s]Animation 65: FadeIn(Text('•  rd must travel to WB; the register file writes RdW, not Instr[11:7].')):  53%|█████▎    | 16/30 [00:00<00:00, 69.78it/s]Animation 65: FadeIn(Text('•  rd must travel to WB; the register file writes RdW, not Instr[11:7].')):  80%|████████  | 24/30 [00:00<00:00, 70.65it/s]                                                                                                                                                      [10/31/26 21:14:27] INFO     Animation 65 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/f04736e8f8eba8133084adf4                         
+                             b972345645a7c4c4f6ef0a7e04                         
+                             33ce9357a43980.mp4'                                
+[10/31/26 21:14:30] INFO     Animation 66 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/bc64666bee055098b37aea71                         
+                             bbefe91d17cec3f80f3630fa95                         
+                             993599ef013d3d.mp4'                                
+Animation 67: FadeIn(Text('•  PC travels to EX (branch target), PC + 4 travels to WB (jal/jalr).')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 67: FadeIn(Text('•  PC travels to EX (branch target), PC + 4 travels to WB (jal/jalr).')):  23%|██▎       | 7/30 [00:00<00:00, 64.30it/s]Animation 67: FadeIn(Text('•  PC travels to EX (branch target), PC + 4 travels to WB (jal/jalr).')):  47%|████▋     | 14/30 [00:00<00:00, 67.16it/s]Animation 67: FadeIn(Text('•  PC travels to EX (branch target), PC + 4 travels to WB (jal/jalr).')):  73%|███████▎  | 22/30 [00:00<00:00, 71.18it/s]Animation 67: FadeIn(Text('•  PC travels to EX (branch target), PC + 4 travels to WB (jal/jalr).')): 100%|██████████| 30/30 [00:00<00:00, 72.47it/s]                                                                                                                                                    [10/31/26 21:14:31] INFO     Animation 67 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/b3a385e3cfcf170c0f418827                         
+                             02aff76e349fc30935161b9dc9                         
+                             12e717369df56a.mp4'                                
+[10/31/26 21:14:34] INFO     Animation 68 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/a1b35643036cc65f0ca19390                         
+                             3cbb3e4badf1a8bd9b0e2828c4                         
+                             bfce5b6a5d3638.mp4'                                
+Animation 69: FadeIn(Text('•  Name every signal by stage: F, D, E, M, W.')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 69: FadeIn(Text('•  Name every signal by stage: F, D, E, M, W.')):  27%|██▋       | 8/30 [00:00<00:00, 75.43it/s]Animation 69: FadeIn(Text('•  Name every signal by stage: F, D, E, M, W.')):  53%|█████▎    | 16/30 [00:00<00:00, 72.87it/s]Animation 69: FadeIn(Text('•  Name every signal by stage: F, D, E, M, W.')):  80%|████████  | 24/30 [00:00<00:00, 73.67it/s]                                                                                                                            [10/31/26 21:14:36] INFO     Animation 69 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/cad16f2c268d432374551531                         
+                             3db7f7501879964a4fa6568aaa                         
+                             3b29054f7a2f07.mp4'                                
+[10/31/26 21:14:38] INFO     Animation 70 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/dceb9f2cd4b4fde7b82ceea2                         
+                             bf4226f61dda3a9ad7fe1f2d97                         
+                             988bd5ecfaa398.mp4'                                
+Animation 71: FadeIn(Text('Next: Data hazards and forwarding')):   0%|          | 0/30 [00:00<?, ?it/s]Animation 71: FadeIn(Text('Next: Data hazards and forwarding')):  33%|███▎      | 10/30 [00:00<00:00, 97.87it/s]Animation 71: FadeIn(Text('Next: Data hazards and forwarding')):  67%|██████▋   | 20/30 [00:00<00:00, 97.08it/s]Animation 71: FadeIn(Text('Next: Data hazards and forwarding')): 100%|██████████| 30/30 [00:00<00:00, 97.89it/s]                                                                                                                [10/31/26 21:14:40] INFO     Animation 71 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/58a97ee40d8b4ee65229a84f                         
+                             929a5edb3a0b158e63d4296476                         
+                             881707b543c143.mp4'                                
+[10/31/26 21:14:42] INFO     Animation 72 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/341157fcb27873aa5fd314ca                         
+                             c74e371f634a1e3e6aef27050a                         
+                             8721c986f9342a.mp4'                                
+[10/31/26 21:14:43] INFO     Animation 73 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/partial_movie                         
+                             _files/L4_TravellingSignal                         
+                             s/79e3000e9a7935d57055c8a9                         
+                             66b766be271a4b54fc1b0b05eb                         
+                             6d35bc7b5b816a.mp4'                                
+                    INFO     Combining to Movie file.   scene_file_writer.py:877
+[10/31/26 21:14:44] INFO                                scene_file_writer.py:999
+                             File ready at                                      
+                             '/home/ramdas/erts/Sandbox                         
+                             /riscv-cpu/animations/medi                         
+                             a/videos/l4_travelling_sig                         
+                             nals/1080p30/L4_Travelling                         
+                             Signals.mp4'                                       
+                                                                                
+                    INFO     Subcaption file has been   scene_file_writer.py:994
+                             written as                                         
+                             /home/ramdas/erts/Sandbox/                         
+                             riscv-cpu/animations/media                         
+                             /videos/l4_travelling_sign                         
+                             als/1080p30/L4_TravellingS                         
+                             ignals.srt                                         
+                    INFO     Rendered L4_TravellingSignals        manager.py:226
+                             Played 74 animations                               

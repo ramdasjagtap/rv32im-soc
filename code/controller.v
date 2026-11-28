@@ -12,36 +12,38 @@ module controller (
     output wire [3:0] ALUControl,
     output wire       Jalr,
     output wire       Branch,
-    input wire [6:0] funct7,
-    output wire MulDiv
+    input  wire [6:0] funct7,
+    output wire       MulDiv,
+    output wire       Csr
 );
 
-  wire [1:0] ALUOp;
-  assign MulDiv = (op == 7'b0110011) && (funct7 == 7'b0000001);
+    wire [1:0] ALUOp;
+    assign MulDiv = (op == 7'b0110011) && (funct7 == 7'b0000001);
+    assign Csr    = (op == 7'b1110011) && (funct3 != 3'b000);
 
-  // Instantiate Main Decoder
-  maindec md (
-    .op(op),
-    .RegWrite(RegWrite),
-    .ImmSrc(ImmSrc),
-    .ALUSrc(ALUSrc),
-    .MemWrite(MemWrite),
-    .ResultSrc(ResultSrc),
-    .Branch(Branch),
-    .ALUOp(ALUOp),
-    .Jump(Jump)
-  );
+    // Instantiate Main Decoder
+    maindec md (
+        .op(op),
+        .RegWrite(RegWrite),
+        .ImmSrc(ImmSrc),
+        .ALUSrc(ALUSrc),
+        .MemWrite(MemWrite),
+        .ResultSrc(ResultSrc),
+        .Branch(Branch),
+        .ALUOp(ALUOp),
+        .Jump(Jump)
+    );
 
-  // Instantiate ALU Decoder
-  aludec ad (
-    .op5(op[5]),
-    .funct3(funct3),
-    .funct7_5(funct7b5),
-    .ALUOp(ALUOp),
-    .alucontrol(ALUControl)
-  );
+    // Instantiate ALU Decoder
+    aludec ad (
+        .op5(op[5]),
+        .funct3(funct3),
+        .funct7_5(funct7b5),
+        .ALUOp(ALUOp),
+        .alucontrol(ALUControl)
+    );
 
-  //jalr 
-  assign Jalr = (op == 7'b1100111);
+    //jalr 
+    assign Jalr = (op == 7'b1100111);
 
 endmodule

@@ -1,0 +1,376 @@
+1
+00:00:05,500 --> 00:00:09,963
+This last lesson turns everything into Verilog, file by file.
+
+2
+00:00:09,963 --> 00:00:15,766
+The code is also in the reading script, so you can copy it.
+
+3
+00:00:15,766 --> 00:00:21,845
+First, make a git branch, so your working single-cycle CPU stays safe on main.
+
+4
+00:00:21,845 --> 00:00:25,752
+You will add five small files and change four.
+
+5
+00:00:25,752 --> 00:00:32,700
+Then the testbench needs a few changes, because it was written for one instruction per cycle.
+
+6
+00:00:32,700 --> 00:00:38,131
+Work in the order of this lesson, and run the simulator often.
+
+7
+00:00:38,131 --> 00:00:41,300
+Small steps make bugs easy to find.
+
+8
+00:00:42,500 --> 00:00:49,433
+Step one: we need registers that can stall and flush. Here are the first two.
+
+9
+00:00:49,433 --> 00:00:53,349
+Your flopr always loads d at the clock edge.
+
+10
+00:00:53,349 --> 00:00:59,006
+For stalls we need a register that can refuse: flopenr has an enable.
+
+11
+00:00:59,006 --> 00:01:05,533
+When en is zero it keeps its old value. We use it for the PC.
+
+12
+00:01:05,533 --> 00:01:13,430
+flopenrc has an enable and a clear. Clear loads zero, which turns the stored instruction into a bubble.
+
+13
+00:01:13,430 --> 00:01:19,133
+We use it for IF slash ID, which must both stall and flush.
+
+14
+00:01:20,733 --> 00:01:23,100
+Two more small helpers.
+
+15
+00:01:23,100 --> 00:01:25,358
+floprc only has a clear.
+
+16
+00:01:25,358 --> 00:01:32,133
+That is ID slash EX: it never stalls, but it is cleared for a bubble.
+
+17
+00:01:32,133 --> 00:01:36,145
+And mux3, a three-input multiplexer for the forwarding paths.
+
+18
+00:01:36,145 --> 00:01:42,833
+EX slash MEM and MEM slash WB need nothing new: your existing flopr is enough.
+
+19
+00:01:44,433 --> 00:01:50,133
+Step two: the fetch stage. Open datapath.v and start at the top.
+
+20
+00:01:50,133 --> 00:01:55,416
+Fetch looks almost like before, but every name has a stage letter.
+
+21
+00:01:55,416 --> 00:02:02,900
+The branch target is now PCTargetE and the select is PCSrcE, because branches are decided in execute.
+
+22
+00:02:02,900 --> 00:02:11,100
+The PC register becomes a flopenr, enabled by not StallF. During a load stall it keeps its value.
+
+23
+00:02:11,100 --> 00:02:18,679
+And here is our first pipeline register. 96 bits: the instruction, its PC, and PC plus 4.
+
+24
+00:02:18,679 --> 00:02:21,800
+Not StallD freezes it, FlushD clears it.
+
+25
+00:02:21,800 --> 00:02:32,805
+Notice the trick: we glue the signals together with curly braces on the input side, and split them the same way on the output side.
+
+26
+00:02:32,805 --> 00:02:34,566
+One register, many signals.
+
+27
+00:02:36,166 --> 00:02:38,100
+Step three: decode.
+
+28
+00:02:38,100 --> 00:02:44,200
+Decode takes its fields from InstrD, the instruction stored in IF slash ID.
+
+29
+00:02:44,200 --> 00:02:49,421
+The register file is read in decode, but written from write back.
+
+30
+00:02:49,421 --> 00:02:55,513
+So the write enable, write address and write data are RegWriteW, RdW and ResultW.
+
+31
+00:02:55,513 --> 00:03:00,300
+This is the bug from lesson four. Get it right here.
+
+32
+00:03:00,300 --> 00:03:12,666
+And change one word in regfile.v: write on the negative clock edge, so a value written in write back can be read in decode in the same cycle.
+
+33
+00:03:14,266 --> 00:03:22,466
+Step four: the ID slash EX register. Count your bits carefully; a wrong width is a classic bug.
+
+34
+00:03:22,466 --> 00:03:25,571
+ID slash EX is the widest register.
+
+35
+00:03:25,571 --> 00:03:34,000
+The two register values, PC, immediate, PC plus 4, and the three register numbers, which the hazard unit needs.
+
+36
+00:03:34,000 --> 00:03:37,535
+The control signals travel in their own register.
+
+37
+00:03:37,535 --> 00:03:45,933
+It is cleared by FlushE too, so a bubble has RegWrite and MemWrite equal to zero and does nothing.
+
+38
+00:03:45,933 --> 00:03:56,200
+funct3 travels as well, because the branch decision in execute needs it, and so does the data memory for byte and halfword access.
+
+39
+00:03:57,800 --> 00:04:01,833
+Step five: execute. This is where forwarding happens.
+
+40
+00:04:01,833 --> 00:04:09,600
+Two forwarding muxes in front of the ALU, controlled by ForwardAE and ForwardBE from the hazard unit.
+
+41
+00:04:09,600 --> 00:04:16,327
+Careful: the store data is the output of the B forwarding mux, WriteDataE, not RD2E.
+
+42
+00:04:16,327 --> 00:04:19,466
+A store needs the forwarded value too.
+
+43
+00:04:19,466 --> 00:04:27,233
+The small branch case statement moves out of the controller into execute, and uses funct3E and ZeroE.
+
+44
+00:04:27,233 --> 00:04:32,500
+And PCSrcE goes back to fetch and to the hazard unit.
+
+45
+00:04:34,100 --> 00:04:36,866
+Step six: the memory stage.
+
+46
+00:04:36,866 --> 00:04:39,950
+EX slash MEM uses your plain flopr.
+
+47
+00:04:39,950 --> 00:04:49,200
+It carries everything write back may still need: ALU result, store data, PC plus 4, immediate and branch target, and RdM.
+
+48
+00:04:49,200 --> 00:04:52,711
+The data memory now gets the M-stage signals.
+
+49
+00:04:52,711 --> 00:05:02,366
+Do not forget funct3M: your testbench currently wires dmem to Instr bits 14 to 12, which would now be a different instruction!
+
+50
+00:05:02,366 --> 00:05:04,953
+A special point for YOUR design.
+
+51
+00:05:04,953 --> 00:05:15,732
+lui, auipc and jal do not put their result in the ALU result; your result mux picks the immediate, PC target or PC plus 4.
+
+52
+00:05:15,732 --> 00:05:22,200
+So we forward FwdM, the value this instruction will really write, instead of just ALUResultM.
+
+53
+00:05:23,800 --> 00:05:27,400
+Step seven: write back, the last stage.
+
+54
+00:05:27,400 --> 00:05:35,166
+MEM slash WB is the same shape: now with the read data instead of the store data.
+
+55
+00:05:35,166 --> 00:05:40,523
+And the result mux is your old one, just with W signals.
+
+56
+00:05:40,523 --> 00:05:45,433
+ResultW goes to the register file and to the forwarding muxes.
+
+57
+00:05:47,033 --> 00:05:53,133
+Step eight: the hazard unit. You have seen every line of it already.
+
+58
+00:05:53,133 --> 00:05:56,204
+The hazard unit is one new module.
+
+59
+00:05:56,204 --> 00:06:01,907
+Its inputs are register numbers and a few control signals from different stages.
+
+60
+00:06:01,907 --> 00:06:06,733
+This is the only place where mixing stage letters is allowed.
+
+61
+00:06:06,733 --> 00:06:12,000
+The forwarding rule from lesson five, once for each ALU input.
+
+62
+00:06:12,000 --> 00:06:15,166
+The load-use stall from lesson five.
+
+63
+00:06:15,166 --> 00:06:20,000
+And the flushes for branches and jumps from lesson six.
+
+64
+00:06:21,600 --> 00:06:25,600
+Step nine: the controller and the top level.
+
+65
+00:06:25,600 --> 00:06:32,933
+The controller keeps the main decoder and the ALU decoder, and gets its inputs from InstrD.
+
+66
+00:06:32,933 --> 00:06:39,033
+Remove the zero input and the branch logic; they now live in execute.
+
+67
+00:06:39,033 --> 00:06:42,880
+One more thing that will bite you in simulation.
+
+68
+00:06:42,880 --> 00:06:48,009
+maindec uses x, don't care, for signals an instruction does not need.
+
+69
+00:06:48,009 --> 00:06:55,275
+In the single-cycle CPU that was harmless. But the hazard unit looks at ResultSrcE of every instruction.
+
+70
+00:06:55,275 --> 00:07:02,113
+An x there makes the stall signal x, and then the PC becomes x x x.
+
+71
+00:07:02,113 --> 00:07:05,533
+So replace every x in maindec with zero.
+
+72
+00:07:05,533 --> 00:07:16,200
+In riscv.v, the ports to the memories now come from the right stages: PCF and InstrF for instruction memory, M-stage signals for data memory.
+
+73
+00:07:17,800 --> 00:07:25,566
+Step ten: testing. Your testbench was written for a single-cycle CPU, so it needs a few changes.
+
+74
+00:07:25,566 --> 00:07:31,164
+The halt detection waits for the PC to stop changing at j dot.
+
+75
+00:07:31,164 --> 00:07:40,207
+In the pipeline the PC keeps moving past it and jumping back, so detect a jump to itself in execute instead.
+
+76
+00:07:40,207 --> 00:07:46,666
+But skip jalr: a ret also has offset zero, and it is not a halt!
+
+77
+00:07:46,666 --> 00:08:03,600
+Then write a tiny test program for every hazard we discussed: back-to-back use, use after one instruction, load followed by use, taken and not-taken branches, jal and jalr, lui followed by use, and a store right after an add.
+
+78
+00:08:03,600 --> 00:08:12,409
+The best check of all: the final registers and memory must be exactly the same as on your single-cycle CPU.
+
+79
+00:08:12,409 --> 00:08:15,933
+Same program, same answers, only the timing changes.
+
+80
+00:08:15,933 --> 00:08:22,562
+Finally, run make bench. You should see CPI go above one and Fmax go up.
+
+81
+00:08:22,562 --> 00:08:27,866
+Compare the execution time with the single-cycle numbers. That is your result!
+
+82
+00:08:28,466 --> 00:08:30,614
+And here is some encouragement.
+
+83
+00:08:30,614 --> 00:08:39,205
+The exact code from this lesson was assembled and simulated next to your single-cycle CPU on your five benchmark programs.
+
+84
+00:08:39,205 --> 00:08:51,233
+Every register and every memory word came out identical, and the pipeline needed about 1.54 cycles per instruction, very close to our estimate of 1.5 from lesson six.
+
+85
+00:08:51,233 --> 00:09:02,546
+If you get stuck, that complete working version is in the animations slash solution folder, with a check script that compares it against your single-cycle CPU.
+
+86
+00:09:02,546 --> 00:09:07,333
+But try it yourself first. That is where the learning happens.
+
+87
+00:09:08,433 --> 00:09:12,033
+New blocks: flopenr, flopenrc, floprc, mux3, hazard.
+
+88
+00:09:12,033 --> 00:09:18,133
+Datapath split into F, D, E, M, W sections with 4 pipeline registers.
+
+89
+00:09:18,133 --> 00:09:23,000
+Register file: write from WB (RegWriteW, RdW, ResultW) on negedge.
+
+90
+00:09:23,000 --> 00:09:27,433
+Branch decision moves to Execute; FwdM handles lui/auipc/jal forwarding.
+
+91
+00:09:27,433 --> 00:09:33,533
+maindec: no x values. Halt check: PCSrcE && !JalrE && PCTargetE == PCE.
+
+92
+00:09:33,533 --> 00:09:37,966
+Test every hazard and compare against the single-cycle CPU.
+
+93
+00:09:39,466 --> 00:09:45,350
+That is the whole journey, from a single-cycle CPU to a pipelined one.
+
+94
+00:09:45,350 --> 00:09:48,066
+Go build it, and have fun!
+
