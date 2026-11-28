@@ -1,0 +1,38 @@
+00000054 <on_uart>:
+  54:	ff010113          	addi	sp,sp,-16
+  58:	00e12223          	sw	a4,4(sp)
+  5c:	10001737          	lui	a4,0x10001
+  60:	00f12023          	sw	a5,0(sp)
+  64:	00872783          	lw	a5,8(a4) # 10001008 <__stack_top+0xffed008>
+  68:	00c12623          	sw	a2,12(sp)
+  6c:	00d12423          	sw	a3,8(sp)
+  70:	00200613          	addi	a2,zero,2
+  74:	100016b7          	lui	a3,0x10001
+  78:	0ff7f793          	andi	a5,a5,255
+  7c:	00c6a223          	sw	a2,4(a3) # 10001004 <__stack_top+0xffed004>
+  80:	f9f78613          	addi	a2,a5,-97
+  84:	01900693          	addi	a3,zero,25
+  88:	00c6e463          	bltu	a3,a2,90 <on_uart+0x3c>
+  8c:	fe078793          	addi	a5,a5,-32
+  90:	10001737          	lui	a4,0x10001
+  94:	00f72023          	sw	a5,0(a4) # 10001000 <__stack_top+0xffed000>
+  98:	00c12603          	lw	a2,12(sp)
+  9c:	00812683          	lw	a3,8(sp)
+  a0:	00412703          	lw	a4,4(sp)
+  a4:	00012783          	lw	a5,0(sp)
+  a8:	01010113          	addi	sp,sp,16
+  ac:	30200073          	mret
+
+000000b0 <main>:
+  b0:	000007b7          	lui	a5,0x0
+  b4:	05478793          	addi	a5,a5,84 # 54 <on_uart>
+  b8:	30579073          	csrrw	zero,mtvec,a5
+  bc:	000017b7          	lui	a5,0x1
+  c0:	80078793          	addi	a5,a5,-2048 # 800 <main+0x750>
+  c4:	3047a073          	csrrs	zero,mie,a5
+  c8:	30046073          	csrrsi	zero,mstatus,8
+  cc:	00010737          	lui	a4,0x10
+  d0:	00072783          	lw	a5,0(a4) # 10000 <work>
+  d4:	00178793          	addi	a5,a5,1
+  d8:	00f72023          	sw	a5,0(a4)
+  dc:	ff5ff06f          	jal	zero,d0 <main+0x20>

@@ -1,0 +1,376 @@
+1
+00:00:05,900 --> 00:00:10,675
+At the end of the last lesson we wrote a list.
+
+2
+00:00:10,675 --> 00:00:23,266
+To take a trap, the hardware needs a place to jump to, a place to remember where it was, a reason, and switches to turn interrupts on and off.
+
+3
+00:00:23,266 --> 00:00:29,411
+Why not simply put these at some memory address, like the UART? Four reasons.
+
+4
+00:00:29,411 --> 00:00:36,433
+They control the processor itself, so they belong inside the core, next to the program counter.
+
+5
+00:00:36,433 --> 00:00:42,489
+A trap handler must still find them when the program has broken its memory.
+
+6
+00:00:42,489 --> 00:00:48,545
+They must be read and changed in a single instruction, as we will see.
+
+7
+00:00:48,545 --> 00:00:55,466
+And later, when there are several privilege levels, the hardware must be able to forbid access.
+
+8
+00:00:55,466 --> 00:00:58,964
+RISC-V calls them control and status registers, CSRs.
+
+9
+00:00:58,964 --> 00:01:07,709
+They form a second register file next to x0 to x31, with its own addresses and its own six instructions.
+
+10
+00:01:07,709 --> 00:01:10,333
+That small extension is called Zicsr.
+
+11
+00:01:11,833 --> 00:01:18,873
+A CSR has a twelve bit address, room for four thousand and ninety six of them.
+
+12
+00:01:18,873 --> 00:01:25,033
+The top four bits of the address tell you two things about the register.
+
+13
+00:01:25,033 --> 00:01:32,633
+Take 0x305, the address of mtvec. In binary: 00, 11, then 0000 0101.
+
+14
+00:01:32,633 --> 00:01:38,277
+Bits eleven and ten are zero zero, so the register can be written.
+
+15
+00:01:38,277 --> 00:01:42,185
+Any pattern except one one means read and write.
+
+16
+00:01:42,185 --> 00:01:49,566
+Bits nine and eight are one one: only machine mode, the most privileged level, may touch it.
+
+17
+00:01:49,566 --> 00:01:56,528
+Now 0xC00, the address of the cycle counter. Bits eleven and ten are one one: read-only.
+
+18
+00:01:56,528 --> 00:02:00,009
+Writing it is an error, an illegal instruction.
+
+19
+00:02:00,009 --> 00:02:05,666
+Bits nine and eight are zero zero: even user programs may read it.
+
+20
+00:02:05,666 --> 00:02:13,063
+So the hardware can check a CSR access from the address alone, without a table of permissions.
+
+21
+00:02:13,063 --> 00:02:22,200
+Keep that in mind for your own CSR unit: a write to an address that starts with one one must trap.
+
+22
+00:02:23,700 --> 00:02:29,370
+All six CSR instructions share one format, the I-type format you already decode.
+
+23
+00:02:29,370 --> 00:02:31,987
+The opcode is 1110011, called SYSTEM.
+
+24
+00:02:31,987 --> 00:02:38,966
+Where an add immediate keeps its constant, a CSR instruction keeps the twelve bit CSR address.
+
+25
+00:02:38,966 --> 00:02:45,900
+funct3 picks the operation. Read and write, read and set bits, read and clear bits.
+
+26
+00:02:45,900 --> 00:02:50,698
+Then the same three again, with bit two of funct3 set.
+
+27
+00:02:50,698 --> 00:02:59,421
+In these the rs1 field is not a register number but a small constant from zero to thirty one, zero-extended.
+
+28
+00:02:59,421 --> 00:03:01,166
+It is called uimm.
+
+29
+00:03:01,166 --> 00:03:10,006
+And funct3 zero zero zero is not a CSR instruction at all: that is where ecall, ebreak and mret live.
+
+30
+00:03:10,006 --> 00:03:13,100
+We meet them in the next lesson.
+
+31
+00:03:14,600 --> 00:03:18,973
+Every CSR instruction does two things in the same instruction.
+
+32
+00:03:18,973 --> 00:03:27,283
+It copies the old value of the CSR into rd, and it writes the new value into the CSR.
+
+33
+00:03:27,283 --> 00:03:29,033
+Both happen, or neither.
+
+34
+00:03:29,033 --> 00:03:36,374
+Why insist on one step? Set a single bit with three ordinary steps: read, OR, write back.
+
+35
+00:03:36,374 --> 00:03:42,852
+Now let an interrupt arrive in between, and let the handler change the same register.
+
+36
+00:03:42,852 --> 00:03:48,466
+Step three writes back the old copy, and the handler's change is lost.
+
+37
+00:03:48,466 --> 00:03:53,687
+With csrrs the read, the OR and the write are one instruction.
+
+38
+00:03:53,687 --> 00:03:59,343
+An interrupt can come before it or after it, never in the middle.
+
+39
+00:03:59,343 --> 00:04:05,000
+This is the main reason the CSR instructions look the way they do.
+
+40
+00:04:06,500 --> 00:04:12,200
+Two rules involve the zero register, and they matter for your hardware.
+
+41
+00:04:12,200 --> 00:04:23,428
+First: a csrrs or csrrc whose rs1 is x0 sets or clears no bits, and the specification says it must not write the CSR at all.
+
+42
+00:04:23,428 --> 00:04:28,178
+The same holds for the immediate forms when uimm is zero.
+
+43
+00:04:28,178 --> 00:04:31,633
+That is how a pure read is written.
+
+44
+00:04:31,633 --> 00:04:37,816
+Second: a csrrw whose rd is x0 does not need to read the CSR.
+
+45
+00:04:37,816 --> 00:04:44,000
+For our registers reading has no side effects, so this one costs you nothing.
+
+46
+00:04:44,000 --> 00:04:49,633
+Here is why the first rule is important. The cycle counter is read-only.
+
+47
+00:04:49,633 --> 00:04:53,533
+Reading it uses csrrs with rs1 equal to x0.
+
+48
+00:04:53,533 --> 00:05:02,200
+If your hardware counted that as a write, every read of the cycle counter would trap as an illegal instruction.
+
+49
+00:05:03,700 --> 00:05:09,323
+Nobody writes csrrs with x0 by hand. The assembler gives you short names.
+
+50
+00:05:09,323 --> 00:05:16,244
+csrr reads, csrw writes, csrs and csrc set and clear bits, rdcycle reads the cycle counter.
+
+51
+00:05:16,244 --> 00:05:22,733
+Each one is just one of the six instructions with x0 in the right place.
+
+52
+00:05:23,733 --> 00:05:25,470
+Here is real output.
+
+53
+00:05:25,470 --> 00:05:37,626
+This small C function, from the data folder of this course, sets mtvec, enables the timer interrupt and global interrupts, executes an ecall, and reads the cycle counter.
+
+54
+00:05:37,626 --> 00:05:41,100
+gcc compiled it, and objdump shows every word.
+
+55
+00:05:41,100 --> 00:05:50,700
+Look at the instruction at 0x34: csrrw zero, mtvec, a5. That is csrw. Its machine word is 0x30579073.
+
+56
+00:05:50,700 --> 00:05:53,366
+Let us take it apart.
+
+57
+00:05:54,866 --> 00:06:00,566
+Write the word in binary and cut it at the field borders.
+
+58
+00:06:00,566 --> 00:06:06,250
+The lowest seven bits are 1110011: SYSTEM. funct3 is 001: csrrw.
+
+59
+00:06:06,250 --> 00:06:11,933
+rd is zero, so nothing is written to the register file.
+
+60
+00:06:11,933 --> 00:06:17,173
+The rs1 field is 01111, fifteen, which is register a5.
+
+61
+00:06:17,173 --> 00:06:25,033
+And the top twelve bits are 0011 0000 0101: 0x305, mtvec. So: mtvec gets a5.
+
+62
+00:06:25,033 --> 00:06:32,091
+One more, the last CSR instruction of the function: 0xb0002573. funct3 010, csrrs.
+
+63
+00:06:32,091 --> 00:06:39,693
+rs1 is x0, so by the rule we just learned there is no write.
+
+64
+00:06:39,693 --> 00:06:49,466
+rd is a0, and the address is 0xB00, mcycle. A pure read of the cycle counter into a0.
+
+65
+00:06:50,966 --> 00:06:52,304
+One practical detail.
+
+66
+00:06:52,304 --> 00:07:01,666
+Compile the same file with the architecture string we used so far, R V 32 I M, and the assembler refuses.
+
+67
+00:07:01,666 --> 00:07:11,933
+The CSR instructions are a separate extension, and recent versions of gcc want you to say that you have it: extension Zicsr required.
+
+68
+00:07:11,933 --> 00:07:17,180
+So programs that use CSRs are built with the architecture string rv32im_zicsr.
+
+69
+00:07:17,180 --> 00:07:21,552
+The build script already takes it as the MARCH variable.
+
+70
+00:07:21,552 --> 00:07:26,800
+Only the assembler's knowledge changes; ordinary C code compiles exactly as before.
+
+71
+00:07:28,300 --> 00:07:35,261
+Two counters come with every RISC-V core. mcycle counts clock cycles, minstret counts instructions that complete.
+
+72
+00:07:35,261 --> 00:07:44,833
+Both are sixty four bits wide, so on a thirty two bit machine each has a low half and a high half.
+
+73
+00:07:44,833 --> 00:07:51,904
+Their read-only copies, cycle and instret, sit at the 0xC00 addresses. That is what rdcycle reads.
+
+74
+00:07:51,904 --> 00:07:56,766
+With them, a program on the board can finally measure itself.
+
+75
+00:07:56,766 --> 00:08:02,340
+Reading sixty four bits in two steps has a trap of its own.
+
+76
+00:08:02,340 --> 00:08:10,914
+If the low half rolls over between the two reads, you get a value that is wrong by four billion.
+
+77
+00:08:10,914 --> 00:08:21,633
+The fix is to read the high half, the low half, and the high half again, and to retry if the two high halves differ.
+
+78
+00:08:21,633 --> 00:08:26,430
+And one word in the definition of minstret deserves attention: completed.
+
+79
+00:08:26,430 --> 00:08:33,408
+In your pipeline a bubble, or an instruction flushed after a taken branch, has not completed.
+
+80
+00:08:33,408 --> 00:08:37,333
+Lesson six shows how the hardware tells the difference.
+
+81
+00:08:38,833 --> 00:08:44,933
+A question for your own design. Your pipeline decodes csrrs t0, mscratch, x0.
+
+82
+00:08:44,933 --> 00:08:48,455
+Which register-file write happens, and which CSR write?
+
+83
+00:08:48,455 --> 00:08:54,178
+And which bits of the instruction does your decoder look at to know?
+
+84
+00:08:54,178 --> 00:08:57,700
+Pause the video and answer it on paper.
+
+85
+00:08:59,700 --> 00:09:05,887
+t0 gets the value of mscratch. mscratch is not written, because rs1 is x0.
+
+86
+00:09:05,887 --> 00:09:11,633
+Your decoder sees funct3 equal to 010 and an rs1 field of zero.
+
+87
+00:09:12,733 --> 00:09:16,766
+CSRs: a second register file with 12-bit addresses
+
+88
+00:09:16,766 --> 00:09:22,466
+the top address bits say read-only or not, and the privilege level
+
+89
+00:09:22,466 --> 00:09:28,166
+six instructions: write, set bits, clear bits, from a register or uimm
+
+90
+00:09:28,166 --> 00:09:34,700
+rd gets the old value, the CSR the new one, in one atomic step
+
+91
+00:09:34,700 --> 00:09:39,966
+csrrs and csrrc with rs1 equal to x0 do not write
+
+92
+00:09:39,966 --> 00:09:44,400
+gcc needs the Zicsr extension in the architecture string
+
+93
+00:09:44,400 --> 00:09:48,833
+mcycle and minstret: 64-bit counters, read in two halves
+
+94
+00:09:48,833 --> 00:09:53,700
+In the next lesson: Machine mode and the trap CSRs.
+

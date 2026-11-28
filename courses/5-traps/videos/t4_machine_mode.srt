@@ -1,0 +1,352 @@
+1
+00:00:05,900 --> 00:00:09,825
+RISC-V defines privilege modes. Machine mode can do everything.
+
+2
+00:00:09,825 --> 00:00:15,930
+Supervisor mode is meant for an operating system kernel, user mode for application programs.
+
+3
+00:00:15,930 --> 00:00:21,600
+Each mode may only touch the CSRs of its own level and below.
+
+4
+00:00:21,600 --> 00:00:23,771
+Only machine mode is required.
+
+5
+00:00:23,771 --> 00:00:30,284
+A small core for bare-metal programs, like ours, runs in machine mode all the time.
+
+6
+00:00:30,284 --> 00:00:38,100
+So every CSR in this course starts with the letter m, and every trap goes to machine mode.
+
+7
+00:00:39,600 --> 00:00:45,366
+Let us meet the registers one by one, starting with mstatus, at 0x300.
+
+8
+00:00:45,366 --> 00:00:51,133
+It has many fields for the larger modes. We need three of them.
+
+9
+00:00:51,133 --> 00:00:59,083
+MIE, bit three, is the global interrupt switch. When it is zero, no interrupt is taken at all.
+
+10
+00:00:59,083 --> 00:01:03,500
+Exceptions still happen: an illegal instruction cannot be switched off.
+
+11
+00:01:03,500 --> 00:01:11,693
+MPIE, bit seven, is where the hardware keeps the old value of MIE while a trap is being handled.
+
+12
+00:01:11,693 --> 00:01:16,868
+And MPP, bits twelve and eleven, remembers the mode before the trap.
+
+13
+00:01:16,868 --> 00:01:24,200
+With only machine mode it is fixed at one one. You can wire it as a constant.
+
+14
+00:01:25,700 --> 00:01:30,087
+mtvec, at 0x305, holds the address of the trap handler.
+
+15
+00:01:30,087 --> 00:01:39,300
+Its two lowest bits are used for something else, the mode, so the handler must start at a multiple of four.
+
+16
+00:01:39,300 --> 00:01:44,984
+Mode zero, direct: every trap, exception or interrupt, jumps to the same address.
+
+17
+00:01:44,984 --> 00:01:54,166
+Mode one, vectored: interrupts jump to an entry in a table, one per cause, which saves the handler a few instructions.
+
+18
+00:01:54,166 --> 00:01:55,927
+We choose direct mode.
+
+19
+00:01:55,927 --> 00:02:03,411
+It is the simplest hardware, one address, and the handler finds out the reason by reading mcause.
+
+20
+00:02:03,411 --> 00:02:06,933
+A single mux input, instead of an adder.
+
+21
+00:02:08,433 --> 00:02:17,985
+When a trap is taken, mepc, at 0x341, receives the address of the instruction that was interrupted or that caused the exception.
+
+22
+00:02:17,985 --> 00:02:25,800
+mcause, at 0x342, receives the reason: bit thirty one says interrupt or not, the rest is a code.
+
+23
+00:02:25,800 --> 00:02:29,333
+Here are the codes that matter to us.
+
+24
+00:02:29,333 --> 00:02:38,166
+Exceptions, with bit thirty one clear: two is an illegal instruction, three a breakpoint, eleven an ecall from machine mode.
+
+25
+00:02:38,166 --> 00:02:43,837
+Misaligned accesses have their own codes, but your design does not produce them.
+
+26
+00:02:43,837 --> 00:02:53,433
+Interrupts, with bit thirty one set: seven is the machine timer, eleven the machine external interrupt, which for us is the UART.
+
+27
+00:02:53,433 --> 00:02:59,175
+Finally mtval, at 0x343, can hold extra information, such as the bad instruction.
+
+28
+00:02:59,175 --> 00:03:05,800
+The specification allows it to be always zero, and that is what we will do.
+
+29
+00:03:07,300 --> 00:03:12,086
+Two registers with the same layout decide which interrupt may fire.
+
+30
+00:03:12,086 --> 00:03:17,308
+mip, interrupt pending, at 0x344, shows which devices are asking right now.
+
+31
+00:03:17,308 --> 00:03:23,400
+mie, interrupt enable, at 0x304, says which of them we are willing to hear.
+
+32
+00:03:23,400 --> 00:03:32,952
+Bit seven is the timer, bit eleven the external interrupt, bit three a software interrupt between cores, which we do not need.
+
+33
+00:03:32,952 --> 00:03:40,333
+In your design the two mip bits are simply wires: irq_timer and irq_ext, coming from the devices.
+
+34
+00:03:40,333 --> 00:03:50,714
+So an interrupt is taken when the global switch MIE is one and at least one bit is set in both mie and mip.
+
+35
+00:03:50,714 --> 00:03:58,933
+Three switches in a row: the device asks, the program allows this device, the program allows interrupts at all.
+
+36
+00:03:58,933 --> 00:04:04,197
+One more, mscratch at 0x340, is a plain read and write register.
+
+37
+00:04:04,197 --> 00:04:12,533
+It gives a handler a safe place to keep one value, for example a pointer to a save area.
+
+38
+00:04:14,033 --> 00:04:16,291
+Now the heart of it.
+
+39
+00:04:16,291 --> 00:04:23,066
+When the hardware takes a trap, five things happen, all at the same clock edge.
+
+40
+00:04:23,066 --> 00:04:28,333
+mepc receives the PC of the instruction. mcause receives the reason.
+
+41
+00:04:28,333 --> 00:04:35,768
+MPIE receives the current MIE, and MIE becomes zero, so the handler starts with interrupts switched off.
+
+42
+00:04:35,768 --> 00:04:42,766
+And the PC receives mtvec: the next instruction fetched is the first instruction of the handler.
+
+43
+00:04:42,766 --> 00:04:45,848
+The way back is one instruction, mret.
+
+44
+00:04:45,848 --> 00:04:55,533
+It does the opposite: the PC receives mepc, MIE gets back its saved value from MPIE, and MPIE is set to one.
+
+45
+00:04:55,533 --> 00:04:59,875
+Notice that nothing here saves the thirty two general registers.
+
+46
+00:04:59,875 --> 00:05:06,822
+The hardware saves only what it is about to destroy: the PC and the interrupt switch.
+
+47
+00:05:06,822 --> 00:05:12,466
+Everything else is the software's job, which is the subject of lesson five.
+
+48
+00:05:13,966 --> 00:05:16,137
+Let us watch real traps.
+
+49
+00:05:16,137 --> 00:05:30,900
+This is part of a test program from the data folder, and next to it the trace of a run on a reference copy of the pipeline that implements exactly what we have described.
+
+50
+00:05:30,900 --> 00:05:37,483
+At address 0x18 the program contains the word zero. That is not a valid instruction.
+
+51
+00:05:37,483 --> 00:05:44,066
+At cycle nine the trap is taken: mepc becomes 0x18, mcause becomes two, illegal instruction.
+
+52
+00:05:44,066 --> 00:05:50,173
+The handler reads mcause. Bit thirty one is clear, so it is an exception.
+
+53
+00:05:50,173 --> 00:05:55,407
+It reports the cause, two, adds four to mepc and executes mret.
+
+54
+00:05:55,407 --> 00:05:59,333
+At cycle eighteen the PC is back at 0x1c.
+
+55
+00:05:59,333 --> 00:06:04,145
+At 0x1c sits an ecall: trap, cause eleven, back to 0x20.
+
+56
+00:06:04,145 --> 00:06:08,083
+At 0x20 an ebreak: cause three, back to 0x24.
+
+57
+00:06:08,083 --> 00:06:13,333
+Three different exceptions, one handler, and the program continues after each one.
+
+58
+00:06:14,833 --> 00:06:17,450
+Why did the handler add four?
+
+59
+00:06:17,450 --> 00:06:25,740
+For both kinds of trap, mepc names the same instruction: the one in charge when the trap was taken.
+
+60
+00:06:25,740 --> 00:06:29,666
+What differs is whether that instruction should run again.
+
+61
+00:06:29,666 --> 00:06:35,352
+An ecall or an illegal word is itself the reason for the trap.
+
+62
+00:06:35,352 --> 00:06:38,851
+Return to it, and it traps again, forever.
+
+63
+00:06:38,851 --> 00:06:44,100
+So the handler moves mepc on by four, to the next instruction.
+
+64
+00:06:44,100 --> 00:06:48,142
+An interrupted instruction, on the other hand, never ran.
+
+65
+00:06:48,142 --> 00:06:53,533
+It must run after the handler, so mepc stays as it is.
+
+66
+00:06:53,533 --> 00:06:55,709
+The same trace shows it.
+
+67
+00:06:55,709 --> 00:07:02,672
+The timer interrupt was taken with mepc 0xa0, and mret went back to 0xa0, not 0xa4.
+
+68
+00:07:02,672 --> 00:07:09,200
+Why it arrived fifteen cycles after the timer fired is a story for lesson six.
+
+69
+00:07:10,700 --> 00:07:18,866
+One last detail: why does the hardware clear MIE when it takes a trap? Follow a UART interrupt.
+
+70
+00:07:18,866 --> 00:07:24,706
+A byte arrives, rx_valid becomes one, and so does the external pending bit.
+
+71
+00:07:24,706 --> 00:07:28,300
+Interrupts are enabled, so the trap is taken.
+
+72
+00:07:28,300 --> 00:07:31,327
+Our interrupt lines are levels, not pulses.
+
+73
+00:07:31,327 --> 00:07:38,681
+The pending bit stays one until the handler tells the UART that the byte has been taken.
+
+74
+00:07:38,681 --> 00:07:46,900
+If MIE were still one, the handler's first instruction would be interrupted by the same request, again and again.
+
+75
+00:07:46,900 --> 00:07:51,878
+Clearing MIE gives the handler time to deal with the device.
+
+76
+00:07:51,878 --> 00:07:55,500
+mret restores MIE from MPIE as it returns.
+
+77
+00:07:55,500 --> 00:08:02,160
+And here is a question to think about. Suppose the handler forgets to clear rx_valid.
+
+78
+00:08:02,160 --> 00:08:06,600
+What happens right after mret? Pause and work it out.
+
+79
+00:08:08,600 --> 00:08:17,323
+mret sets MIE back to one, the pending bit is still one, so the trap is taken again at once.
+
+80
+00:08:17,323 --> 00:08:23,866
+The program never gets past its next instruction: the handler runs forever, for one byte.
+
+81
+00:08:24,966 --> 00:08:28,566
+our CPU always runs in machine mode
+
+82
+00:08:28,566 --> 00:08:33,833
+mstatus: MIE is the global switch, MPIE keeps its old value
+
+83
+00:08:33,833 --> 00:08:37,033
+mtvec: the handler address, direct mode
+
+84
+00:08:37,033 --> 00:08:39,800
+mepc: which instruction. mcause: why
+
+85
+00:08:39,800 --> 00:08:46,333
+an interrupt fires when MIE is set and mie and mip share a bit
+
+86
+00:08:46,333 --> 00:08:51,600
+trap entry: five changes at one clock edge. mret undoes them
+
+87
+00:08:51,600 --> 00:08:56,033
+exceptions return to mepc plus four, interrupts to mepc
+
+88
+00:08:56,033 --> 00:09:00,900
+In the next lesson: The software side: handlers in C.
+

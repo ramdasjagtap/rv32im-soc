@@ -1,0 +1,368 @@
+1
+00:00:05,900 --> 00:00:11,250
+The hardware saves the program counter in mepc and jumps to mtvec.
+
+2
+00:00:11,250 --> 00:00:16,600
+Everything else is software, and software is where most interrupt bugs live.
+
+3
+00:00:16,600 --> 00:00:22,322
+Here is the main loop of the interrupt driven echo, real compiler output.
+
+4
+00:00:22,322 --> 00:00:29,366
+The load has just put a value into a5. Now, between two instructions, the interrupt arrives.
+
+5
+00:00:29,366 --> 00:00:34,649
+The handler starts running. Notice that it also uses a5, and a4.
+
+6
+00:00:34,649 --> 00:00:42,133
+If it simply overwrote them, then after mret, main would continue with a garbage value in a5.
+
+7
+00:00:42,133 --> 00:00:46,520
+With a normal function call, this is not a problem.
+
+8
+00:00:46,520 --> 00:00:55,733
+The calling convention says the caller must save the temporary and argument registers, because it knows it is making a call.
+
+9
+00:00:55,733 --> 00:01:03,657
+An interrupt is different. The interrupted code did not call anybody. It had no chance to save anything.
+
+10
+00:01:03,657 --> 00:01:08,500
+So the handler must save every register it touches, temporaries included.
+
+11
+00:01:08,500 --> 00:01:15,129
+And it must return with mret, which restores the interrupt enable and jumps to mepc.
+
+12
+00:01:15,129 --> 00:01:20,433
+A plain return would jump to whatever happens to be in ra.
+
+13
+00:01:21,533 --> 00:01:28,991
+Writing this save and restore code by hand, in assembly, is tedious and easy to get wrong.
+
+14
+00:01:28,991 --> 00:01:35,133
+Fortunately, gcc can do it. You mark the function with the attribute interrupt, machine.
+
+15
+00:01:35,133 --> 00:01:42,965
+Here is a tiny handler that only counts ticks, and next to it, what gcc made of it.
+
+16
+00:01:42,965 --> 00:01:51,233
+It reserves sixteen bytes of stack, saves a4 and a5, the two registers it needs, and does its work.
+
+17
+00:01:51,233 --> 00:01:58,300
+Then it restores both registers, gives the stack back, and ends with mret instead of ret.
+
+18
+00:01:58,300 --> 00:02:03,600
+Eleven instructions in all. Only the registers it really uses are saved.
+
+19
+00:02:07,200 --> 00:02:15,184
+Now a small change. The handler reads the received byte and passes it to another function, on key.
+
+20
+00:02:15,184 --> 00:02:18,733
+Look what that does to the compiled code.
+
+21
+00:02:18,733 --> 00:02:24,833
+Forty three instructions. Sixteen stores at the start, sixteen loads at the end.
+
+22
+00:02:24,833 --> 00:02:28,355
+Why? The compiler cannot see inside on key.
+
+23
+00:02:28,355 --> 00:02:36,719
+That function is allowed to use any caller saved register: ra, the seven temporaries and the eight argument registers.
+
+24
+00:02:36,719 --> 00:02:37,600
+Sixteen registers.
+
+25
+00:02:37,600 --> 00:02:43,430
+As far as the compiler knows, the interrupted code needs all of them.
+
+26
+00:02:43,430 --> 00:02:47,466
+So all sixteen are saved and restored, every time.
+
+27
+00:02:47,466 --> 00:02:53,152
+The rule that follows is one every embedded programmer learns. Keep handlers short.
+
+28
+00:02:53,152 --> 00:03:01,900
+Do the urgent part, set a flag or put the byte in a buffer, and let main do the rest.
+
+29
+00:03:03,000 --> 00:03:09,738
+Here is the main function of the interrupt driven echo, and its real compiled code.
+
+30
+00:03:09,738 --> 00:03:12,433
+Setting up takes three CSR instructions.
+
+31
+00:03:12,433 --> 00:03:17,300
+First, write the handler's address into mtvec. Where to go.
+
+32
+00:03:17,300 --> 00:03:25,664
+Second, set bit eleven of mie: the machine external interrupt, which in our design is the UART's receive line.
+
+33
+00:03:25,664 --> 00:03:30,066
+The compiler built the value 0x800 with lui and addi.
+
+34
+00:03:30,066 --> 00:03:35,486
+Third, set MIE, bit three of mstatus. That is the master switch.
+
+35
+00:03:35,486 --> 00:03:39,100
+From this instruction on, the byte can interrupt.
+
+36
+00:03:39,100 --> 00:03:43,535
+The order matters. Enable last, after mtvec points somewhere sensible.
+
+37
+00:03:43,535 --> 00:03:50,633
+Otherwise an early interrupt would jump to address zero, which is the start of the program.
+
+38
+00:03:50,633 --> 00:03:54,226
+After that, main simply increments a counter, forever.
+
+39
+00:03:54,226 --> 00:04:00,066
+That counter is our measure of how much real work main gets done.
+
+40
+00:04:01,566 --> 00:04:02,882
+And the handler.
+
+41
+00:04:02,882 --> 00:04:12,968
+Read the byte, clear rx valid so the interrupt line drops, turn a lower case letter into upper case, and send it back.
+
+42
+00:04:12,968 --> 00:04:15,600
+gcc made 23 instructions of it.
+
+43
+00:04:15,600 --> 00:04:25,033
+We ran this program on the reference design, at the board's real speed: fifty megahertz, 115,200 baud, and sent one byte.
+
+44
+00:04:25,033 --> 00:04:30,281
+The trap is taken in the very cycle that rx valid rises.
+
+45
+00:04:30,281 --> 00:04:39,466
+The handler's first instruction reaches the execute stage three cycles later, and mret leaves it twenty five cycles after the trap.
+
+46
+00:04:39,466 --> 00:04:45,766
+And main? In the same window, its loop ran seven hundred and two times.
+
+47
+00:04:45,766 --> 00:04:48,466
+It barely noticed the byte arriving.
+
+48
+00:04:48,466 --> 00:04:50,653
+Compare that with lesson one.
+
+49
+00:04:50,653 --> 00:04:58,526
+With polling, the loop ran six hundred and ninety two times and did no useful work at all.
+
+50
+00:04:58,526 --> 00:05:02,900
+Here, the useful work is what ran seven hundred times.
+
+51
+00:05:04,800 --> 00:05:08,323
+Interrupts from the UART answer the outside world.
+
+52
+00:05:08,323 --> 00:05:13,169
+The second source answers a different question: what time is it?
+
+53
+00:05:13,169 --> 00:05:17,133
+For that, RISC-V defines two registers, mtime and mtimecmp.
+
+54
+00:05:17,133 --> 00:05:23,178
+mtime is a sixty four bit counter that goes up by one every clock.
+
+55
+00:05:23,178 --> 00:05:26,201
+mtimecmp is an alarm that software writes.
+
+56
+00:05:26,201 --> 00:05:36,133
+Whenever mtime is greater than or equal to mtimecmp, the timer interrupt is pending: that is the MTIP bit, bit seven of mip.
+
+57
+00:05:36,133 --> 00:05:41,333
+They are not CSRs. They sit on the bus like the UART.
+
+58
+00:05:41,333 --> 00:05:53,466
+In our design, the timer is a new device at 0x1000_2000, right next to the UART's page: mtime at offsets zero and four, mtimecmp at eight and twelve.
+
+59
+00:05:53,466 --> 00:05:57,509
+Many chips put this block, the CLINT, at 0x0200_0000.
+
+60
+00:05:57,509 --> 00:06:02,900
+The address is the designer's choice, so we keep our devices together.
+
+61
+00:06:04,400 --> 00:06:06,586
+A periodic tick is simple.
+
+62
+00:06:06,586 --> 00:06:12,710
+Each time the timer interrupt fires, the handler moves the alarm one period further.
+
+63
+00:06:12,710 --> 00:06:18,833
+Writing mtimecmp is what clears the interrupt: mtime is now below the alarm again.
+
+64
+00:06:18,833 --> 00:06:25,833
+There is one subtle point. mtimecmp is sixty four bits, but our stores are thirty two.
+
+65
+00:06:25,833 --> 00:06:32,833
+Between the two stores, the register holds half the old value and half the new one.
+
+66
+00:06:32,833 --> 00:06:38,861
+If that mixed value happens to be smaller than mtime, a false interrupt fires.
+
+67
+00:06:38,861 --> 00:06:46,182
+So first write all ones into the high half: the alarm is now far in the future.
+
+68
+00:06:46,182 --> 00:06:53,933
+Then the low half. Then the real high half. At no moment is the alarm earlier than intended.
+
+69
+00:06:55,033 --> 00:06:59,917
+Let us finish with four bugs that almost everyone writes once.
+
+70
+00:06:59,917 --> 00:07:06,133
+I show them now so that you recognise them when they happen to you.
+
+71
+00:07:06,133 --> 00:07:09,623
+One. The handler does not clear the source.
+
+72
+00:07:09,623 --> 00:07:19,657
+Our interrupts are level triggered: while rx valid is one, the interrupt stays pending, and right after mret the handler is entered again.
+
+73
+00:07:19,657 --> 00:07:20,966
+A silent hang.
+
+74
+00:07:20,966 --> 00:07:25,876
+Two. An ecall handler that forgets to add four to mepc.
+
+75
+00:07:25,876 --> 00:07:31,233
+mret returns to the ecall itself, which traps again. Another silent hang.
+
+76
+00:07:31,233 --> 00:07:33,949
+Three. A shared variable without volatile.
+
+77
+00:07:33,949 --> 00:07:39,833
+Main may keep it in a register and never see the handler's update.
+
+78
+00:07:39,833 --> 00:07:47,686
+Four. A handler that takes too long. One byte takes about four thousand cycles at this baud rate.
+
+79
+00:07:47,686 --> 00:07:54,666
+Our UART holds one received byte. Spend longer than that, and the next byte is lost.
+
+80
+00:07:54,666 --> 00:07:57,737
+Before the recap, one question for you.
+
+81
+00:07:57,737 --> 00:08:05,195
+The handler that called on key saved sixteen registers, but none of s zero to s eleven.
+
+82
+00:08:05,195 --> 00:08:08,266
+Why is that enough? Pause and think.
+
+83
+00:08:10,266 --> 00:08:14,166
+Because s zero to s eleven are callee saved.
+
+84
+00:08:14,166 --> 00:08:20,666
+Every function, on key included, already promises to restore any of them that it uses.
+
+85
+00:08:20,666 --> 00:08:28,033
+And the handler's own code saves the ones it uses itself. So they come back intact anyway.
+
+86
+00:08:29,133 --> 00:08:35,633
+A handler interrupts code that did not call it: save every register you touch
+
+87
+00:08:35,633 --> 00:08:40,066
+interrupt("machine") makes gcc save them and end with mret
+
+88
+00:08:40,066 --> 00:08:45,766
+Calling a function from a handler costs 16 saves and 16 restores
+
+89
+00:08:45,766 --> 00:08:51,466
+Set up: mtvec, then mie, then MIE in mstatus, in that order
+
+90
+00:08:51,466 --> 00:08:56,733
+Measured: 25 cycles per byte in the handler, main kept working
+
+91
+00:08:56,733 --> 00:09:02,000
+The timer: mtime counts, mtimecmp is the alarm, write it high-low-high
+
+92
+00:09:02,000 --> 00:09:06,433
+In the next lesson: Precise traps in a pipeline.
+

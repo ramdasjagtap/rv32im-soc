@@ -1,0 +1,23 @@
+# reference run of data/trap_test.S (TRAP = taken in EX; result = sw to 0x1000_0010)
+cycle     9  TRAP  mepc<=00000018 cause=00000002
+cycle    15  result 00000002
+cycle    18  MRET  -> 0000001c
+cycle    21  TRAP  mepc<=0000001c cause=0000000b
+cycle    27  result 0000000b
+cycle    30  MRET  -> 00000020
+cycle    33  TRAP  mepc<=00000020 cause=00000003
+cycle    39  result 00000003
+cycle    42  MRET  -> 00000024
+cycle    52  result 000000f0
+cycle    53  result 000000ff
+cycle    54  result 000000fc
+cycle    54  TRAP  mepc<=00000048 cause=00000002
+cycle    60  result 00000002
+cycle    63  MRET  -> 0000004c
+cycle    72  result 0000006a
+cycle   290  TRAP  mepc<=000000a0 cause=80000007  (the timer interrupt rose at cycle 275)
+cycle   293  handler first instruction in EX
+cycle   298  result 80000007
+cycle   303  MRET  -> 000000a0
+cycle   309  result 00000001
+EXIT 0 at cycle 313

@@ -1,0 +1,424 @@
+1
+00:00:05,900 --> 00:00:11,672
+Now we turn six lessons of ideas into a plan for your Verilog.
+
+2
+00:00:11,672 --> 00:00:17,000
+This is your system on chip at the end of step nine.
+
+3
+00:00:17,000 --> 00:00:24,488
+One new device sits on the bus: a timer at address 0x1000_2000, right after the UART's page.
+
+4
+00:00:24,488 --> 00:00:29,333
+It holds mtime, which counts every clock, and mtimecmp, the alarm.
+
+5
+00:00:29,333 --> 00:00:34,946
+And two new wires run into the core. irq_timer comes from the timer.
+
+6
+00:00:34,946 --> 00:00:42,287
+irq_ext comes from the UART: it is simply rx_valid, the bit that says a byte has arrived.
+
+7
+00:00:42,287 --> 00:00:48,333
+These two wires are the interrupt pending bits. The core sees them in mip.
+
+8
+00:00:48,333 --> 00:00:54,433
+Everything else you have already built. The real work is inside the core.
+
+9
+00:00:55,533 --> 00:00:59,950
+Here are your five stages, and what each one gains.
+
+10
+00:00:59,950 --> 00:01:07,900
+Fetch gains nothing but one more input on the next-PC mux: the handler address or the return address.
+
+11
+00:01:07,900 --> 00:01:16,100
+Decode learns to recognise the SYSTEM instructions, and to say: this word is not an instruction at all.
+
+12
+00:01:16,100 --> 00:01:18,761
+Execute is where almost everything happens.
+
+13
+00:01:18,761 --> 00:01:27,633
+The CSR file lives here, and here the decision is made: take a trap, return from one, or carry on.
+
+14
+00:01:27,633 --> 00:01:31,233
+Memory and write back change very little.
+
+15
+00:01:31,233 --> 00:01:42,766
+Two things run through all of it: a valid bit in every pipeline register, and six new control bits that carry what decode found to execute.
+
+16
+00:01:44,266 --> 00:01:51,608
+Start where the instruction first becomes meaningful: decode. This is the default row of your main decoder.
+
+17
+00:01:51,608 --> 00:01:58,086
+Any opcode it does not know lands here, and that includes 1110011, the SYSTEM opcode.
+
+18
+00:01:58,086 --> 00:02:04,133
+Every control signal is zero, so today a CSR instruction does nothing at all.
+
+19
+00:02:04,133 --> 00:02:08,957
+Decode produces five new signals. CsrD for the six CSR instructions.
+
+20
+00:02:08,957 --> 00:02:13,342
+EcallD, EbreakD and MretD, each a single exact 32-bit pattern.
+
+21
+00:02:13,342 --> 00:02:18,166
+And IllegalD, for any word that is not a legal instruction.
+
+22
+00:02:18,166 --> 00:02:21,633
+One detail for the main decoder row itself.
+
+23
+00:02:21,633 --> 00:02:27,700
+A CSR instruction writes its old value into rd, so RegWrite must be one.
+
+24
+00:02:27,700 --> 00:02:35,933
+The value will come out of execute like an ALU result, so the result source stays the ALU path.
+
+25
+00:02:35,933 --> 00:02:43,441
+Whether this is a new row in maindec or a small module beside it is your choice.
+
+26
+00:02:43,441 --> 00:02:48,300
+Either way: five bits, ready for the ID to EX register.
+
+27
+00:02:49,400 --> 00:02:53,819
+Lesson six showed why every stage needs a valid bit.
+
+28
+00:02:53,819 --> 00:03:01,333
+A bubble has no program counter, so an interrupt must never pick a bubble as its victim.
+
+29
+00:03:01,333 --> 00:03:06,977
+The bit enters at the IF to ID register as a constant one.
+
+30
+00:03:06,977 --> 00:03:13,924
+It travels with the instruction, and every flush clears it, exactly like the other control bits.
+
+31
+00:03:13,924 --> 00:03:18,266
+A stall holds it, exactly like the other control bits.
+
+32
+00:03:18,266 --> 00:03:23,546
+Two of them are used. ValidE gates every trap decision in execute.
+
+33
+00:03:23,546 --> 00:03:31,466
+ValidW tells minstret that a real instruction has just completed. The other two simply carry the bit along.
+
+34
+00:03:31,866 --> 00:03:39,511
+A question to keep in mind for later. Your IF to ID register is a flopenrc.
+
+35
+00:03:39,511 --> 00:03:44,766
+What happens when stall and flush arrive in the same cycle?
+
+36
+00:03:44,766 --> 00:03:49,066
+Look at the code, it matters in a moment.
+
+37
+00:03:50,566 --> 00:03:57,742
+Now the new module. I suggest one file, csr.v, placed in execute. Here are its ports.
+
+38
+00:03:57,742 --> 00:04:00,433
+Not its insides: those are yours.
+
+39
+00:04:00,433 --> 00:04:02,201
+First, what decode found.
+
+40
+00:04:02,201 --> 00:04:12,366
+The valid bit, the five instruction flags, and funct3, which picks between read-write, set and clear, and between a register and an immediate.
+
+41
+00:04:12,366 --> 00:04:13,654
+Then the operands.
+
+42
+00:04:13,654 --> 00:04:23,954
+The CSR address is the immediate field, which your extend unit already produces as an I-type immediate: take the low twelve bits of ImmExtE.
+
+43
+00:04:23,954 --> 00:04:26,529
+Rs1E doubles as the five-bit immediate.
+
+44
+00:04:26,529 --> 00:04:34,254
+SrcA is rs1 after the forwarding mux, so a value computed one instruction earlier is the right one.
+
+45
+00:04:34,254 --> 00:04:36,400
+And PCE, which becomes mepc.
+
+46
+00:04:36,400 --> 00:04:43,551
+Last, the status inputs. DivE, because we do not interrupt a divide. The two interrupt lines.
+
+47
+00:04:43,551 --> 00:04:46,233
+And ValidW, to count completed instructions.
+
+48
+00:04:46,233 --> 00:04:51,878
+Out come five signals. The value read, which goes into the result mux.
+
+49
+00:04:51,878 --> 00:04:57,957
+TrapE and MretGoE, which tell the hazard unit and the PC what to do.
+
+50
+00:04:57,957 --> 00:05:02,733
+And mtvec and mepc, the two addresses the PC may need.
+
+51
+00:05:04,233 --> 00:05:10,733
+Inside csr.v, five equations decide everything. Each one is a sentence you already know.
+
+52
+00:05:10,733 --> 00:05:20,266
+An exception: a valid instruction in execute that is illegal, an ecall, an ebreak, or a CSR instruction with a bad address.
+
+53
+00:05:20,266 --> 00:05:28,066
+Bad means: no such CSR, or a write to a read-only one, whose address starts with two ones.
+
+54
+00:05:28,066 --> 00:05:40,833
+An interrupt: a valid instruction to take as the victim, the global enable MIE, at least one line that is both pending and enabled, and no divide in execute.
+
+55
+00:05:40,833 --> 00:05:43,944
+A trap is either of the two.
+
+56
+00:05:43,944 --> 00:05:51,500
+Return from a trap happens when mret is valid in execute, and no trap wins over it.
+
+57
+00:05:51,500 --> 00:06:05,933
+And a CSR is written only by a valid CSR instruction that is not being trapped, and that really writes: csrrw always, set and clear only when the rs1 field is not zero.
+
+58
+00:06:05,933 --> 00:06:13,808
+The value written depends on funct3. Bit two chooses the source: the forwarded register, or the five-bit immediate.
+
+59
+00:06:13,808 --> 00:06:19,933
+The low two bits choose: write it, set those bits, or clear those bits.
+
+60
+00:06:19,933 --> 00:06:28,933
+When several updates meet on one clock edge, use a fixed order: trap entry, otherwise mret, otherwise the CSR write.
+
+61
+00:06:30,433 --> 00:06:33,562
+Only two lines of your datapath change.
+
+62
+00:06:33,562 --> 00:06:40,266
+Here they are as they are today: the next-PC choice, and the result of execute.
+
+63
+00:06:40,266 --> 00:06:48,917
+The next PC gets one more choice, and it must be the last one in line, the one that wins.
+
+64
+00:06:48,917 --> 00:06:54,541
+A trap sends the PC to mtvec, a return sends it to mepc.
+
+65
+00:06:54,541 --> 00:06:58,866
+Whatever a branch or jalr in execute wanted is overruled.
+
+66
+00:06:58,866 --> 00:07:04,057
+And the execute result gets the CSR value as one more input.
+
+67
+00:07:04,057 --> 00:07:14,871
+From there it travels exactly like an ALU result: into the EX to MEM register, through the forwarding path, and into rd at write back.
+
+68
+00:07:14,871 --> 00:07:17,466
+No new forwarding wires at all.
+
+69
+00:07:18,566 --> 00:07:25,262
+The hazard unit. On the left, your assignments today. On the right, the new ones.
+
+70
+00:07:25,262 --> 00:07:28,833
+Call a trap or a return a redirect.
+
+71
+00:07:28,833 --> 00:07:35,333
+A redirect flushes decode and execute, the younger instructions, exactly like a taken branch.
+
+72
+00:07:35,333 --> 00:07:42,635
+A redirect also beats a stall. Remember the flopenrc question: when enable is zero, clear does nothing.
+
+73
+00:07:42,635 --> 00:07:54,233
+If a load-use stall froze the PC and regD while a trap arrived, the PC would not load mtvec and the wrong instruction would stay in decode.
+
+74
+00:07:54,233 --> 00:07:58,100
+So stalls only act when there is no redirect.
+
+75
+00:07:58,100 --> 00:08:02,016
+And a trap clears the EX to MEM register.
+
+76
+00:08:02,016 --> 00:08:08,108
+The victim of an interrupt may be a store: it must not reach memory.
+
+77
+00:08:08,108 --> 00:08:14,200
+An mret does not need this. It travels on harmlessly and counts as completed.
+
+78
+00:08:15,700 --> 00:08:23,255
+Now IllegalD. The rule is a whitelist: an encoding is legal only if your CPU implements it.
+
+79
+00:08:23,255 --> 00:08:26,366
+Here is the list, opcode by opcode.
+
+80
+00:08:26,366 --> 00:08:32,037
+Register-register instructions also check funct7: base, subtract and shift-arithmetic, or the M extension.
+
+81
+00:08:32,037 --> 00:08:35,526
+SYSTEM is legal only for what we implement.
+
+82
+00:08:35,526 --> 00:08:41,633
+wfi, wait for interrupt, may simply act as a nop, which the specification allows.
+
+83
+00:08:41,633 --> 00:08:42,945
+Everything else traps.
+
+84
+00:08:42,945 --> 00:08:53,001
+In particular the two words you meet most when something goes wrong: all zeros, which is erased or uninitialised memory, and all ones.
+
+85
+00:08:53,001 --> 00:08:56,500
+Gap two from lesson one is now closed.
+
+86
+00:08:58,000 --> 00:09:01,996
+The timer is the simplest of the new pieces.
+
+87
+00:09:01,996 --> 00:09:09,100
+Four words on the bus: the two halves of mtime, and the two halves of mtimecmp.
+
+88
+00:09:09,100 --> 00:09:16,688
+Its ports look just like your UART's. Select, write enable, a small address, data in and out.
+
+89
+00:09:16,688 --> 00:09:19,366
+Plus one output, the interrupt line.
+
+90
+00:09:19,366 --> 00:09:25,108
+The interrupt is a single comparison: mtime greater than or equal to mtimecmp.
+
+91
+00:09:25,108 --> 00:09:31,733
+Reset mtimecmp to all ones, so nothing fires before the software has set an alarm.
+
+92
+00:09:31,733 --> 00:09:38,275
+Finally the address decoder. Today is_io takes everything in the 0x1000 range except the UART.
+
+93
+00:09:38,275 --> 00:09:47,433
+Add is_timer for the next page, take it out of is_io, and give the read-data mux in soc.v one more input.
+
+94
+00:09:47,433 --> 00:09:53,712
+One warning: the existing decoder test still expects 0x1000_2000 to be plain input output.
+
+95
+00:09:53,712 --> 00:09:57,300
+It will be updated with the timer step.
+
+96
+00:09:58,400 --> 00:10:06,709
+Before we finish, one question. Why must the CSR write be blocked when TrapE is one?
+
+97
+00:10:06,709 --> 00:10:14,500
+Picture an interrupt that picks a csrrw as its victim. Pause the video and think.
+
+98
+00:10:14,500 --> 00:10:20,114
+The victim did not run. After mret it runs again, from the start.
+
+99
+00:10:20,114 --> 00:10:30,047
+If the first attempt had already written the CSR, the second attempt would read the new value into rd, not the old one.
+
+100
+00:10:30,047 --> 00:10:34,366
+An instruction that did not run must leave no trace.
+
+101
+00:10:35,466 --> 00:10:40,733
+New outside the core: timer.v at 0x1000_2000 and two interrupt lines
+
+102
+00:10:40,733 --> 00:10:45,600
+Decode: CsrD, EcallD, EbreakD, MretD, IllegalD, and a valid bit
+
+103
+00:10:45,600 --> 00:10:50,866
+csr.v in EX: five equations decide trap, return and CSR write
+
+104
+00:10:50,866 --> 00:10:56,566
+Datapath: one more input on PCNext (last in line) and on ExResultE
+
+105
+00:10:56,566 --> 00:11:02,666
+Hazard: redirect flushes D and E, beats stalls; a trap also flushes M
+
+106
+00:11:02,666 --> 00:11:07,933
+In the next lesson: Testing, the board demo, and your steps.
+

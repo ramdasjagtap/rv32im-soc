@@ -1,0 +1,28 @@
+00000088 <main>:
+  88:	00010537          	lui	a0,0x10
+  8c:	ff010113          	addi	sp,sp,-16
+  90:	00050513          	addi	a0,a0,0 # 10000 <main+0xff78>
+  94:	00112623          	sw	ra,12(sp)
+  98:	00000097          	auipc	ra,0x0
+  9c:	fbc080e7          	jalr	ra,-68(ra) # 54 <print>
+  a0:	10001737          	lui	a4,0x10001
+  a4:	10001637          	lui	a2,0x10001
+  a8:	00470713          	addi	a4,a4,4 # 10001004 <__stack_top+0xffed004>
+  ac:	00860613          	addi	a2,a2,8 # 10001008 <__stack_top+0xffed008>
+  b0:	00200813          	addi	a6,zero,2
+  b4:	01900513          	addi	a0,zero,25
+  b8:	100015b7          	lui	a1,0x10001
+  bc:	00072783          	lw	a5,0(a4)
+  c0:	0027f793          	andi	a5,a5,2
+  c4:	fe078ce3          	beq	a5,zero,bc <main+0x34>
+  c8:	00062683          	lw	a3,0(a2)
+  cc:	01072023          	sw	a6,0(a4)
+  d0:	0ff6f693          	andi	a3,a3,255
+  d4:	f9f68793          	addi	a5,a3,-97
+  d8:	00f56463          	bltu	a0,a5,e0 <main+0x58>
+  dc:	fe068693          	addi	a3,a3,-32
+  e0:	00072783          	lw	a5,0(a4)
+  e4:	0017f793          	andi	a5,a5,1
+  e8:	fe079ce3          	bne	a5,zero,e0 <main+0x58>
+  ec:	00d5a023          	sw	a3,0(a1) # 10001000 <__stack_top+0xffed000>
+  f0:	fcdff06f          	jal	zero,bc <main+0x34>

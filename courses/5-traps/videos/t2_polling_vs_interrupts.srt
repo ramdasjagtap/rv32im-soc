@@ -1,0 +1,264 @@
+1
+00:00:05,500 --> 00:00:12,433
+There are exactly two ways for a processor to learn that something has happened outside.
+
+2
+00:00:12,433 --> 00:00:18,643
+The first: keep asking. Is there a byte? No. Is there a byte? No.
+
+3
+00:00:18,643 --> 00:00:23,966
+That is polling, and it is what your echo program does today.
+
+4
+00:00:23,966 --> 00:00:27,029
+The second: let the device tell you.
+
+5
+00:00:27,029 --> 00:00:36,216
+The processor goes about its business, and when the byte arrives, the UART raises a signal and the processor is interrupted.
+
+6
+00:00:36,216 --> 00:00:37,966
+That is an interrupt.
+
+7
+00:00:38,566 --> 00:00:50,100
+Let us draw both on the same time axis: the forty three hundred cycles during which one character travels down the serial line at 115200 baud.
+
+8
+00:00:50,100 --> 00:00:56,349
+With polling, the processor spends 4132 of them going round the same three instructions.
+
+9
+00:00:56,349 --> 00:01:00,366
+Red means the cycles are gone: nothing useful happens.
+
+10
+00:01:00,366 --> 00:01:04,717
+With an interrupt, the processor keeps running its own program.
+
+11
+00:01:04,717 --> 00:01:16,900
+Only when the stop bit has arrived does it spend a short moment in a handler, the thin cyan sliver at the end, and then it goes back.
+
+12
+00:01:18,400 --> 00:01:20,133
+Is that picture honest?
+
+13
+00:01:20,133 --> 00:01:30,966
+I built a reference copy of your pipeline with the trap hardware this course recommends, and ran the same echo, written with an interrupt handler.
+
+14
+00:01:30,966 --> 00:01:36,600
+The copy is not in the repository: that hardware is yours to write.
+
+15
+00:01:36,600 --> 00:01:44,415
+The handler does what get char and put char did: read the byte, clear receive valid, convert, send.
+
+16
+00:01:44,415 --> 00:01:53,533
+Do not worry yet about the attribute or the strange CSR lines; lessons three to five explain every one of them.
+
+17
+00:01:53,533 --> 00:01:58,953
+And main? Main no longer waits at all. It just counts, forever.
+
+18
+00:01:58,953 --> 00:02:02,566
+That counter is our stand-in for real work.
+
+19
+00:02:02,566 --> 00:02:04,786
+Here are the measured numbers.
+
+20
+00:02:04,786 --> 00:02:13,666
+The trap is taken in the very cycle the byte becomes valid, and 25 cycles later the handler has returned.
+
+21
+00:02:13,666 --> 00:02:18,492
+In the same window, main went round its loop 702 times.
+
+22
+00:02:18,492 --> 00:02:22,879
+Compare that with the 692 passes of pure waiting before.
+
+23
+00:02:22,879 --> 00:02:27,266
+Same hardware, same byte, but the processor's attention is free.
+
+24
+00:02:27,266 --> 00:02:35,033
+Twenty five cycles out of forty three hundred: about six tenths of one percent of the processor.
+
+25
+00:02:36,133 --> 00:02:42,296
+Now a word of caution, because engineering is about trade-offs. Polling is not wrong.
+
+26
+00:02:42,296 --> 00:02:48,900
+It is wrong for the echo program, which waits a long time for rare events.
+
+27
+00:02:48,900 --> 00:02:55,041
+Poll when events come back to back and you have nothing else to do.
+
+28
+00:02:55,041 --> 00:03:02,500
+Then an interrupt only adds the cost of entering and leaving a handler, for every single event.
+
+29
+00:03:02,500 --> 00:03:11,533
+Interrupt when events are rare or irregular, or when the processor has other work, or should sleep until something happens.
+
+30
+00:03:11,533 --> 00:03:14,157
+Your bootloader is the perfect example.
+
+31
+00:03:14,157 --> 00:03:22,030
+While a program streams in, the bytes arrive one after another and there is nothing else to do.
+
+32
+00:03:22,030 --> 00:03:25,966
+It stays polled, and that is the right decision.
+
+33
+00:03:25,966 --> 00:03:36,125
+For completeness: large systems have a third way, direct memory access, a small engine that moves whole blocks of data without the processor.
+
+34
+00:03:36,125 --> 00:03:38,333
+We will not need it.
+
+35
+00:03:39,433 --> 00:03:47,200
+Now some vocabulary, because the words matter. There are two kinds of events that stop a program.
+
+36
+00:03:47,600 --> 00:03:49,327
+An exception is synchronous.
+
+37
+00:03:49,327 --> 00:04:00,556
+It is caused by the instruction itself: an illegal word, an ecall, an ebreak, a misaligned access, a page fault in a machine with virtual memory.
+
+38
+00:04:00,556 --> 00:04:07,466
+Run the program again with the same input, and it happens at exactly the same instruction.
+
+39
+00:04:07,866 --> 00:04:13,972
+An interrupt is asynchronous. It comes from outside: a timer, a device, another core.
+
+40
+00:04:13,972 --> 00:04:19,641
+It has nothing to do with the instruction that happens to be running.
+
+41
+00:04:19,641 --> 00:04:23,566
+Run the program again, and it lands somewhere else.
+
+42
+00:04:23,966 --> 00:04:31,863
+And the word for either one is trap. A trap stops the normal flow and runs a handler.
+
+43
+00:04:31,863 --> 00:04:37,566
+This is the RISC-V terminology, and we will use it from now on.
+
+44
+00:04:38,666 --> 00:04:45,333
+Why should one mechanism serve both? Look at what has to happen. Stop the program.
+
+45
+00:04:45,333 --> 00:04:49,333
+Jump to a handler. Deal with the cause. Return.
+
+46
+00:04:49,333 --> 00:04:55,549
+Only two details differ: what caused the trap, and where to come back to.
+
+47
+00:04:55,549 --> 00:05:00,433
+The hardware path is the same, so we build it once.
+
+48
+00:05:00,433 --> 00:05:06,525
+The second row is subtle, and we will return to it in lesson four.
+
+49
+00:05:06,525 --> 00:05:11,311
+An instruction that caused an exception must not simply run again.
+
+50
+00:05:11,311 --> 00:05:16,533
+An instruction that was interrupted never ran at all, so it must.
+
+51
+00:05:18,033 --> 00:05:26,200
+So, as an architect, write down what the hardware must provide. A list of requirements, before any design.
+
+52
+00:05:26,200 --> 00:05:31,533
+Somewhere to go: the address of the handler, the trap vector, mtvec.
+
+53
+00:05:31,533 --> 00:05:36,866
+Somewhere to remember where we were: mepc. A record of why: mcause.
+
+54
+00:05:36,866 --> 00:05:45,155
+Switches to turn interrupts on and off, globally with the MIE bit of mstatus, and per source with mie.
+
+55
+00:05:45,155 --> 00:05:51,700
+A way to see what is waiting: mip. And a way back: the instruction mret.
+
+56
+00:05:51,700 --> 00:05:59,030
+Notice that almost all of them are registers, but not ordinary ones. They control the processor itself.
+
+57
+00:05:59,030 --> 00:06:05,929
+RISC-V calls them control and status registers, CSRs, and keeps them in a separate address space.
+
+58
+00:06:05,929 --> 00:06:11,966
+To reach them, we first need new instructions. That is the extension called Zicsr.
+
+59
+00:06:11,966 --> 00:06:16,832
+Here is a question to think about before the next lesson.
+
+60
+00:06:16,832 --> 00:06:23,466
+Why not simply make these ordinary memory-mapped registers, like the UART's? What could go wrong?
+
+61
+00:06:24,566 --> 00:06:30,666
+Polling asks again and again; an interrupt lets the device signal the CPU.
+
+62
+00:06:30,666 --> 00:06:35,500
+Measured: polling spends 4132 cycles per character, the handler 25.
+
+63
+00:06:35,500 --> 00:06:42,000
+Polling is still right when events come back to back: the bootloader stays polled.
+
+64
+00:06:42,000 --> 00:06:47,666
+Exception: caused by an instruction. Interrupt: caused by the outside. Trap: either.
+
+65
+00:06:47,666 --> 00:06:52,933
+The hardware needs mtvec, mepc, mcause, enables, pending bits, and mret.
+
+66
+00:06:52,933 --> 00:06:58,600
+In the next lesson: Zicsr: six instructions for a second register file.
+

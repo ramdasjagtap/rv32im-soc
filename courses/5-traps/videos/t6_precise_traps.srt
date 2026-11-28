@@ -1,0 +1,296 @@
+1
+00:00:05,900 --> 00:00:12,940
+In a single-cycle CPU a trap is easy: one instruction runs, you stop it, you jump.
+
+2
+00:00:12,940 --> 00:00:19,100
+In your pipeline, five instructions are in flight at once, each one partly done.
+
+3
+00:00:19,100 --> 00:00:26,242
+Older ones on the right, younger ones on the left. The ecall in execute must trap.
+
+4
+00:00:26,242 --> 00:00:29,366
+What should happen to the other four?
+
+5
+00:00:29,366 --> 00:00:32,966
+The trap must be precise. Three conditions.
+
+6
+00:00:32,966 --> 00:00:36,166
+One: every older instruction completes normally.
+
+7
+00:00:36,166 --> 00:00:43,533
+Two: the trapping instruction and everything younger has no effect at all, as if never fetched.
+
+8
+00:00:43,533 --> 00:00:50,466
+Three: mepc names exactly the trapping instruction, so mret can resume as if nothing happened.
+
+9
+00:00:50,466 --> 00:00:54,925
+Some early fast machines gave up and reported imprecise interrupts.
+
+10
+00:00:54,925 --> 00:01:01,166
+Doing it right became a classic problem, studied by Smith and Pleszkun in 1985.
+
+11
+00:01:02,266 --> 00:01:05,466
+First, where is each problem discovered?
+
+12
+00:01:05,466 --> 00:01:10,333
+Fetch: nothing, your PC is always a multiple of four.
+
+13
+00:01:10,333 --> 00:01:14,766
+Decode recognises an illegal word, ecall, ebreak and mret.
+
+14
+00:01:14,766 --> 00:01:21,700
+Execute finds an unknown CSR address, and it is where we will let interrupts in.
+
+15
+00:01:21,700 --> 00:01:26,966
+Memory and write back: nothing, your loads and stores never fault.
+
+16
+00:01:28,066 --> 00:01:36,266
+Now the decision. A later stage sees more problems, but throws away more work and reacts more slowly.
+
+17
+00:01:36,266 --> 00:01:40,191
+Decode looks tempting, but your branches resolve in execute.
+
+18
+00:01:40,191 --> 00:01:48,913
+The branch in front of an ecall may still be taken, and then the ecall is on the wrong path.
+
+19
+00:01:48,913 --> 00:01:51,966
+Trapping on it would be a bug.
+
+20
+00:01:51,966 --> 00:01:59,333
+In execute every older branch is already resolved: the instruction is truly part of the program.
+
+21
+00:01:59,333 --> 00:02:06,266
+Memory and write back only pay off if loads or stores can fault. Yours cannot.
+
+22
+00:02:06,266 --> 00:02:08,961
+So: take every trap in execute.
+
+23
+00:02:08,961 --> 00:02:15,700
+The earliest stage on the right path, and the latest where anything can go wrong.
+
+24
+00:02:17,200 --> 00:02:23,733
+Cycle by cycle: two older instructions, the ecall, and two younger ones behind it.
+
+25
+00:02:24,733 --> 00:02:30,536
+In cycle five the ecall is in execute and the trap is taken.
+
+26
+00:02:30,536 --> 00:02:35,000
+The older two, in memory and write back, simply finish.
+
+27
+00:02:35,000 --> 00:02:41,933
+The younger two are thrown away, exactly as for a taken branch: FlushD and FlushE.
+
+28
+00:02:41,933 --> 00:02:46,366
+In cycle six the handler is fetched from mtvec.
+
+29
+00:02:46,366 --> 00:02:50,783
+So a trap is a taken branch with three extras.
+
+30
+00:02:50,783 --> 00:02:58,733
+One: the trapping instruction itself must not reach memory. FlushM squashes it, the clear your divider already uses.
+
+31
+00:02:58,733 --> 00:03:06,100
+Two: the next PC is mtvec. Three: the CSRs are written in the same clock edge.
+
+32
+00:03:06,100 --> 00:03:10,966
+And mret is just a jump in execute, to mepc.
+
+33
+00:03:12,466 --> 00:03:19,833
+An interrupt belongs to no instruction: it comes from a wire. The hardware must pick one.
+
+34
+00:03:19,833 --> 00:03:26,766
+Our rule: the victim is whatever is in execute. Here, a store to the UART.
+
+35
+00:03:26,766 --> 00:03:31,633
+Then everything happens as for the ecall, victim squashed too.
+
+36
+00:03:31,633 --> 00:03:39,833
+Why squash it? mret returns to this very store. Without FlushM, the UART would send the character twice.
+
+37
+00:03:39,833 --> 00:03:46,766
+So mepc gets the victim's own address, no plus four: it has not run yet.
+
+38
+00:03:47,866 --> 00:03:49,224
+A subtle problem.
+
+39
+00:03:49,224 --> 00:03:56,466
+In the load-use case your hazard unit stalls the add and puts a bubble into execute.
+
+40
+00:03:56,466 --> 00:04:03,833
+An interrupt arrives in cycle four. Execute holds that bubble, and FlushE made its PCE zero.
+
+41
+00:04:03,833 --> 00:04:11,600
+Take it there, and mret restarts the program from address zero. A bubble cannot be a victim.
+
+42
+00:04:12,600 --> 00:04:17,466
+The fix: a valid bit that travels with every instruction.
+
+43
+00:04:17,466 --> 00:04:19,716
+Flushes and bubbles clear it.
+
+44
+00:04:19,716 --> 00:04:26,466
+The interrupt waits for a valid instruction: one cycle later, the add is the victim.
+
+45
+00:04:26,466 --> 00:04:32,133
+The same bit answers a question from last time: minstret counts ValidW.
+
+46
+00:04:33,633 --> 00:04:40,133
+A taken branch in execute and an interrupt, in the same cycle. Which wins?
+
+47
+00:04:40,133 --> 00:04:45,936
+The trap. mepc gets the branch's address, and after mret it runs again.
+
+48
+00:04:45,936 --> 00:04:50,400
+So the redirect is the last mux before the PC.
+
+49
+00:04:50,400 --> 00:04:51,733
+Stalls are sneakier.
+
+50
+00:04:51,733 --> 00:05:01,066
+If the victim is a load with a load-use stall behind it, StallF and StallD freeze the PC and IF/ID registers.
+
+51
+00:05:01,066 --> 00:05:07,566
+In your flopenrc, clear sits inside enable: while en is zero, clear does nothing.
+
+52
+00:05:07,566 --> 00:05:10,735
+So a stall would block the trap.
+
+53
+00:05:10,735 --> 00:05:16,166
+The rule: a redirect switches the stalls off and the flushes on.
+
+54
+00:05:17,266 --> 00:05:21,266
+Your divide sits in execute for thirty-three cycles.
+
+55
+00:05:21,266 --> 00:05:25,266
+An interrupt arrives in the middle. Two options.
+
+56
+00:05:25,266 --> 00:05:33,033
+Abort: kill the divider and redo the divide later. Fast, but the divider needs a kill input.
+
+57
+00:05:33,033 --> 00:05:40,366
+Or wait: no interrupt while execute holds a divide. One more term, divider untouched. Our choice.
+
+58
+00:05:40,766 --> 00:05:48,533
+Measured: fifteen cycles late, worst case about thirty-four. Nothing, next to a four thousand cycle UART byte.
+
+59
+00:05:50,033 --> 00:05:56,133
+CSR instructions work in execute too. Safe, because nothing older can still trap.
+
+60
+00:05:56,133 --> 00:06:00,966
+The old value goes into ExResultE, so forwarding just works.
+
+61
+00:06:00,966 --> 00:06:06,744
+This test forwards into the CSR write and out of the CSR read.
+
+62
+00:06:06,744 --> 00:06:11,633
+Six plus one hundred: the reference run printed hex six A.
+
+63
+00:06:13,133 --> 00:06:19,633
+Finally, latency. The trap is taken in the very cycle the interrupt line rises.
+
+64
+00:06:19,633 --> 00:06:24,466
+Three cycles later the handler's first instruction is in execute.
+
+65
+00:06:24,466 --> 00:06:29,416
+A bubble delays it a cycle, a divide up to thirty-four.
+
+66
+00:06:29,416 --> 00:06:33,466
+Compare that with six hundred and ninety-two polling passes.
+
+67
+00:06:34,066 --> 00:06:41,527
+A question for paper: an ecall waits in decode, a divide holds execute, a timer interrupt arrives.
+
+68
+00:06:41,527 --> 00:06:47,233
+In what order does each thing happen, and what is mepc each time?
+
+69
+00:06:50,733 --> 00:06:57,233
+Precise: older instructions finish, the trapping one and younger ones vanish, mepc is exact
+
+70
+00:06:57,233 --> 00:07:04,166
+Take every trap in EX: the first stage on the right path, nothing faults later
+
+71
+00:07:04,166 --> 00:07:11,100
+A trap is a taken branch plus FlushM, PC = mtvec and the CSR update
+
+72
+00:07:11,100 --> 00:07:16,366
+Valid bits: no interrupt on a bubble, and minstret counts ValidW
+
+73
+00:07:16,366 --> 00:07:23,700
+A trap beats a branch and a stall; no interrupt while a divide is in EX
+
+74
+00:07:23,700 --> 00:07:28,533
+In the next lesson: The hardware plan: modules and signals.
+

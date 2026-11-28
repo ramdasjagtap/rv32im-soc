@@ -1,0 +1,272 @@
+1
+00:00:05,900 --> 00:00:10,335
+Let us begin by looking at what you have built.
+
+2
+00:00:10,335 --> 00:00:17,433
+This is your system on a chip, exactly as it is in soc dot v today.
+
+3
+00:00:17,433 --> 00:00:25,600
+In the middle, a five-stage pipelined processor that implements RV32IM: the base integer instructions, plus multiply and divide.
+
+4
+00:00:25,600 --> 00:00:32,533
+On the left, the instruction memory, five hundred twelve words, which now has a write port.
+
+5
+00:00:32,533 --> 00:00:42,933
+On the right, a data bus with an address decoder, sixteen kilobytes of data memory, your UART at 0x1000_1000, and a small I/O port.
+
+6
+00:00:42,933 --> 00:00:49,025
+And it does not only live in simulation. It runs on the PYNQ-Z2 board.
+
+7
+00:00:49,025 --> 00:00:59,033
+A bootloader that you wrote in C receives a program over the serial line, stores it in instruction memory, and jumps to it.
+
+8
+00:00:59,033 --> 00:01:01,233
+That is a real computer.
+
+9
+00:01:01,233 --> 00:01:09,153
+But if we look closely, we find three things that every practical computer can do, and yours cannot.
+
+10
+00:01:09,153 --> 00:01:12,233
+This lesson is about those three gaps.
+
+11
+00:01:13,733 --> 00:01:17,304
+Here is the echo program from the examples.
+
+12
+00:01:17,304 --> 00:01:24,000
+It waits for a character, turns lower case into upper case, and sends it back.
+
+13
+00:01:24,000 --> 00:01:30,241
+The interesting line is get char. How does the program wait for a key?
+
+14
+00:01:30,241 --> 00:01:34,700
+Let us look at what the compiler made of it.
+
+15
+00:01:34,700 --> 00:01:40,530
+Three instructions. Load the UART status register. Keep only bit one, receive valid.
+
+16
+00:01:40,530 --> 00:01:44,566
+If it is zero, branch back and load again.
+
+17
+00:01:44,566 --> 00:01:52,558
+This is called polling. The processor asks the device, again and again: do you have something for me?
+
+18
+00:01:52,558 --> 00:01:55,666
+Do you have something for me now?
+
+19
+00:01:56,266 --> 00:02:02,800
+Let us follow one pass of this loop through your pipeline, cycle by cycle.
+
+20
+00:02:02,800 --> 00:02:11,833
+The and-immediate needs the loaded value, so it waits one cycle in decode: the load-use stall your hazard unit inserts.
+
+21
+00:02:11,833 --> 00:02:15,876
+The branch is resolved in execute, in cycle six.
+
+22
+00:02:15,876 --> 00:02:21,266
+It is taken, so the two instructions fetched behind it are flushed.
+
+23
+00:02:21,266 --> 00:02:25,751
+And in cycle seven the same load is fetched again.
+
+24
+00:02:25,751 --> 00:02:31,133
+One pass costs six cycles, and only three of them do anything.
+
+25
+00:02:32,133 --> 00:02:34,765
+How often does it go round?
+
+26
+00:02:34,765 --> 00:02:45,733
+I measured it on your SoC in simulation, with the UART at 115200 baud and the clock at fifty megahertz, exactly as on the board.
+
+27
+00:02:45,733 --> 00:02:49,711
+For one single character, the loop ran 692 times.
+
+28
+00:02:49,711 --> 00:02:57,666
+That is 4132 clock cycles, about six cycles per pass, just to learn that a key was pressed.
+
+29
+00:02:57,666 --> 00:03:00,700
+Waste is only half of the problem.
+
+30
+00:03:00,700 --> 00:03:07,200
+The deeper problem is that during all this time the processor can do nothing else.
+
+31
+00:03:07,200 --> 00:03:13,266
+It cannot blink an LED, it cannot compute, it cannot watch a second device.
+
+32
+00:03:13,266 --> 00:03:15,866
+Its attention belongs to one loop.
+
+33
+00:03:17,366 --> 00:03:25,133
+Second gap. Suppose the processor fetches the word zero. Every bit is zero. Is that an instruction?
+
+34
+00:03:25,133 --> 00:03:32,984
+No. Its opcode, the lowest seven bits, is all zeros, and RISC-V defines no instruction with that opcode.
+
+35
+00:03:32,984 --> 00:03:40,400
+In fact, the all-zero word is deliberately illegal, so that running into empty memory can be caught.
+
+36
+00:03:40,400 --> 00:03:47,913
+So what does your CPU do with it? Look at the default row of your main decoder.
+
+37
+00:03:47,913 --> 00:03:52,333
+Register write zero, memory write zero, no branch, no jump.
+
+38
+00:03:52,333 --> 00:03:54,127
+Nothing is written anywhere.
+
+39
+00:03:54,127 --> 00:04:02,200
+The illegal word quietly behaves like a no-op, and the processor fetches the next word, and the next.
+
+40
+00:04:02,200 --> 00:04:06,525
+Imagine a bad function pointer, or a jump into data.
+
+41
+00:04:06,525 --> 00:04:14,311
+Your CPU slides through garbage, and the only symptom you ever see is a wrong answer, much later.
+
+42
+00:04:14,311 --> 00:04:20,800
+A real machine stops at once and reports two facts: what went wrong, and where.
+
+43
+00:04:21,900 --> 00:04:27,587
+The third gap is really two. First, time. Your SoC has no timer.
+
+44
+00:04:27,587 --> 00:04:35,900
+If a program wants to wait one second, it runs an empty loop whose length you counted by hand.
+
+45
+00:04:35,900 --> 00:04:45,333
+The cycle counter in runtime dot h is a testbench device: in simulation it works, on the board it reads zero.
+
+46
+00:04:45,333 --> 00:04:52,404
+Second, help. The instruction ecall is how a program asks an operating system for a service.
+
+47
+00:04:52,404 --> 00:04:57,266
+On your CPU, there is simply nowhere for it to go.
+
+48
+00:04:58,766 --> 00:05:01,806
+All three gaps have the same cure.
+
+49
+00:05:01,806 --> 00:05:15,266
+We need a way for the hardware to stop the normal flow of a program, jump to a known piece of code, and later come back as if nothing had happened.
+
+50
+00:05:15,266 --> 00:05:17,920
+That mechanism is called a trap.
+
+51
+00:05:17,920 --> 00:05:26,766
+The hardware jumps to a handler, and it remembers two things: where the program was, and why it was stopped.
+
+52
+00:05:26,766 --> 00:05:32,866
+When the handler is done, one special instruction returns to exactly that place.
+
+53
+00:05:32,866 --> 00:05:44,366
+A key arriving, an illegal instruction, a timer reaching its alarm, a program asking for help: all of them become traps, handled by the same machinery.
+
+54
+00:05:45,466 --> 00:05:52,924
+Here is our road. First the idea: why interrupts, and when polling is still the right choice.
+
+55
+00:05:52,924 --> 00:05:59,066
+Then the instructions that reach the control and status registers, the extension called Zicsr.
+
+56
+00:05:59,066 --> 00:06:06,000
+Then the registers of machine mode, and the software that runs when a trap happens.
+
+57
+00:06:06,000 --> 00:06:16,833
+And then the heart of the matter for a computer architect: how to take a trap precisely in a pipeline with five instructions in flight.
+
+58
+00:06:16,833 --> 00:06:23,333
+We finish with the plan for your hardware and the tests that will check it.
+
+59
+00:06:23,333 --> 00:06:25,997
+As always, you write the Verilog.
+
+60
+00:06:25,997 --> 00:06:34,433
+The course gives you the decisions and the reasons behind them, in five steps, nine A to nine E.
+
+61
+00:06:34,433 --> 00:06:37,541
+Before we continue, a question for you.
+
+62
+00:06:37,541 --> 00:06:45,533
+Think of one program you would write if your processor could pay attention to two things at once.
+
+63
+00:06:46,633 --> 00:06:52,300
+Your SoC runs RV32IM programs on the board, loaded by your bootloader.
+
+64
+00:06:52,300 --> 00:06:58,800
+Polling one character costs 692 passes, 4132 cycles, and all of the CPU's attention.
+
+65
+00:06:58,800 --> 00:07:04,900
+An illegal word such as 0x00000000 runs as a nop: errors go unnoticed.
+
+66
+00:07:04,900 --> 00:07:08,900
+No timer, and ecall has nowhere to go.
+
+67
+00:07:08,900 --> 00:07:13,733
+The cure for all three is one mechanism: the trap.
+
+68
+00:07:13,733 --> 00:07:17,333
+In the next lesson: Polling versus interrupts.
+

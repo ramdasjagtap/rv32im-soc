@@ -1,0 +1,2 @@
+csr_demo.c: Assembler messages:
+csr_demo.c:14: Error: unrecognized opcode `csrw mtvec,a5', extension `zicsr' required

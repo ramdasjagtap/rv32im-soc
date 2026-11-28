@@ -1,0 +1,352 @@
+1
+00:00:05,900 --> 00:00:13,824
+This is the last lesson. We close the way every step of this project has closed: with tests.
+
+2
+00:00:13,824 --> 00:00:18,666
+As before, you write the hardware, and I write the testbenches.
+
+3
+00:00:18,666 --> 00:00:24,333
+The first tests your CSR unit on its own, outside the pipeline.
+
+4
+00:00:24,333 --> 00:00:31,666
+The second runs a program on the whole CPU that traps on purpose, again and again.
+
+5
+00:00:31,666 --> 00:00:39,866
+The third is the cruel one. It aims timer interrupts at the most awkward moments in the pipeline.
+
+6
+00:00:39,866 --> 00:00:48,738
+And the C programs, the interrupt driven echo and a timer program, run next to every program you already have.
+
+7
+00:00:48,738 --> 00:00:51,400
+Nothing that worked before may break.
+
+8
+00:00:51,400 --> 00:00:54,110
+These tests do not exist yet.
+
+9
+00:00:54,110 --> 00:01:00,433
+I will write them, and they will be waiting for you at each step.
+
+10
+00:01:01,933 --> 00:01:10,133
+First, the six instructions: the old value to rd, the new value into the CSR, in one step.
+
+11
+00:01:10,133 --> 00:01:18,733
+Then the rule you will most likely forget: set and clear with x0 as the source are pure reads.
+
+12
+00:01:18,733 --> 00:01:25,666
+A write to a CSR whose top two address bits are one, one, is illegal.
+
+13
+00:01:25,666 --> 00:01:29,260
+So is any address you did not implement.
+
+14
+00:01:29,260 --> 00:01:35,100
+Trapping, instead of returning zero, lets software find out what your CPU supports.
+
+15
+00:01:35,100 --> 00:01:42,466
+And the counters. minstret counts only instructions that complete: bubbles and flushed instructions must not count.
+
+16
+00:01:43,966 --> 00:01:48,402
+For the trap test, we already know the right answers.
+
+17
+00:01:48,402 --> 00:01:55,500
+This is a reference run of the test program on the reference design, cycle by cycle.
+
+18
+00:01:55,500 --> 00:01:59,887
+The program starts with the word zero at address 0x18.
+
+19
+00:01:59,887 --> 00:02:05,590
+That must trap with cause two, illegal instruction, and mepc must be 0x18.
+
+20
+00:02:05,590 --> 00:02:09,100
+The handler adds four and returns to 0x1c.
+
+21
+00:02:09,100 --> 00:02:13,940
+There sits an ecall, cause eleven, then an ebreak, cause three.
+
+22
+00:02:13,940 --> 00:02:22,300
+Then it sets and clears bits in mscratch and checks the values that come back: 0xf0, 0xff, and 0xfc.
+
+23
+00:02:22,300 --> 00:02:27,564
+It writes to the read-only cycle counter: that must trap as illegal.
+
+24
+00:02:27,564 --> 00:02:35,900
+And it uses a CSR value in the very next instruction, to check that forwarding works in both directions.
+
+25
+00:02:35,900 --> 00:02:42,000
+The cycle numbers may differ slightly with your design. The values may not.
+
+26
+00:02:43,500 --> 00:02:50,160
+Now the interrupt test. In lesson six you saw why a pipeline makes interrupts hard.
+
+27
+00:02:50,160 --> 00:02:54,600
+The test aims at each of those moments on purpose.
+
+28
+00:02:54,600 --> 00:03:01,133
+A bubble has no program counter: your valid bit must hold the interrupt back.
+
+29
+00:03:01,133 --> 00:03:09,733
+A load with a dependent instruction behind it: the stall and the trap collide, and the trap must win.
+
+30
+00:03:09,733 --> 00:03:16,266
+A taken branch: mepc is the branch itself, and it runs again after mret.
+
+31
+00:03:16,266 --> 00:03:22,366
+A divide in the middle of its thirty three cycles: our design waits.
+
+32
+00:03:22,366 --> 00:03:28,466
+A CSR write: if it is the victim, the write must not happen.
+
+33
+00:03:28,466 --> 00:03:35,833
+And interrupts back to back: MIE is cleared on entry, so the handler never interrupts itself.
+
+34
+00:03:36,933 --> 00:03:40,003
+Here is the second case, drawn out.
+
+35
+00:03:40,003 --> 00:03:50,966
+The load from the test program is in the execute stage, and the add behind it needs the loaded value: a load-use stall is coming.
+
+36
+00:03:50,966 --> 00:03:54,058
+In cycle three the timer interrupt arrives.
+
+37
+00:03:54,058 --> 00:04:03,333
+The load is a valid instruction in EX, so it becomes the victim: mepc gets 0x90, the address of the load.
+
+38
+00:04:03,333 --> 00:04:05,965
+The trap wins over the stall.
+
+39
+00:04:05,965 --> 00:04:14,301
+The load does not go on to the memory stage, and the add and the next instruction are flushed.
+
+40
+00:04:14,301 --> 00:04:16,933
+None of them leaves any trace.
+
+41
+00:04:16,933 --> 00:04:21,307
+In cycle four the PC already points at the handler.
+
+42
+00:04:21,307 --> 00:04:31,366
+Its first instruction reaches EX in cycle six, three cycles after the interrupt: the same three cycles we measured on the reference design.
+
+43
+00:04:31,366 --> 00:04:39,794
+After mret, the load at 0x90 runs again from the start, and this time the stall happens as usual.
+
+44
+00:04:39,794 --> 00:04:42,900
+The program never knows it was interrupted.
+
+45
+00:04:44,400 --> 00:04:51,150
+One more corner, and this one is about software. What if the handler itself traps?
+
+46
+00:04:51,150 --> 00:04:53,400
+Say it executes an ecall.
+
+47
+00:04:53,400 --> 00:04:57,900
+The trap overwrites mepc with the address inside the handler.
+
+48
+00:04:57,900 --> 00:05:02,400
+The address in main, the only way home, is gone.
+
+49
+00:05:02,400 --> 00:05:05,439
+After two mrets, the program is lost.
+
+50
+00:05:05,439 --> 00:05:13,254
+Real operating systems handle this by saving mepc and mcause on the stack before anything can trap again.
+
+51
+00:05:13,254 --> 00:05:19,333
+Our handlers are small, so the rule is simpler: a handler must never trap.
+
+52
+00:05:20,833 --> 00:05:23,485
+Now the goal for the board.
+
+53
+00:05:23,485 --> 00:05:32,766
+This is the system you will have at the end: the timer at 0x1000_2000, and two interrupt wires into the core.
+
+54
+00:05:32,766 --> 00:05:40,100
+Three things at once, on one core. LED zero blinks, driven only by the timer interrupt.
+
+55
+00:05:40,100 --> 00:05:47,033
+Every key you type comes back in upper case, driven only by the receive interrupt.
+
+56
+00:05:47,033 --> 00:05:54,104
+And main does its own work: it counts prime numbers and never looks at a device.
+
+57
+00:05:54,104 --> 00:05:58,966
+That is the whole point of this course, in one demo.
+
+58
+00:06:00,466 --> 00:06:08,233
+Here is the plan, in five steps, each small enough to finish and test on its own.
+
+59
+00:06:08,233 --> 00:06:13,959
+Step 9a: the CSR unit and the six instructions, with the two counters.
+
+60
+00:06:13,959 --> 00:06:20,566
+Done when the unit test passes and a C program can read the cycle count.
+
+61
+00:06:20,566 --> 00:06:26,272
+Step 9b: the trap registers, ecall, ebreak, mret, and the illegal instruction check.
+
+62
+00:06:26,272 --> 00:06:33,733
+Done when a test program traps, its handler runs, and mret comes back to the right place.
+
+63
+00:06:33,733 --> 00:06:39,000
+Step 9c: making traps precise in the pipeline. Valid bits, flushes, priorities.
+
+64
+00:06:39,000 --> 00:06:46,900
+Done when a trap right after a load, a branch or a divide still gives the correct mepc.
+
+65
+00:06:46,900 --> 00:06:50,044
+Step 9d: the timer and its interrupt.
+
+66
+00:06:50,044 --> 00:06:56,333
+Done when LED zero blinks from an interrupt, in simulation and on the board.
+
+67
+00:06:56,333 --> 00:07:02,833
+Step 9e: the UART receive interrupt. Done when the echo program no longer polls.
+
+68
+00:07:03,933 --> 00:07:08,007
+Before our last session, I asked you four questions.
+
+69
+00:07:08,007 --> 00:07:12,533
+You have now seen everything you need to answer them.
+
+70
+00:07:12,533 --> 00:07:18,696
+Which stage owns the CSRs. Which value of rs1 a CSR write must use.
+
+71
+00:07:18,696 --> 00:07:25,300
+Think of an addi right before a csrw. And which funct3 bit picks the immediate.
+
+72
+00:07:25,300 --> 00:07:29,763
+How minstret can tell a real instruction from a bubble.
+
+73
+00:07:29,763 --> 00:07:35,566
+And what the main decoder's row for the SYSTEM opcode should look like.
+
+74
+00:07:35,566 --> 00:07:41,733
+Write your answers down before you write any Verilog, and send them to me.
+
+75
+00:07:41,733 --> 00:07:47,900
+A design you can explain in four sentences is a design you can build.
+
+76
+00:07:49,000 --> 00:07:55,933
+Traps open doors. With a timer tick, a small operating system can switch between tasks.
+
+77
+00:07:55,933 --> 00:08:00,366
+A bug stops the machine and tells you where.
+
+78
+00:08:00,366 --> 00:08:03,966
+mcycle measures real time on the board.
+
+79
+00:08:03,966 --> 00:08:09,233
+And the roadmap continues: branch prediction, and the official compliance tests.
+
+80
+00:08:10,333 --> 00:08:16,000
+Four tests will be waiting: test-csr, test-trap, test-irq, and the C programs
+
+81
+00:08:16,000 --> 00:08:21,666
+Interrupts must be tested at the worst moments: bubbles, stalls, branches, divides
+
+82
+00:08:21,666 --> 00:08:26,500
+A handler must never trap: a second trap overwrites mepc
+
+83
+00:08:26,500 --> 00:08:32,166
+The goal: timer, UART and main working at once on the PYNQ-Z2
+
+84
+00:08:32,166 --> 00:08:37,866
+Five steps, 9a to 9e, each finished and tested on its own
+
+85
+00:08:39,366 --> 00:08:43,692
+When we started, your CPU could only add and branch.
+
+86
+00:08:43,692 --> 00:08:49,748
+Soon it will stop, answer the world, and come back exactly where it was.
+
+87
+00:08:49,748 --> 00:08:55,803
+That is what makes a processor a computer. Thank you for following this course.
+
+88
+00:08:55,803 --> 00:08:57,966
+Now go and build it.
+
