@@ -87,8 +87,13 @@ module csr (
             mstatus_mpie <= 0;
             mstatus_mie  <= 0;
         end else if (TrapE) begin
-            mepc   <= PCE;
-            mcause <= 32'hB;
+            mepc         <= PCE;
+            mcause       <= 32'hB;
+            mstatus_mpie <= mstatus_mie;
+            mstatus_mie  <= 1'b0;
+        end else if (MretGoE) begin
+            mstatus_mie  <= mstatus_mpie;
+            mstatus_mpie <= 1'b1;
         end else if (we) begin
             case (addr)
                 12'h300: begin
