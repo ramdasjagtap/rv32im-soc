@@ -51,9 +51,10 @@ declare -A NAME=(
   [31]="minstret must not count instructions flushed by a jump"
   [32]="minstret counts a divide once"
   [33]="minstret/minstreth writable, with carry" [34]="instret/instreth (0xC02/0xC82) read minstret/minstreth"
+  [35]="writing minstret or minstreth must change only that half"
 )
 if [ "${x31:-}" = "00000001" ]; then
-  echo "ALL PASS  csrtest: 34 Zicsr and counter tests in the pipeline ($cycles cycles)"
+  echo "ALL PASS  csrtest: 35 Zicsr and counter tests in the pipeline ($cycles cycles)"
   exit 0
 elif [ "${x31:-}" = "00000002" ]; then
   n=$((16#$x30))

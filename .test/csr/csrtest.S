@@ -10,7 +10,7 @@
 # Part B, tests 12-21: the same instructions inside the pipeline, with no nops:
 #                      forwarding into and out of a CSR instruction, a load-use stall,
 #                      a divide, CSR instructions behind a taken branch.
-# Part C, tests 22-34: mcycle/mcycleh, minstret/minstreth and their read-only copies
+# Part C, tests 22-35: mcycle/mcycleh, minstret/minstreth and their read-only copies
 #                      cycle, cycleh, instret, instreth (0xC00, 0xC80, 0xC02, 0xC82).
 #
 # Every check is written so that an X (unknown) value fails: a branch on X is never
@@ -345,6 +345,19 @@ _start:
   CHECK x3, 1
   rdinstreth x2
   CHECK x2, 1
+
+  TEST 35                        # writing one half of minstret leaves the other half alone
+  li    x1, 1000
+  csrw  minstret, x1             # low half = 1000
+  csrrwi x0, minstreth, 7        # high half = 7: the low half must keep counting from 1000
+  csrr  x2, minstreth
+  csrr  x3, minstret
+  CHECK x2, 7
+  CHECKRANGE x3, 1000, 1010
+  li    x1, 2000
+  csrw  minstret, x1             # low half = 2000: the high half must stay 7
+  csrr  x2, minstreth
+  CHECK x2, 7
 
 pass:
   li    x31, 1
