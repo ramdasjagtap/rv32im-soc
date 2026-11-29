@@ -49,7 +49,8 @@ module soc #(
         .ALUResult(ALUResult),
         .WriteData(WriteData),
         .ReadData(ReadData),
-        .MemFunct3(MemFunct3)
+        .MemFunct3(MemFunct3),
+        .irq_timer(irq_timer)
     );
 
     imem #(

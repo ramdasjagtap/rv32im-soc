@@ -55,8 +55,8 @@ module hazard (
     assign FlushM   = divStall | TrapE;
 
     assign divStall = DivE & ~DivDone;
-    assign StallF   = lwStall | divStall;
-    assign StallD   = lwStall | divStall;
+    assign StallF   = (lwStall | divStall) & ~(TrapE | MretGoE);
+    assign StallD   = (lwStall | divStall) & ~(TrapE | MretGoE);
     assign StallE   = divStall;
 
 endmodule

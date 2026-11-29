@@ -44,7 +44,8 @@ module datapath (
     output wire        MretGoE,
     input  wire        EbreakE,
     input  wire        ValidE,
-    input  wire        IllegalE
+    input  wire        IllegalE,
+    input  wire        irq_timer
 );
 
     wire [31:0] ALUResultW, ReadDataW, PCPlus4W, ImmExtW, PCTargetW;
@@ -87,7 +88,9 @@ module datapath (
         .mepc_o(MepcE),
         .EbreakE(EbreakE),
         .ValidE(ValidE),
-        .IllegalE(IllegalE)
+        .IllegalE(IllegalE),
+        .irq_timer(irq_timer),
+        .DivE(DivE)
     );
 
     // --- Next PC Logic ---
