@@ -49,6 +49,7 @@ All `make test-*` targets are listed at the top of the [`Makefile`](../Makefile)
 .test/run_c.sh         builds the C programs for rv32i and rv32im, runs them on both CPUs and the SoC
 .test/tb_muldiv.v      unit test for the multiplier (make test-muldiv)
 .test/tb_divider.v     unit test for the iterative divider (make test-divider)
+.test/tb_timer.v       unit test for the timer, mtime/mtimecmp/irq, step 9d-1 (make test-timer)
 .test/m/mtest.S        self-checking M-extension program for the pipeline (make test-m)
 .test/csr/csrtest.S    self-checking Zicsr + counters program for the pipeline, step 9a (make test-csr)
 .test/trap/traptest.S  self-checking trap program: ecall/ebreak/mret/illegal, step 9b (make test-trap)
