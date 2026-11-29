@@ -30,9 +30,11 @@ iverilog -g2012 -Wno-timescale -s tb_soc -o "$OUT/c_soc.vvp" .test/tb_soc.v code
 names=("$@")
 if [ ${#names[@]} -eq 0 ]; then
   # programs that read the keyboard (get_char) would wait forever here: run those on the board
-  names=($(grep -L 'get_char *(' sw/examples/*.c | xargs -n1 basename | sed 's/\.c$//'))
-  skipped=$(grep -l 'get_char *(' sw/examples/*.c | xargs -r -n1 basename | sed 's/\.c$//' | tr '\n' ' ')
-  [ -n "$skipped" ] && echo "skipped (they read the keyboard, run them on the board): $skipped"
+  # skipped: programs that read the keyboard, and programs that use traps or interrupts
+  # (csr.h): the single-cycle reference has neither. Run those with make fpga-sim / on the board.
+  names=($(grep -L -E 'get_char *\(|#include "csr.h"' sw/examples/*.c | xargs -n1 basename | sed 's/\.c$//'))
+  skipped=$(grep -l -E 'get_char *\(|#include "csr.h"' sw/examples/*.c | xargs -r -n1 basename | sed 's/\.c$//' | tr '\n' ' ')
+  [ -n "$skipped" ] && echo "skipped (keyboard or interrupts: run them with make fpga-sim or on the board): $skipped"
 fi
 
 # console text = everything before the RESULT line, minus $readmemh notes

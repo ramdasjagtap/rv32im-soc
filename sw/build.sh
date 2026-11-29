@@ -4,6 +4,8 @@
 #   sw/build.sh                    every program in sw/examples/
 #   sw/build.sh sw/examples/sum10.c
 #   MARCH=rv32im sw/build.sh       the same, using the M extension (mul, div, rem)
+#                                  (_zicsr is always added, for csrr/csrw in sw/csr.h; it does
+#                                  not change the code of programs that do not use CSRs)
 #   BOOT=1 MARCH=rv32im sw/build.sh sw/examples/fib.c
 #                                  for the bootloader: code at 0x200 (sw/link_boot.ld),
 #                                  output in build/sw-rv32im-boot/<name>/, send with sw/load.py
@@ -19,7 +21,9 @@ MARCH=${MARCH:-rv32i}
 BOOT=${BOOT:-0}
 LINK=sw/link.ld
 [ "$BOOT" = 1 ] && LINK=sw/link_boot.ld && export IMEM_WORDS=384
-CFLAGS="-march=$MARCH -mabi=ilp32 -O2 -ffreestanding -fno-builtin -nostdlib -nostartfiles
+ARCH=$MARCH
+[[ $ARCH == *zicsr* ]] || ARCH=${ARCH}_zicsr
+CFLAGS="-march=$ARCH -mabi=ilp32 -O2 -ffreestanding -fno-builtin -nostdlib -nostartfiles
         -fno-tree-loop-distribute-patterns -mno-relax -Wall -Isw
         -ffunction-sections -fdata-sections -Wl,--gc-sections -fno-optimize-sibling-calls"
 progs=("$@")

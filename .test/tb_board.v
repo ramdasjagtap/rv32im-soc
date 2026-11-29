@@ -66,6 +66,20 @@ module tb_board #(parameter TEXT_HEX = "", DATA_HEX = "");
     end
   end
 
+  // LD3: with the LEDS register (0x1000_000C, step 9d-4) software drives it. The changes
+  // are counted and timed here and shown at the end, so they do not cut into the UART text.
+  integer led3_changes = 0;
+  realtime led3_first = 0, led3_last = 0;
+  reg led3_prev = 1'bx;
+  always @(led[3]) begin
+    if (led3_prev !== 1'bx && led[3] !== 1'bx) begin      // not the first value after reset
+      led3_changes = led3_changes + 1;
+      if (led3_changes == 1) led3_first = $realtime;
+      led3_last = $realtime;
+    end
+    led3_prev = led[3];
+  end
+
   integer ms;
   initial begin
     if (!$value$plusargs("ms=%d", ms)) ms = $test$plusargs("packet") ? 500 : 50;   // sending takes time too
@@ -75,10 +89,15 @@ module tb_board #(parameter TEXT_HEX = "", DATA_HEX = "");
     join
     $display("");
     if (led[2] === 1'b1)
-      $display("BOARD: done (LD2 on) at %0.3f ms, %0d characters at 115200 baud, LD3 (exit code bit 0) = %b",
+      $display("BOARD: done (LD2 on) at %0.3f ms, %0d characters at 115200 baud, LD3 = %b",
                $realtime / 1.0e6, n_chars, led[3]);
     else
       $display("BOARD: no EXIT within %0d ms (LD2 off), %0d characters so far", ms, n_chars);
+    if (led3_changes > 1)
+      $display("BOARD: LD3 changed %0d times, first at %0.3f ms, every %0.3f ms on average",
+               led3_changes, led3_first / 1.0e6, (led3_last - led3_first) / (led3_changes - 1) / 1.0e6);
+    else if (led3_changes == 1)
+      $display("BOARD: LD3 changed once, at %0.3f ms", led3_first / 1.0e6);
     if (bad_frames) $display("BOARD: %0d broken frames on uart_tx", bad_frames);
     $finish;
   end

@@ -86,6 +86,8 @@ benchmark, which uses 64 words, see [`bench/README.md`](../bench/README.md)).
 | `0x1000_1000` | `UART_TXDATA`: write a byte to send it (ignored while `tx_busy` = 1) | |
 | `0x1000_1004` | `UART_STATUS`: bit 0 `tx_busy`, bit 1 `rx_valid`; write 2 to clear `rx_valid` | |
 | `0x1000_1008` | `UART_RXDATA`: the last byte received | |
+| `0x1000_000C` | `LEDS`: bit 0 drives LD3 on the board (a register in `fpga/fpga_top.v`, step 9d-4) | |
+| `0x1000_2000` | `MTIME_LO`/`_HI` (`+0`/`+4`, read only) and `MTIMECMP_LO`/`_HI` (`+8`/`+C`): the timer, `code/timer.v`; `mtime >= mtimecmp` raises the timer interrupt | |
 
 Constants (`.rodata`) sit in RAM and not next to the code, because the CPU has
 separate instruction and data memories and a load can only read data memory.
@@ -96,8 +98,9 @@ separate instruction and data memories and a load can only read data memory.
 |---|---|
 | `link.ld` | The linker script: the memory map above, and where each section goes. |
 | `crt0.S` | Runs before `main`: sets the stack pointer, clears `.bss`, calls `main`, waits until the UART has sent the last character, writes `main`'s return value to `EXIT`. |
+| `csr.h` | CSRs, the timer and interrupts from C (step 9d): `read_csr`/`write_csr`/`set_csr`/`clear_csr`, the `mstatus`/`mie`/`mcause` bits, `MTIME`/`MTIMECMP`/`LEDS`, `read_mtime()` and `set_mtimecmp()` (the safe order for the two halves). A handler is a function marked `__attribute__((interrupt("machine")))`; put its address in `mtvec`. `make c` skips programs that include `csr.h` (the single-cycle reference has no traps): run them with `make fpga-sim PROG=<name>` and on the board. |
 | `runtime.h`, `runtime.c` | The whole "C library": `put_char` and `get_char` (the UART, by polling `STATUS`), `print`, `print_int`, `print_hex`, and `memset`/`memcpy` (GCC may call those by itself). |
-| `build.sh` | Compiles with `riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -O2`, links with `libgcc` (multiply and divide in software, since RV32I has no M extension), and writes `prog.elf`, `prog.dis`, `text.hex` and `data.hex` to `build/sw/<name>/`. |
+| `build.sh` | Compiles with `riscv64-unknown-elf-gcc -march=rv32i_zicsr -mabi=ilp32 -O2` (`_zicsr` is always added, for `csr.h`), links with `libgcc` (multiply and divide in software, since RV32I has no M extension), and writes `prog.elf`, `prog.dis`, `text.hex` and `data.hex` to `build/sw/<name>/`. |
 | `elf2hex.py` | Turns `prog.elf` into `text.hex` (ROM, one word per line) and `data.hex` (RAM, `.rodata` and `.data`, one byte per line). |
 
 ## The examples
