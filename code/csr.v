@@ -8,7 +8,11 @@ module csr (
     input      [ 4:0] Rs1E,
     input      [31:0] SrcAE,
     output reg [31:0] rdata,
-    input             ValidW
+    input             ValidW,
+    input             EcallE,
+    input      [31:0] PCE,
+    output            TrapE,
+    output     [31:0] mtvec_o
 );
 
     reg  [31:0] mscratch;
@@ -18,6 +22,14 @@ module csr (
     reg  [63:0] mcycle;
     reg  [63:0] minstret;
 
+    reg [31:0] mtvec, mepc, mcause;
+    reg mstatus_mie, mstatus_mpie;
+
+    assign TrapE   = EcallE;
+    assign mtvec_o = mtvec;
+    assign src     = funct3E[2] ? {{27{1'b0}}, Rs1E} : SrcAE;
+    assign we      = CsrE & ((Rs1E != 0) | (funct3E[1:0] == 2'b01));
+
     always @(*) begin
         case (addr)
             12'hB00, 12'hC00: rdata = mcycle[31:0];
@@ -25,12 +37,14 @@ module csr (
             12'h340: rdata = mscratch;
             12'hB02, 12'hC02: rdata = minstret[31:0];
             12'hB82, 12'hC82: rdata = minstret[63:32];
+            12'h300: rdata = {24'b0, mstatus_mpie, 3'b0, mstatus_mie, 3'b0};
+            12'h305: rdata = mtvec;
+            12'h341: rdata = mepc;
+            12'h342: rdata = mcause;
+            12'h343: rdata = 32'b0;
             default: rdata = 32'b0;
         endcase
-
     end
-
-    assign src = funct3E[2] ? {{27{1'b0}}, Rs1E} : SrcAE;
 
     always @(*) begin
         case (funct3E[1:0])
@@ -40,9 +54,6 @@ module csr (
             default: wdata = rdata;
         endcase
     end
-
-
-    assign we = CsrE & ((Rs1E != 0) | (funct3E[1:0] == 2'b01));
 
     always @(posedge clk or posedge reset) begin
         if (reset) mscratch <= 32'b0;
@@ -56,12 +67,34 @@ module csr (
         else mcycle <= mcycle + 1'b1;
     end
 
-
     always @(posedge clk or posedge reset) begin
         if (reset) minstret <= 64'b0;
-        else if (we && addr == 12'hB02) minstret <= wdata;
-        else if (we && addr == 12'hB82) minstret <= wdata;
+        else if (we && addr == 12'hB02) minstret[31:0] <= wdata;
+        else if (we && addr == 12'hB82) minstret[63:32] <= wdata;
         else if (ValidW) minstret <= minstret + 1'b1;
+    end
+
+    always @(posedge clk or posedge reset) begin
+        if (reset) begin
+            mtvec        <= 0;
+            mepc         <= 0;
+            mcause       <= 0;
+            mstatus_mpie <= 0;
+            mstatus_mie  <= 0;
+        end else if (TrapE) begin
+            mepc   <= PCE;
+            mcause <= 32'hB;
+        end else if (we) begin
+            case (addr)
+                12'h300: begin
+                    mstatus_mpie <= wdata[7];
+                    mstatus_mie  <= wdata[3];
+                end
+                12'h305: mtvec <= wdata;
+                12'h341: mepc <= wdata;
+                12'h342: mcause <= wdata;
+            endcase
+        end
     end
 
 endmodule
