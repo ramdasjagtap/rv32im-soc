@@ -15,7 +15,10 @@ module csr (
     output     [31:0] mtvec_o,
     output            MretGoE,
     output     [31:0] mepc_o,
-    input             MretE
+    input             MretE,
+    input             EbreakE,
+    input             ValidE,
+    input             IllegalE
 );
 
     reg  [31:0] mscratch;
@@ -24,18 +27,25 @@ module csr (
     wire        we;
     reg  [63:0] mcycle;
     reg  [63:0] minstret;
-
+    reg         known;
     reg [31:0] mtvec, mepc, mcause;
     reg mstatus_mie, mstatus_mpie;
+    wire wants_write;
+    wire ro;
+    wire BadCsrE;
 
-    assign MretGoE = MretE & (~TrapE);
-    assign mepc_o  = mepc;
-    assign TrapE   = EcallE;
-    assign mtvec_o = mtvec;
-    assign src     = funct3E[2] ? {{27{1'b0}}, Rs1E} : SrcAE;
-    assign we      = CsrE & ((Rs1E != 0) | (funct3E[1:0] == 2'b01));
+    assign BadCsrE     = CsrE & (~known | (ro & wants_write));
+    assign ro          = (addr[11:10] == 2'b11);
+    assign TrapE       = ValidE & (EcallE | EbreakE | IllegalE | BadCsrE);
+    assign MretGoE     = MretE & (~TrapE);
+    assign mepc_o      = mepc;
+    assign mtvec_o     = mtvec;
+    assign src         = funct3E[2] ? {{27{1'b0}}, Rs1E} : SrcAE;
+    assign we          = CsrE & (~TrapE) & wants_write;
+    assign wants_write = (funct3E[1:0] == 2'b01) | (Rs1E != 0);
 
     always @(*) begin
+        known = 1'b1;
         case (addr)
             12'hB00, 12'hC00: rdata = mcycle[31:0];
             12'hB80, 12'hC80: rdata = mcycle[63:32];
@@ -47,7 +57,10 @@ module csr (
             12'h341: rdata = mepc;
             12'h342: rdata = mcause;
             12'h343: rdata = 32'b0;
-            default: rdata = 32'b0;
+            default: begin
+                rdata = 32'b0;
+                known = 0;
+            end
         endcase
     end
 
@@ -88,7 +101,7 @@ module csr (
             mstatus_mie  <= 0;
         end else if (TrapE) begin
             mepc         <= PCE;
-            mcause       <= 32'hB;
+            mcause       <= (IllegalE | BadCsrE) ? 32'h2 : EbreakE ? 32'h3 : 32'hB;
             mstatus_mpie <= mstatus_mie;
             mstatus_mie  <= 1'b0;
         end else if (MretGoE) begin

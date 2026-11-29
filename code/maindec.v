@@ -7,7 +7,8 @@ module maindec (
     Jump,
     output reg [2:0] ImmSrc,
     ResultSrc,
-    output reg [1:0] ALUOp
+    output reg [1:0] ALUOp,
+    output reg       Illegal
 
 );
 
@@ -22,6 +23,7 @@ module maindec (
                 Branch    = 0;
                 ALUOp     = 2'b00;
                 Jump      = 0;
+                Illegal   = 0;
             end
             7'b0100011: begin  // store 
                 RegWrite  = 0;
@@ -32,6 +34,7 @@ module maindec (
                 Branch    = 0;
                 ALUOp     = 2'b00;
                 Jump      = 0;
+                Illegal   = 0;
             end
             7'b0110011: begin  // R type
                 RegWrite  = 1;
@@ -42,6 +45,7 @@ module maindec (
                 Branch    = 0;
                 ALUOp     = 2'b10;
                 Jump      = 0;
+                Illegal   = 0;
             end
             7'b1100011: begin  // Branch 
                 RegWrite  = 0;
@@ -52,6 +56,7 @@ module maindec (
                 Branch    = 1;
                 ALUOp     = 2'b01;
                 Jump      = 0;
+                Illegal   = 0;
             end
             7'b0010011: begin  // I type 
                 RegWrite  = 1;
@@ -62,6 +67,7 @@ module maindec (
                 Branch    = 0;
                 ALUOp     = 2'b10;
                 Jump      = 0;
+                Illegal   = 0;
             end
 
             7'b1101111: begin  // Jal
@@ -73,6 +79,7 @@ module maindec (
                 Branch    = 0;
                 ALUOp     = 2'b00;
                 Jump      = 1;
+                Illegal   = 0;
             end
             7'b1100111: begin  // Jalr
                 RegWrite  = 1;
@@ -83,6 +90,7 @@ module maindec (
                 Branch    = 0;
                 ALUOp     = 2'b00;
                 Jump      = 1;
+                Illegal   = 0;
             end
 
             7'b0110111: begin  //lui 
@@ -94,6 +102,7 @@ module maindec (
                 Branch    = 0;
                 ALUOp     = 1'b0;
                 Jump      = 0;
+                Illegal   = 0;
             end
 
             7'b0010111: begin  // auipc 
@@ -105,6 +114,7 @@ module maindec (
                 Branch    = 0;
                 ALUOp     = 1'b0;
                 Jump      = 0;
+                Illegal   = 0;
             end
             7'b1110011: begin
                 RegWrite  = 1;
@@ -115,6 +125,18 @@ module maindec (
                 Branch    = 0;
                 ALUOp     = 2'b00;
                 Jump      = 0;
+                Illegal   = 0;
+            end
+            7'b0001111: begin
+                RegWrite  = 0;
+                ImmSrc    = 3'b000;
+                ALUSrc    = 1'b0;
+                MemWrite  = 0;
+                ResultSrc = 3'b000;
+                Branch    = 0;
+                ALUOp     = 2'b00;
+                Jump      = 0;
+                Illegal   = 0;
             end
             default: begin  //unknown 
                 RegWrite  = 0;
@@ -125,8 +147,8 @@ module maindec (
                 Branch    = 0;
                 ALUOp     = 2'b00;
                 Jump      = 0;
+                Illegal   = 1;
             end
-
         endcase
     end
 

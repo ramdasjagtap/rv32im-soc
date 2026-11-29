@@ -41,7 +41,10 @@ module datapath (
     output wire        TrapE,
     input  wire        EcallE,
     input  wire        MretE,
-    output wire        MretGoE
+    output wire        MretGoE,
+    input  wire        EbreakE,
+    input  wire        ValidE,
+    input  wire        IllegalE
 );
 
     wire [31:0] ALUResultW, ReadDataW, PCPlus4W, ImmExtW, PCTargetW;
@@ -81,7 +84,10 @@ module datapath (
         .mtvec_o(MtvecE),
         .MretE(MretE),
         .MretGoE(MretGoE),
-        .mepc_o(MepcE)
+        .mepc_o(MepcE),
+        .EbreakE(EbreakE),
+        .ValidE(ValidE),
+        .IllegalE(IllegalE)
     );
 
     // --- Next PC Logic ---

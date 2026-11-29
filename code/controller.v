@@ -14,7 +14,8 @@ module controller (
     output wire       Branch,
     input  wire [6:0] funct7,
     output wire       MulDiv,
-    output wire       Csr
+    output wire       Csr,
+    output wire       Illegal
 );
 
     wire [1:0] ALUOp;
@@ -31,7 +32,8 @@ module controller (
         .ResultSrc(ResultSrc),
         .Branch(Branch),
         .ALUOp(ALUOp),
-        .Jump(Jump)
+        .Jump(Jump),
+        .Illegal(Illegal)
     );
 
     // Instantiate ALU Decoder
