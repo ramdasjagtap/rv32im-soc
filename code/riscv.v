@@ -32,7 +32,9 @@ module riscv (
     wire ValidD, ValidE, ValidM, ValidW;
     wire EcallD, EcallE;
     wire TrapE;
+    wire MretD, MretE, MretGoE;
 
+    assign MretD     = (InstrD == 32'h30200073);
     assign EcallD    = (InstrD == 32'h00000073);
     assign MemFunct3 = funct3M;
     assign MemWrite  = MemWriteM;
@@ -68,7 +70,8 @@ module riscv (
         .DivDone(DivDone),
         .StallE(StallE),
         .FlushM(FlushM),
-        .TrapE(TrapE)
+        .TrapE(TrapE),
+        .MretGoE(MretGoE)
     );
 
     // EX/MEM register (control side)
@@ -108,7 +111,7 @@ module riscv (
     );
 
     //ID/EX pipeline register (control side)
-    flopenrc #(20) regE_ctrl (
+    flopenrc #(21) regE_ctrl (
         .clk(clk),
         .reset(reset),
         .en(~StallE),
@@ -126,7 +129,8 @@ module riscv (
             MulDivD,
             CsrD,
             ValidD,
-            EcallD
+            EcallD,
+            MretD
         }),
         .q({
             RegWriteE,
@@ -141,7 +145,8 @@ module riscv (
             MulDivE,
             CsrE,
             ValidE,
-            EcallE
+            EcallE,
+            MretE
         })
     );
 
@@ -195,7 +200,9 @@ module riscv (
         .CsrE(CsrE),
         .ValidW(ValidW),
         .TrapE(TrapE),
-        .EcallE(EcallE)
+        .EcallE(EcallE),
+        .MretE(MretE),
+        .MretGoE(MretGoE)
     );
 
 endmodule

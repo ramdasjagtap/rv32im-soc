@@ -12,7 +12,10 @@ module csr (
     input             EcallE,
     input      [31:0] PCE,
     output            TrapE,
-    output     [31:0] mtvec_o
+    output     [31:0] mtvec_o,
+    output            MretGoE,
+    output     [31:0] mepc_o,
+    input             MretE
 );
 
     reg  [31:0] mscratch;
@@ -25,6 +28,8 @@ module csr (
     reg [31:0] mtvec, mepc, mcause;
     reg mstatus_mie, mstatus_mpie;
 
+    assign MretGoE = MretE & (~TrapE);
+    assign mepc_o  = mepc;
     assign TrapE   = EcallE;
     assign mtvec_o = mtvec;
     assign src     = funct3E[2] ? {{27{1'b0}}, Rs1E} : SrcAE;

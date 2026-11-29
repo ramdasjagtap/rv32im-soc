@@ -39,7 +39,9 @@ module datapath (
     input  wire        CsrE,
     input  wire        ValidW,
     output wire        TrapE,
-    input  wire        EcallE
+    input  wire        EcallE,
+    input  wire        MretE,
+    output wire        MretGoE
 );
 
     wire [31:0] ALUResultW, ReadDataW, PCPlus4W, ImmExtW, PCTargetW;
@@ -57,6 +59,7 @@ module datapath (
     wire [31:0] ExResultE;
     wire [31:0] CsrRdataE;
     wire [31:0] MtvecE;
+    wire [31:0] MepcE;
 
     assign Rs1D = InstrD[19:15];
     assign Rs2D = InstrD[24:20];
@@ -75,7 +78,10 @@ module datapath (
         .TrapE(TrapE),
         .EcallE(EcallE),
         .PCE(PCE),
-        .mtvec_o(MtvecE)
+        .mtvec_o(MtvecE),
+        .MretE(MretE),
+        .MretGoE(MretGoE),
+        .mepc_o(MepcE)
     );
 
     // --- Next PC Logic ---
@@ -116,7 +122,7 @@ module datapath (
         .y (PCBranch)
     );
 
-    assign PCNext = TrapE ? MtvecE : Jalr ? {ALUResultE[31:1], 1'b0} : PCBranch;
+    assign PCNext = TrapE ? MtvecE : MretGoE ? MepcE : Jalr ? {ALUResultE[31:1], 1'b0} : PCBranch;
 
     // --- Register File & Sign Extension ---
     regfile #(32) rf (

@@ -21,7 +21,8 @@ module hazard (
     DivDone,
     output wire       StallE,
     FlushM,
-    input  wire       TrapE
+    input  wire       TrapE,
+    input  wire       MretGoE
 );
 
 
@@ -49,8 +50,8 @@ module hazard (
     wire divStall;
     assign lwStall  = (ResultSrcE == 3'b001) && ((Rs1D == RdE) || (Rs2D == RdE));
 
-    assign FlushE   = lwStall | PCSrcE | TrapE;
-    assign FlushD   = PCSrcE | TrapE;
+    assign FlushE   = lwStall | PCSrcE | TrapE | MretGoE;
+    assign FlushD   = PCSrcE | TrapE | MretGoE;
     assign FlushM   = divStall | TrapE;
 
     assign divStall = DivE & ~DivDone;
