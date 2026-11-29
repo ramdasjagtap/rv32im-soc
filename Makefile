@@ -14,6 +14,7 @@
 #   make test-trap       self-checking trap test: ecall/ebreak/mret/illegal, step 9b (.test/trap/traptest.S)
 #   make test-precise    self-checking precise-trap test: traps next to branches, stalls, divides, step 9c (.test/trap/precise.S)
 #   make test-timer      unit test for the timer: mtime, mtimecmp, irq, step 9d-1 (.test/tb_timer.v)
+#   make test-soc-timer  the timer inside the soc at 0x1000_2000, step 9d-2 (.test/timer/timer_soc.S)
 #   make test-divider    unit test for the iterative divider, step 7d (.test/tb_divider.v)
 #   make test-uart-tx    unit test for the UART transmitter, step 8a (.test/tb_uart_tx.v)
 #   make wave-uart-tx    the same with a VCD dump (tb_uart_tx.vcd), opened in GTKWave
@@ -83,7 +84,7 @@ VLOG     ?= vlog
 VSIM     ?= vsim
 GTKWAVE  ?= gtkwave
 
-.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-csr test-trap test-precise test-timer test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart test-fpga-top wave-fpga-top fpga fpga-sim fpga-program fpga-hex test-imem-write test-boot fpga-boot boot-sim load boot-hex boot-prog
+.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-csr test-trap test-precise test-timer test-soc-timer test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart test-fpga-top wave-fpga-top fpga fpga-sim fpga-program fpga-hex test-imem-write test-boot fpga-boot boot-sim load boot-hex boot-prog
 .PHONY: bench bench-sim programs syn syn-vivado syn-quartus syn-yosys bench-report bench-clean
 
 all: test
@@ -136,6 +137,10 @@ test-precise:
 test-timer:
 	$(IVERILOG) -g2012 -Wall -Wno-timescale -o tb_timer.vvp $(TEST_DIR)/tb_timer.v $(CODE_DIR)/timer.v
 	$(VVP) -n tb_timer.vvp $(ARGS)
+
+# ---- the timer inside the soc (step 9d-2) ------------------------------------
+test-soc-timer:
+	$(TEST_DIR)/run_soc_timer.sh
 
 # ---- unit test: the iterative divider (step 7d) --------------------------------
 test-divider:
