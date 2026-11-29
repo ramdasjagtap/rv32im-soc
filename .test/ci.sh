@@ -10,7 +10,7 @@ set -u
 cd "$(dirname "$0")/.."
 mkdir -p .test/out
 TESTS="test test-decoder test-muldiv test-divider test-uart-tx test-uart-rx test-uart
-       test-m test-csr test-soc-uart test-imem-write test-boot test-fpga-top c"
+       test-m test-csr test-trap test-soc-uart test-imem-write test-boot test-fpga-top c"
 bad=""
 make programs > .test/out/ci_programs.log 2>&1 || { echo "FAIL  make programs"; cat .test/out/ci_programs.log; exit 1; }
 for t in $TESTS; do
