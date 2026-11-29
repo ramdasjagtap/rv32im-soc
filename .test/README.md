@@ -52,4 +52,5 @@ All `make test-*` targets are listed at the top of the [`Makefile`](../Makefile)
 .test/m/mtest.S        self-checking M-extension program for the pipeline (make test-m)
 .test/csr/csrtest.S    self-checking Zicsr + counters program for the pipeline, step 9a (make test-csr)
 .test/trap/traptest.S  self-checking trap program: ecall/ebreak/mret/illegal, step 9b (make test-trap)
+.test/trap/precise.S   self-checking precise-trap program: traps next to branches, stalls, divides, step 9c (make test-precise)
 ```
