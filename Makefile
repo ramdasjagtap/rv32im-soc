@@ -11,6 +11,7 @@
 #   make test-muldiv     unit test for the M unit, step 7a (.test/tb_muldiv.v)
 #   make test-m          self-checking M-extension test in the pipeline (.test/m/mtest.S)
 #   make test-csr        self-checking Zicsr + counters test in the pipeline, step 9a (.test/csr/csrtest.S)
+#   make test-trap       self-checking trap test: ecall/ebreak/mret/illegal, step 9b (.test/trap/traptest.S)
 #   make test-divider    unit test for the iterative divider, step 7d (.test/tb_divider.v)
 #   make test-uart-tx    unit test for the UART transmitter, step 8a (.test/tb_uart_tx.v)
 #   make wave-uart-tx    the same with a VCD dump (tb_uart_tx.vcd), opened in GTKWave
@@ -80,7 +81,7 @@ VLOG     ?= vlog
 VSIM     ?= vsim
 GTKWAVE  ?= gtkwave
 
-.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-csr test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart test-fpga-top wave-fpga-top fpga fpga-sim fpga-program fpga-hex test-imem-write test-boot fpga-boot boot-sim load boot-hex boot-prog
+.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-csr test-trap test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart test-fpga-top wave-fpga-top fpga fpga-sim fpga-program fpga-hex test-imem-write test-boot fpga-boot boot-sim load boot-hex boot-prog
 .PHONY: bench bench-sim programs syn syn-vivado syn-quartus syn-yosys bench-report bench-clean
 
 all: test
@@ -120,6 +121,10 @@ test-m:
 # ---- Zicsr and the counters inside the pipeline (step 9a, self-checking program) --
 test-csr:
 	$(TEST_DIR)/run_csr.sh
+
+# ---- traps: ecall, ebreak, mret, illegal instructions (step 9b, self-checking program) --
+test-trap:
+	$(TEST_DIR)/run_trap.sh
 
 # ---- unit test: the iterative divider (step 7d) --------------------------------
 test-divider:

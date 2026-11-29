@@ -51,4 +51,5 @@ All `make test-*` targets are listed at the top of the [`Makefile`](../Makefile)
 .test/tb_divider.v     unit test for the iterative divider (make test-divider)
 .test/m/mtest.S        self-checking M-extension program for the pipeline (make test-m)
 .test/csr/csrtest.S    self-checking Zicsr + counters program for the pipeline, step 9a (make test-csr)
+.test/trap/traptest.S  self-checking trap program: ecall/ebreak/mret/illegal, step 9b (make test-trap)
 ```
