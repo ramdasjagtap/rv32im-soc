@@ -20,12 +20,25 @@ module soc #(
     wire [31:0] ALUResult;
     wire        MemWrite;
     wire [31:0] WriteData, rdata;
-    wire is_io, is_ram, is_uart, is_imem;
+    wire is_io, is_ram, is_uart, is_imem, is_timer;
+    wire [31:0] timer_rdata;
+    wire        irq_timer;
 
-    assign ReadData = is_ram ? ram_data : is_uart ? rdata : is_io ? io_rdata : 32'b0;
+    assign ReadData = is_ram ? ram_data : is_uart ? rdata : is_timer ? timer_rdata : is_io ? io_rdata : 32'b0;
     assign io_wdata = WriteData;
-    assign io_addr  = ALUResult;
-    assign io_we    = MemWrite & is_io;
+    assign io_addr = ALUResult;
+    assign io_we = MemWrite & is_io;
+
+    timer tm (
+        .clk(clk),
+        .reset(reset),
+        .sel(is_timer),
+        .we(MemWrite),
+        .addr(io_addr[3:0]),
+        .wdata(io_wdata),
+        .rdata(timer_rdata),
+        .irq(irq_timer)
+    );
 
     riscv cpu (
         .clk(clk),
@@ -66,7 +79,8 @@ module soc #(
         .is_ram(is_ram),
         .is_io(is_io),
         .is_uart(is_uart),
-        .is_imem(is_imem)
+        .is_imem(is_imem),
+        .is_timer(is_timer)
     );
 
     uart #(
