@@ -11,6 +11,8 @@
 // and this testbench is load.py: it sends the packet on uart_rx at 115200 baud after the
 // MMCM has locked, then shows what comes back ('K', then the program's output).
 //   make boot-sim PROG=fib
+//
+// With +keys=TEXT a person types TEXT on uart_rx, one key per millisecond (step 9e).
 `timescale 1ns/1ps
 
 module tb_board #(parameter TEXT_HEX = "", DATA_HEX = "");
@@ -63,6 +65,23 @@ module tb_board #(parameter TEXT_HEX = "", DATA_HEX = "");
       $display("load.py: sending %0d bytes (%0d instruction words) at 115200 baud", n_pkt,
                {pkt[4], pkt[3], pkt[2], pkt[1]});
       for (k = 0; k < n_pkt; k = k + 1) pc_send(pkt[k]);
+    end
+  end
+
+  // ---------------- a person at the keyboard: +keys=TEXT ----------------
+  // Types TEXT on uart_rx, one key every millisecond, starting 1 ms after the MMCM locks
+  // (step 9e: the UART receive interrupt). Example:
+  //   make fpga-sim PROG=demo ARGS="+keys=hello +ms=20"
+  reg [8*256-1:0] keys;
+  integer nk, ik;
+  initial begin
+    if ($value$plusargs("keys=%s", keys)) begin
+      nk = 0; while (nk < 256 && keys[8*nk +: 8] != 8'h00) nk = nk + 1;
+      wait (mmcm_locked === 1'b1);
+      for (ik = nk - 1; ik >= 0; ik = ik - 1) begin
+        #(1_000_000.0);
+        pc_send(keys[8*ik +: 8]);
+      end
     end
   end
 
