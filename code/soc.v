@@ -22,7 +22,7 @@ module soc #(
     wire [31:0] WriteData, rdata;
     wire is_io, is_ram, is_uart, is_imem, is_timer;
     wire [31:0] timer_rdata;
-    wire        irq_timer;
+    wire irq_timer, irq_ext;
 
     assign ReadData = is_ram ? ram_data : is_uart ? rdata : is_timer ? timer_rdata : is_io ? io_rdata : 32'b0;
     assign io_wdata = WriteData;
@@ -50,7 +50,8 @@ module soc #(
         .WriteData(WriteData),
         .ReadData(ReadData),
         .MemFunct3(MemFunct3),
-        .irq_timer(irq_timer)
+        .irq_timer(irq_timer),
+        .irq_ext(irq_ext)
     );
 
     imem #(
@@ -95,7 +96,8 @@ module soc #(
         .wdata(io_wdata),
         .rdata(rdata),
         .tx(uart_tx),
-        .rx(uart_rx)
+        .rx(uart_rx),
+        .irq(irq_ext)
     );
 
 endmodule

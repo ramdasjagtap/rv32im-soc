@@ -20,7 +20,8 @@ module csr (
     input             ValidE,
     input             IllegalE,
     input             irq_timer,
-    input             DivE
+    input             DivE,
+    input             irq_ext
 );
 
     reg  [31:0] mscratch;
@@ -37,9 +38,13 @@ module csr (
     wire BadCsrE;
     reg  mie_mtie;
     wire exc, irq;
+    wire ext_pend, timer_pend;
+    reg mie_meie;
 
+    assign ext_pend    = mie_meie & irq_ext;
+    assign timer_pend  = mie_mtie & irq_timer;
     assign exc         = ValidE & (EcallE | EbreakE | IllegalE | BadCsrE);
-    assign irq         = ValidE & mstatus_mie & mie_mtie & irq_timer & (~DivE);
+    assign irq         = ValidE & mstatus_mie & (ext_pend | timer_pend) & (~DivE);
     assign TrapE       = exc | irq;
     assign BadCsrE     = CsrE & (~known | (ro & wants_write));
     assign ro          = (addr[11:10] == 2'b11);
@@ -63,8 +68,8 @@ module csr (
             12'h341: rdata = mepc;
             12'h342: rdata = mcause;
             12'h343: rdata = 32'b0;
-            12'h304: rdata = {24'b0, mie_mtie, 7'b0};
-            12'h344: rdata = {24'b0, irq_timer, 7'b0};
+            12'h304: rdata = {20'b0, mie_meie, 3'b0, mie_mtie, 7'b0};
+            12'h344: rdata = {20'b0, irq_ext, 3'b0, irq_timer, 7'b0};
             default: begin
                 rdata = 32'b0;
                 known = 0;
@@ -108,9 +113,10 @@ module csr (
             mstatus_mpie <= 0;
             mstatus_mie  <= 0;
             mie_mtie     <= 0;
+            mie_meie     <= 0;
         end else if (TrapE) begin
             mepc <= PCE;
-            mcause <= irq ? 32'h8000_0007 : (IllegalE | BadCsrE) ? 32'h2 : EbreakE ? 32'h3 : 32'hB;
+            mcause <= irq ? (ext_pend ? 32'h8000_000B: 32'h8000_0007 ): (IllegalE | BadCsrE) ? 32'h2 : EbreakE ? 32'h3 : 32'hB;
             mstatus_mpie <= mstatus_mie;
             mstatus_mie <= 1'b0;
         end else if (MretGoE) begin
@@ -125,7 +131,10 @@ module csr (
                 12'h305: mtvec <= wdata;
                 12'h341: mepc <= wdata;
                 12'h342: mcause <= wdata;
-                12'h304: mie_mtie <= wdata[7];
+                12'h304: begin
+                    mie_mtie <= wdata[7];
+                    mie_meie <= wdata[11];
+                end
             endcase
         end
     end

@@ -9,7 +9,8 @@ module riscv (
     output wire [31:0] WriteData,
     input  wire [31:0] ReadData,
     output wire [ 2:0] MemFunct3,
-    input  wire        irq_timer
+    input  wire        irq_timer,
+    input  wire        irq_ext
 );
 
     wire CsrD, CsrE;
@@ -215,7 +216,8 @@ module riscv (
         .MretE(MretE),
         .MretGoE(MretGoE),
         .EbreakE(EbreakE),
-        .irq_timer(irq_timer)
+        .irq_timer(irq_timer),
+        .irq_ext(irq_ext)
     );
 
 endmodule
