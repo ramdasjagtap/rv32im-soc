@@ -1,0 +1,372 @@
+1
+00:00:06,000 --> 00:00:14,637
+Six weeks ago, on the twenty-eighth of October, this repository held one thing: a single-cycle RISC-V processor, with a testbench.
+
+2
+00:00:14,637 --> 00:00:25,433
+Today it holds a small computer that runs C programs on a real FPGA board, loads them over a serial cable, and reacts to interrupts.
+
+3
+00:00:25,433 --> 00:00:27,626
+One hundred and thirty-one commits.
+
+4
+00:00:27,626 --> 00:00:35,084
+About nineteen hundred and fifty lines of Verilog and C, every one of them written by you.
+
+5
+00:00:35,084 --> 00:00:39,033
+And twenty test targets that run on every push.
+
+6
+00:00:39,033 --> 00:00:43,375
+This video walks the road once more, step by step.
+
+7
+00:00:43,375 --> 00:00:56,400
+For each step: what you built, why it was needed, one number that was measured, and how a C program got into the machine and how its output got out.
+
+8
+00:00:56,400 --> 00:01:06,666
+The next video looks forward: your own microcontroller, two cores, firmware and an operating system, and where this project can lead in research.
+
+9
+00:01:08,166 --> 00:01:10,876
+It started with the single-cycle CPU.
+
+10
+00:01:10,876 --> 00:01:17,200
+Every instruction is fetched, decoded, executed, and written back in one long clock cycle.
+
+11
+00:01:17,200 --> 00:01:20,280
+Simple, and correct: one instruction per cycle.
+
+12
+00:01:20,280 --> 00:01:27,320
+But the clock must wait for the slowest instruction, the load, which passes through every block.
+
+13
+00:01:27,320 --> 00:01:30,400
+Quartus measured 26.4 nanoseconds, so 37.9 megahertz.
+
+14
+00:01:30,400 --> 00:01:32,586
+And it never went away.
+
+15
+00:01:32,586 --> 00:01:44,833
+It is frozen in the folder ref slash single cycle, and to this day every program that runs on your pipeline is compared, register by register, against it.
+
+16
+00:01:46,333 --> 00:01:52,893
+Course one cut that long path into five stages, with four pipeline registers between them.
+
+17
+00:01:52,893 --> 00:02:00,766
+Now five instructions are in flight at once, and the clock only has to fit the slowest stage.
+
+18
+00:02:00,766 --> 00:02:08,147
+Overlap has a price: hazards. A result that is needed before it is written back is forwarded.
+
+19
+00:02:08,147 --> 00:02:12,923
+A load followed by its use waits one cycle in decode.
+
+20
+00:02:12,923 --> 00:02:17,700
+And a taken branch flushes the two instructions fetched behind it.
+
+21
+00:02:18,700 --> 00:02:24,333
+Your benchmark measured it: five programs, twenty-six thousand instructions, 1.536 cycles per instruction.
+
+22
+00:02:24,333 --> 00:02:31,700
+A little more than one, because of the stalls and flushes, but every stage is now short.
+
+23
+00:02:31,700 --> 00:02:36,900
+And every register and every word of memory matched the single-cycle reference.
+
+24
+00:02:38,400 --> 00:02:40,995
+Course two taught the machine C.
+
+25
+00:02:40,995 --> 00:02:57,000
+The compiler turns a C file into RISC-V instructions, the linker gives every function and variable its address, and a small script turns the result into two hex files: one for instruction memory, one for data memory.
+
+26
+00:02:57,000 --> 00:03:01,318
+Before main can run, someone must set up the stack.
+
+27
+00:03:01,318 --> 00:03:07,365
+That is crt zero, the start-up code, in sw slash crt zero dot S.
+
+28
+00:03:07,365 --> 00:03:16,866
+It points the stack pointer at the top of data memory, clears the global variables, calls main, and reports main's return value.
+
+29
+00:03:16,866 --> 00:03:25,533
+At this step, the program got in through the testbench, which loads the hex files into the memories before reset.
+
+30
+00:03:25,533 --> 00:03:29,866
+Output went out through CONSOLE, an address the testbench watches.
+
+31
+00:03:29,866 --> 00:03:35,066
+And make c ran every program on both CPUs and compared them.
+
+32
+00:03:36,566 --> 00:03:39,648
+A CPU alone is not a computer.
+
+33
+00:03:39,648 --> 00:03:49,333
+Step eight put it into a system on a chip, soc dot v: the core, an instruction memory, and a data bus.
+
+34
+00:03:49,333 --> 00:03:53,675
+Every load and store now goes to the address decoder.
+
+35
+00:03:53,675 --> 00:04:00,188
+It looks at the upper bits of the address and raises exactly one select line.
+
+36
+00:04:00,188 --> 00:04:06,266
+That table, the memory map, is the contract between your hardware and every program.
+
+37
+00:04:06,266 --> 00:04:07,566
+Notice the pattern.
+
+38
+00:04:07,566 --> 00:04:20,133
+Each new device so far took the same three things: a page in the map, a select line from the decoder, and one more input on the read-data multiplexer.
+
+39
+00:04:20,133 --> 00:04:24,033
+Remember it: it is how your microcontroller will grow.
+
+40
+00:04:25,533 --> 00:04:29,495
+Course three added multiply and divide, the M extension.
+
+41
+00:04:29,495 --> 00:04:38,300
+A multiply fits in one cycle in the execute stage, because the FPGA has hard multiplier blocks, the DSP slices.
+
+42
+00:04:38,300 --> 00:04:45,279
+Division is different. A divider that finishes in one cycle is a chain of thirty-two subtractions.
+
+43
+00:04:45,279 --> 00:04:53,566
+Vivado measured it: the clock would fall from 81.9 to 10.5 megahertz, for an instruction most programs rarely use.
+
+44
+00:04:53,566 --> 00:05:00,948
+So you built an iterative divider: one quotient bit per cycle, thirty-two cycles, while the pipeline waits.
+
+45
+00:05:00,948 --> 00:05:05,290
+A slow divide, and a fast clock for everything else.
+
+46
+00:05:05,290 --> 00:05:10,066
+That is the kind of trade-off computer architecture is made of.
+
+47
+00:05:11,566 --> 00:05:14,183
+Then the machine learned to talk.
+
+48
+00:05:14,183 --> 00:05:24,652
+Your UART sends a byte as a frame on one wire: a start bit, eight data bits, lowest bit first, and a stop bit.
+
+49
+00:05:24,652 --> 00:05:26,833
+Here is the letter A.
+
+50
+00:05:26,833 --> 00:05:35,971
+At a hundred and fifteen thousand two hundred baud and fifty megahertz, each bit lasts four hundred and thirty-four clock cycles.
+
+51
+00:05:35,971 --> 00:05:42,933
+uart_tx counts them to send, and uart_rx samples in the middle of each bit to receive.
+
+52
+00:05:42,933 --> 00:05:48,216
+Three registers at 0x1000_1000 make it a device that software can use.
+
+53
+00:05:48,216 --> 00:05:55,700
+And put_char stopped writing to a testbench address: it now sends real frames on a real wire.
+
+54
+00:05:57,200 --> 00:06:00,649
+Step eight D took it out of simulation.
+
+55
+00:06:00,649 --> 00:06:17,466
+fpga top wraps your SoC for the PYNQ-Z2 board: a clock manager turns the board's 125 megahertz into fifty, and the UART pins go to a small USB serial adapter, and from there to a terminal on the PC.
+
+56
+00:06:17,866 --> 00:06:28,700
+Vivado met timing with 1.41 nanoseconds to spare, and the whole system used about four thousand three hundred lookup tables: eight percent of the chip.
+
+57
+00:06:28,700 --> 00:06:35,200
+And on the sixth of November, the Fibonacci program printed its numbers from real silicon.
+
+58
+00:06:36,700 --> 00:06:43,722
+One problem remained. A new program meant a new bitstream: minutes of Vivado for every change.
+
+59
+00:06:43,722 --> 00:06:49,866
+So you gave instruction memory a write port, and wrote a bootloader in C.
+
+60
+00:06:49,866 --> 00:06:54,167
+It lives in the first five hundred and twelve bytes.
+
+61
+00:06:54,167 --> 00:07:03,628
+It receives a program over the serial line, writes it into instruction memory from address 0x200, answers K, and jumps to it.
+
+62
+00:07:03,628 --> 00:07:11,800
+The Fibonacci program is four hundred and sixty bytes: forty milliseconds on the wire, instead of minutes in Vivado.
+
+63
+00:07:11,800 --> 00:07:16,240
+On the nineteenth of November it worked on the board.
+
+64
+00:07:16,240 --> 00:07:22,900
+From then on, the board was a computer you could program from the command line.
+
+65
+00:07:24,400 --> 00:07:31,029
+Course five answered the last big question: how does a processor deal with the unexpected?
+
+66
+00:07:31,029 --> 00:07:36,333
+A key press, a timer, an illegal instruction, a request for help.
+
+67
+00:07:36,333 --> 00:07:39,800
+Five steps. The CSR instructions and the counters.
+
+68
+00:07:39,800 --> 00:07:45,000
+The trap registers and the instructions that enter and leave a trap.
+
+69
+00:07:45,000 --> 00:07:51,066
+Then the hard part: precise traps in a pipeline with five instructions in flight.
+
+70
+00:07:51,066 --> 00:07:54,100
+Then the timer, and the UART interrupt.
+
+71
+00:07:54,700 --> 00:07:56,946
+This is your SoC today.
+
+72
+00:07:56,946 --> 00:08:04,133
+Two new wires go into the core: one from the timer, one from the UART's receiver.
+
+73
+00:08:05,033 --> 00:08:11,484
+And here is what it bought. With polling, one key cost 4132 cycles of waiting.
+
+74
+00:08:11,484 --> 00:08:19,225
+With your interrupt, the handler takes about twenty-five cycles, and the rest of the time belongs to main.
+
+75
+00:08:19,225 --> 00:08:26,966
+Last week your echo program counted 20,961 passes of its own loop while five keys came and went.
+
+76
+00:08:26,966 --> 00:08:36,618
+To be exact: the timer and UART interrupts are verified in simulation, on the same fpga top that goes to the board.
+
+77
+00:08:36,618 --> 00:08:40,566
+Running them on the board is your next step.
+
+78
+00:08:42,066 --> 00:08:46,084
+Let us put the C story in one table.
+
+79
+00:08:46,084 --> 00:08:52,333
+At first, the testbench did everything: it loaded the program and watched for output.
+
+80
+00:08:52,333 --> 00:08:58,866
+With the UART, output became real frames on a wire, still checked in simulation.
+
+81
+00:08:58,866 --> 00:09:06,380
+On the board, the program was baked into the bitstream, and the output reached a real terminal.
+
+82
+00:09:06,380 --> 00:09:10,800
+With the bootloader, the program travels over the same cable.
+
+83
+00:09:10,800 --> 00:09:18,566
+And with interrupts, the program no longer asks the hardware whether something happened. The hardware tells it.
+
+84
+00:09:20,066 --> 00:09:24,890
+One thing made all of this possible at this speed: tests.
+
+85
+00:09:24,890 --> 00:09:34,100
+Almost every step got its test before the Verilog was written, and twenty test targets run on GitHub on every push.
+
+86
+00:09:34,100 --> 00:09:44,107
+Self-checking programs, a frozen reference to compare against, and new tests tried first on a deliberately broken design, to prove they can fail.
+
+87
+00:09:44,107 --> 00:09:50,633
+When you change something big, the net tells you within two minutes what you broke.
+
+88
+00:09:51,733 --> 00:09:57,833
+Single-cycle: CPI 1, but a 26.4 ns clock. Pipeline: CPI 1.536, short stages.
+
+89
+00:09:57,833 --> 00:10:03,100
+C runs through gcc, the linker, crt0 and your memory map.
+
+90
+00:10:03,100 --> 00:10:09,633
+SoC, M extension, UART: a computer with a device bus and a serial port.
+
+91
+00:10:09,633 --> 00:10:15,733
+On the PYNQ-Z2 at 50 MHz, 4,294 LUTs, loaded by your own bootloader.
+
+92
+00:10:15,733 --> 00:10:21,833
+Traps and interrupts: the CPU reacts to the world instead of polling it.
+
+93
+00:10:21,833 --> 00:10:25,433
+In the next lesson: The road ahead.
+

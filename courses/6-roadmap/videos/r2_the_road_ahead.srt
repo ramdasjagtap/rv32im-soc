@@ -1,0 +1,400 @@
+1
+00:00:06,000 --> 00:00:08,180
+Look at what you have.
+
+2
+00:00:08,180 --> 00:00:16,466
+A pipelined RV32IM core, machine-mode traps, a timer, two interrupt lines, a UART, a bootloader, and a test suite.
+
+3
+00:00:16,466 --> 00:00:21,700
+Small commercial RISC-V microcontrollers are built around the same kind of core.
+
+4
+00:00:21,700 --> 00:00:31,272
+What they have and you do not, is mostly around the core: more peripherals, an interrupt controller, bigger memories, a debug port.
+
+5
+00:00:31,272 --> 00:00:37,800
+And at the far end, a second core and the hardware an operating system needs.
+
+6
+00:00:38,400 --> 00:00:44,587
+From here, three roads lead on. Your own microcontroller. A processor with two cores.
+
+7
+00:00:44,587 --> 00:00:50,333
+And the software stack on top: firmware, a real bootloader, an operating system.
+
+8
+00:00:50,333 --> 00:00:57,437
+Alongside them run research questions this design can answer, and applications it is already useful for.
+
+9
+00:00:57,437 --> 00:01:01,433
+Let us take the roads one at a time.
+
+10
+00:01:02,933 --> 00:01:03,792
+Road one.
+
+11
+00:01:03,792 --> 00:01:11,096
+A microcontroller is a core plus the things a device needs to sense and control the world.
+
+12
+00:01:11,096 --> 00:01:18,829
+Pins it can switch and read, that is GPIO. Pulse width modulation, to drive motors and dim LEDs.
+
+13
+00:01:18,829 --> 00:01:26,133
+SPI and I2C, the two serial buses that connect flash chips, SD cards and almost every sensor.
+
+14
+00:01:26,133 --> 00:01:29,600
+You already know how to add each one.
+
+15
+00:01:29,600 --> 00:01:43,900
+It is the recipe from your UART and your timer: a page in the memory map, a few registers, a select line from the decoder, and, if it needs attention, an interrupt line.
+
+16
+00:01:43,900 --> 00:01:55,271
+With many interrupt lines, the core needs an interrupt controller: it collects them, decides which one wins, and lets the handler read which device it was.
+
+17
+00:01:55,271 --> 00:01:58,333
+RISC-V calls the standard one the PLIC.
+
+18
+00:01:58,933 --> 00:02:06,733
+Here is what a first GPIO block could look like, at the next free page, 0x1000_3000. Four registers.
+
+19
+00:02:06,733 --> 00:02:17,133
+A button on an input pin with its interrupt enabled is your third interrupt source, and a good first test for an interrupt controller.
+
+20
+00:02:17,133 --> 00:02:22,717
+Four upgrades turn it into a microcontroller you could build a product on.
+
+21
+00:02:22,717 --> 00:02:33,027
+Move the memories into block RAM: today 2,444 lookup tables hold them, and the chip has about six hundred kilobytes of block RAM waiting.
+
+22
+00:02:33,027 --> 00:02:39,900
+Block RAM reads take one clock, so the fetch stage has to ask one cycle earlier.
+
+23
+00:02:39,900 --> 00:02:44,615
+Boot from an SPI flash chip, so the program survives power-off.
+
+24
+00:02:44,615 --> 00:02:50,187
+Add a debug port, so GDB can stop your CPU on the board.
+
+25
+00:02:50,187 --> 00:03:04,333
+And put the devices on a standard bus such as AXI4 Lite, so you can reuse other people's IP, and reach the five hundred and twelve megabytes of DDR3 memory on the PYNQ-Z2.
+
+26
+00:03:04,933 --> 00:03:08,432
+Before anyone else trusts your microcontroller, prove it.
+
+27
+00:03:08,432 --> 00:03:19,366
+The official RISC-V architecture tests check every instruction against the specification, and riscv-formal lets a solver hunt for any sequence of inputs that breaks it.
+
+28
+00:03:19,366 --> 00:03:21,094
+And then, perhaps, silicon.
+
+29
+00:03:21,094 --> 00:03:36,642
+There are open process design kits, from SkyWater and from IHP, open tools that turn Verilog into a chip layout, and shared shuttles where a small design gets a few square millimetres on a real wafer.
+
+30
+00:03:36,642 --> 00:03:39,233
+A core of your size fits.
+
+31
+00:03:40,733 --> 00:03:47,170
+Road two: two cores. The first decision is what to copy and what to share.
+
+32
+00:03:47,170 --> 00:03:53,179
+Each core gets its own pipeline, register file and CSRs: simply instantiate riscv twice.
+
+33
+00:03:53,179 --> 00:04:04,766
+Each one needs an identity, so software can tell them apart: the read-only CSR mhartid, at 0xF14, reads zero on one core and one on the other.
+
+34
+00:04:04,766 --> 00:04:11,045
+Both cores fetch an instruction every cycle, so instruction memory needs two read ports.
+
+35
+00:04:11,045 --> 00:04:14,633
+Block RAM on the FPGA has exactly two.
+
+36
+00:04:14,633 --> 00:04:17,672
+Data memory and the devices are shared.
+
+37
+00:04:17,672 --> 00:04:32,000
+When both cores want the bus in the same cycle, an arbiter picks one, taking turns, and the other core stalls for a cycle, just as your pipeline already stalls for the divider.
+
+38
+00:04:32,000 --> 00:04:38,527
+Each core also needs its own timer compare register and its own software-interrupt bit, msip.
+
+39
+00:04:38,527 --> 00:04:45,055
+Writing the other core's msip is how one core taps the other on the shoulder.
+
+40
+00:04:45,055 --> 00:04:47,666
+RISC-V calls this block the CLINT.
+
+41
+00:04:48,666 --> 00:04:55,210
+Two cores bring a new kind of bug. Both add one to a shared counter.
+
+42
+00:04:55,210 --> 00:04:59,137
+Each loads five, each adds one, each stores six.
+
+43
+00:04:59,137 --> 00:05:03,500
+Two additions, but the counter only went up by one.
+
+44
+00:05:03,500 --> 00:05:06,949
+The cure is the A extension: atomic instructions.
+
+45
+00:05:06,949 --> 00:05:17,298
+amoadd reads, adds and writes back in one step that the other core cannot split, because the arbiter keeps the bus for both halves.
+
+46
+00:05:17,298 --> 00:05:23,766
+amoswap builds a lock in three instructions. And the load-reserved, store-conditional pair builds everything else.
+
+47
+00:05:24,366 --> 00:05:31,238
+Booting changes too. After reset, both cores start at address zero, in the same crt zero.
+
+48
+00:05:31,238 --> 00:05:36,821
+The first instruction reads mhartid. Core zero sets up memory and runs main.
+
+49
+00:05:36,821 --> 00:05:46,700
+Core one takes its own stack and goes to sleep with wait-for-interrupt, until core zero writes a start address and taps its msip.
+
+50
+00:05:46,700 --> 00:05:55,709
+As steps, in the style you know: mhartid and two cores, two instruction ports, the arbiter, the atomics, the per-core interrupts.
+
+51
+00:05:55,709 --> 00:06:03,002
+And the test that proves it: each core adds one to a shared counter a thousand times.
+
+52
+00:06:03,002 --> 00:06:09,866
+With amoadd you must get exactly two thousand. With plain loads and stores you will not.
+
+53
+00:06:09,866 --> 00:06:16,844
+Caches come later, and with them the hardest problem in multicore design: keeping two caches coherent.
+
+54
+00:06:16,844 --> 00:06:25,566
+Without caches, your two cores always see the same memory, which is why this is the right place to start.
+
+55
+00:06:27,066 --> 00:06:34,396
+Road three is software, but it asks for hardware too. A full system is built in layers.
+
+56
+00:06:34,396 --> 00:06:39,139
+At the bottom, your hardware, and a bootloader in machine mode.
+
+57
+00:06:39,139 --> 00:06:46,900
+Today, that is where everything lives: your programs run in machine mode, with full power over the machine.
+
+58
+00:06:46,900 --> 00:06:59,057
+Above it sit the firmware, which handles the machine-specific parts, then the kernel, in supervisor mode, and the applications, in user mode, which cannot touch the hardware directly.
+
+59
+00:06:59,057 --> 00:07:03,833
+They ask, with ecall: the same instruction your traps already handle.
+
+60
+00:07:04,233 --> 00:07:06,828
+And the boot becomes a chain.
+
+61
+00:07:06,828 --> 00:07:16,344
+A tiny stage zero in ROM, like your boot dot c, loads a bigger stage one from flash or an SD card.
+
+62
+00:07:16,344 --> 00:07:22,833
+Stage one loads the firmware and the kernel, and the kernel starts the first program.
+
+63
+00:07:23,433 --> 00:07:28,615
+Which operating system? Climb a ladder. Rung one is your own scheduler.
+
+64
+00:07:28,615 --> 00:07:32,070
+Rung two is FreeRTOS, a small real-time kernel.
+
+65
+00:07:32,070 --> 00:07:42,866
+Its RISC-V port runs in machine mode and needs exactly what you built in course five: Zicsr, ecall, and a timer with mtime and mtimecmp.
+
+66
+00:07:42,866 --> 00:07:45,856
+Zephyr asks for more memory and drivers.
+
+67
+00:07:45,856 --> 00:08:00,381
+Linux asks for much more: supervisor and user modes, a memory management unit with page tables, Sv32 on a 32-bit core, atomic instructions, tens of megabytes of memory, and firmware such as OpenSBI underneath.
+
+68
+00:08:00,381 --> 00:08:08,924
+It has been done on FPGA soft cores, the VexRiscv core with LiteX for example, so the road is real.
+
+69
+00:08:08,924 --> 00:08:10,633
+It is just long.
+
+70
+00:08:10,633 --> 00:08:16,634
+Rung one is the best next step. Your timer interrupt already stops one program.
+
+71
+00:08:16,634 --> 00:08:26,493
+Save all thirty-one registers and mepc on that task's stack, switch the stack pointer to the other task, restore its registers, and mret.
+
+72
+00:08:26,493 --> 00:08:31,637
+That is a context switch, and two tasks now share one CPU.
+
+73
+00:08:31,637 --> 00:08:35,066
+Every operating system is built on that trick.
+
+74
+00:08:36,566 --> 00:08:41,800
+A design you know down to every wire is a research instrument.
+
+75
+00:08:41,800 --> 00:08:52,266
+Each of these directions starts with a question you can measure on your own CPU, with the counters you built in step nine A.
+
+76
+00:08:52,266 --> 00:08:57,449
+Branch prediction: how much of your CPI of 1.536 is taken branches?
+
+77
+00:08:57,449 --> 00:09:01,768
+Caches: what does a miss cost once memory is DDR?
+
+78
+00:09:01,768 --> 00:09:09,542
+Custom instructions: RISC-V reserves opcodes for you, so a dot product or a checksum can become one instruction.
+
+79
+00:09:09,542 --> 00:09:12,133
+How much faster is the kernel?
+
+80
+00:09:12,133 --> 00:09:16,876
+Formal verification: can a solver find a bug your tests missed?
+
+81
+00:09:16,876 --> 00:09:26,363
+Reliability: run the two cores in lockstep, on the same program, and compare them every cycle, as safety chips in cars do.
+
+82
+00:09:26,363 --> 00:09:32,400
+Security, and low power. Each one is a project, a thesis, or a paper.
+
+83
+00:09:33,900 --> 00:09:35,654
+And it is useful.
+
+84
+00:09:35,654 --> 00:09:47,933
+A robot controller is a perfect fit: PWM for the motors, interrupts from wheel encoders, I2C for an inertial sensor, and a timer tick for the control loop.
+
+85
+00:09:47,933 --> 00:09:52,251
+A sensor node that sleeps and wakes on its timer.
+
+86
+00:09:52,251 --> 00:09:59,161
+A teaching platform where students can see every signal, from a gate to an operating system.
+
+87
+00:09:59,161 --> 00:10:07,366
+And a small controller inside a bigger FPGA design, managing a custom accelerator next to the Zynq's ARM cores.
+
+88
+00:10:08,866 --> 00:10:13,676
+Here is one order that keeps every step small and testable.
+
+89
+00:10:13,676 --> 00:10:19,360
+First, finish 9e: the demo on the board. Then the official architecture tests.
+
+90
+00:10:19,360 --> 00:10:23,733
+Then your microcontroller: GPIO, PWM, and memories in block RAM.
+
+91
+00:10:23,733 --> 00:10:29,893
+Then a scheduler and FreeRTOS, using the traps you just built. Then two cores.
+
+92
+00:10:29,893 --> 00:10:36,933
+Then flash boot, privilege modes and an MMU, and at the end of the road, Linux.
+
+93
+00:10:36,933 --> 00:10:47,633
+And the research threads can start at any point, because every one of them only needs the counters and the tests you already have.
+
+94
+00:10:48,733 --> 00:10:56,100
+You have the core of a microcontroller; it grows with the same recipe as the UART.
+
+95
+00:10:56,100 --> 00:11:01,366
+Microcontroller: GPIO, PWM, SPI, I2C, an interrupt controller, block RAM, JTAG.
+
+96
+00:11:01,366 --> 00:11:06,633
+Two cores: mhartid, two fetch ports, an arbiter, atomics, a CLINT.
+
+97
+00:11:06,633 --> 00:11:11,900
+OS ladder: your scheduler, FreeRTOS, Zephyr, then Linux with an MMU.
+
+98
+00:11:11,900 --> 00:11:15,500
+Research: prediction, caches, custom instructions, formal, lockstep.
+
+99
+00:11:17,000 --> 00:11:21,904
+You started with one long clock cycle. You have a computer.
+
+100
+00:11:21,904 --> 00:11:27,700
+Where it goes next is up to you. Thank you for building it.
+
