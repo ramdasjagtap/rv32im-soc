@@ -9,6 +9,9 @@
 #   BOOT=1 MARCH=rv32im sw/build.sh sw/examples/fib.c
 #                                  for the bootloader: code at 0x200 (sw/link_boot.ld),
 #                                  output in build/sw-rv32im-boot/<name>/, send with sw/load.py
+#   CDEFS=-DTICK_MS=500 sw/build.sh ...
+#                                  extra -D options for the compiler; also from make:
+#                                  make load PROG=demo CDEFS=-DTICK_MS=500
 #
 # Output per program in build/sw/<name>/ (build/sw-rv32im/<name>/ with MARCH=rv32im):
 # prog.elf, prog.dis (disassembly), text.hex (instruction memory) and data.hex
@@ -25,7 +28,7 @@ ARCH=$MARCH
 [[ $ARCH == *zicsr* ]] || ARCH=${ARCH}_zicsr
 CFLAGS="-march=$ARCH -mabi=ilp32 -O2 -ffreestanding -fno-builtin -nostdlib -nostartfiles
         -fno-tree-loop-distribute-patterns -mno-relax -Wall -Isw
-        -ffunction-sections -fdata-sections -Wl,--gc-sections -fno-optimize-sibling-calls"
+        -ffunction-sections -fdata-sections -Wl,--gc-sections -fno-optimize-sibling-calls ${CDEFS:-}"
 progs=("$@")
 [ ${#progs[@]} -eq 0 ] && progs=(sw/examples/*.c)
 for src in "${progs[@]}"; do
