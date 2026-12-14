@@ -19,6 +19,7 @@
 //   +sw_at=T +sw_to=V    flip the switches to V at T ms
 //   +press=N             press button N (1..3) at 2 ms and hold it for 1 ms
 //   +press_at=T          ... at T ms instead
+//   +hold=H              ... and hold it for H ms instead
 // Every colour change of LD4 and LD5 is listed at the end.
 //   make fpga-sim PROG=rgb ARGS="+sw=1 +sw_at=3 +sw_to=2 +press=2 +ms=6"
 `timescale 1ns/1ps
@@ -40,7 +41,7 @@ module tb_board #(parameter TEXT_HEX = "", DATA_HEX = "");
       .btn(btn), .sw(sw), .led4(led4), .led5(led5));
 
   // ---------------- buttons and switches (step 10a) ----------------
-  integer sw0, sw_at, sw_to, press, press_at;
+  integer sw0, sw_at, sw_to, press, press_at, hold;
   initial begin
     if ($value$plusargs("sw=%d", sw0)) sw = sw0;
     if ($value$plusargs("sw_at=%d", sw_at) && $value$plusargs("sw_to=%d", sw_to)) begin
@@ -50,8 +51,9 @@ module tb_board #(parameter TEXT_HEX = "", DATA_HEX = "");
   initial begin
     if ($value$plusargs("press=%d", press)) begin
       if (!$value$plusargs("press_at=%d", press_at)) press_at = 2;
+      if (!$value$plusargs("hold=%d", hold)) hold = 1;
       #(press_at * 1_000_000.0); btn[press] = 1;
-      #(1_000_000.0);           btn[press] = 0;
+      #(hold * 1_000_000.0);     btn[press] = 0;
     end
   end
 

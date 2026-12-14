@@ -31,10 +31,11 @@ names=("$@")
 if [ ${#names[@]} -eq 0 ]; then
   # programs that read the keyboard (get_char) would wait forever here: run those on the board
   # skipped: programs that read the keyboard, and programs that use traps or interrupts
-  # (csr.h): the single-cycle reference has neither. Run those with make fpga-sim / on the board.
-  names=($(grep -L -E 'get_char *\(|#include "csr.h"' sw/examples/*.c | xargs -n1 basename | sed 's/\.c$//'))
-  skipped=$(grep -l -E 'get_char *\(|#include "csr.h"' sw/examples/*.c | xargs -r -n1 basename | sed 's/\.c$//' | tr '\n' ' ')
-  [ -n "$skipped" ] && echo "skipped (keyboard or interrupts: run them with make fpga-sim or on the board): $skipped"
+  # (csr.h) or the GPIO (gpio.h): the single-cycle reference has none of them. Run those with
+  # make fpga-sim / on the board.
+  names=($(grep -L -E 'get_char *\(|#include "(csr|gpio).h"' sw/examples/*.c | xargs -n1 basename | sed 's/\.c$//'))
+  skipped=$(grep -l -E 'get_char *\(|#include "(csr|gpio).h"' sw/examples/*.c | xargs -r -n1 basename | sed 's/\.c$//' | tr '\n' ' ')
+  [ -n "$skipped" ] && echo "skipped (keyboard, interrupts or GPIO: run them with make fpga-sim or on the board): $skipped"
 fi
 
 # console text = everything before the RESULT line, minus $readmemh notes
