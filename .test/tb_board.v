@@ -13,6 +13,14 @@
 //   make boot-sim PROG=fib
 //
 // With +keys=TEXT a person types TEXT on uart_rx, one key per millisecond (step 9e).
+//
+// The GPIO pins (step 10a): BTN1..BTN3, SW0..SW1, and the RGB LEDs LD4 and LD5.
+//   +sw=V                the switches from the start: V = 0..3 (bit 0 = SW0, bit 1 = SW1)
+//   +sw_at=T +sw_to=V    flip the switches to V at T ms
+//   +press=N             press button N (1..3) at 2 ms and hold it for 1 ms
+//   +press_at=T          ... at T ms instead
+// Every colour change of LD4 and LD5 is listed at the end.
+//   make fpga-sim PROG=rgb ARGS="+sw=1 +sw_at=3 +sw_to=2 +press=2 +ms=6"
 `timescale 1ns/1ps
 
 module tb_board #(parameter TEXT_HEX = "", DATA_HEX = "");
@@ -22,10 +30,45 @@ module tb_board #(parameter TEXT_HEX = "", DATA_HEX = "");
   wire uart_tx;
   reg  uart_rx = 1;
   reg  mmcm_locked = 0;                          // driven by the MMCM stand-in
+  reg  [3:1] btn = 0;                            // BTN1..BTN3, 1 = pressed
+  reg  [1:0] sw = 0;                             // SW0, SW1,   1 = on
+  wire [2:0] led4, led5;                         // RGB LEDs: [0] red, [1] green, [2] blue
   always #4 sysclk = ~sysclk;
 
   fpga_top #(.TEXT_HEX(TEXT_HEX), .DATA_HEX(DATA_HEX)) dut(
-      .sysclk(sysclk), .btn0(btn0), .led(led), .uart_tx(uart_tx), .uart_rx(uart_rx));
+      .sysclk(sysclk), .btn0(btn0), .led(led), .uart_tx(uart_tx), .uart_rx(uart_rx),
+      .btn(btn), .sw(sw), .led4(led4), .led5(led5));
+
+  // ---------------- buttons and switches (step 10a) ----------------
+  integer sw0, sw_at, sw_to, press, press_at;
+  initial begin
+    if ($value$plusargs("sw=%d", sw0)) sw = sw0;
+    if ($value$plusargs("sw_at=%d", sw_at) && $value$plusargs("sw_to=%d", sw_to)) begin
+      #(sw_at * 1_000_000.0); sw = sw_to;
+    end
+  end
+  initial begin
+    if ($value$plusargs("press=%d", press)) begin
+      if (!$value$plusargs("press_at=%d", press_at)) press_at = 2;
+      #(press_at * 1_000_000.0); btn[press] = 1;
+      #(1_000_000.0);           btn[press] = 0;
+    end
+  end
+
+  // ---------------- the RGB LEDs: every change, listed at the end ----------------
+  function [8*7-1:0] colour(input [2:0] c);    // {blue, green, red}
+    case (c)
+      3'd0: colour = "off";     3'd1: colour = "red";     3'd2: colour = "green";  3'd3: colour = "yellow";
+      3'd4: colour = "blue";    3'd5: colour = "magenta"; 3'd6: colour = "cyan";   3'd7: colour = "white";
+      default: colour = "?";
+    endcase
+  endfunction
+  integer n_rgb = 0, kr;
+  realtime rgb_t [0:63];
+  reg [2:0] rgb_4 [0:63], rgb_5 [0:63];
+  always @(led4 or led5) if (mmcm_locked === 1'b1 && n_rgb < 64) begin
+    rgb_t[n_rgb] = $realtime; rgb_4[n_rgb] = led4; rgb_5[n_rgb] = led5; n_rgb = n_rgb + 1;
+  end
 
   integer n_chars = 0, bad_frames = 0;
   always begin : terminal
@@ -118,6 +161,8 @@ module tb_board #(parameter TEXT_HEX = "", DATA_HEX = "");
     else if (led3_changes == 1)
       $display("BOARD: LD3 changed once, at %0.3f ms", led3_first / 1.0e6);
     if (bad_frames) $display("BOARD: %0d broken frames on uart_tx", bad_frames);
+    for (kr = 0; kr < n_rgb; kr = kr + 1)
+      $display("BOARD: %8.3f ms  LD4 %0s, LD5 %0s", rgb_t[kr] / 1.0e6, colour(rgb_4[kr]), colour(rgb_5[kr]));
     $finish;
   end
 endmodule

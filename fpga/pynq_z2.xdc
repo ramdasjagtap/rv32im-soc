@@ -23,8 +23,24 @@ set_property -dict {PACKAGE_PIN M14 IOSTANDARD LVCMOS33} [get_ports {led[3]}]
 set_property -dict {PACKAGE_PIN Y18 IOSTANDARD LVCMOS33} [get_ports uart_tx]
 set_property -dict {PACKAGE_PIN Y19 IOSTANDARD LVCMOS33 PULLUP true} [get_ports uart_rx]
 
+## GPIO (step 10a): fpga_top ports btn[3:1], sw[1:0], led4[2:0], led5[2:0] ([0] red, [1] green, [2] blue)
+## Pins from TUL's general PYNQ-Z2 constraints (pynq-z2_v1.0.xdc), two copies compared.
+##   GPIO bit 0..2  BTN1..BTN3      bit 3..4  SW0, SW1
+##   GPIO bit 8..10 LD4 R, G, B     bit 11..13 LD5 R, G, B
+set_property -dict {PACKAGE_PIN D20 IOSTANDARD LVCMOS33} [get_ports {btn[1]}]
+set_property -dict {PACKAGE_PIN L20 IOSTANDARD LVCMOS33} [get_ports {btn[2]}]
+set_property -dict {PACKAGE_PIN L19 IOSTANDARD LVCMOS33} [get_ports {btn[3]}]
+set_property -dict {PACKAGE_PIN M20 IOSTANDARD LVCMOS33} [get_ports {sw[0]}]
+set_property -dict {PACKAGE_PIN M19 IOSTANDARD LVCMOS33} [get_ports {sw[1]}]
+set_property -dict {PACKAGE_PIN N15 IOSTANDARD LVCMOS33} [get_ports {led4[0]}]
+set_property -dict {PACKAGE_PIN G17 IOSTANDARD LVCMOS33} [get_ports {led4[1]}]
+set_property -dict {PACKAGE_PIN L15 IOSTANDARD LVCMOS33} [get_ports {led4[2]}]
+set_property -dict {PACKAGE_PIN M15 IOSTANDARD LVCMOS33} [get_ports {led5[0]}]
+set_property -dict {PACKAGE_PIN L14 IOSTANDARD LVCMOS33} [get_ports {led5[1]}]
+set_property -dict {PACKAGE_PIN G14 IOSTANDARD LVCMOS33} [get_ports {led5[2]}]
+
 ## The button and uart_rx are asynchronous to the 50 MHz clock (they go through 2
 ## flip-flops inside), and the LEDs and uart_tx are far slower than a clock period:
 ## no input/output timing to check on these pins.
-set_false_path -from [get_ports {btn0 uart_rx}]
-set_false_path -to   [get_ports {uart_tx led[*]}]
+set_false_path -from [get_ports {btn0 uart_rx btn[*] sw[*]}]
+set_false_path -to   [get_ports {uart_tx led[*] led4[*] led5[*]}]

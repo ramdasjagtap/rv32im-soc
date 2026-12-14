@@ -7,7 +7,11 @@ module fpga_top #(
     input        btn0,     // reset button
     input        uart_rx,
     output       uart_tx,
-    output [3:0] led       // led for debugging
+    output [3:0] led,      // led for debugging
+    input  [3:1] btn,
+    input  [1:0] sw,
+    output [2:0] led4,
+    output [2:0] led5
 );
 
     localparam CLKS_PER_BIT = 434;
@@ -21,10 +25,16 @@ module fpga_top #(
     wire clk, locked;
     wire reset, io_we;
     reg led3;
+    wire [31:0] gpio_in, gpio_out, gpio_dir;
+    wire [31:0] drive;
 
+    assign drive    = gpio_out & gpio_dir;
+    assign led4     = drive[10:8];
+    assign led5     = drive[13:11];
     assign reset    = r2;
     assign io_rdata = 0;
     assign arst     = btn0 | ~locked;
+    assign gpio_in  = {18'b0, drive[13:11], drive[10:8], 3'b0, sw[1:0], btn[3:1]};
 
     always @(posedge clk) begin
         if (reset) led3 <= 0;
@@ -95,7 +105,10 @@ module fpga_top #(
         .io_wdata(io_wdata),
         .io_rdata(io_rdata),
         .uart_tx(uart_tx),
-        .uart_rx(uart_rx)
+        .uart_rx(uart_rx),
+        .gpio_in(gpio_in),
+        .gpio_out(gpio_out),
+        .gpio_dir(gpio_dir)
     );
 
 
