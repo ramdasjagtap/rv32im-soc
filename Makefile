@@ -17,6 +17,8 @@
 #   make test-soc-timer  the timer inside the soc at 0x1000_2000, step 9d-2 (.test/timer/timer_soc.S)
 #   make test-irq        the timer interrupt in the soc: masking, mcause/mepc, sweeps, stress, step 9d-3 (.test/timer/irq.S)
 #   make test-irq-uart   the UART receive interrupt in the soc: MEIE/MEIP, echo, priority, step 9e (.test/uart/irq_uart.S)
+#   make test-gpio       unit test for the GPIO: OUT, IN (2 flip-flop synchroniser), DIR, step 10a (.test/tb_gpio.v)
+#   make test-soc-gpio   the GPIO inside the soc at 0x1000_3000, decoder and read mux, step 10a-3 (.test/gpio/gpio_soc.S)
 #   make test-demo       the step 9e board demo on fpga_top: echo + blink + primes, no character lost (sw/examples/demo.c)
 #   make test-divider    unit test for the iterative divider, step 7d (.test/tb_divider.v)
 #   make test-uart-tx    unit test for the UART transmitter, step 8a (.test/tb_uart_tx.v)
@@ -87,7 +89,7 @@ VLOG     ?= vlog
 VSIM     ?= vsim
 GTKWAVE  ?= gtkwave
 
-.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-csr test-trap test-precise test-timer test-soc-timer test-irq test-irq-uart test-demo test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart test-fpga-top wave-fpga-top fpga fpga-sim fpga-program fpga-hex test-imem-write test-boot fpga-boot boot-sim load boot-hex boot-prog
+.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-csr test-trap test-precise test-timer test-soc-timer test-irq test-irq-uart test-demo test-gpio test-soc-gpio test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart test-fpga-top wave-fpga-top fpga fpga-sim fpga-program fpga-hex test-imem-write test-boot fpga-boot boot-sim load boot-hex boot-prog
 .PHONY: bench bench-sim programs syn syn-vivado syn-quartus syn-yosys bench-report bench-clean
 
 all: test
@@ -155,6 +157,14 @@ test-irq-uart:
 
 test-demo:
 	$(TEST_DIR)/run_demo.sh
+
+# ---- unit test: the GPIO (step 10a) --------------------------------------------
+test-gpio:
+	$(IVERILOG) -g2012 -Wall -Wno-timescale -o tb_gpio.vvp $(TEST_DIR)/tb_gpio.v $(CODE_DIR)/gpio.v
+	$(VVP) -n tb_gpio.vvp $(ARGS)
+
+test-soc-gpio:
+	$(TEST_DIR)/run_soc_gpio.sh
 
 # ---- unit test: the iterative divider (step 7d) --------------------------------
 test-divider:
