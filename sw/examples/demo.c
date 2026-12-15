@@ -1,7 +1,10 @@
 #include "csr.h"
 #include "runtime.h"
 
-#define PERIOD (CLOCK_HZ / 1000)
+#ifndef TICK_MS
+#define TICK_MS 1
+#endif
+#define PERIOD (CLOCK_HZ / 1000 * TICK_MS)
 
 static volatile unsigned int ticks, keys;
 static unsigned long long next;
