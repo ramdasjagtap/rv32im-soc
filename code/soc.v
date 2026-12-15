@@ -28,11 +28,13 @@ module soc #(
     wire irq_timer, irq_ext;
     wire [31:0] gpio_rdata;
     wire        is_gpio;
+    wire uart_irq, gpio_irq;
 
     assign ReadData = is_ram ? ram_data : is_uart ? rdata : is_timer ? timer_rdata : is_gpio ? gpio_rdata: is_io ? io_rdata : 32'b0;
     assign io_wdata = WriteData;
     assign io_addr = ALUResult;
     assign io_we = MemWrite & is_io;
+    assign irq_ext = uart_irq | gpio_irq;
 
     timer tm (
         .clk(clk),
@@ -103,7 +105,7 @@ module soc #(
         .rdata(rdata),
         .tx(uart_tx),
         .rx(uart_rx),
-        .irq(irq_ext)
+        .irq(uart_irq)
     );
 
     gpio gp (
@@ -116,7 +118,8 @@ module soc #(
         .rdata(gpio_rdata),
         .pin_in(gpio_in),
         .pin_out(gpio_out),
-        .pin_dir(gpio_dir)
+        .pin_dir(gpio_dir),
+        .irq(gpio_irq)
     );
 
 endmodule
