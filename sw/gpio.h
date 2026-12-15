@@ -5,6 +5,10 @@
  *   GPIO_OUT  the value driven on the output pins.
  *   GPIO_IN   the level on every pin, two clock cycles late (the synchroniser).
  *             Output pins read back what they drive (fpga/fpga_top.v loops them back).
+ *   GPIO_OUT_SET / _CLR / _TGL  (step 10a+, write only, read 0)
+ *             one store sets / clears / toggles the OUT bits that are 1 in the value,
+ *             and leaves the others alone. Unlike GPIO_OUT |= x (lw, or, sw), it cannot
+ *             be cut by an interrupt, so it is safe in main and in a handler at once.
  *
  * The bit names below are the wiring in fpga/fpga_top.v on the PYNQ-Z2.
  * A button reads 1 while it is pressed; a switch reads 1 when it is up (on).
@@ -15,6 +19,9 @@
 #define GPIO_OUT   (*(volatile unsigned int *)0x10003000)
 #define GPIO_IN    (*(volatile unsigned int *)0x10003004)
 #define GPIO_DIR   (*(volatile unsigned int *)0x10003008)
+#define GPIO_OUT_SET (*(volatile unsigned int *)0x10003014)
+#define GPIO_OUT_CLR (*(volatile unsigned int *)0x10003018)
+#define GPIO_OUT_TGL (*(volatile unsigned int *)0x1000301C)
 
 /* inputs */
 #define GPIO_BTN1  (1u << 0)

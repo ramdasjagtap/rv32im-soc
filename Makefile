@@ -17,7 +17,7 @@
 #   make test-soc-timer  the timer inside the soc at 0x1000_2000, step 9d-2 (.test/timer/timer_soc.S)
 #   make test-irq        the timer interrupt in the soc: masking, mcause/mepc, sweeps, stress, step 9d-3 (.test/timer/irq.S)
 #   make test-irq-uart   the UART receive interrupt in the soc: MEIE/MEIP, echo, priority, step 9e (.test/uart/irq_uart.S)
-#   make test-gpio       unit test for the GPIO: OUT, IN (2 flip-flop synchroniser), DIR, step 10a (.test/tb_gpio.v)
+#   make test-gpio       unit test for the GPIO: OUT, IN (synchroniser), DIR, OUT_SET/CLR/TGL, step 10a/10a+ (.test/tb_gpio.v)
 #   make test-soc-gpio   the GPIO inside the soc at 0x1000_3000, decoder and read mux, step 10a-3 (.test/gpio/gpio_soc.S)
 #   make test-rgb        the step 10a board program on fpga_top: switches, buttons, RGB LEDs (sw/examples/rgb.c)
 #   make test-demo       the step 9e board demo on fpga_top: echo + blink + primes, no character lost (sw/examples/demo.c)

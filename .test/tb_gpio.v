@@ -1,4 +1,4 @@
-// tb_gpio.v - unit test for code/gpio.v (step 10a: OUT, IN, DIR)
+// tb_gpio.v - unit test for code/gpio.v (step 10a: OUT, IN, DIR; 10a+: OUT_SET, OUT_CLR, OUT_TGL)
 //
 //   module gpio #(parameter N = 32) (input clk, reset, sel, we, input [4:0] addr,
 //                input [31:0] wdata, output reg [31:0] rdata,
@@ -9,7 +9,12 @@
 //                                 synchroniser: a change shows up after 2 clock edges
 //   addr 0x08  DIR   read/write   pin_dir = DIR, 1 = the pin drives  reset value 0
 //   addr 0x0C, 0x10               IRQ_EN, IRQ_PEND: step 10b (not tested here)
-//   other addresses read 0
+//   addr 0x14  OUT_SET  write only   OUT <= OUT |  wdata   (1 = set this bit,    0 = leave it)
+//   addr 0x18  OUT_CLR  write only   OUT <= OUT & ~wdata   (1 = clear this bit,  0 = leave it)
+//   addr 0x1C  OUT_TGL  write only   OUT <= OUT ^  wdata   (1 = toggle this bit, 0 = leave it)
+//              (10a+: one store changes some bits of OUT and leaves the others alone, so an
+//              interrupt between a load and a store can no longer undo a change)
+//   0x14, 0x18, 0x1C and every other address without a register read 0
 //
 // pin_out is OUT itself, not gated by DIR: fpga_top decides what each pin does with
 // pin_out and pin_dir. IN never looks at OUT or DIR.
@@ -116,11 +121,41 @@ module tb_gpio;
     store(5'h00, 32'h0F0F_0F0F);
     check(5'h04, 32'h1234_5678, "IN is the pins, whatever OUT and DIR hold");
 
-    // ---- 7. addresses without a register ----
-    check(5'h14, 32'h0, "address 0x14 reads 0");
-    check(5'h1C, 32'h0, "address 0x1C reads 0");
+    // ---- 7. 10a+: OUT_SET, OUT_CLR, OUT_TGL change only the bits that are 1 ----
+    store(5'h00, 32'h0000_00F0);
+    store(5'h14, 32'h0000_0F01);
+    check(5'h00, 32'h0000_0FF1, "OUT_SET (0x14) sets the 1 bits and leaves the others: f0 | f01 = ff1");
+    if (pin_out === 32'h0000_0FF1) ok("pin_out follows OUT_SET");
+    else bad($sformatf("pin_out = %h after OUT_SET, expected 00000ff1", pin_out));
+    store(5'h14, 32'h0);
+    check(5'h00, 32'h0000_0FF1, "OUT_SET with 0 changes nothing");
+    store(5'h18, 32'h0000_00F1);
+    check(5'h00, 32'h0000_0F00, "OUT_CLR (0x18) clears the 1 bits and leaves the others: ff1 & ~f1 = f00");
+    store(5'h18, 32'h0000_000F);
+    check(5'h00, 32'h0000_0F00, "OUT_CLR of bits that are already 0 changes nothing");
+    store(5'h1C, 32'h0000_0101);
+    check(5'h00, 32'h0000_0E01, "OUT_TGL (0x1C) flips the 1 bits: f00 ^ 101 = e01");
+    store(5'h1C, 32'h0000_0101);
+    check(5'h00, 32'h0000_0F00, "OUT_TGL twice gives the old value back");
+    store(5'h14, 32'h8000_0000);
+    check(5'h00, 32'h8000_0F00, "OUT_SET reaches bit 31");
+    store(5'h18, 32'h8000_0000);
+    check(5'h00, 32'h0000_0F00, "OUT_CLR reaches bit 31");
+    check(5'h14, 32'h0, "OUT_SET is write only: reads 0");
+    check(5'h18, 32'h0, "OUT_CLR is write only: reads 0");
+    check(5'h1C, 32'h0, "OUT_TGL is write only: reads 0");
+    check(5'h08, 32'hFFFF_FFFF, "OUT_SET / OUT_CLR / OUT_TGL leave DIR alone");
+    @(negedge clk); sel = 1; we = 0; addr = 5'h14; wdata = 32'hFFFF_FFFF;   // a LOAD from OUT_SET
+    @(negedge clk); sel = 0; wdata = 32'hx;
+    @(negedge clk); sel = 0; we = 1; addr = 5'h18; wdata = 32'hFFFF_FFFF;   // a store for another device
+    @(negedge clk); we = 0; wdata = 32'hx;
+    check(5'h00, 32'h0000_0F00, "only a store with sel = 1 changes OUT (not a load, not another device)");
 
-    // ---- 8. reset in the middle ----
+    // ---- 8. addresses without a register ----
+    check(5'h0C, 32'h0, "address 0x0C (IRQ_EN, step 10b) reads 0 for now");
+    check(5'h10, 32'h0, "address 0x10 (IRQ_PEND, step 10b) reads 0 for now");
+
+    // ---- 9. reset in the middle ----
     @(negedge clk); reset = 1; @(negedge clk); reset = 0;
     if (pin_out === 32'h0 && pin_dir === 32'h0) ok("reset clears OUT and DIR: the pins stop driving");
     else bad($sformatf("after a second reset pin_out = %h, pin_dir = %h", pin_out, pin_dir));

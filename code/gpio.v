@@ -28,8 +28,12 @@ module gpio #(
             in_s  <= in_s0;
             if (we && sel) begin
                 case (addr)
-                    5'h00:   out_r <= wdata[N-1:0];  // OUT
-                    5'h08:   dir_r <= wdata[N-1:0];  // DIR
+                    5'h00: out_r <= wdata[N-1:0];  // OUT
+                    5'h08: dir_r <= wdata[N-1:0];  // DIR
+
+                    5'h14:   out_r <= out_r | wdata[N-1:0];
+                    5'h18:   out_r <= out_r & (~wdata[N-1:0]);
+                    5'h1c:   out_r <= out_r ^ wdata[N-1:0];
                     default: ;
                 endcase
             end
