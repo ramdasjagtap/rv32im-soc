@@ -24,6 +24,7 @@
 #define MCAUSE_INT    0x80000000u  /* mcause bit 31: it was an interrupt         */
 #define MCAUSE_TIMER  0x80000007u  /* mcause for the machine timer interrupt     */
 #define MCAUSE_UART   0x8000000Bu  /* mcause for the external (UART rx) interrupt */
+#define MCAUSE_EXT    0x8000000Bu  /* the same: since step 10b the UART AND the GPIO share it */
 
 /* ---- the timer, code/timer.v at 0x1000_2000 ---- */
 #define MTIME_LO     (*(volatile unsigned int *)0x10002000)

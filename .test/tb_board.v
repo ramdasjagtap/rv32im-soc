@@ -20,6 +20,9 @@
 //   +press=N             press button N (1..3) at 2 ms and hold it for 1 ms
 //   +press_at=T          ... at T ms instead
 //   +hold=H              ... and hold it for H ms instead
+//   +bounce              the button chatters like a real one: on the press and on the release
+//                        it flips 0-1-0-1... 10 times within 0.75 ms before it settles
+//                        (fixed pattern, the same in every run)
 // Every colour change of LD4 and LD5 is listed at the end.
 //   make fpga-sim PROG=rgb ARGS="+sw=1 +sw_at=3 +sw_to=2 +press=2 +ms=6"
 `timescale 1ns/1ps
@@ -48,12 +51,29 @@ module tb_board #(parameter TEXT_HEX = "", DATA_HEX = "");
       #(sw_at * 1_000_000.0); sw = sw_to;
     end
   end
+  // contact bounce: the pin flips 10 times before it settles at `level` (gaps 40..150 us)
+  task chatter(input integer n, input level);
+    integer j;
+    real gap [0:9];
+    begin
+      gap[0] = 60; gap[1] = 40; gap[2] = 110; gap[3] = 50; gap[4] = 150;
+      gap[5] = 70; gap[6] = 90; gap[7] = 45;  gap[8] = 130; gap[9] = 55;
+      for (j = 0; j < 10; j = j + 1) begin
+        btn[n] = (j % 2 == 0) ? level : ~level;
+        #(gap[j] * 1000.0);
+      end
+    end
+  endtask
   initial begin
     if ($value$plusargs("press=%d", press)) begin
       if (!$value$plusargs("press_at=%d", press_at)) press_at = 2;
       if (!$value$plusargs("hold=%d", hold)) hold = 1;
-      #(press_at * 1_000_000.0); btn[press] = 1;
-      #(hold * 1_000_000.0);     btn[press] = 0;
+      #(press_at * 1_000_000.0);
+      if ($test$plusargs("bounce")) chatter(press, 1'b1);
+      btn[press] = 1;
+      #(hold * 1_000_000.0);
+      if ($test$plusargs("bounce")) chatter(press, 1'b0);
+      btn[press] = 0;
     end
   end
 

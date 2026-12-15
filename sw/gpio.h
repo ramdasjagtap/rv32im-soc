@@ -5,6 +5,10 @@
  *   GPIO_OUT  the value driven on the output pins.
  *   GPIO_IN   the level on every pin, two clock cycles late (the synchroniser).
  *             Output pins read back what they drive (fpga/fpga_top.v loops them back).
+ *   GPIO_IRQ_EN    (step 10b) 1 = a press (rising edge) on this pin interrupts.
+ *   GPIO_IRQ_PEND  (step 10b) which pins had a rising edge; write 1 to clear that bit
+ *             (W1C). The GPIO shares the external interrupt with the UART: mcause
+ *             MCAUSE_EXT, then the handler asks each device whether it was pending.
  *   GPIO_OUT_SET / _CLR / _TGL  (step 10a+, write only, read 0)
  *             one store sets / clears / toggles the OUT bits that are 1 in the value,
  *             and leaves the others alone. Unlike GPIO_OUT |= x (lw, or, sw), it cannot
@@ -19,6 +23,8 @@
 #define GPIO_OUT   (*(volatile unsigned int *)0x10003000)
 #define GPIO_IN    (*(volatile unsigned int *)0x10003004)
 #define GPIO_DIR   (*(volatile unsigned int *)0x10003008)
+#define GPIO_IRQ_EN   (*(volatile unsigned int *)0x1000300C)
+#define GPIO_IRQ_PEND (*(volatile unsigned int *)0x10003010)
 #define GPIO_OUT_SET (*(volatile unsigned int *)0x10003014)
 #define GPIO_OUT_CLR (*(volatile unsigned int *)0x10003018)
 #define GPIO_OUT_TGL (*(volatile unsigned int *)0x1000301C)

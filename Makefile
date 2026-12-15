@@ -19,6 +19,7 @@
 #   make test-irq-uart   the UART receive interrupt in the soc: MEIE/MEIP, echo, priority, step 9e (.test/uart/irq_uart.S)
 #   make test-gpio       unit test for the GPIO: OUT, IN (synchroniser), DIR, OUT_SET/CLR/TGL, step 10a/10a+ (.test/tb_gpio.v)
 #   make test-soc-gpio   the GPIO inside the soc at 0x1000_3000, decoder and read mux, step 10a-3 (.test/gpio/gpio_soc.S)
+#   make test-buttons    sw/examples/buttons.c on the board simulation: button and key interrupts while main works, step 10b-3
 #   make test-irq-gpio   the GPIO and the UART share irq_ext: one press one interrupt, polling the sources, step 10b-2 (.test/gpio/irq_gpio.S)
 #   make test-rgb        the step 10a board program on fpga_top: switches, buttons, RGB LEDs (sw/examples/rgb.c)
 #   make test-demo       the step 9e board demo on fpga_top: echo + blink + primes, no character lost (sw/examples/demo.c)
@@ -91,7 +92,7 @@ VLOG     ?= vlog
 VSIM     ?= vsim
 GTKWAVE  ?= gtkwave
 
-.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-csr test-trap test-precise test-timer test-soc-timer test-irq test-irq-uart test-demo test-gpio test-soc-gpio test-rgb test-irq-gpio test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart test-fpga-top wave-fpga-top fpga fpga-sim fpga-program fpga-hex test-imem-write test-boot fpga-boot boot-sim load boot-hex boot-prog
+.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-csr test-trap test-precise test-timer test-soc-timer test-irq test-irq-uart test-demo test-gpio test-soc-gpio test-rgb test-irq-gpio test-buttons test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart test-fpga-top wave-fpga-top fpga fpga-sim fpga-program fpga-hex test-imem-write test-boot fpga-boot boot-sim load boot-hex boot-prog
 .PHONY: bench bench-sim programs syn syn-vivado syn-quartus syn-yosys bench-report bench-clean
 
 all: test
@@ -173,6 +174,9 @@ test-rgb:
 
 test-irq-gpio:
 	$(TEST_DIR)/run_irq_gpio.sh
+
+test-buttons:
+	$(TEST_DIR)/run_buttons.sh
 
 # ---- unit test: the iterative divider (step 7d) --------------------------------
 test-divider:
