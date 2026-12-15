@@ -113,7 +113,7 @@ module soc #(
         .reset(reset),
         .sel(is_gpio),
         .we(MemWrite),
-        .addr(io_addr[4:0]),
+        .addr(io_addr[5:0]),
         .wdata(io_wdata),
         .rdata(gpio_rdata),
         .pin_in(gpio_in),

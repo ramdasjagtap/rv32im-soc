@@ -1,7 +1,8 @@
 // tb_gpio.v - unit test for code/gpio.v (step 10a: OUT, IN, DIR; 10a+: OUT_SET, OUT_CLR, OUT_TGL;
-//             10b: IRQ_EN, IRQ_PEND, irq)
+//             10b: IRQ_EN, IRQ_PEND, irq; 10b-4: DEBOUNCE)
 //
-//   module gpio #(parameter N = 32) (input clk, reset, sel, we, input [4:0] addr,
+//   module gpio #(parameter N = 32, parameter DB_TICK = 50000)
+//               (input clk, reset, sel, we, input [5:0] addr,
 //                input [31:0] wdata, output reg [31:0] rdata,
 //                input [N-1:0] pin_in, output [N-1:0] pin_out, output [N-1:0] pin_dir,
 //                output irq);
@@ -23,6 +24,13 @@
 //   addr 0x1C  OUT_TGL  write only   OUT <= OUT ^  wdata   (1 = toggle this bit, 0 = leave it)
 //              (10a+: one store changes some bits of OUT and leaves the others alone, so an
 //              interrupt between a load and a store can no longer undo a change)
+//   addr 0x20  DEBOUNCE read/write   1 = this pin is debounced                          reset 0
+//              (10b-4: the address needs 6 bits now; 0x20 must not reach OUT at 0x00)
+//              Every DB_TICK clock cycles the synchronised input is sampled; a debounced pin
+//              takes a new level only when the last 3 samples agree (all 1 or all 0), otherwise
+//              it keeps its old level. IN and the edge detector (IRQ_PEND) see the debounced
+//              level on pins with DEBOUNCE = 1, and the plain synchronised level on the others.
+//              This test uses DB_TICK = 4; the SoC keeps the default 50000 (1 ms at 50 MHz).
 //   0x14, 0x18, 0x1C and every other address without a register read 0
 //
 // pin_out is OUT itself, not gated by DIR: fpga_top decides what each pin does with
@@ -36,7 +44,7 @@
 module tb_gpio;
   reg         clk = 0, reset = 1;
   reg         sel = 0, we = 0;
-  reg  [4:0]  addr = 0;
+  reg  [5:0]  addr = 0;
   reg  [31:0] wdata = 0;
   wire [31:0] rdata;
   reg  [31:0] pin_in = 0;
@@ -45,27 +53,29 @@ module tb_gpio;
 
   always #5 clk = ~clk;
 
-  gpio dut(.clk(clk), .reset(reset), .sel(sel), .we(we), .addr(addr), .wdata(wdata),
+  localparam integer T = 4;          // DB_TICK for this test: a sample every 4 cycles
+
+  gpio #(.N(32), .DB_TICK(T)) dut(.clk(clk), .reset(reset), .sel(sel), .we(we), .addr(addr), .wdata(wdata),
            .rdata(rdata), .pin_in(pin_in), .pin_out(pin_out), .pin_dir(pin_dir), .irq(irq));
 
   integer pass = 0, fail = 0;
   task ok(input string what);  begin pass = pass + 1; $display("PASS  %0s", what); end endtask
   task bad(input string what); begin fail = fail + 1; $display("FAIL  %0s", what); end endtask
 
-  task store(input [4:0] a, input [31:0] d);
+  task store(input [5:0] a, input [31:0] d);
     begin
       @(negedge clk); sel = 1; we = 1; addr = a; wdata = d;
       @(negedge clk); sel = 0; we = 0; addr = 5'h0; wdata = 32'hx;
     end
   endtask
-  task load(input [4:0] a, output [31:0] d);
+  task load(input [5:0] a, output [31:0] d);
     begin
       @(negedge clk); sel = 1; we = 0; addr = a;
       #1 d = rdata;                                   // combinational read, like the timer
       @(negedge clk); sel = 0;
     end
   endtask
-  task check(input [4:0] a, input [31:0] want, input string what);
+  task check(input [5:0] a, input [31:0] want, input string what);
     reg [31:0] got;
     begin
       load(a, got);
@@ -76,6 +86,33 @@ module tb_gpio;
 
   reg [31:0] v0, v1, v2;
   integer lat;
+
+  // watch IN bit b for n cycles (a load from 0x04 held on the bus): count its changes
+  integer rises, falls, t_rise, t_fall;
+  task watch(input integer n, input integer b);
+    integer k;
+    reg last, now;
+    begin
+      sel = 1; we = 0; addr = 6'h04; #1 last = rdata[b];
+      rises = 0; falls = 0; t_rise = -1; t_fall = -1;
+      for (k = 1; k <= n; k = k + 1) begin
+        @(negedge clk); #1 now = rdata[b];
+        if (now && !last) begin rises = rises + 1; if (t_rise < 0) t_rise = k; end
+        if (!now && last) begin falls = falls + 1; if (t_fall < 0) t_fall = k; end
+        last = now;
+      end
+      sel = 0;
+    end
+  endtask
+  // contact bounce on pin b: 7 cycles of chatter (shorter than 2 samples), then `level`
+  task chatter(input integer b, input level);
+    begin
+      pin_in[b] = level;  @(negedge clk);  pin_in[b] = ~level; @(negedge clk);
+      pin_in[b] = level;  @(negedge clk);  @(negedge clk);     pin_in[b] = ~level;
+      @(negedge clk);     pin_in[b] = level; @(negedge clk);   pin_in[b] = ~level;
+      @(negedge clk);     pin_in[b] = level;                   // stable from here
+    end
+  endtask
 
   initial begin
     repeat (3) @(negedge clk);
@@ -214,12 +251,86 @@ module tb_gpio;
     check(5'h10, 32'h0000_0001, "an edge and a W1C of the same bit in one cycle: the edge wins (no press lost)");
     store(5'h10, 32'h1);
 
+    // ---- 10. DEBOUNCE (10b-4) ----
+    pin_in = 0; repeat (8 * T) @(negedge clk);
+    store(6'h10, 32'hFFFF_FFFF);                         // no old pending bits
+    check(6'h20, 32'h0, "DEBOUNCE is 0 until written");
+    store(6'h00, 32'hA5A5_0000);
+    store(6'h20, 32'h0000_0001);                         // debounce pin 0 only
+    check(6'h20, 32'h0000_0001, "DEBOUNCE (0x20) reads back");
+    check(6'h00, 32'hA5A5_0000, "writing DEBOUNCE (0x20) leaves OUT (0x00) alone: addr has 6 bits, 0x20 is not 0x00");
+    store(6'h00, 32'h0);
+    check(6'h20, 32'h0000_0001, "writing OUT (0x00) leaves DEBOUNCE alone");
+    store(6'h0C, 32'h0000_0003);                         // IRQ_EN pins 0 and 1
+    repeat (8 * T) @(negedge clk);                       // the samples settle at 0
+
+    // a glitch 2*T cycles long (it always catches 2 samples) on the debounced pin
+    @(negedge clk);
+    fork
+      watch(10 * T, 0);
+      begin pin_in[0] = 1; repeat (2 * T) @(negedge clk); pin_in[0] = 0; end
+    join
+    if (rises == 0) ok($sformatf("a %0d-cycle glitch (2 samples) on a debounced pin never reaches IN: 3 samples must agree", 2 * T));
+    else bad($sformatf("a %0d-cycle glitch (2 samples, one sample every %0d cycles) on a debounced pin reached IN (%0d rising edges): 3 samples must agree", 2 * T, T, rises));
+    check(6'h10, 32'h0, "... and sets no IRQ_PEND bit");
+
+    // a press: 7 cycles of chatter, then 1
+    @(negedge clk);
+    fork
+      watch(10 * T, 0);
+      chatter(0, 1'b1);
+    join
+    if (rises == 1 && falls == 0) ok("a bouncing press: IN rises exactly ONCE");
+    else bad($sformatf("a bouncing press: IN rose %0d times and fell %0d times, expected 1 and 0", rises, falls));
+    if (t_rise >= 7 + 2 * T && t_rise <= 7 + 4 * T + 4)
+      ok($sformatf("... %0d cycles after the chatter began: the level was checked over 3 samples", t_rise));
+    else if (t_rise >= 0)
+      bad($sformatf("IN rose %0d cycles after the chatter began; expected %0d..%0d (the chatter ends at 7, then 3 samples %0d cycles apart)",
+                    t_rise, 7 + 2 * T, 7 + 4 * T + 4, T));
+    check(6'h10, 32'h0000_0001, "... and sets IRQ_PEND bit 0: one press, one edge");
+    store(6'h10, 32'h1);
+
+    // while held: a 2*T-cycle drop to 0 (a shaky contact) must not look like release + press
+    @(negedge clk);
+    fork
+      watch(10 * T, 0);
+      begin pin_in[0] = 0; repeat (2 * T) @(negedge clk); pin_in[0] = 1; end
+    join
+    if (falls == 0 && rises == 0) ok($sformatf("while held: a %0d-cycle drop to 0 is filtered too (a new level needs 3 agreeing samples, 0 as well as 1)", 2 * T));
+    else bad($sformatf("while held: a %0d-cycle drop to 0 made IN fall %0d and rise %0d times: a debounced pin must keep its level until 3 samples agree", 2 * T, falls, rises));
+    check(6'h10, 32'h0, "... and sets no IRQ_PEND bit");
+
+    // the release: chatter again, then 0
+    store(6'h10, 32'hFFFF_FFFF);
+    @(negedge clk);
+    fork
+      watch(10 * T, 0);
+      chatter(0, 1'b0);
+    join
+    if (falls == 1 && rises == 0) ok("a bouncing release: IN falls exactly once and never rises again");
+    else bad($sformatf("a bouncing release: IN fell %0d times and rose %0d times, expected 1 and 0", falls, rises));
+    check(6'h10, 32'h0, "... and sets no IRQ_PEND bit (the release bounce counted 5 presses before 10b-4)");
+
+    // a pin with DEBOUNCE = 0 stays fast: a 2-cycle pulse on pin 1
+    store(6'h10, 32'hFFFF_FFFF);
+    @(negedge clk);
+    fork
+      watch(6, 1);
+      begin pin_in[1] = 1; repeat (2) @(negedge clk); pin_in[1] = 0; end
+    join
+    if (rises == 1 && falls == 1 && t_rise <= 3) ok("a pin with DEBOUNCE = 0 is not filtered: a 2-cycle pulse shows up in IN at once");
+    else bad($sformatf("a 2-cycle pulse on pin 1 (DEBOUNCE = 0): %0d rises (first after %0d cycles), %0d falls; expected 1 at <= 3, and 1", rises, t_rise, falls));
+    check(6'h10, 32'h0000_0002, "... and its edge sets IRQ_PEND bit 1");
+    store(6'h10, 32'h2);
+    store(6'h0C, 32'h0);
+
     // ---- 9. reset in the middle ----
     @(negedge clk); reset = 1; @(negedge clk); reset = 0;
     if (pin_out === 32'h0 && pin_dir === 32'h0) ok("reset clears OUT and DIR: the pins stop driving");
     else bad($sformatf("after a second reset pin_out = %h, pin_dir = %h", pin_out, pin_dir));
     check(5'h0C, 32'h0, "reset clears IRQ_EN");
     check(5'h10, 32'h0, "reset clears IRQ_PEND");
+    check(6'h20, 32'h0, "reset clears DEBOUNCE");
 
     $display("");
     if (fail == 0) $display("ALL PASS (%0d checks)", pass);

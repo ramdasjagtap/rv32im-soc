@@ -31,6 +31,7 @@ void __attribute__((interrupt("machine"))) on_trap(void) {
 int main(void) {
   GPIO_DIR = GPIO_LD5;
   GPIO_IRQ_EN = GPIO_BTNS;
+  GPIO_DEBOUNCE = GPIO_BTNS;
   write_csr(mtvec, (unsigned int)on_trap);
   set_csr(mie, MIE_MEIE);
   set_csr(mstatus, MSTATUS_MIE);

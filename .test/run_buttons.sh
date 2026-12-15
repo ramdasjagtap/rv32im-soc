@@ -8,18 +8,19 @@
 # press; main counts primes below 1000 and prints a line per round:
 #   round N: 168 primes, BTN1 a BTN2 b BTN3 c, keys k last 'x'
 # Runs on the board simulation:
-#   A: BTN2 pressed at 2 ms, held 3 ms, keys "ab" from the terminal (a clean button)
-#   B: BTN3 pressed at 2 ms, held 3 ms, with +bounce: the contacts chatter 10 times on the
-#      press and on the release, like a real button. Printed as INFO, not checked yet:
-#      it shows what bounce does to the counter (debouncing comes next).
+#   A: BTN2 pressed at 2 ms, held 6 ms, keys "ab" from the terminal (a clean button)
+#   B: BTN3 pressed at 2 ms, held 6 ms, with +bounce: the contacts chatter 10 times on the
+#      press and on the release, like a real button. Step 10b-4: with GPIO_DEBOUNCE on the
+#      buttons it must count ONE press (without it, this press counted 11).
 set -u
 cd "$(dirname "$0")/.."
 OUT=.test/out
 mkdir -p "$OUT"
 P=${PROG:-buttons}
 
-make -s fpga-sim PROG=$P ARGS="+press=2 +press_at=2 +hold=3 +keys=ab +ms=16" > "$OUT/buttons_a.log" 2>&1
-make -s fpga-sim PROG=$P ARGS="+press=3 +press_at=2 +hold=3 +bounce +ms=16" > "$OUT/buttons_b.log" 2>&1
+CD=${CODE_DIR:+CODE_DIR=$CODE_DIR}
+make -s fpga-sim PROG=$P $CD ARGS="+press=2 +press_at=2 +hold=6 +keys=ab +ms=20" > "$OUT/buttons_a.log" 2>&1
+make -s fpga-sim PROG=$P $CD ARGS="+press=3 +press_at=2 +hold=6 +bounce +ms=20" > "$OUT/buttons_b.log" 2>&1
 python3 - "$OUT/buttons_a.log" "$OUT/buttons_b.log" <<'PY'
 import re, sys
 fails, n = [], 0
@@ -51,7 +52,7 @@ if full:
           f"got {[m.group(0) for m in full]!r}")
     last = full[-1]
     check(last.group(3, 4, 5) == ("0", "1", "0"),
-          "A: one press of BTN2 (held 3 ms) is counted ONCE, the other buttons 0",
+          "A: one press of BTN2 (held 6 ms) is counted ONCE, the other buttons 0",
           f"last line: {last.group(0)!r}")
     check(last.group(6, 7) == ("2", "b"), "A: the handler received both keys: keys 2 last 'b'",
           f"last line: {last.group(0)!r}")
@@ -60,10 +61,13 @@ check(ld5 == ["blue"], "A: LD5 turns blue once (OUT_TGL in the handler) and stay
 
 full, other, ld5 = run(sys.argv[2])
 if full:
-    print(f"INFO  B (+bounce): one press of BTN3 was counted {full[-1].group(5)} times, LD5 changed {len(ld5)} times"
-          "  <- contact bounce, fixed in the next step")
+    last = full[-1]
+    check(last.group(3, 4, 5) == ("0", "0", "1"),
+          "B (+bounce): a press that chatters 10 times on the way in and out is counted ONCE",
+          f"last line: {last.group(0)!r}  (GPIO_DEBOUNCE = GPIO_BTNS in main? soc passes io_addr[5:0]?)")
+    check(ld5 == ["blue"], "B (+bounce): LD5 turns blue once", f"LD5 changes {ld5!r}")
 else:
-    print(f"INFO  B (+bounce): no complete round line")
+    check(False, "B (+bounce): at least one complete round line", f"got {other[:3]!r}")
 
 print()
 print(f"ALL PASS ({n} checks)" if not fails else f"{len(fails)} of {n} checks FAILED")
