@@ -8,7 +8,8 @@
 #   A: SW0 on, at 3 ms SW1 instead, at 4 ms BTN2 pressed
 #   B: both switches on, at 2 ms BTN3 pressed and held for 5 ms (one press, one line)
 # Checks the text on the UART and every colour change of the two RGB LEDs, which only
-# come out right if GPIO bits, DIR, the loop-back and the masks in C all agree.
+# come out right if GPIO bits, DIR, the loop-back and the masks in C all agree. LED states
+# shorter than 10 us (a few cycles between two stores) are ignored: no eye can see them.
 set -u
 cd "$(dirname "$0")/.."
 OUT=.test/out
@@ -32,7 +33,13 @@ def run(path):
         print("BUILD FAILED:"); print(log[-2000:]); sys.exit(2)
     body = log.split("board simulation of", 1)[1].split("\n", 1)[1]
     text = body.split("\nBOARD:", 1)[0]
-    leds = re.findall(r"BOARD:\s+[\d.]+ ms  LD4 (\w+), LD5 (\w+)", body)
+    ch = [(float(t), a, b) for t, a, b in re.findall(r"BOARD:\s+([\d.]+) ms  LD4 (\w+), LD5 (\w+)", body)]
+    # a state that lasts less than 10 us is a glitch between two stores (e.g. OUT_CLR then
+    # OUT_SET: about 3 clock cycles, far too short to see): keep only the states that last
+    leds = []
+    for i, (t, a, b) in enumerate(ch):
+        if i + 1 < len(ch) and ch[i + 1][0] - t < 0.010: continue
+        if not leds or leds[-1] != (a, b): leds.append((a, b))
     return [l for l in text.splitlines() if l.strip()], leds
 
 lines, leds = run(sys.argv[1])

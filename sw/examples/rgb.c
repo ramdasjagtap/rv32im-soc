@@ -13,11 +13,11 @@ int main(void) {
     unsigned int b = in & GPIO_BTNS;
 
     if (s != last_sw) {
-      unsigned int col = (s == 0)   ? GPIO_LD4_R
-                         : (s == 1) ? GPIO_LD4_G
-                         : (s == 2) ? GPIO_LD4_B
-                                    : GPIO_LD4;
-      GPIO_OUT = (GPIO_OUT & ~GPIO_LD4) | col;
+      GPIO_OUT_CLR = GPIO_LD4;
+      GPIO_OUT_SET = (s == 0)   ? GPIO_LD4_R
+                     : (s == 1) ? GPIO_LD4_G
+                     : (s == 2) ? GPIO_LD4_B
+                                : GPIO_LD4;
       print("switches ");
       print_int(s);
       print("\n");
@@ -29,7 +29,7 @@ int main(void) {
       print("button ");
       print_int(pressed & GPIO_BTN1 ? 1 : pressed & GPIO_BTN2 ? 2 : 3);
       print(" pressed\n");
-      GPIO_OUT ^= GPIO_LD5_B;
+      GPIO_OUT_TGL = GPIO_LD5_B;
     }
     last_btn = b;
   }
