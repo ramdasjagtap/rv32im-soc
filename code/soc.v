@@ -13,7 +13,11 @@ module soc #(
     input              uart_rx,
     input  wire [31:0] gpio_in,
     output wire [31:0] gpio_out,
-    output wire [31:0] gpio_dir
+    output wire [31:0] gpio_dir,
+    output wire        spi_sclk,
+    output wire        spi_mosi,
+    output wire        spi_cs_n,
+    input  wire        spi_miso
 );
 
     wire [31:0] Instr, ReadData;
@@ -26,11 +30,11 @@ module soc #(
     wire is_io, is_ram, is_uart, is_imem, is_timer;
     wire [31:0] timer_rdata;
     wire irq_timer, irq_ext;
-    wire [31:0] gpio_rdata;
-    wire        is_gpio;
+    wire [31:0] gpio_rdata, spi_rdata;
+    wire is_gpio, is_spi;
     wire uart_irq, gpio_irq;
 
-    assign ReadData = is_ram ? ram_data : is_uart ? rdata : is_timer ? timer_rdata : is_gpio ? gpio_rdata: is_io ? io_rdata : 32'b0;
+    assign ReadData = is_ram ? ram_data : is_uart ? rdata : is_timer ? timer_rdata : is_gpio ? gpio_rdata: is_spi ? spi_rdata: is_io ? io_rdata : 32'b0;
     assign io_wdata = WriteData;
     assign io_addr = ALUResult;
     assign io_we = MemWrite & is_io;
@@ -90,7 +94,8 @@ module soc #(
         .is_uart(is_uart),
         .is_imem(is_imem),
         .is_timer(is_timer),
-        .is_gpio(is_gpio)
+        .is_gpio(is_gpio),
+        .is_spi(is_spi)
     );
 
     uart #(
@@ -120,6 +125,20 @@ module soc #(
         .pin_out(gpio_out),
         .pin_dir(gpio_dir),
         .irq(gpio_irq)
+    );
+
+    spi sp (
+        .clk(clk),
+        .reset(reset),
+        .sel(is_spi),
+        .we(MemWrite),
+        .addr(io_addr[4:0]),
+        .wdata(io_wdata),
+        .rdata(spi_rdata),
+        .sclk(spi_sclk),
+        .mosi(spi_mosi),
+        .miso(spi_miso),
+        .cs_n(spi_cs_n)
     );
 
 endmodule

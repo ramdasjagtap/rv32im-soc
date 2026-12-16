@@ -5,7 +5,8 @@ module addr_decoder (
     output wire        is_uart,
     output wire        is_imem,
     output wire        is_timer,
-    output wire        is_gpio
+    output wire        is_gpio,
+    output wire        is_spi
 );
 
     assign is_ram   = (addr[31:14] == 18'h00004);
@@ -14,5 +15,6 @@ module addr_decoder (
     assign is_imem  = (addr[31:11] == 21'h0);
     assign is_timer = (addr[31:12] == 20'h10002);
     assign is_gpio  = (addr[31:12] == 20'h10003);
+    assign is_spi   = (addr[31:12] == 20'h10004);
 
 endmodule

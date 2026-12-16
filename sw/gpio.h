@@ -10,12 +10,12 @@
  *             (W1C). The GPIO shares the external interrupt with the UART: mcause
  *             MCAUSE_EXT, then the handler asks each device whether it was pending.
  *   GPIO_OUT_SET / _CLR / _TGL  (step 10a+, write only, read 0)
- *   GPIO_DEBOUNCE  (step 10b-4) 1 = this pin is debounced: a new level counts only after
- *             3 samples 1 ms apart agree (2-3 ms). For buttons and switches; never for
- *             fast signals. IN and IRQ_PEND see the debounced level.
  *             one store sets / clears / toggles the OUT bits that are 1 in the value,
  *             and leaves the others alone. Unlike GPIO_OUT |= x (lw, or, sw), it cannot
  *             be cut by an interrupt, so it is safe in main and in a handler at once.
+ *   GPIO_DEBOUNCE  (step 10b-4) 1 = this pin is debounced: a new level counts only after
+ *             3 samples 1 ms apart agree (2-3 ms). For buttons and switches; never for
+ *             fast signals. IN and IRQ_PEND see the debounced level.
  *
  * The bit names below are the wiring in fpga/fpga_top.v on the PYNQ-Z2.
  * A button reads 1 while it is pressed; a switch reads 1 when it is up (on).
