@@ -20,6 +20,7 @@
 #   make test-gpio       unit test for the GPIO: OUT, IN (synchroniser), DIR, OUT_SET/CLR/TGL, step 10a/10a+ (.test/tb_gpio.v)
 #   make test-spi        unit test for the SPI master: 4 modes, clock divider, CS, against a device model, step 11a (.test/tb_spi.v)
 #   make test-soc-spi    the SPI master inside the soc at 0x1000_4000, MOSI looped back to MISO, step 11b-1 (.test/spi/spi_soc.S)
+#   make test-flash      sw/examples/flash.c on the board simulation: JEDEC ID of the W25Q64 model on Pmod JB, step 11b-2
 #   make test-soc-gpio   the GPIO inside the soc at 0x1000_3000, decoder and read mux, step 10a-3 (.test/gpio/gpio_soc.S)
 #   make test-buttons    sw/examples/buttons.c on the board simulation: button and key interrupts while main works, step 10b-3
 #   make test-irq-gpio   the GPIO and the UART share irq_ext: one press one interrupt, polling the sources, step 10b-2 (.test/gpio/irq_gpio.S)
@@ -94,7 +95,7 @@ VLOG     ?= vlog
 VSIM     ?= vsim
 GTKWAVE  ?= gtkwave
 
-.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-csr test-trap test-precise test-timer test-soc-timer test-irq test-irq-uart test-demo test-gpio test-soc-gpio test-rgb test-irq-gpio test-buttons test-spi test-soc-spi test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart test-fpga-top wave-fpga-top fpga fpga-sim fpga-program fpga-hex test-imem-write test-boot fpga-boot boot-sim load boot-hex boot-prog
+.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-csr test-trap test-precise test-timer test-soc-timer test-irq test-irq-uart test-demo test-gpio test-soc-gpio test-rgb test-irq-gpio test-buttons test-spi test-soc-spi test-flash test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart test-fpga-top wave-fpga-top fpga fpga-sim fpga-program fpga-hex test-imem-write test-boot fpga-boot boot-sim load boot-hex boot-prog
 .PHONY: bench bench-sim programs syn syn-vivado syn-quartus syn-yosys bench-report bench-clean
 
 all: test
@@ -174,6 +175,9 @@ test-spi:
 
 test-soc-spi:
 	$(TEST_DIR)/run_soc_spi.sh
+
+test-flash:
+	$(TEST_DIR)/run_flash.sh
 
 test-soc-gpio:
 	$(TEST_DIR)/run_soc_gpio.sh
@@ -258,6 +262,7 @@ PROG       ?= fib
 FPGA_MARCH ?= rv32im
 FPGA_PART  ?= xc7z020clg400-1
 FPGA_XDC   ?= fpga/pynq_z2.xdc
+FPGA_TOP_V ?= fpga/fpga_top.v
 FPGA_OUT    = build/fpga/$(PROG)
 FPGA_SW     = $(if $(filter rv32i,$(FPGA_MARCH)),build/sw,build/sw-$(FPGA_MARCH))/$(PROG)
 
@@ -268,7 +273,7 @@ fpga-hex:
 fpga-sim: fpga-hex
 	@$(IVERILOG) -g2012 -DTB_TOP=tb_board -s tb_board -o $(FPGA_OUT)/board.vvp \
 	    -Ptb_board.TEXT_HEX=\"$(FPGA_SW)/text.hex\" -Ptb_board.DATA_HEX=\"$(FPGA_SW)/data_words.hex\" \
-	    $(TEST_DIR)/tb_board.v $(TEST_DIR)/sim_models/xilinx_prims.v fpga/fpga_top.v $(CODE_DIR)/*.v
+	    $(TEST_DIR)/tb_board.v $(TEST_DIR)/sim_models/xilinx_prims.v $(TEST_DIR)/sim_models/w25q64.v $(FPGA_TOP_V) $(CODE_DIR)/*.v
 	@echo "board simulation of $(PROG) (125 MHz in, 50 MHz CPU, terminal at 115200 baud):"
 	@$(VVP) -n $(FPGA_OUT)/board.vvp $(ARGS) | grep -v -E '\$$finish|readmemh|^MMCM'
 
@@ -310,7 +315,7 @@ boot-sim: boot-hex boot-prog
 	    open('$(BOOT_SW)/packet.hex', 'w').writelines('%02x\\n' % b for b in packet.packet('$(BOOT_SW)/prog.elf'))"
 	@$(IVERILOG) -g2012 -DTB_TOP=tb_board -s tb_board -o $(BOOT_OUT)/board.vvp \
 	    -Ptb_board.TEXT_HEX=\"$(BOOT_OUT)/text.hex\" -Ptb_board.DATA_HEX=\"$(BOOT_OUT)/data_words.hex\" \
-	    $(TEST_DIR)/tb_board.v $(TEST_DIR)/sim_models/xilinx_prims.v fpga/fpga_top.v $(CODE_DIR)/*.v
+	    $(TEST_DIR)/tb_board.v $(TEST_DIR)/sim_models/xilinx_prims.v $(TEST_DIR)/sim_models/w25q64.v $(FPGA_TOP_V) $(CODE_DIR)/*.v
 	@echo "board simulation: bootloader in imem, $(PROG) sent over uart_rx (125 MHz in, 50 MHz CPU, 115200 baud):"
 	@$(VVP) -n $(BOOT_OUT)/board.vvp +packet=$(BOOT_SW)/packet.hex $(ARGS) | grep -a -v -E '\$$finish|readmemh|^MMCM'
 

@@ -39,8 +39,22 @@ set_property -dict {PACKAGE_PIN M15 IOSTANDARD LVCMOS33} [get_ports {led5[0]}]
 set_property -dict {PACKAGE_PIN L14 IOSTANDARD LVCMOS33} [get_ports {led5[1]}]
 set_property -dict {PACKAGE_PIN G14 IOSTANDARD LVCMOS33} [get_ports {led5[2]}]
 
+## SPI (step 11b) on Pmod JB, top row (pin 1 = W14 ... pin 4 = T10, pin 5 = GND, pin 6 = 3.3 V),
+## the Digilent Pmod SPI order. Same TUL constraints file as the GPIO pins (jb[0..3]).
+##   JB pin 1  spi_cs_n  ->  W25Q64 /CS          JB pin 2  spi_mosi  ->  W25Q64 DI
+##   JB pin 3  spi_miso  <-  W25Q64 DO           JB pin 4  spi_sclk  ->  W25Q64 CLK
+##   JB pin 5  GND       ---  GND                 JB pin 6  3.3 V     ---  VCC, /WP, /HOLD
+## spi_miso has a pull-up: the flash lets DO float while /CS = 1.
+set_property -dict {PACKAGE_PIN W14 IOSTANDARD LVCMOS33} [get_ports spi_cs_n]
+set_property -dict {PACKAGE_PIN Y14 IOSTANDARD LVCMOS33} [get_ports spi_mosi]
+set_property -dict {PACKAGE_PIN T11 IOSTANDARD LVCMOS33 PULLUP true} [get_ports spi_miso]
+set_property -dict {PACKAGE_PIN T10 IOSTANDARD LVCMOS33} [get_ports spi_sclk]
+
 ## The button and uart_rx are asynchronous to the 50 MHz clock (they go through 2
 ## flip-flops inside), and the LEDs and uart_tx are far slower than a clock period:
 ## no input/output timing to check on these pins.
-set_false_path -from [get_ports {btn0 uart_rx btn[*] sw[*]}]
-set_false_path -to   [get_ports {uart_tx led[*] led4[*] led5[*]}]
+## SPI: SCLK, MOSI and CS all come from registers of the same 50 MHz clock, at most 25 MHz,
+## and MISO is sampled half an SCLK period after the flash changed it: the timing
+## between FPGA and flash is set by spi.v's counters, not by the clock-to-pin delay.
+set_false_path -from [get_ports {btn0 uart_rx btn[*] sw[*] spi_miso}]
+set_false_path -to   [get_ports {uart_tx led[*] led4[*] led5[*] spi_sclk spi_mosi spi_cs_n}]

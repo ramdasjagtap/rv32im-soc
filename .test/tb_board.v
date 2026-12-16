@@ -24,6 +24,10 @@
 //                        it flips 0-1-0-1... 10 times within 0.75 ms before it settles
 //                        (fixed pattern, the same in every run)
 // Every colour change of LD4 and LD5 is listed at the end.
+//
+// The SPI pins (step 11b) on Pmod JB go to a W25Q64 flash model (.test/sim_models/w25q64.v).
+//   +spi_loop            a loop-back wire instead: MISO = MOSI (JB pin 2 to pin 3)
+// If the program used the SPI, a summary of the flash commands is printed at the end.
 //   make fpga-sim PROG=rgb ARGS="+sw=1 +sw_at=3 +sw_to=2 +press=2 +ms=6"
 `timescale 1ns/1ps
 
@@ -37,11 +41,19 @@ module tb_board #(parameter TEXT_HEX = "", DATA_HEX = "");
   reg  [3:1] btn = 0;                            // BTN1..BTN3, 1 = pressed
   reg  [1:0] sw = 0;                             // SW0, SW1,   1 = on
   wire [2:0] led4, led5;                         // RGB LEDs: [0] red, [1] green, [2] blue
+  wire spi_sclk, spi_mosi, spi_cs_n, spi_miso, flash_do;   // Pmod JB (step 11b)
   always #4 sysclk = ~sysclk;
 
   fpga_top #(.TEXT_HEX(TEXT_HEX), .DATA_HEX(DATA_HEX)) dut(
       .sysclk(sysclk), .btn0(btn0), .led(led), .uart_tx(uart_tx), .uart_rx(uart_rx),
-      .btn(btn), .sw(sw), .led4(led4), .led5(led5));
+      .btn(btn), .sw(sw), .led4(led4), .led5(led5),
+      .spi_sclk(spi_sclk), .spi_mosi(spi_mosi), .spi_cs_n(spi_cs_n), .spi_miso(spi_miso));
+
+  // ---------------- the SPI flash on Pmod JB (step 11b) ----------------
+  w25q64 flash(.cs_n(spi_cs_n), .clk(spi_sclk), .di(spi_mosi), .dout(flash_do));
+  assign spi_miso = $test$plusargs("spi_loop") ? spi_mosi : flash_do;
+  integer spi_edges = 0;
+  always @(spi_sclk) if (spi_cs_n === 1'b0) spi_edges = spi_edges + 1;
 
   // ---------------- buttons and switches (step 10a) ----------------
   integer sw0, sw_at, sw_to, press, press_at, hold;
@@ -183,6 +195,9 @@ module tb_board #(parameter TEXT_HEX = "", DATA_HEX = "");
     else if (led3_changes == 1)
       $display("BOARD: LD3 changed once, at %0.3f ms", led3_first / 1.0e6);
     if (bad_frames) $display("BOARD: %0d broken frames on uart_tx", bad_frames);
+    if (flash.n_cmd > 0 || spi_edges > 0)
+      $display("BOARD: SPI flash: %0d commands, %0d page programs, %0d erases, %0d ignored (no WEL or busy), %0d cut in a byte, %0d MOSI timing errors, %0d SCLK edges",
+               flash.n_cmd, flash.n_prog, flash.n_erase, flash.n_ignored, flash.n_partial, flash.n_timing, spi_edges);
     for (kr = 0; kr < n_rgb; kr = kr + 1)
       $display("BOARD: %8.3f ms  LD4 %0s, LD5 %0s", rgb_t[kr] / 1.0e6, colour(rgb_4[kr]), colour(rgb_5[kr]));
     $finish;

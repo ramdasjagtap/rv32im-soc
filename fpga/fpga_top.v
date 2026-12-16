@@ -3,15 +3,19 @@ module fpga_top #(
     TEXT_HEX = "rv32i_test.hex",
     DATA_HEX = ""
 ) (
-    input        sysclk,   // pin H16 system clock 125HMz
-    input        btn0,     // reset button
+    input        sysclk,    // pin H16 system clock 125HMz
+    input        btn0,      // reset button
     input        uart_rx,
     output       uart_tx,
-    output [3:0] led,      // led for debugging
+    output [3:0] led,       // led for debugging
     input  [3:1] btn,
     input  [1:0] sw,
     output [2:0] led4,
-    output [2:0] led5
+    output [2:0] led5,
+    output       spi_sclk,
+    output       spi_cs_n,
+    output       spi_mosi,
+    input        spi_miso
 );
 
     localparam CLKS_PER_BIT = 434;
@@ -108,7 +112,11 @@ module fpga_top #(
         .uart_rx(uart_rx),
         .gpio_in(gpio_in),
         .gpio_out(gpio_out),
-        .gpio_dir(gpio_dir)
+        .gpio_dir(gpio_dir),
+        .spi_sclk(spi_sclk),
+        .spi_cs_n(spi_cs_n),
+        .spi_mosi(spi_mosi),
+        .spi_miso(spi_miso)
     );
 
 

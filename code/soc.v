@@ -132,7 +132,7 @@ module soc #(
         .reset(reset),
         .sel(is_spi),
         .we(MemWrite),
-        .addr(io_addr[4:0]),
+        .addr(io_addr[3:0]),
         .wdata(io_wdata),
         .rdata(spi_rdata),
         .sclk(spi_sclk),
