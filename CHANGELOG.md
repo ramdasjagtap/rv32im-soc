@@ -3,6 +3,31 @@
 Milestones of the CPU. Each one is a git tag: `git checkout <tag>` shows the project as it
 was then.
 
+## v8-gpio (2026-12-16)
+- `gpio.v` at 0x1000_3000, 32 pins: OUT, IN (2-FF synchroniser), DIR, OUT_SET / OUT_CLR /
+  OUT_TGL (one store changes some bits, no read-modify-write race)
+- GPIO interrupts: IRQ_EN, IRQ_PEND (rising edge, write 1 to clear, an edge wins over a
+  clear); `irq_ext = uart_irq | gpio_irq`, the handler asks each device
+- hardware debouncer: a sample every 1 ms, 3 samples must agree; per pin, DEBOUNCE register
+  at 0x20 (`addr` is 6 bits)
+- every device decodes exactly its own 4 KB page; `is_io` is 0x1000_0xxx only
+- `fpga_top`: BTN1-3, SW0-1, LD4 and LD5 (RGB) on GPIO bits 0-2, 3-4, 8-13; `sw/gpio.h`
+- `sw/examples/rgb.c`, `buttons.c`; `+sw`, `+press`, `+bounce` in the board simulation
+- on the board: rgb, buttons (one count per press with DEBOUNCE) and demo work; timing met
+  at 50 MHz (+2.8 ns), 4920 LUTs (2444 as RAM), 1645 flip-flops
+- tests: `make test-gpio`, `test-soc-gpio`, `test-rgb`, `test-irq-gpio`, `test-buttons`
+
+## v7-interrupts (2026-12-14)
+- Zicsr: `csr.v` with the six CSR instructions, mscratch, mcycle, minstret
+- traps: ecall, ebreak, illegal instructions, mret, mtvec / mepc / mcause, mstatus MIE/MPIE;
+  precise in the pipeline
+- `timer.v` at 0x1000_2000 (mtime, mtimecmp): the machine timer interrupt
+- the UART receive interrupt on the machine external line (mie.MEIE, mcause 0x8000000B)
+- `sw/csr.h`; C handlers with `__attribute__((interrupt("machine")))`; `sw/examples/demo.c`
+  (echo, blink and primes at once, `-DTICK_MS=` for the board)
+- tests: `make test-csr`, `test-trap`, `test-precise`, `test-timer`, `test-soc-timer`,
+  `test-irq`, `test-irq-uart`, `test-demo`
+
 ## v6-bootloader (2026-11-06)
 - imem gets a write port; `is_imem` (0x0000_0000 .. 0x0000_07FF) in the address decoder
 - `boot/boot.c`: a bootloader in C (0x000 .. 0x1FF) that receives a program over the UART

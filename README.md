@@ -47,7 +47,7 @@ runs in.
   git checkout main && git merge feat/<topic> && git push && git branch -d feat/<topic>
   ```
 * **Milestones are tags**: `v1-pipeline`, `v2-soc`, `v3-rv32im`, `v4-uart`, `v5-fpga`,
-  `v6-bootloader` (`git checkout v3-rv32im` shows the CPU as it was then; see
+  `v6-bootloader`, `v7-interrupts`, `v8-gpio` (`git checkout v3-rv32im` shows the CPU as it was then; see
   [`CHANGELOG.md`](CHANGELOG.md)).
 * **`main` is the only branch on GitHub.** The branches used before this layout
   (`pipelined-cpu`, `c-on-cpu-course`, `m-extension-course`, `pipelined-cpu-animations`)
