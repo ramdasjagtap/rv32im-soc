@@ -1,3 +1,4 @@
+// clang-format off: the register tables and comments in this file are lined up by hand
 /* csr.h - CSRs, the timer and interrupts from C (step 9d).
  *
  * Include it next to runtime.h. Programs that include csr.h use traps, so `make c`

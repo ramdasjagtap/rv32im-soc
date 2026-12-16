@@ -1,3 +1,4 @@
+// clang-format off: the register tables and comments in this file are lined up by hand
 /* spi.h - the SPI master, code/spi.v at 0x1000_4000 (step 11).
  *
  *   SPI_DATA    write: start a transfer that sends this byte (ignored while busy).

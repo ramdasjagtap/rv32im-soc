@@ -1,3 +1,4 @@
+// clang-format off: the register tables and comments in this file are lined up by hand
 /* runtime.h - the smallest possible "C library" for the RV32I CPU.
  *
  * There is no operating system and no printf. The CPU talks to the outside

@@ -198,6 +198,8 @@ module tb_board #(parameter TEXT_HEX = "", DATA_HEX = "");
     if (flash.n_cmd > 0 || spi_edges > 0)
       $display("BOARD: SPI flash: %0d commands, %0d page programs, %0d erases, %0d ignored (no WEL or busy), %0d cut in a byte, %0d MOSI timing errors, %0d SCLK edges",
                flash.n_cmd, flash.n_prog, flash.n_erase, flash.n_ignored, flash.n_partial, flash.n_timing, spi_edges);
+    if (flash.n_prog > 0 || flash.n_erase > 0)
+      $display("BOARD: SPI flash: last page program at %06h, last sector erase at %06h", flash.last_prog, flash.last_erase);
     for (kr = 0; kr < n_rgb; kr = kr + 1)
       $display("BOARD: %8.3f ms  LD4 %0s, LD5 %0s", rgb_t[kr] / 1.0e6, colour(rgb_4[kr]), colour(rgb_5[kr]));
     $finish;

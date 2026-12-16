@@ -1,3 +1,4 @@
+// clang-format off: the register tables and comments in this file are lined up by hand
 /* gpio.h - the GPIO, code/gpio.v at 0x1000_3000 (step 10a).
  *
  *   GPIO_DIR  1 = the pin drives (output), 0 = input. All 0 after reset: an LED

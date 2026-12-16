@@ -30,7 +30,8 @@
 //     tDVCH 2 ns, tCHDX 5 ns). A change inside that window (the master is in mode 1 or 2,
 //     or changes MOSI on the wrong edge) spoils the byte: the command is not understood.
 // Counters for the testbench: n_cmd, n_prog, n_erase, n_ignored (02/20/C7 without WEL or
-// while busy), n_partial (/CS rose in the middle of a byte), n_timing (DI setup/hold).
+// while busy), n_partial (/CS rose in the middle of a byte), n_timing (DI setup/hold),
+// last_prog / last_erase (the full 24-bit address of the last 02 / 20 that ran).
 `timescale 1ns/1ps
 
 module w25q64 #(parameter AW = 16, parameter real T_PP = 50_000.0, parameter real T_SE = 200_000.0) (
@@ -51,6 +52,7 @@ module w25q64 #(parameter AW = 16, parameter real T_PP = 50_000.0, parameter rea
   reg [7:0]  page [0:255];
   integer    npage = 0;
   integer    n_cmd = 0, n_prog = 0, n_erase = 0, n_ignored = 0, n_partial = 0, n_timing = 0;
+  reg [23:0] last_prog = 24'hFFFFFF, last_erase = 24'hFFFFFF;   // the 24-bit addresses sent
   realtime   t_di = 0, t_rise = -100;
   reg        spoilt = 0;                 // a DI timing violation in this /CS period
 
@@ -128,11 +130,11 @@ module w25q64 #(parameter AW = 16, parameter real T_PP = 50_000.0, parameter rea
                  for (k = 0; k < npage && k < 256; k = k + 1)
                    mem[{addr[AW-1:8], 8'h00} | ((addr[7:0] + k) % 256)] =
                      mem[{addr[AW-1:8], 8'h00} | ((addr[7:0] + k) % 256)] & page[k];
-                 n_prog = n_prog + 1; start_busy(T_PP);
+                 n_prog = n_prog + 1; last_prog = addr; start_busy(T_PP);
                end else if (nbytes >= 4) n_ignored = n_ignored + 1;
         8'h20: if (wel && nbytes == 4) begin
                  for (k = 0; k < 4096; k = k + 1) mem[{addr[AW-1:12], 12'h000} + k] = 8'hFF;
-                 n_erase = n_erase + 1; start_busy(T_SE);
+                 n_erase = n_erase + 1; last_erase = addr; start_busy(T_SE);
                end else n_ignored = n_ignored + 1;
         8'hC7, 8'h60: if (wel && nbytes == 1) begin
                  for (k = 0; k < (1 << AW); k = k + 1) mem[k] = 8'hFF;
