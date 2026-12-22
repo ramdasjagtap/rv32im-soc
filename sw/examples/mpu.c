@@ -21,8 +21,7 @@ static int read_reg(unsigned int reg) {
   i2c_send(reg);
   i2c_cmd(I2C_WRITE);
   value = I2C_STATUS & I2C_NACK;
-  i2c_cmd(I2C_STOP);
-  return value;
+  i2c_cmd(I2C_STOP) return value;
 }
 
 int main(void) {
