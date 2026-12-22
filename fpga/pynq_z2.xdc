@@ -50,11 +50,19 @@ set_property -dict {PACKAGE_PIN Y14 IOSTANDARD LVCMOS33} [get_ports spi_mosi]
 set_property -dict {PACKAGE_PIN T11 IOSTANDARD LVCMOS33 PULLUP true} [get_ports spi_miso]
 set_property -dict {PACKAGE_PIN T10 IOSTANDARD LVCMOS33} [get_ports spi_sclk]
 
+## I2C (step 12c) on Pmod JB, bottom row (pin 9 = V12, pin 10 = W13, pin 11 = GND, pin 12 = 3.3 V)
+##   JB pin 9   i2c_scl  <->  GY-521 SCL          JB pin 10  i2c_sda  <->  GY-521 SDA
+##   JB pin 11  GND      ---  GND                 JB pin 12  3.3 V    ---  VCC
+## Open drain: fpga_top only pulls low or lets go. The GY-521 has the real pull-up resistors;
+## the FPGA's weak ones keep the lines high when nothing is plugged in.
+set_property -dict {PACKAGE_PIN V12 IOSTANDARD LVCMOS33 PULLUP true} [get_ports i2c_scl]
+set_property -dict {PACKAGE_PIN W13 IOSTANDARD LVCMOS33 PULLUP true} [get_ports i2c_sda]
+
 ## The button and uart_rx are asynchronous to the 50 MHz clock (they go through 2
 ## flip-flops inside), and the LEDs and uart_tx are far slower than a clock period:
 ## no input/output timing to check on these pins.
 ## SPI: SCLK, MOSI and CS all come from registers of the same 50 MHz clock, at most 25 MHz,
 ## and MISO is sampled half an SCLK period after the flash changed it: the timing
 ## between FPGA and flash is set by spi.v's counters, not by the clock-to-pin delay.
-set_false_path -from [get_ports {btn0 uart_rx btn[*] sw[*] spi_miso}]
-set_false_path -to   [get_ports {uart_tx led[*] led4[*] led5[*] spi_sclk spi_mosi spi_cs_n}]
+set_false_path -from [get_ports {btn0 uart_rx btn[*] sw[*] spi_miso i2c_sda}]
+set_false_path -to   [get_ports {uart_tx led[*] led4[*] led5[*] spi_sclk spi_mosi spi_cs_n i2c_scl i2c_sda}]

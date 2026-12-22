@@ -83,14 +83,18 @@ module mpu6050 #(parameter [6:0] ADDR = 7'h68, parameter real T_DO = 300.0) (
     begin drv <= #(T_DO) v; end
   endtask
 
+  reg       bus = 0;                          // between START and STOP; a STOP without a START
+                                              // (power-up, SDA x -> 1) does not count
+
   // START and STOP: SDA moves while SCL is high
   always @(negedge sda) if (scl === 1'b1) begin
-    n_start = n_start + 1;
+    n_start = n_start + 1; bus = 1;
     active = 1; first = 1; sending = 0; start_send = 0; cnt = 0;
     drv <= 1;
   end
   always @(posedge sda) if (scl === 1'b1) begin
-    n_stop = n_stop + 1;
+    if (bus) n_stop = n_stop + 1;
+    bus = 0;
     if (active && cnt > 1) n_bad_stop = n_bad_stop + 1;   // 1: STOP's own SCL pulse
     active = 0; sending = 0; got_ptr = 0; cnt = 0;
     drv <= 1;

@@ -31,10 +31,10 @@ names=("$@")
 if [ ${#names[@]} -eq 0 ]; then
   # programs that read the keyboard (get_char) would wait forever here: run those on the board
   # skipped: programs that read the keyboard, and programs that use traps or interrupts
-  # (csr.h), the GPIO (gpio.h) or the SPI (spi.h): the single-cycle reference has none of them. Run those with
+  # (csr.h), the GPIO (gpio.h) , the SPI (spi.h) or the I2C (i2c.h): the single-cycle reference has none of them. Run those with
   # make fpga-sim / on the board.
-  names=($(grep -L -E 'get_char *\(|#include "(csr|gpio|spi).h"' sw/examples/*.c | xargs -n1 basename | sed 's/\.c$//'))
-  skipped=$(grep -l -E 'get_char *\(|#include "(csr|gpio|spi).h"' sw/examples/*.c | xargs -r -n1 basename | sed 's/\.c$//' | tr '\n' ' ')
+  names=($(grep -L -E 'get_char *\(|#include "(csr|gpio|spi|i2c).h"' sw/examples/*.c | xargs -n1 basename | sed 's/\.c$//'))
+  skipped=$(grep -l -E 'get_char *\(|#include "(csr|gpio|spi|i2c).h"' sw/examples/*.c | xargs -r -n1 basename | sed 's/\.c$//' | tr '\n' ' ')
   [ -n "$skipped" ] && echo "skipped (keyboard, interrupts, GPIO or SPI: run them with make fpga-sim or on the board): $skipped"
 fi
 

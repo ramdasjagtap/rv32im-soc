@@ -26,6 +26,7 @@
 // Every colour change of LD4 and LD5 is listed at the end.
 //
 // The SPI pins (step 11b) on Pmod JB go to a W25Q64 flash model (.test/sim_models/w25q64.v).
+//   +no_mpu              the MPU6050 on the I2C pins (step 12c) is not plugged in
 //   +spi_loop            a loop-back wire instead: MISO = MOSI (JB pin 2 to pin 3)
 // If the program used the SPI, a summary of the flash commands is printed at the end.
 //   make fpga-sim PROG=rgb ARGS="+sw=1 +sw_at=3 +sw_to=2 +press=2 +ms=6"
@@ -42,12 +43,20 @@ module tb_board #(parameter TEXT_HEX = "", DATA_HEX = "");
   reg  [1:0] sw = 0;                             // SW0, SW1,   1 = on
   wire [2:0] led4, led5;                         // RGB LEDs: [0] red, [1] green, [2] blue
   wire spi_sclk, spi_mosi, spi_cs_n, spi_miso, flash_do;   // Pmod JB (step 11b)
+  tri1 i2c_scl, i2c_sda;                         // Pmod JB, with the GY-521's pull-ups (step 12c)
   always #4 sysclk = ~sysclk;
 
   fpga_top #(.TEXT_HEX(TEXT_HEX), .DATA_HEX(DATA_HEX)) dut(
       .sysclk(sysclk), .btn0(btn0), .led(led), .uart_tx(uart_tx), .uart_rx(uart_rx),
       .btn(btn), .sw(sw), .led4(led4), .led5(led5),
-      .spi_sclk(spi_sclk), .spi_mosi(spi_mosi), .spi_cs_n(spi_cs_n), .spi_miso(spi_miso));
+      .spi_sclk(spi_sclk), .spi_mosi(spi_mosi), .spi_cs_n(spi_cs_n), .spi_miso(spi_miso),
+      .i2c_scl(i2c_scl), .i2c_sda(i2c_sda));
+
+  // ---------------- the MPU6050 on Pmod JB (step 12c) ----------------
+  // +no_mpu: not plugged in (its SCL never moves, so it never answers)
+  reg no_mpu = 0;
+  initial no_mpu = $test$plusargs("no_mpu") ? 1'b1 : 1'b0;
+  mpu6050 mpu(.scl(i2c_scl | no_mpu), .sda(i2c_sda));
 
   // ---------------- the SPI flash on Pmod JB (step 11b) ----------------
   w25q64 flash(.cs_n(spi_cs_n), .clk(spi_sclk), .di(spi_mosi), .dout(flash_do));
@@ -195,6 +204,9 @@ module tb_board #(parameter TEXT_HEX = "", DATA_HEX = "");
     else if (led3_changes == 1)
       $display("BOARD: LD3 changed once, at %0.3f ms", led3_first / 1.0e6);
     if (bad_frames) $display("BOARD: %0d broken frames on uart_tx", bad_frames);
+    if (mpu.n_start > 0 && !no_mpu)
+      $display("BOARD: MPU6050: %0d STARTs, %0d STOPs, %0d bytes read, %0d registers written, %0d I2C errors",
+               mpu.n_start, mpu.n_stop, mpu.n_rd, mpu.n_wr, mpu.n_fight + mpu.n_timing + mpu.n_bad_stop);
     if (flash.n_cmd > 0 || spi_edges > 0)
       $display("BOARD: SPI flash: %0d commands, %0d page programs, %0d erases, %0d ignored (no WEL or busy), %0d cut in a byte, %0d MOSI timing errors, %0d SCLK edges",
                flash.n_cmd, flash.n_prog, flash.n_erase, flash.n_ignored, flash.n_partial, flash.n_timing, spi_edges);

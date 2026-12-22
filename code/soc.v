@@ -17,7 +17,10 @@ module soc #(
     output wire        spi_sclk,
     output wire        spi_mosi,
     output wire        spi_cs_n,
-    input  wire        spi_miso
+    input  wire        spi_miso,
+    input              i2c_sda_i,
+    output             i2c_scl_o,
+    output             i2c_sda_o
 );
 
     wire [31:0] Instr, ReadData;
@@ -33,8 +36,10 @@ module soc #(
     wire [31:0] gpio_rdata, spi_rdata;
     wire is_gpio, is_spi;
     wire uart_irq, gpio_irq;
+    wire        is_i2c;
+    wire [31:0] i2c_rdata;
 
-    assign ReadData = is_ram ? ram_data : is_uart ? rdata : is_timer ? timer_rdata : is_gpio ? gpio_rdata: is_spi ? spi_rdata: is_io ? io_rdata : 32'b0;
+    assign ReadData = is_ram ? ram_data : is_uart ? rdata : is_timer ? timer_rdata : is_gpio ? gpio_rdata: is_spi ? spi_rdata: is_i2c ? i2c_rdata: is_io ? io_rdata : 32'b0;
     assign io_wdata = WriteData;
     assign io_addr = ALUResult;
     assign io_we = MemWrite & is_io;
@@ -95,7 +100,8 @@ module soc #(
         .is_imem(is_imem),
         .is_timer(is_timer),
         .is_gpio(is_gpio),
-        .is_spi(is_spi)
+        .is_spi(is_spi),
+        .is_i2c(is_i2c)
     );
 
     uart #(
@@ -139,6 +145,21 @@ module soc #(
         .mosi(spi_mosi),
         .miso(spi_miso),
         .cs_n(spi_cs_n)
+    );
+
+    i2c #(
+        .QUARTER(125)
+    ) I2C (
+        .clk(clk),
+        .reset(reset),
+        .sel(is_i2c),
+        .we(MemWrite),
+        .addr(io_addr[3:0]),
+        .wdata(io_wdata),
+        .rdata(i2c_rdata),
+        .scl_o(i2c_scl_o),
+        .sda_o(i2c_sda_o),
+        .sda_i(i2c_sda_i)
     );
 
 endmodule

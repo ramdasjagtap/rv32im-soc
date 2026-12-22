@@ -35,7 +35,8 @@ module tb_fpga_top;
   fpga_top #(.HEARTBEAT_BIT(4)) dut(.sysclk(sysclk), .btn0(btn0), .led(led),
                                     .uart_tx(uart_tx), .uart_rx(uart_rx),
                                     .btn(3'b000), .sw(2'b00), .led4(), .led5(),    // GPIO pins, step 10a
-                                    .spi_sclk(), .spi_mosi(), .spi_cs_n(), .spi_miso(1'b1));   // SPI, step 11b
+                                    .spi_sclk(), .spi_mosi(), .spi_cs_n(), .spi_miso(1'b1),   // SPI, step 11b
+                                    .i2c_scl(), .i2c_sda());   // I2C, step 12c
 
   reg mmcm_locked = 0;                           // driven by the MMCM stand-in
   wire clk   = dut.u_soc.clk;

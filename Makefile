@@ -24,6 +24,8 @@
 #   make test-flash-rw   sw/examples/flash_rw.c on the board simulation: erase, program, read the W25Q64 model, step 11c
 #   make test-i2c-master  code/i2c_master.v, the plain I2C master, against an MPU6050 model, step 12a (I2C_PART=1 START/STOP, 2 +WRITE, 3 +READ)
 #   make test-i2c        code/i2c.v, i2c_master behind registers (step 12b)
+#   make test-soc-i2c    the I2C master inside the soc at 0x1000_5000 with the MPU6050 model, step 12c-1 (.test/i2c/i2c_soc.S)
+#   make test-mpu        sw/examples/mpu.c on the board simulation: WHO_AM_I of the MPU6050 on Pmod JB, step 12c-2
 #   make test-soc-gpio   the GPIO inside the soc at 0x1000_3000, decoder and read mux, step 10a-3 (.test/gpio/gpio_soc.S)
 #   make test-buttons    sw/examples/buttons.c on the board simulation: button and key interrupts while main works, step 10b-3
 #   make test-irq-gpio   the GPIO and the UART share irq_ext: one press one interrupt, polling the sources, step 10b-2 (.test/gpio/irq_gpio.S)
@@ -98,7 +100,7 @@ VLOG     ?= vlog
 VSIM     ?= vsim
 GTKWAVE  ?= gtkwave
 
-.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-csr test-trap test-precise test-timer test-soc-timer test-irq test-irq-uart test-demo test-gpio test-soc-gpio test-rgb test-irq-gpio test-buttons test-spi test-soc-spi test-flash test-flash-rw test-i2c-master test-i2c test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart test-fpga-top wave-fpga-top fpga fpga-sim fpga-program fpga-hex test-imem-write test-boot fpga-boot boot-sim load boot-hex boot-prog
+.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-csr test-trap test-precise test-timer test-soc-timer test-irq test-irq-uart test-demo test-gpio test-soc-gpio test-rgb test-irq-gpio test-buttons test-spi test-soc-spi test-flash test-flash-rw test-i2c-master test-i2c test-soc-i2c test-mpu test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart test-fpga-top wave-fpga-top fpga fpga-sim fpga-program fpga-hex test-imem-write test-boot fpga-boot boot-sim load boot-hex boot-prog
 .PHONY: bench bench-sim programs syn syn-vivado syn-quartus syn-yosys bench-report bench-clean
 
 all: test
@@ -184,6 +186,12 @@ test-i2c:
 test-spi:
 	$(IVERILOG) -g2012 -Wall -Wno-timescale -o tb_spi.vvp $(TEST_DIR)/tb_spi.v $(CODE_DIR)/spi.v
 	$(VVP) -n tb_spi.vvp $(ARGS)
+
+test-mpu:
+	$(TEST_DIR)/run_mpu.sh
+
+test-soc-i2c:
+	$(TEST_DIR)/run_soc_i2c.sh
 
 test-soc-spi:
 	$(TEST_DIR)/run_soc_spi.sh
@@ -288,9 +296,9 @@ fpga-hex:
 fpga-sim: fpga-hex
 	@$(IVERILOG) -g2012 -DTB_TOP=tb_board -s tb_board -o $(FPGA_OUT)/board.vvp \
 	    -Ptb_board.TEXT_HEX=\"$(FPGA_SW)/text.hex\" -Ptb_board.DATA_HEX=\"$(FPGA_SW)/data_words.hex\" \
-	    $(TEST_DIR)/tb_board.v $(TEST_DIR)/sim_models/xilinx_prims.v $(TEST_DIR)/sim_models/w25q64.v $(FPGA_TOP_V) $(CODE_DIR)/*.v
+	    $(TEST_DIR)/tb_board.v $(TEST_DIR)/sim_models/xilinx_prims.v $(TEST_DIR)/sim_models/w25q64.v $(TEST_DIR)/sim_models/mpu6050.v $(FPGA_TOP_V) $(CODE_DIR)/*.v
 	@echo "board simulation of $(PROG) (125 MHz in, 50 MHz CPU, terminal at 115200 baud):"
-	@$(VVP) -n $(FPGA_OUT)/board.vvp $(ARGS) | grep -v -E '\$$finish|readmemh|^MMCM'
+	@$(VVP) -n $(FPGA_OUT)/board.vvp $(ARGS) | grep -a -v -E '\$$finish|readmemh|^MMCM'
 
 fpga: fpga-sim
 	@test -f $(FPGA_XDC) || { echo "$(FPGA_XDC) does not exist yet (step 8d-3)"; exit 1; }
@@ -330,7 +338,7 @@ boot-sim: boot-hex boot-prog
 	    open('$(BOOT_SW)/packet.hex', 'w').writelines('%02x\\n' % b for b in packet.packet('$(BOOT_SW)/prog.elf'))"
 	@$(IVERILOG) -g2012 -DTB_TOP=tb_board -s tb_board -o $(BOOT_OUT)/board.vvp \
 	    -Ptb_board.TEXT_HEX=\"$(BOOT_OUT)/text.hex\" -Ptb_board.DATA_HEX=\"$(BOOT_OUT)/data_words.hex\" \
-	    $(TEST_DIR)/tb_board.v $(TEST_DIR)/sim_models/xilinx_prims.v $(TEST_DIR)/sim_models/w25q64.v $(FPGA_TOP_V) $(CODE_DIR)/*.v
+	    $(TEST_DIR)/tb_board.v $(TEST_DIR)/sim_models/xilinx_prims.v $(TEST_DIR)/sim_models/w25q64.v $(TEST_DIR)/sim_models/mpu6050.v $(FPGA_TOP_V) $(CODE_DIR)/*.v
 	@echo "board simulation: bootloader in imem, $(PROG) sent over uart_rx (125 MHz in, 50 MHz CPU, 115200 baud):"
 	@$(VVP) -n $(BOOT_OUT)/board.vvp +packet=$(BOOT_SW)/packet.hex $(ARGS) | grep -a -v -E '\$$finish|readmemh|^MMCM'
 
