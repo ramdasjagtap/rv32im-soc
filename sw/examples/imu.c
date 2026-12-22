@@ -1,10 +1,14 @@
 
+#include "csr.h"
 #include "i2c.h"
 #include "runtime.h"
 
 #define MPU 0x68u
 #define PWR_MGMT_1 0x6Bu
 #define ACCEL_XOUT_H 0x3Bu
+#ifndef PERIOD_MS
+#define PERIOD_MS 500
+#endif
 
 static unsigned int i2c_send(unsigned int b) {
   I2C_DATA = b;
@@ -53,6 +57,15 @@ static int write_reg(unsigned int reg, unsigned int value) {
   return 0;
 }
 
+static void wait_ms(unsigned int ms) {
+  unsigned int start = MTIME_LO;
+  while (MTIME_LO - start < ms * (CLOCK_HZ / 1000))
+    ;
+}
+
+static const char *const name[7] = {"ax mg ",   "ay mg ",   "az mg ",  "t cC ",
+                                    "gx mdps ", "gy mdps ", "gz mdps "};
+
 int main(void) {
   unsigned char b[14];
 
@@ -61,14 +74,20 @@ int main(void) {
     return 0;
   }
 
-  read_regs(ACCEL_XOUT_H, b, 14);
+  while (1) {
+    read_regs(ACCEL_XOUT_H, b, 14);
+    for (int i = 0; i < 7; i++) {
+      int v = to16(b[(i * 2)], b[(i * 2) + 1]);
+      if (i < 3)
+        v = v * 1000 / 16384;
+      else if (i == 3)
+        v = v * 100 / 340 + 3653;
+      else
+        v = v * 1000 / 131;
 
-  show("ax ", to16(b[0], b[1]));
-  show("ay ", to16(b[2], b[3]));
-  show("az ", to16(b[4], b[5]));
-  show("t ", to16(b[6], b[7]));
-  show("gx ", to16(b[8], b[9]));
-  show("gy ", to16(b[10], b[11]));
-  show("gz ", to16(b[12], b[13]));
-  return 0;
+      show(name[i], v);
+    }
+    print("\n");
+    wait_ms(PERIOD_MS);
+  }
 }

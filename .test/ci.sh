@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # ci.sh - run every simulation test and fail if any of them failed.
 #
+#   .test/ci.sh test-mpu c    just these tests
 #   .test/ci.sh            (GitHub Actions runs this on every push: .github/workflows/tests.yml)
 #
 # The testbenches print PASS/FAIL lines but always exit with code 0 (that is how $finish
@@ -10,7 +11,8 @@ set -u
 cd "$(dirname "$0")/.."
 mkdir -p .test/out
 TESTS="test test-decoder test-muldiv test-divider test-uart-tx test-uart-rx test-uart
-       test-m test-csr test-trap test-precise test-timer test-soc-timer test-irq test-irq-uart test-demo test-gpio test-soc-gpio test-rgb test-irq-gpio test-buttons test-spi test-soc-spi test-flash test-flash-rw test-i2c-master test-i2c test-soc-i2c test-mpu test-soc-uart test-imem-write test-boot test-fpga-top c"
+       test-m test-csr test-trap test-precise test-timer test-soc-timer test-irq test-irq-uart test-demo test-gpio test-soc-gpio test-rgb test-irq-gpio test-buttons test-spi test-soc-spi test-flash test-flash-rw test-i2c-master test-i2c test-soc-i2c test-mpu test-imu test-soc-uart test-imem-write test-boot test-fpga-top c"
+[ $# -gt 0 ] && TESTS="$*"
 bad=""
 make programs > .test/out/ci_programs.log 2>&1 || { echo "FAIL  make programs"; cat .test/out/ci_programs.log; exit 1; }
 for t in $TESTS; do
