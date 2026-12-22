@@ -6,22 +6,23 @@
 
 static unsigned int i2c_send(unsigned int b) {
   I2C_DATA = b;
-  return i2c_cmd(I2C_DATA);
+  return i2c_cmd(I2C_WRITE);
 }
 
 static int read_reg(unsigned int reg) {
   int value;
   i2c_cmd(I2C_START);
   if (i2c_send(MPU << 1)) {
-    i2c_cmd(I2C_READ);
+    i2c_cmd(I2C_STOP);
     return -1;
   }
   i2c_send(reg);
   i2c_cmd(I2C_START);
-  i2c_send(reg);
-  i2c_cmd(I2C_WRITE);
-  value = I2C_STATUS & I2C_NACK;
-  i2c_cmd(I2C_STOP) return value;
+  i2c_send(MPU << 1 | 1);
+  i2c_cmd(I2C_READ);
+  value = I2C_DATA;
+  i2c_cmd(I2C_STOP);
+  return value;
 }
 
 int main(void) {

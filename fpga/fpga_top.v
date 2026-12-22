@@ -43,8 +43,8 @@ module fpga_top #(
     assign io_rdata = 0;
     assign arst     = btn0 | ~locked;
     assign gpio_in  = {18'b0, drive[13:11], drive[10:8], 3'b0, sw[1:0], btn[3:1]};
-    assign i2c_scl  = scl_o ? 1'bz : 1'b0;
-    assign i2c_sda  = sda_o ? 1'bz : 1'b0;
+    assign i2c_scl  = i2c_scl_o ? 1'bz : 1'b0;
+    assign i2c_sda  = i2c_sda_o ? 1'bz : 1'b0;
 
     always @(posedge clk) begin
         if (reset) led3 <= 0;
@@ -123,7 +123,7 @@ module fpga_top #(
         .spi_cs_n(spi_cs_n),
         .spi_mosi(spi_mosi),
         .spi_miso(spi_miso),
-        .i2c_sda_i(i2c_sda_i),
+        .i2c_sda_i(i2c_sda),
         .i2c_sda_o(i2c_sda_o),
         .i2c_scl_o(i2c_scl_o)
     );
