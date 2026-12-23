@@ -30,6 +30,7 @@
 #   make test-soc-i2c    the I2C master inside the soc at 0x1000_5000 with the MPU6050 model, step 12c-1 (.test/i2c/i2c_soc.S)
 #   make test-mpu        sw/examples/mpu.c on the board simulation: WHO_AM_I of the MPU6050 on Pmod JB, step 12c-2
 #   make test-imu        sw/examples/imu.c on the board simulation: accel, temperature and gyro in real units, step 12c-3
+#   make test-imu-irq    sw/examples/imu_irq.c: the same sensor read by interrupts, step 13a-4
 #   make test-soc-gpio   the GPIO inside the soc at 0x1000_3000, decoder and read mux, step 10a-3 (.test/gpio/gpio_soc.S)
 #   make test-buttons    sw/examples/buttons.c on the board simulation: button and key interrupts while main works, step 10b-3
 #   make test-irq-gpio   the GPIO and the UART share irq_ext: one press one interrupt, polling the sources, step 10b-2 (.test/gpio/irq_gpio.S)
@@ -104,7 +105,7 @@ VLOG     ?= vlog
 VSIM     ?= vsim
 GTKWAVE  ?= gtkwave
 
-.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-csr test-trap test-precise test-timer test-soc-timer test-irq test-irq-uart test-demo test-gpio test-soc-gpio test-rgb test-irq-gpio test-buttons test-spi test-spi-irq test-soc-spi test-flash test-flash-rw test-i2c-master test-i2c test-i2c-irq test-soc-i2c test-irq-bus test-mpu test-imu test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart test-fpga-top wave-fpga-top fpga fpga-sim fpga-program fpga-hex test-imem-write test-boot fpga-boot boot-sim load boot-hex boot-prog
+.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-csr test-trap test-precise test-timer test-soc-timer test-irq test-irq-uart test-demo test-gpio test-soc-gpio test-rgb test-irq-gpio test-buttons test-spi test-spi-irq test-soc-spi test-flash test-flash-rw test-i2c-master test-i2c test-i2c-irq test-soc-i2c test-irq-bus test-mpu test-imu test-imu-irq test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart test-fpga-top wave-fpga-top fpga fpga-sim fpga-program fpga-hex test-imem-write test-boot fpga-boot boot-sim load boot-hex boot-prog
 .PHONY: bench bench-sim programs syn syn-vivado syn-quartus syn-yosys bench-report bench-clean
 
 all: test
@@ -193,6 +194,9 @@ test-spi:
 
 test-mpu:
 	$(TEST_DIR)/run_mpu.sh
+
+test-imu-irq:
+	$(TEST_DIR)/run_imu_irq.sh
 
 test-imu:
 	$(TEST_DIR)/run_imu.sh
