@@ -72,8 +72,19 @@ static void i2c_step(void) {
 }
 
 void __attribute__((interrupt("machine"))) on_trap(void) {
-  if (read_csr(mcause) == MCAUSE_EXT && (I2C_IRQ & I2C_DONE))
-    i2c_step();
+  unsigned int id;
+  if (read_csr(mcause) != MCAUSE_EXT)
+    return;
+  while ((id = INTC_CLAIM) != 0) {
+    switch (id) {
+    case IRQ_I2C:
+      i2c_step();
+      break;
+    default:
+      INTC_ENABLE &= ~INTC_BIT(id);
+      break;
+    }
+  }
 }
 
 /* wake up the sensor. Only once and before the interrupts are on, so polling is
@@ -106,7 +117,7 @@ int main(void) {
     return 0;
   }
   write_csr(mtvec, (unsigned int)on_trap);
-  INTC_ENABLE |= INTC_BIT(4u);
+  INTC_ENABLE |= INTC_BIT(IRQ_I2C);
   set_csr(mie, MIE_MEIE);
   set_csr(mstatus, MSTATUS_MIE);
 

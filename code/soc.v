@@ -35,7 +35,7 @@ module soc #(
     wire irq_timer, irq_ext;
     wire [31:0] gpio_rdata, spi_rdata, intc_rdata;
     wire is_gpio, is_spi, is_intc;
-    wire uart_irq, gpio_irq, spi_irq, i2c_irq, intc_irq;
+    wire uart_irq, gpio_irq, spi_irq, i2c_irq;
     wire        is_i2c;
     wire [31:0] i2c_rdata;
 
