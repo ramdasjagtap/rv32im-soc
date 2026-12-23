@@ -2,6 +2,7 @@
  * works (step 13a-4) */
 #include "csr.h"
 #include "i2c.h"
+#include "intc.h"
 #include "runtime.h"
 
 #define MPU 0x68u
@@ -105,6 +106,7 @@ int main(void) {
     return 0;
   }
   write_csr(mtvec, (unsigned int)on_trap);
+  INTC_ENABLE |= INTC_BIT(4u);
   set_csr(mie, MIE_MEIE);
   set_csr(mstatus, MSTATUS_MIE);
 

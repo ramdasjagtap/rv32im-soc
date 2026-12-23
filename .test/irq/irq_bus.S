@@ -80,6 +80,9 @@ _start:
   li    a5, CONSOLE
   li    s0, SPI
   li    s1, I2C
+  li    t0, 0x10006000           # the interrupt controller (step 13b); a free page before that
+  li    t1, 0x1E
+  sw    t1, 4(t0)                # ENABLE: UART, GPIO, SPI, I2C
   li    t1, 0x800
   csrs  mie, t1                  # MEIE on; MIE (mstatus) still off
 
