@@ -1,0 +1,208 @@
+1
+00:00:05,900 --> 00:00:09,513
+Welcome to the last part of the microcontroller.
+
+2
+00:00:09,513 --> 00:00:14,933
+Before we add anything, let us write down honestly what you have.
+
+3
+00:00:14,933 --> 00:00:20,200
+A pipelined RV32IM processor with precise traps. A UART with a bootloader.
+
+4
+00:00:20,200 --> 00:00:28,100
+A timer, and GPIO with edge interrupts and a debouncer. All of this has run on your board.
+
+5
+00:00:28,100 --> 00:00:33,335
+SPI and I2C are finished too, but so far only in simulation.
+
+6
+00:00:33,335 --> 00:00:39,879
+The flash chip is still missing, and the motion sensor waits for its board test.
+
+7
+00:00:39,879 --> 00:00:42,933
+Until then we say simulated, not proven.
+
+8
+00:00:43,533 --> 00:00:50,308
+Your last bitstream uses about five thousand lookup tables, under ten percent of the chip.
+
+9
+00:00:50,308 --> 00:00:52,566
+There is plenty of room.
+
+10
+00:00:52,566 --> 00:00:56,503
+But look at the two numbers on the right.
+
+11
+00:00:56,503 --> 00:01:05,250
+Almost half of those lookup tables are used as memory, while one hundred and forty real memory blocks sit idle.
+
+12
+00:01:05,250 --> 00:01:07,000
+Lesson four fixes that.
+
+13
+00:01:08,100 --> 00:01:09,849
+What is a microcontroller?
+
+14
+00:01:09,849 --> 00:01:19,468
+A processor, memory, and input and output devices on one chip, built to run one program that reacts to the outside world.
+
+15
+00:01:19,468 --> 00:01:22,966
+The devices matter as much as the processor.
+
+16
+00:01:23,566 --> 00:01:31,080
+So compare with two chips you can buy. On the left, the one on an Arduino Uno.
+
+17
+00:01:31,080 --> 00:01:35,500
+Next to it, a popular thirty-two bit chip, the STM32.
+
+18
+00:01:35,500 --> 00:01:42,433
+And on the right, yours, when this course is finished. It stands comfortably between them.
+
+19
+00:01:42,433 --> 00:01:49,013
+One difference remains. Those chips keep their program in flash when the power goes off.
+
+20
+00:01:49,013 --> 00:01:56,033
+Yours keeps it in RAM, and forgets. We come back to that in the last lesson.
+
+21
+00:01:57,133 --> 00:02:02,400
+Here is your chip as a map. In blue, what exists.
+
+22
+00:02:02,400 --> 00:02:09,766
+SPI and I2C exist, but they cannot call the processor yet. Each gets a done interrupt.
+
+23
+00:02:09,766 --> 00:02:16,008
+In green, five new blocks. An interrupt controller, that tells the handler who called.
+
+24
+00:02:16,008 --> 00:02:20,466
+PWM, for lights and motors. Block RAM, for real memory.
+
+25
+00:02:20,466 --> 00:02:24,531
+An analog to digital converter, to read a voltage.
+
+26
+00:02:24,531 --> 00:02:29,500
+And DMA, a small machine that moves data without the processor.
+
+27
+00:02:30,600 --> 00:02:36,320
+The good news is that you already know how to add a device.
+
+28
+00:02:36,320 --> 00:02:43,800
+The processor puts out an address. The decoder looks at the upper bits and selects one page.
+
+29
+00:02:43,800 --> 00:02:49,220
+The selected device answers on R data, in the same clock cycle.
+
+30
+00:02:49,220 --> 00:02:52,833
+Every new block hangs on this same bus.
+
+31
+00:02:52,833 --> 00:02:59,366
+Three rules hold for all of them. A write happens at the clock edge.
+
+32
+00:02:59,366 --> 00:03:06,500
+A read has no side effect. Read a register twice and you get the same answer.
+
+33
+00:03:06,500 --> 00:03:10,066
+A flag is cleared only by a write.
+
+34
+00:03:10,066 --> 00:03:17,550
+And an answer never waits. If a device is slow, it says so in a busy bit.
+
+35
+00:03:17,550 --> 00:03:22,833
+Remember these three. Block RAM and DMA will both lean on them.
+
+36
+00:03:24,333 --> 00:03:30,520
+One more thing to refresh: how an interrupt travels. A device raises its wire.
+
+37
+00:03:30,520 --> 00:03:36,266
+The SoC ORs the wires together into one, called I R Q external.
+
+38
+00:03:36,266 --> 00:03:45,011
+The CSR block takes the trap only if the request, the external enable, and the global enable are all one.
+
+39
+00:03:45,011 --> 00:03:51,133
+The hardware saves the PC, switches further interrupts off, and jumps to your handler.
+
+40
+00:03:51,133 --> 00:03:55,991
+And then the handler has to find out which device called.
+
+41
+00:03:55,991 --> 00:04:03,500
+With one wire for everybody, it must ask them all. That is the problem lesson two solves.
+
+42
+00:04:04,600 --> 00:04:12,366
+The order is not random. First the small change: done interrupts, in two blocks you know well.
+
+43
+00:04:12,366 --> 00:04:17,716
+Now four devices share a wire, so the interrupt controller comes next.
+
+44
+00:04:17,716 --> 00:04:23,066
+Then PWM, a quick one that you can see on the board.
+
+45
+00:04:23,066 --> 00:04:30,554
+Then block RAM. It gives you space, and a second port that DMA needs. Then the converter.
+
+46
+00:04:30,554 --> 00:04:35,400
+And DMA comes last, because it uses almost everything before it.
+
+47
+00:04:36,500 --> 00:04:42,166
+You have a working computer: CPU, traps, UART, timer, GPIO, SPI, I2C.
+
+48
+00:04:42,166 --> 00:04:48,266
+A microcontroller needs the devices around the CPU as much as the CPU.
+
+49
+00:04:48,266 --> 00:04:53,933
+Every device follows one pattern: sel, we, addr, wdata in; rdata out.
+
+50
+00:04:53,933 --> 00:04:58,366
+Reads have no side effect, and answers never wait.
+
+51
+00:04:58,366 --> 00:05:03,200
+Six steps are left, each one with its own test.
+
+52
+00:05:03,200 --> 00:05:08,866
+In the next lesson: let SPI and I2C say "I am done".
+

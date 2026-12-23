@@ -1,0 +1,324 @@
+1
+00:00:05,900 --> 00:00:10,758
+In lesson one, interrupts freed the processor. Is that always so?
+
+2
+00:00:10,758 --> 00:00:18,266
+I measured one job on the reference design: read two hundred and fifty-six bytes from the flash.
+
+3
+00:00:18,266 --> 00:00:25,600
+First with a slow SPI, at one megahertz. Polling keeps the processor busy all the time.
+
+4
+00:00:25,600 --> 00:00:32,933
+With an interrupt for every byte, it is free for eighty percent of the time. Good.
+
+5
+00:00:32,933 --> 00:00:38,633
+Now the fast SPI, twelve times faster. Polling needs twelve thousand clocks.
+
+6
+00:00:38,633 --> 00:00:44,333
+And interrupts? Twenty-five thousand. More than twice as slow as simply waiting.
+
+7
+00:00:44,333 --> 00:00:48,769
+Why? One interrupt costs about ninety-two clocks, whatever it does.
+
+8
+00:00:48,769 --> 00:00:55,866
+At this speed a byte takes only about thirty. The overhead is larger than the work.
+
+9
+00:00:55,866 --> 00:00:59,782
+The third row is the subject of this lesson.
+
+10
+00:00:59,782 --> 00:01:05,874
+A small machine copies the bytes, and calls the processor once, at the end.
+
+11
+00:01:05,874 --> 00:01:11,966
+It is the fastest at both speeds, and the processor is almost completely free.
+
+12
+00:01:13,466 --> 00:01:21,014
+Until now, only the processor could drive an address. It was the only master of the bus.
+
+13
+00:01:21,014 --> 00:01:24,566
+DMA, direct memory access, is a second master.
+
+14
+00:01:24,566 --> 00:01:29,813
+Two masters could fight. Your design makes it easy, for two reasons.
+
+15
+00:01:29,813 --> 00:01:34,186
+First, the RAM has a second port since lesson four.
+
+16
+00:01:34,186 --> 00:01:39,433
+DMA reads and writes memory there, and never touches the processor's side.
+
+17
+00:01:39,433 --> 00:01:42,538
+Second, the device bus is mostly unused.
+
+18
+00:01:42,538 --> 00:01:50,966
+The processor needs it only when a load or a store to a device is in the memory stage.
+
+19
+00:01:50,966 --> 00:01:58,421
+So the rule is short. If the processor needs the bus in this clock, it gets it.
+
+20
+00:01:58,421 --> 00:02:05,000
+Otherwise DMA may have it. The processor never waits, so your pipeline does not change.
+
+21
+00:02:05,600 --> 00:02:12,133
+And this is all of it. An arbiter of one line, and three selectors.
+
+22
+00:02:12,133 --> 00:02:18,250
+Is that fair? Could DMA wait forever, because the processor always goes first?
+
+23
+00:02:21,250 --> 00:02:26,098
+Only if the processor used a device in every single clock.
+
+24
+00:02:26,098 --> 00:02:34,033
+But even the tightest polling loop is a load, a test, and a branch. There are always gaps.
+
+25
+00:02:34,033 --> 00:02:44,019
+One trap to avoid: the select wires of the two memories must come from the processor's own address, not from the shared one.
+
+26
+00:02:44,019 --> 00:02:50,966
+The processor may use its RAM in the very clock in which DMA uses a device.
+
+27
+00:02:52,466 --> 00:02:58,269
+Inside, DMA is a state machine, like the ones you have written before.
+
+28
+00:02:58,269 --> 00:03:02,733
+Let us read three bytes from the flash into memory.
+
+29
+00:03:02,733 --> 00:03:08,434
+SPI has a peculiar habit. To receive a byte, you must send one.
+
+30
+00:03:08,434 --> 00:03:14,573
+So the first state writes a dummy byte, hex FF, to start the transfer.
+
+31
+00:03:14,573 --> 00:03:16,766
+I call it the kick.
+
+32
+00:03:16,766 --> 00:03:23,541
+The next state waits until the SPI is ready, and until the bus is free.
+
+33
+00:03:23,541 --> 00:03:25,800
+Then it takes the byte.
+
+34
+00:03:25,800 --> 00:03:30,684
+The last state writes the byte into RAM, through port B.
+
+35
+00:03:30,684 --> 00:03:36,900
+Address up by one, count down by one, and again, until count is zero.
+
+36
+00:03:37,400 --> 00:03:44,766
+Watch it run. The kick goes out, a byte comes back, and it lands in memory.
+
+37
+00:03:47,266 --> 00:03:50,466
+Count is two. Kick, read, write.
+
+38
+00:03:52,466 --> 00:03:56,900
+Count is one, so this is the last byte.
+
+39
+00:03:58,900 --> 00:04:05,587
+Three bytes, and then done is one, and the processor gets one interrupt. Not three.
+
+40
+00:04:05,587 --> 00:04:09,600
+And for two hundred and fifty-six bytes, still one.
+
+41
+00:04:10,200 --> 00:04:18,120
+And if the processor uses a device at that moment? DMA asks, and waits. Here for three clocks.
+
+42
+00:04:18,120 --> 00:04:23,400
+In the first free clock it gets the grant, and goes on.
+
+43
+00:04:23,400 --> 00:04:30,766
+This is called cycle stealing. Although here nothing is stolen: DMA only takes what nobody uses.
+
+44
+00:04:32,266 --> 00:04:37,986
+To start it, the program says from where, to where, and how many.
+
+45
+00:04:37,986 --> 00:04:45,466
+The control register holds the direction, the kick, the interrupt enable, and which ready wire to watch.
+
+46
+00:04:45,466 --> 00:04:48,606
+That last field makes the block general.
+
+47
+00:04:48,606 --> 00:04:55,333
+The same machine can send a text to the UART, with no processor in between.
+
+48
+00:04:56,833 --> 00:05:02,911
+This is the longest block of the course, so take it in two halves.
+
+49
+00:05:02,911 --> 00:05:07,253
+First from RAM to a device, tested with the UART.
+
+50
+00:05:07,253 --> 00:05:13,766
+Then from a device to RAM, tested with the SPI. Here is the second half.
+
+51
+00:05:13,766 --> 00:05:21,690
+In which states does it write to a device? One is obvious. The other is the dummy byte.
+
+52
+00:05:21,690 --> 00:05:26,533
+And in which single state does it write to the RAM?
+
+53
+00:05:28,033 --> 00:05:34,100
+Notice that kick and dev read move on only when the grant is one.
+
+54
+00:05:34,100 --> 00:05:41,900
+Forget that, and it works in every test, until the processor touches a device at the wrong moment.
+
+55
+00:05:41,900 --> 00:05:46,233
+That is why one of the tests does exactly this.
+
+56
+00:05:46,233 --> 00:05:52,512
+And last. When this byte is the last one, what does count still say?
+
+57
+00:05:52,512 --> 00:05:56,100
+The count goes down in the same clock.
+
+58
+00:05:59,100 --> 00:06:02,620
+In C, reading the flash looks like this.
+
+59
+00:06:02,620 --> 00:06:08,780
+The command and the address go by hand, because they are only four bytes.
+
+60
+00:06:08,780 --> 00:06:12,300
+Then you fill in the form, and start.
+
+61
+00:06:12,300 --> 00:06:19,666
+Look at the last line. The function returns at once. The data is not there yet.
+
+62
+00:06:19,666 --> 00:06:26,600
+So there is a new rule. From start to done, the buffer belongs to DMA.
+
+63
+00:06:26,600 --> 00:06:31,862
+Never give it a local array, and then return from the function.
+
+64
+00:06:31,862 --> 00:06:37,563
+DMA would write into a stack that belongs to somebody else by then.
+
+65
+00:06:37,563 --> 00:06:40,633
+Those bugs are very hard to find.
+
+66
+00:06:40,633 --> 00:06:43,694
+Look at the data only after done.
+
+67
+00:06:43,694 --> 00:06:51,127
+On a processor with a cache there would be one more problem: old data in the cache.
+
+68
+00:06:51,127 --> 00:06:55,500
+You have no cache, so you are safe, for now.
+
+69
+00:06:57,000 --> 00:07:03,116
+Five tests, and the third is the one that finds the real bugs.
+
+70
+00:07:03,116 --> 00:07:08,383
+A text sent to the UART arrives complete, and in order.
+
+71
+00:07:08,383 --> 00:07:17,416
+Two hundred and fifty-six known bytes from the flash model, into an address that is not a multiple of four.
+
+72
+00:07:17,416 --> 00:07:21,908
+The same again, while the processor hammers a GPIO register.
+
+73
+00:07:21,908 --> 00:07:26,850
+Both the data and the processor's own accesses must be right.
+
+74
+00:07:26,850 --> 00:07:33,783
+A count of one. And a count of zero, which must do nothing at all.
+
+75
+00:07:33,783 --> 00:07:36,983
+And exactly one interrupt per block.
+
+76
+00:07:38,083 --> 00:07:45,016
+One interrupt costs about 92 clocks: too much for every byte of a fast device.
+
+77
+00:07:45,016 --> 00:07:51,950
+DMA is a second master. It copies, and calls the CPU once at the end.
+
+78
+00:07:51,950 --> 00:07:58,483
+The CPU goes first; DMA uses the free clocks and the second RAM port.
+
+79
+00:07:58,483 --> 00:08:02,916
+DMA moves on only when the grant is 1.
+
+80
+00:08:02,916 --> 00:08:07,350
+From START to DONE, the buffer belongs to DMA.
+
+81
+00:08:07,350 --> 00:08:13,050
+In the next lesson: put it together, and say it with proof.
+

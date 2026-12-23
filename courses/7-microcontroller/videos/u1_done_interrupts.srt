@@ -1,0 +1,324 @@
+1
+00:00:05,900 --> 00:00:12,943
+How long does one I2C byte take? Eight data bits and one acknowledge make nine bits.
+
+2
+00:00:12,943 --> 00:00:18,666
+You divided each bit into four quarters of one hundred and twenty-five clocks.
+
+3
+00:00:18,666 --> 00:00:22,287
+That is forty-five hundred clocks, or ninety microseconds.
+
+4
+00:00:22,287 --> 00:00:27,266
+Your processor could run a few thousand instructions in that time.
+
+5
+00:00:27,266 --> 00:00:32,100
+Instead, it runs this loop, and asks again and again.
+
+6
+00:00:32,100 --> 00:00:42,366
+One full reading of the motion sensor needs twenty commands: start, the address, the register, start again, the address, fourteen bytes, and stop.
+
+7
+00:00:42,366 --> 00:00:47,786
+Together, about seventy-eight thousand clocks. One point six milliseconds of doing nothing.
+
+8
+00:00:47,786 --> 00:00:51,400
+We want the device to call us instead.
+
+9
+00:00:52,900 --> 00:00:59,433
+The first idea is tempting. When the device is not busy, request an interrupt.
+
+10
+00:00:59,433 --> 00:01:01,691
+Pause here for a moment.
+
+11
+00:01:01,691 --> 00:01:08,466
+What is this wire right after reset, before the program has sent a single byte?
+
+12
+00:01:11,466 --> 00:01:15,958
+It is one. An idle device is also not busy.
+
+13
+00:01:15,958 --> 00:01:20,900
+The processor enters the handler, returns, and enters it again, forever.
+
+14
+00:01:21,500 --> 00:01:23,758
+Not busy is a state.
+
+15
+00:01:23,758 --> 00:01:30,533
+What you want to report is an event: busy just went from one to zero.
+
+16
+00:01:30,533 --> 00:01:39,307
+But an event lasts a single clock, and the processor may not be able to take it at that moment.
+
+17
+00:01:39,307 --> 00:01:44,133
+So the hardware must remember it, until the program says: seen.
+
+18
+00:01:45,633 --> 00:01:52,566
+Here is the whole mechanism in one picture. A command starts, and busy goes up.
+
+19
+00:01:52,566 --> 00:01:58,666
+When busy falls, a wire called finished is one for exactly one clock.
+
+20
+00:01:58,666 --> 00:02:02,703
+That sets a flip-flop called done, and done stays.
+
+21
+00:02:02,703 --> 00:02:08,533
+If the program has set the interrupt enable, done also raises the interrupt.
+
+22
+00:02:08,533 --> 00:02:15,900
+Later the handler runs. It writes a one to clear done, and the request goes away.
+
+23
+00:02:15,900 --> 00:02:18,532
+You have built this once already.
+
+24
+00:02:18,532 --> 00:02:25,990
+The pending register in your GPIO catches a rising edge and is cleared by writing a one.
+
+25
+00:02:25,990 --> 00:02:29,500
+Here you catch a falling edge of busy.
+
+26
+00:02:30,100 --> 00:02:34,433
+Two rules make it reliable. First: set wins over clear.
+
+27
+00:02:34,433 --> 00:02:43,533
+If a new event arrives in the very clock in which the program clears the bit, the bit must stay one.
+
+28
+00:02:43,533 --> 00:02:47,866
+Otherwise that event is lost, and the program waits forever.
+
+29
+00:02:47,866 --> 00:02:52,300
+In Verilog, the event comes last in the expression.
+
+30
+00:02:52,300 --> 00:02:58,903
+Second: a new command clears the old done. Code that polls never clears the bit.
+
+31
+00:02:58,903 --> 00:03:05,066
+If you later switch the interrupt on, a stale one would fire at once.
+
+32
+00:03:06,566 --> 00:03:13,226
+Where do the two bits live? For I2C, in a new register at offset C.
+
+33
+00:03:13,226 --> 00:03:17,666
+For SPI, in free bits of the registers you have.
+
+34
+00:03:17,666 --> 00:03:18,978
+Why the difference?
+
+35
+00:03:18,978 --> 00:03:25,976
+In the first try of the reference design, the I2C bit went into the status register.
+
+36
+00:03:25,976 --> 00:03:32,100
+Two of the old tests failed, because status read six where they expected two.
+
+37
+00:03:32,100 --> 00:03:38,838
+That is a real lesson about hardware. Once software exists, a register is a promise.
+
+38
+00:03:38,838 --> 00:03:41,533
+A new register keeps the promise.
+
+39
+00:03:43,033 --> 00:03:46,201
+Now the code, with blanks for you.
+
+40
+00:03:46,201 --> 00:03:51,633
+It goes into i2c dot v, above the line that makes start.
+
+41
+00:03:51,633 --> 00:03:56,473
+Finished must be one when busy goes from one to zero.
+
+42
+00:03:56,473 --> 00:04:01,753
+You have busy, and busy D, which is busy one clock ago.
+
+43
+00:04:01,753 --> 00:04:04,833
+Which two values make a falling edge?
+
+44
+00:04:06,833 --> 00:04:14,060
+Clear is a store to offset C, with the done bit set in the written word.
+
+45
+00:04:14,060 --> 00:04:15,866
+Which bit was done?
+
+46
+00:04:17,366 --> 00:04:23,466
+The interrupt needs two things: something happened, and the program wants to know.
+
+47
+00:04:23,466 --> 00:04:28,383
+And here is the pending bit, with both rules in it.
+
+48
+00:04:28,383 --> 00:04:33,300
+The last blank is the event that must never get lost.
+
+49
+00:04:33,300 --> 00:04:39,400
+Fill these in yourself. The answers are on the page, under the listing.
+
+50
+00:04:40,000 --> 00:04:41,740
+SPI is even simpler.
+
+51
+00:04:41,740 --> 00:04:50,878
+You do not need the old value of busy, because you know the exact clock in which the last edge happens.
+
+52
+00:04:50,878 --> 00:04:56,100
+Make a wire of that condition. The rest is the same pattern.
+
+53
+00:04:56,100 --> 00:05:01,984
+In soc dot v, both new wires join the shared one, for now.
+
+54
+00:05:01,984 --> 00:05:04,700
+The next lesson replaces that line.
+
+55
+00:05:06,200 --> 00:05:10,669
+Now the software, and here the way of thinking changes.
+
+56
+00:05:10,669 --> 00:05:16,033
+With polling, your program walked through the conversation from top to bottom.
+
+57
+00:05:16,033 --> 00:05:21,300
+With interrupts, each command ends in a separate call of the handler.
+
+58
+00:05:21,300 --> 00:05:29,200
+Between two calls, the program is somewhere else. So it must remember where it was in the conversation.
+
+59
+00:05:29,200 --> 00:05:33,663
+One variable for the step, one case for each step.
+
+60
+00:05:33,663 --> 00:05:39,466
+It is a state machine, like your I2C master, only written in C.
+
+61
+00:05:39,466 --> 00:05:47,233
+Main calls imu start, and goes on with its own work. The twenty steps run by themselves.
+
+62
+00:05:47,833 --> 00:05:49,595
+What does it cost?
+
+63
+00:05:49,595 --> 00:05:57,083
+In the reference design, one interrupt takes about ninety-two clocks: save the registers, do the step, restore.
+
+64
+00:05:57,083 --> 00:06:00,166
+Twenty of them make about nineteen hundred.
+
+65
+00:06:00,166 --> 00:06:05,000
+Two percent of the time, instead of all of it.
+
+66
+00:06:05,000 --> 00:06:10,657
+Three classic mistakes. Forget volatile, and main waits forever on an old copy.
+
+67
+00:06:10,657 --> 00:06:15,879
+Let main use the device while a conversation runs, and it breaks.
+
+68
+00:06:15,879 --> 00:06:20,666
+Read the buffer too early, and you get half a reading.
+
+69
+00:06:22,166 --> 00:06:28,490
+Before you call it finished, five things must hold. I will write the testbench.
+
+70
+00:06:28,490 --> 00:06:31,200
+You should know what it asks.
+
+71
+00:06:31,200 --> 00:06:38,133
+With the enable off, a byte ends without an interrupt, but done still reads one.
+
+72
+00:06:38,133 --> 00:06:44,633
+With the enable on, you get exactly one interrupt. Not zero, and not two.
+
+73
+00:06:44,633 --> 00:06:52,800
+After the clear, the wire stays zero while the device is idle. This catches the not busy mistake.
+
+74
+00:06:52,800 --> 00:06:59,300
+A clear in the same clock as finished leaves done at one. Set wins.
+
+75
+00:06:59,300 --> 00:07:03,733
+And every old SPI and I2C test still passes.
+
+76
+00:07:04,833 --> 00:07:10,100
+Report an event, busy fell, and not a state, not busy.
+
+77
+00:07:10,100 --> 00:07:15,366
+An event lasts one clock, so a pending bit remembers it.
+
+78
+00:07:15,366 --> 00:07:21,033
+Set wins over clear, and a new command clears the old done.
+
+79
+00:07:21,033 --> 00:07:26,300
+In C, a conversation becomes a state machine inside the handler.
+
+80
+00:07:26,300 --> 00:07:31,133
+The CPU's share falls from everything to about 2 percent.
+
+81
+00:07:31,133 --> 00:07:35,966
+In the next lesson: one register that says who called.
+

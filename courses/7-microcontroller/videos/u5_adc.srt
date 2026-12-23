@@ -1,0 +1,304 @@
+1
+00:00:05,900 --> 00:00:11,200
+Everything so far was digital: one or zero. The world is not.
+
+2
+00:00:11,200 --> 00:00:18,266
+A knob, a battery, a light sensor give a voltage that can be anything in between.
+
+3
+00:00:18,266 --> 00:00:26,433
+An analog to digital converter does two things. It samples: it looks at the voltage at one moment.
+
+4
+00:00:26,433 --> 00:00:33,988
+And it quantises: it picks the nearest of a fixed number of levels. Eight are drawn here.
+
+5
+00:00:33,988 --> 00:00:37,100
+Twelve bits give four thousand and ninety-six.
+
+6
+00:00:37,700 --> 00:00:45,692
+Good news: your FPGA has such a converter inside, called the XADC. You do not build the converter.
+
+7
+00:00:45,692 --> 00:00:48,800
+You build the block that reads it.
+
+8
+00:00:48,800 --> 00:00:51,450
+It measures zero to one volt.
+
+9
+00:00:51,450 --> 00:01:01,166
+The board has a resistor divider on the pins A zero to A five that turns three point three volts into one.
+
+10
+00:01:01,166 --> 00:01:10,006
+So, seen from the pin, the code is the voltage divided by three point three, times four thousand and ninety-six.
+
+11
+00:01:10,006 --> 00:01:13,100
+One step is less than a millivolt.
+
+12
+00:01:13,100 --> 00:01:20,866
+And a rule for your hardware: never put more than three point three volts on these pins.
+
+13
+00:01:22,366 --> 00:01:27,307
+How does it find the number? It plays a guessing game.
+
+14
+00:01:27,307 --> 00:01:31,800
+Let us put 1.7 volts on the pin, and watch.
+
+15
+00:01:31,800 --> 00:01:38,975
+The first question: is it more than half? Half is one point six five volts. Yes.
+
+16
+00:01:38,975 --> 00:01:41,666
+So the largest bit is one.
+
+17
+00:01:41,666 --> 00:01:48,853
+Now only the upper half is left. Is it more than the middle of that? No.
+
+18
+00:01:48,853 --> 00:01:51,100
+The next bit is zero.
+
+19
+00:01:51,100 --> 00:01:58,466
+Each question cuts what is left in half. After twelve questions, all twelve bits are known.
+
+20
+00:01:58,466 --> 00:02:02,428
+The code is two thousand one hundred and ten.
+
+21
+00:02:02,428 --> 00:02:08,591
+Turn it back into millivolts, and you are within one step of the truth.
+
+22
+00:02:08,591 --> 00:02:11,233
+The method is called successive approximation.
+
+23
+00:02:12,733 --> 00:02:20,100
+One more idea before we build. Here is a fast signal, fifty hertz from the mains.
+
+24
+00:02:20,100 --> 00:02:26,423
+Now sample it sixty times a second, a little faster than the signal itself.
+
+25
+00:02:26,423 --> 00:02:29,133
+Look only at the yellow points.
+
+26
+00:02:29,133 --> 00:02:35,711
+They describe a slow wave of ten hertz, that does not exist. This is aliasing.
+
+27
+00:02:35,711 --> 00:02:43,166
+No software can repair it afterwards, because the false signal and a real one look the same.
+
+28
+00:02:43,166 --> 00:02:48,912
+The rule: sample at more than twice the highest frequency in your signal.
+
+29
+00:02:48,912 --> 00:02:55,100
+A knob is happy with a hundred samples a second. Sound needs forty thousand.
+
+30
+00:02:56,600 --> 00:03:00,135
+The XADC goes round its channels by itself.
+
+31
+00:03:00,135 --> 00:03:08,533
+When one conversion ends, it pulses a wire called eoc, end of conversion, and tells you the channel number.
+
+32
+00:03:08,533 --> 00:03:12,997
+The result now sits in a register inside the XADC.
+
+33
+00:03:12,997 --> 00:03:18,800
+To read it, you give an address and pulse den, for one clock.
+
+34
+00:03:18,800 --> 00:03:22,413
+A few clocks later, data ready is one.
+
+35
+00:03:22,413 --> 00:03:27,833
+Only then is the value on the wires, and you store it.
+
+36
+00:03:27,833 --> 00:03:31,907
+When data ready comes, a few clocks have passed.
+
+37
+00:03:31,907 --> 00:03:36,433
+Can you still trust the channel number on the wires?
+
+38
+00:03:39,433 --> 00:03:44,200
+No. The converter may have moved on to the next channel.
+
+39
+00:03:44,200 --> 00:03:49,400
+So you remember which one you asked for, in a small register.
+
+40
+00:03:49,400 --> 00:03:57,633
+It is the same lesson as the load in block RAM: a question and its answer must travel together.
+
+41
+00:03:58,233 --> 00:04:03,100
+Here are the lines that do it, with four blanks.
+
+42
+00:04:03,100 --> 00:04:05,358
+Ask when a conversion ends.
+
+43
+00:04:05,358 --> 00:04:12,133
+The address is simple, because the result registers have the same numbers as the channels.
+
+44
+00:04:12,133 --> 00:04:14,353
+Then wait for the answer.
+
+45
+00:04:14,353 --> 00:04:21,013
+The converter gives twelve bits, pushed to the left side of a sixteen bit word.
+
+46
+00:04:21,013 --> 00:04:23,233
+Which bits do you keep?
+
+47
+00:04:26,233 --> 00:04:29,295
+To the program, all this is hidden.
+
+48
+00:04:29,295 --> 00:04:36,733
+The block always keeps the newest value of every input, and a load returns it at once.
+
+49
+00:04:36,733 --> 00:04:40,233
+Our third rule again: an answer never waits.
+
+50
+00:04:40,233 --> 00:04:45,500
+The converter makes about four hundred and eighty thousand conversions a second.
+
+51
+00:04:45,500 --> 00:04:53,400
+Shared by seven inputs and the calibration, each gets a new value about sixty thousand times a second.
+
+52
+00:04:54,000 --> 00:05:01,458
+Where does the XADC itself go? It is a part of the chip, like your clock generator.
+
+53
+00:05:01,458 --> 00:05:07,600
+So it belongs in the FPGA top, and only its wires enter the SoC.
+
+54
+00:05:07,600 --> 00:05:15,433
+That keeps your own code free of vendor parts, and in simulation a small stand-in takes its place.
+
+55
+00:05:15,433 --> 00:05:23,266
+The real XADC has not been tried in Vivado yet, so read its messages carefully the first time.
+
+56
+00:05:24,766 --> 00:05:28,789
+In C it is as in your sensor program.
+
+57
+00:05:28,789 --> 00:05:34,600
+Multiply first, divide last, and check that the product fits into thirty-two bits.
+
+58
+00:05:34,600 --> 00:05:36,367
+Start with the temperature.
+
+59
+00:05:36,367 --> 00:05:43,439
+It needs no wiring at all, and a running chip should read somewhat above room temperature.
+
+60
+00:05:43,439 --> 00:05:46,533
+If it does, your whole path works.
+
+61
+00:05:46,533 --> 00:05:50,071
+And then the nicest line of this lesson.
+
+62
+00:05:50,071 --> 00:05:58,033
+A knob on A zero, and the brightness of the LED follows it. The ADC feeds the PWM.
+
+63
+00:05:58,033 --> 00:06:03,423
+Do not trust the last bit or two. Noise makes them jump.
+
+64
+00:06:03,423 --> 00:06:07,466
+The average of sixteen samples is a simple cure.
+
+65
+00:06:08,966 --> 00:06:13,400
+Two tests in simulation, and two on the board.
+
+66
+00:06:13,400 --> 00:06:17,900
+In simulation, the stand-in gives each channel its own number.
+
+67
+00:06:17,900 --> 00:06:22,400
+Every register must show its own, and not its neighbour's.
+
+68
+00:06:22,400 --> 00:06:28,900
+New is set after each sample of A zero, and cleared by a write.
+
+69
+00:06:28,900 --> 00:06:32,500
+On the board, the temperature is believable.
+
+70
+00:06:32,500 --> 00:06:41,933
+And A zero connected to ground reads about zero, and connected to three point three volts, about four thousand and ninety-five.
+
+71
+00:06:43,033 --> 00:06:48,700
+An ADC samples at one moment and picks one of 4096 levels.
+
+72
+00:06:48,700 --> 00:06:53,133
+Successive approximation: twelve questions, each halves what is left.
+
+73
+00:06:53,133 --> 00:06:59,233
+Sample at more than twice the highest frequency, or you see false signals.
+
+74
+00:06:59,233 --> 00:07:04,066
+Remember which channel you asked for: the answer comes later.
+
+75
+00:07:04,066 --> 00:07:08,900
+The program never waits: a load returns the newest value.
+
+76
+00:07:08,900 --> 00:07:13,333
+In the next lesson: DMA, copying without the CPU.
+

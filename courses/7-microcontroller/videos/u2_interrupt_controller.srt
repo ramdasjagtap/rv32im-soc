@@ -1,0 +1,320 @@
+1
+00:00:05,900 --> 00:00:13,441
+After lesson one, four devices share one wire into the processor. So your handler looks like this.
+
+2
+00:00:13,441 --> 00:00:17,433
+It asks every device in turn: was it you?
+
+3
+00:00:17,433 --> 00:00:22,700
+It works, and it has three problems. Every question costs time.
+
+4
+00:00:22,700 --> 00:00:30,866
+The order of the lines decides who is served first, and nobody will remember that in a year.
+
+5
+00:00:30,866 --> 00:00:39,033
+And a device without its own enable bit, like your UART, can never be told to be quiet.
+
+6
+00:00:40,533 --> 00:00:44,146
+An interrupt controller moves this work into hardware.
+
+7
+00:00:44,146 --> 00:00:49,566
+Every device gets a number, and its own wire into the block.
+
+8
+00:00:49,566 --> 00:00:54,092
+The first column is pending: who is asking right now.
+
+9
+00:00:54,092 --> 00:00:58,166
+The second is enable: who is allowed to ask.
+
+10
+00:00:58,666 --> 00:01:05,800
+Only a device with both reaches the priority encoder, and the encoder gives you one number.
+
+11
+00:01:05,800 --> 00:01:09,366
+That is the claim register. Zero means nobody.
+
+12
+00:01:09,366 --> 00:01:13,800
+Watch. The I2C finishes a byte. Claim reads four.
+
+13
+00:01:13,800 --> 00:01:19,639
+Before the handler starts, a button is pressed. Now two devices are asking.
+
+14
+00:01:19,639 --> 00:01:23,233
+The lowest number wins, so claim reads two.
+
+15
+00:01:23,233 --> 00:01:28,174
+The handler serves the button and clears it in the GPIO.
+
+16
+00:01:28,174 --> 00:01:32,666
+That request disappears, and claim changes to four by itself.
+
+17
+00:01:32,666 --> 00:01:40,433
+It serves the I2C, clears done, and claim reads zero. Nobody is left, so the handler returns.
+
+18
+00:01:40,433 --> 00:01:49,033
+And if the ADC raises its wire while its enable is off, pending shows it, but nothing else happens.
+
+19
+00:01:50,533 --> 00:01:55,050
+The lowest number wins, so who should get number one?
+
+20
+00:01:55,050 --> 00:01:59,566
+Think about it: your UART holds just one received byte.
+
+21
+00:02:02,566 --> 00:02:06,056
+Priority should follow the deadline, not the importance.
+
+22
+00:02:06,056 --> 00:02:13,471
+At this baud rate, the next character is complete after eighty-seven microseconds, and overwrites the old one.
+
+23
+00:02:13,471 --> 00:02:17,833
+If you are late, a character is lost for good.
+
+24
+00:02:17,833 --> 00:02:26,607
+An I2C or SPI master that waits loses nothing but time, because it is your side that starts every byte.
+
+25
+00:02:26,607 --> 00:02:31,433
+So the UART is number one, and the buses come later.
+
+26
+00:02:32,933 --> 00:02:36,966
+Three registers are enough. Pending, enable, and claim.
+
+27
+00:02:36,966 --> 00:02:40,455
+Look at the reset value of enable: six.
+
+28
+00:02:40,455 --> 00:02:45,688
+Bits one and two are on, the UART and the GPIO. Why?
+
+29
+00:02:45,688 --> 00:02:52,666
+Because your old programs know nothing about this block. With this value they still work, unchanged.
+
+30
+00:02:52,666 --> 00:02:59,587
+And notice what is missing: a memory for the events. Pending is only the wires themselves.
+
+31
+00:02:59,587 --> 00:03:09,536
+Every device already remembers its own event, so a second copy here would have to be cleared too, and the two could disagree.
+
+32
+00:03:09,536 --> 00:03:11,266
+One event, one memory.
+
+33
+00:03:12,766 --> 00:03:20,533
+Here is the heart of the block, with its blanks. The full skeleton is on the page.
+
+34
+00:03:20,533 --> 00:03:23,625
+Active means: asking, and allowed to ask.
+
+35
+00:03:23,625 --> 00:03:29,366
+The interrupt wire is one if any of the thirty-two bits is one.
+
+36
+00:03:29,366 --> 00:03:32,900
+Verilog has a one-character way to write that.
+
+37
+00:03:34,400 --> 00:03:39,662
+Now the priority encoder. Thirty-two wires go in, one number comes out.
+
+38
+00:03:39,662 --> 00:03:43,609
+The for loop is not a loop in time.
+
+39
+00:03:43,609 --> 00:03:48,433
+It is unrolled into hardware, thirty-one small selectors in a chain.
+
+40
+00:03:49,433 --> 00:03:53,000
+In an always block, the last assignment wins.
+
+41
+00:03:53,000 --> 00:04:00,133
+In hardware, that is the last selector in the chain, the one next to the output.
+
+42
+00:04:00,133 --> 00:04:03,301
+You want the lowest number to win.
+
+43
+00:04:03,301 --> 00:04:08,733
+So should the loop count up from one, or down from thirty-one?
+
+44
+00:04:11,733 --> 00:04:19,500
+Down. The loop ends at one, so number one is assigned last, and nothing can overwrite it.
+
+45
+00:04:20,100 --> 00:04:24,487
+In soc dot v, the OR of four wires disappears.
+
+46
+00:04:24,487 --> 00:04:28,874
+The wires go into the controller, each at its number.
+
+47
+00:04:28,874 --> 00:04:33,700
+Bit zero stays zero, so that number zero can mean nobody.
+
+48
+00:04:35,200 --> 00:04:40,466
+And this is the handler now. One load, and a switch.
+
+49
+00:04:40,466 --> 00:04:45,355
+The while loop saves time when two devices call close together.
+
+50
+00:04:45,355 --> 00:04:51,133
+The second one is served without leaving the trap and entering it again.
+
+51
+00:04:51,133 --> 00:04:55,041
+The default line saves you from a classic hang.
+
+52
+00:04:55,041 --> 00:05:05,028
+If somebody enables a source and forgets the handler, the request never goes away, and the processor would stay in the trap forever.
+
+53
+00:05:05,028 --> 00:05:07,633
+This line switches that source off.
+
+54
+00:05:07,633 --> 00:05:15,733
+A question. Claim says four, the handler does its work, but forgets to clear done in the I2C.
+
+55
+00:05:15,733 --> 00:05:16,633
+What happens?
+
+56
+00:05:19,633 --> 00:05:23,182
+Claim still says four. The loop never ends.
+
+57
+00:05:23,182 --> 00:05:31,166
+The controller only passes on what the device says, so the event must be cleared in the device.
+
+58
+00:05:32,266 --> 00:05:39,785
+Is this a toy? No. The standard RISC-V interrupt controller, the PLIC, works in the same way.
+
+59
+00:05:39,785 --> 00:05:43,766
+You read a claim register and get a number.
+
+60
+00:05:43,766 --> 00:05:50,877
+It adds programmable priorities, and a complete step, which matters when several processors share one controller.
+
+61
+00:05:50,877 --> 00:05:54,433
+With one processor, you do not need it.
+
+62
+00:05:54,433 --> 00:06:02,200
+ARM's NVIC goes one step further. The hardware itself jumps to a separate handler for each device.
+
+63
+00:06:03,300 --> 00:06:10,411
+Now a gift that costs no new hardware block. Your motion sensor has an interrupt pin.
+
+64
+00:06:10,411 --> 00:06:13,966
+It pulses when a new sample is ready.
+
+65
+00:06:13,966 --> 00:06:22,670
+Wire it to a free pin, bring it into a free GPIO bit, and your edge detector does the rest.
+
+66
+00:06:22,670 --> 00:06:29,633
+The handler starts the I2C conversation of lesson one, and the whole reading runs by itself.
+
+67
+00:06:29,633 --> 00:06:34,495
+One trap for you: leave the debouncer off for this pin.
+
+68
+00:06:34,495 --> 00:06:41,566
+The pulse lasts about fifty microseconds, and your debouncer throws away everything shorter than two milliseconds.
+
+69
+00:06:43,066 --> 00:06:45,833
+Again, five things to prove.
+
+70
+00:06:45,833 --> 00:06:51,933
+One source: claim gives its number, and zero after the device is cleared.
+
+71
+00:06:51,933 --> 00:06:58,033
+Two sources in the same clock: the lower number first, then the other.
+
+72
+00:06:58,033 --> 00:07:03,700
+Raised but disabled: pending shows it, and the interrupt wire stays zero.
+
+73
+00:07:03,700 --> 00:07:09,366
+Enable it while it is raised, and the wire rises at once.
+
+74
+00:07:09,366 --> 00:07:14,633
+And your old interrupt programs still pass, without changing a line.
+
+75
+00:07:15,733 --> 00:07:20,166
+An interrupt controller answers "who called?" with one read.
+
+76
+00:07:20,166 --> 00:07:25,000
+Active means pending and enabled; the lowest active number wins.
+
+77
+00:07:25,000 --> 00:07:30,266
+Priority follows the deadline: the UART loses data after 87 microseconds.
+
+78
+00:07:30,266 --> 00:07:35,533
+The controller stores no events. Clear the event in the device.
+
+79
+00:07:35,533 --> 00:07:39,533
+The reset value keeps your old programs alive.
+
+80
+00:07:39,533 --> 00:07:44,366
+In the next lesson: PWM, a counter and a compare.
+

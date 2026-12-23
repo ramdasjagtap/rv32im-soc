@@ -35,7 +35,7 @@ module soc #(
     wire irq_timer, irq_ext;
     wire [31:0] gpio_rdata, spi_rdata;
     wire is_gpio, is_spi;
-    wire uart_irq, gpio_irq;
+    wire uart_irq, gpio_irq, spi_irq, i2c_irq;
     wire        is_i2c;
     wire [31:0] i2c_rdata;
 
@@ -43,7 +43,7 @@ module soc #(
     assign io_wdata = WriteData;
     assign io_addr = ALUResult;
     assign io_we = MemWrite & is_io;
-    assign irq_ext = uart_irq | gpio_irq;
+    assign irq_ext = uart_irq | gpio_irq | spi_irq | i2c_irq;
 
     timer tm (
         .clk(clk),
@@ -144,7 +144,8 @@ module soc #(
         .sclk(spi_sclk),
         .mosi(spi_mosi),
         .miso(spi_miso),
-        .cs_n(spi_cs_n)
+        .cs_n(spi_cs_n),
+        .irq(spi_irq)
     );
 
     i2c #(
@@ -159,7 +160,8 @@ module soc #(
         .rdata(i2c_rdata),
         .scl_o(i2c_scl_o),
         .sda_o(i2c_sda_o),
-        .sda_i(i2c_sda_i)
+        .sda_i(i2c_sda_i),
+        .irq(i2c_irq)
     );
 
 endmodule

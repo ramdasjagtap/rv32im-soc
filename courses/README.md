@@ -11,6 +11,7 @@ and a text-to-speech voice. Watch them on the course page:
 | [`3-m-extension/`](3-m-extension) | The M extension on your pipelined CPU | 8 | tag `archive/m-extension-course` |
 | [`5-traps/`](5-traps) | Traps and interrupts on your RISC-V CPU | 8 | this folder (`data/` holds the measured runs) |
 | [`6-roadmap/`](6-roadmap) | The journey so far, and the road ahead | 2 | this folder |
+| [`7-microcontroller/`](7-microcontroller) | Finish your microcontroller ([own page](https://claude.ai/artifact/JfZkK7GQTKM5Y2ePeQQYR3)) | 8 | this folder |
 
 Each folder holds the lesson sources (`*.py`), the reading scripts (`scripts/*.md`), the
 subtitles (`videos/*.srt`) and its own `render.sh`. The rendered videos (`videos/*.mp4`)

@@ -19,11 +19,14 @@
 #   make test-irq-uart   the UART receive interrupt in the soc: MEIE/MEIP, echo, priority, step 9e (.test/uart/irq_uart.S)
 #   make test-gpio       unit test for the GPIO: OUT, IN (synchroniser), DIR, OUT_SET/CLR/TGL, step 10a/10a+ (.test/tb_gpio.v)
 #   make test-spi        unit test for the SPI master: 4 modes, clock divider, CS, against a device model, step 11a (.test/tb_spi.v)
+#   make test-spi-irq    the done interrupt of code/spi.v, step 13a-2
 #   make test-soc-spi    the SPI master inside the soc at 0x1000_4000, MOSI looped back to MISO, step 11b-1 (.test/spi/spi_soc.S)
 #   make test-flash      sw/examples/flash.c on the board simulation: JEDEC ID of the W25Q64 model on Pmod JB, step 11b-2
 #   make test-flash-rw   sw/examples/flash_rw.c on the board simulation: erase, program, read the W25Q64 model, step 11c
 #   make test-i2c-master  code/i2c_master.v, the plain I2C master, against an MPU6050 model, step 12a (I2C_PART=1 START/STOP, 2 +WRITE, 3 +READ)
 #   make test-i2c        code/i2c.v, i2c_master behind registers (step 12b)
+#   make test-i2c-irq    the done interrupt of code/i2c.v, step 13a-1
+#   make test-irq-bus    the SPI and I2C interrupts inside the soc, step 13a-3 (.test/irq/irq_bus.S)
 #   make test-soc-i2c    the I2C master inside the soc at 0x1000_5000 with the MPU6050 model, step 12c-1 (.test/i2c/i2c_soc.S)
 #   make test-mpu        sw/examples/mpu.c on the board simulation: WHO_AM_I of the MPU6050 on Pmod JB, step 12c-2
 #   make test-imu        sw/examples/imu.c on the board simulation: accel, temperature and gyro in real units, step 12c-3
@@ -101,7 +104,7 @@ VLOG     ?= vlog
 VSIM     ?= vsim
 GTKWAVE  ?= gtkwave
 
-.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-csr test-trap test-precise test-timer test-soc-timer test-irq test-irq-uart test-demo test-gpio test-soc-gpio test-rgb test-irq-gpio test-buttons test-spi test-soc-spi test-flash test-flash-rw test-i2c-master test-i2c test-soc-i2c test-mpu test-imu test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart test-fpga-top wave-fpga-top fpga fpga-sim fpga-program fpga-hex test-imem-write test-boot fpga-boot boot-sim load boot-hex boot-prog
+.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-csr test-trap test-precise test-timer test-soc-timer test-irq test-irq-uart test-demo test-gpio test-soc-gpio test-rgb test-irq-gpio test-buttons test-spi test-spi-irq test-soc-spi test-flash test-flash-rw test-i2c-master test-i2c test-i2c-irq test-soc-i2c test-irq-bus test-mpu test-imu test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart test-fpga-top wave-fpga-top fpga fpga-sim fpga-program fpga-hex test-imem-write test-boot fpga-boot boot-sim load boot-hex boot-prog
 .PHONY: bench bench-sim programs syn syn-vivado syn-quartus syn-yosys bench-report bench-clean
 
 all: test
@@ -194,8 +197,19 @@ test-mpu:
 test-imu:
 	$(TEST_DIR)/run_imu.sh
 
+test-i2c-irq:
+	$(IVERILOG) -g2012 -Wall -Wno-timescale -s tb_i2c_irq -o tb_i2c_irq.vvp $(TEST_DIR)/tb_i2c_irq.v $(TEST_DIR)/sim_models/mpu6050.v $(CODE_DIR)/i2c.v $(CODE_DIR)/i2c_master.v
+	$(VVP) -n tb_i2c_irq.vvp $(ARGS)
+
+test-irq-bus:
+	$(TEST_DIR)/run_irq_bus.sh
+
 test-soc-i2c:
 	$(TEST_DIR)/run_soc_i2c.sh
+
+test-spi-irq:
+	$(IVERILOG) -g2012 -Wall -Wno-timescale -s tb_spi_irq -o tb_spi_irq.vvp $(TEST_DIR)/tb_spi_irq.v $(CODE_DIR)/spi.v
+	$(VVP) -n tb_spi_irq.vvp $(ARGS)
 
 test-soc-spi:
 	$(TEST_DIR)/run_soc_spi.sh

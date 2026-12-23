@@ -1,0 +1,280 @@
+1
+00:00:05,900 --> 00:00:09,917
+A digital pin knows two things: on and off.
+
+2
+00:00:09,917 --> 00:00:16,166
+So how do you dim an LED, or run a motor at half speed?
+
+3
+00:00:16,166 --> 00:00:21,912
+Switch it, fast. This pin is on for a quarter of the time.
+
+4
+00:00:21,912 --> 00:00:28,100
+Your eye cannot follow, and sees an LED at a quarter of its light.
+
+5
+00:00:28,100 --> 00:00:34,760
+Make the on time longer, and the light grows. This is pulse width modulation, PWM.
+
+6
+00:00:34,760 --> 00:00:39,200
+The share of the on time is called the duty.
+
+7
+00:00:39,200 --> 00:00:44,631
+A motor does the same with its coil, which smooths the current.
+
+8
+00:00:44,631 --> 00:00:47,800
+It feels a part of the voltage.
+
+9
+00:00:49,300 --> 00:00:57,255
+How do you build it? You need two things that you have built many times. First, a counter.
+
+10
+00:00:57,255 --> 00:01:01,233
+It counts up to the period, and starts again.
+
+11
+00:01:01,233 --> 00:01:07,333
+Second, a comparator. The pin is one while the counter is below duty.
+
+12
+00:01:07,333 --> 00:01:10,933
+That is all. One line of logic.
+
+13
+00:01:10,933 --> 00:01:18,700
+Raise duty, and the pulse gets wider. Lower it, and the pulse shrinks. The period never changes.
+
+14
+00:01:19,800 --> 00:01:26,733
+The counter runs at fifty megahertz. So the frequency is fifty million divided by period.
+
+15
+00:01:26,733 --> 00:01:31,617
+For an LED, one kilohertz is far too fast to see.
+
+16
+00:01:31,617 --> 00:01:37,833
+The period is fifty thousand clocks, so you have fifty thousand steps of brightness.
+
+17
+00:01:37,833 --> 00:01:44,043
+A hobby servo wants fifty hertz, and a pulse between one and two milliseconds.
+
+18
+00:01:44,043 --> 00:01:49,366
+That pulse is not a power, it is a message: the angle.
+
+19
+00:01:49,366 --> 00:01:57,260
+A motor hums if you switch it at a frequency you can hear, so people use twenty kilohertz.
+
+20
+00:01:57,260 --> 00:02:03,400
+Now there are only twenty-five hundred steps. Speed and resolution pull against each other.
+
+21
+00:02:03,400 --> 00:02:08,831
+Your turn. One point five milliseconds is the middle of the servo.
+
+22
+00:02:08,831 --> 00:02:12,000
+Which duty is that, at fifty megahertz?
+
+23
+00:02:15,000 --> 00:02:19,433
+Seventy-five thousand. Halfway between fifty and one hundred thousand.
+
+24
+00:02:20,933 --> 00:02:24,101
+There is one trap in this design.
+
+25
+00:02:24,101 --> 00:02:29,533
+What if the program changes duty in the middle of a period?
+
+26
+00:02:29,533 --> 00:02:37,121
+Say the counter is at five hundred, and duty was two hundred. The pin already went low.
+
+27
+00:02:37,121 --> 00:02:39,800
+Now the program writes nine hundred.
+
+28
+00:02:39,800 --> 00:02:47,750
+Five hundred is below nine hundred, so the pin goes high again. This one period has two pulses.
+
+29
+00:02:47,750 --> 00:02:52,166
+A servo twitches, and a motor bridge may do worse.
+
+30
+00:02:52,166 --> 00:02:56,606
+The cure is a shadow register. The program writes duty.
+
+31
+00:02:56,606 --> 00:03:03,266
+The comparator uses a copy, and the copy is loaded only when a period ends.
+
+32
+00:03:03,266 --> 00:03:05,898
+The same goes for period itself.
+
+33
+00:03:05,898 --> 00:03:15,111
+If you make it smaller than the counter already is, the counter misses the end and runs through all thirty-two bits.
+
+34
+00:03:15,111 --> 00:03:16,866
+That takes eighty-six seconds.
+
+35
+00:03:18,366 --> 00:03:24,036
+The block sits at address one, zero zero zero, seven, zero zero zero.
+
+36
+00:03:24,036 --> 00:03:29,269
+One period for all, one enable bit per channel, and four duties.
+
+37
+00:03:29,269 --> 00:03:34,066
+Four channels share one counter, and each has its own comparator.
+
+38
+00:03:34,666 --> 00:03:39,533
+And here are the lines that matter, with their blanks.
+
+39
+00:03:39,533 --> 00:03:45,202
+Last is the final clock of a period. The counter starts at zero.
+
+40
+00:03:45,202 --> 00:03:49,563
+So a period of ten clocks ends at which number?
+
+41
+00:03:49,563 --> 00:03:55,233
+And which period do you compare with, the written one or the shadow?
+
+42
+00:03:57,233 --> 00:04:08,333
+At the end of a period, or while everything is off, three things happen together: the counter restarts, and both shadows take their new values.
+
+43
+00:04:08,333 --> 00:04:14,866
+And the output: enabled, and the counter below duty. Again, choose carefully which duty.
+
+44
+00:04:14,866 --> 00:04:21,813
+Check the two ends yourself. Duty zero is never true, so the pin is always off.
+
+45
+00:04:21,813 --> 00:04:26,155
+Duty equal to period is always true, with no gap.
+
+46
+00:04:26,155 --> 00:04:31,800
+That is why the compare is less than, and not less or equal.
+
+47
+00:04:33,300 --> 00:04:39,444
+The RGB LED already belongs to the GPIO. Two blocks cannot drive one pin.
+
+48
+00:04:39,444 --> 00:04:46,466
+So a channel takes the pin only while it is enabled, and gives it back afterwards.
+
+49
+00:04:46,466 --> 00:04:50,992
+Real chips call this the alternate function of a pin.
+
+50
+00:04:50,992 --> 00:04:55,066
+Here, it is one line in the FPGA top.
+
+51
+00:04:55,066 --> 00:05:02,138
+If you connect a servo, give it its own five volt supply, and join the grounds.
+
+52
+00:05:02,138 --> 00:05:07,000
+It draws far more current than a board pin may give.
+
+53
+00:05:08,500 --> 00:05:15,000
+Now use it. This loop fades the red LED in, in about one second.
+
+54
+00:05:15,000 --> 00:05:22,019
+Why i times i, and not simply i? Your eye does not see light in proportion.
+
+55
+00:05:22,019 --> 00:05:28,600
+In the dark it notices tiny steps. In bright light it hardly notices big ones.
+
+56
+00:05:28,600 --> 00:05:33,040
+A straight ramp seems to jump up and then stop.
+
+57
+00:05:33,040 --> 00:05:39,700
+Squaring the number is a cheap correction, and you have a hardware multiplier for it.
+
+58
+00:05:41,200 --> 00:05:43,966
+What must the test show?
+
+59
+00:05:43,966 --> 00:05:52,331
+Period one thousand, duty two hundred and fifty: the pin is high for exactly two hundred and fifty clocks.
+
+60
+00:05:52,331 --> 00:05:56,733
+In the reference that is five microseconds out of twenty.
+
+61
+00:05:56,733 --> 00:06:02,833
+Both ends: no pulse at duty zero, and no gap at full duty.
+
+62
+00:06:02,833 --> 00:06:09,333
+A change in the middle of a period shows only in the next one.
+
+63
+00:06:09,333 --> 00:06:14,764
+And with the enable off, the GPIO drives the LED as before.
+
+64
+00:06:14,764 --> 00:06:17,933
+Your RGB program must not notice anything.
+
+65
+00:06:19,033 --> 00:06:23,466
+PWM is a counter, and one comparator per channel.
+
+66
+00:06:23,466 --> 00:06:29,133
+Frequency is 50,000,000 / PERIOD, and a longer period gives finer steps.
+
+67
+00:06:29,133 --> 00:06:35,233
+A shadow register makes a change wait for the end of the period.
+
+68
+00:06:35,233 --> 00:06:41,733
+With a less-than compare, duty 0 is always off, and duty PERIOD always on.
+
+69
+00:06:41,733 --> 00:06:47,833
+A pin has one driver: the enable bit chooses between GPIO and PWM.
+
+70
+00:06:47,833 --> 00:06:53,500
+In the next lesson: block RAM, 64 kilobytes and no extra stall.
+

@@ -1,0 +1,304 @@
+1
+00:00:05,900 --> 00:00:09,471
+Your FPGA has two ways to store data.
+
+2
+00:00:09,471 --> 00:00:16,166
+Today, your memories are built from lookup tables, the same ones that build your logic.
+
+3
+00:00:16,166 --> 00:00:22,333
+But there are also one hundred and forty real memory blocks on the chip.
+
+4
+00:00:22,333 --> 00:00:28,500
+Each holds thirty-six kilobits, and has two independent ports. You use none of them.
+
+5
+00:00:29,100 --> 00:00:34,433
+Why did Vivado not use them? Because of one line of yours.
+
+6
+00:00:34,433 --> 00:00:39,766
+This reads without a clock, and a block RAM cannot do that.
+
+7
+00:00:39,766 --> 00:00:45,982
+Write the read at the clock edge, and the tool chooses a block RAM.
+
+8
+00:00:45,982 --> 00:00:50,866
+The way you write the read decides which memory you get.
+
+9
+00:00:50,866 --> 00:00:53,112
+And you need the space.
+
+10
+00:00:53,112 --> 00:01:00,300
+Your sensor program already uses twelve hundred of the fifteen hundred bytes that the bootloader leaves.
+
+11
+00:01:01,800 --> 00:01:09,308
+Block RAM answers one clock later than you are used to. So here is the big question.
+
+12
+00:01:09,308 --> 00:01:14,166
+Does every fetch, and every load, now cost an extra clock?
+
+13
+00:01:17,166 --> 00:01:18,920
+It sounds like it.
+
+14
+00:01:18,920 --> 00:01:27,253
+An earlier plan for this project even called this the hardest step, because the pipeline would have to wait.
+
+15
+00:01:27,253 --> 00:01:31,200
+Your own design shows that this was wrong. Look.
+
+16
+00:01:32,700 --> 00:01:34,931
+Here is your pipeline today.
+
+17
+00:01:34,931 --> 00:01:42,966
+The instruction memory answers at once, and then a pipeline register catches the instruction. You call it InstrD.
+
+18
+00:01:42,966 --> 00:01:49,900
+The data memory answers at once too, and another pipeline register catches the data: ReadDataW.
+
+19
+00:01:49,900 --> 00:01:56,110
+Now, what is a block RAM? A memory with a register at its output.
+
+20
+00:01:56,110 --> 00:02:01,433
+And right after each of your memories, there already is a register.
+
+21
+00:02:01,433 --> 00:02:09,633
+So take that register out of the pipeline, and let the one inside the memory do its job.
+
+22
+00:02:09,633 --> 00:02:12,738
+The number of clocks is the same.
+
+23
+00:02:12,738 --> 00:02:21,166
+In the reference design, every board program still passes, and the hazard unit did not change by one line.
+
+24
+00:02:21,166 --> 00:02:30,482
+You only have to wait for a memory that is slower than one clock, like the DDR chips on your board.
+
+25
+00:02:30,482 --> 00:02:32,700
+That is a different project.
+
+26
+00:02:33,800 --> 00:02:42,000
+Let us check the most delicate case. A load, and an add that needs its result at once.
+
+27
+00:02:42,000 --> 00:02:49,480
+In clock three, the ALU computes the address. In clock four, the address is at the RAM.
+
+28
+00:02:49,480 --> 00:02:55,200
+The add waits in decode: this is the load-use stall you already have.
+
+29
+00:02:55,200 --> 00:03:00,523
+At the edge between four and five, the RAM takes the address.
+
+30
+00:03:00,523 --> 00:03:06,733
+During clock five the data is at its output, in the write back stage.
+
+31
+00:03:06,733 --> 00:03:15,254
+And in clock five the add is in execute, and receives x5 through the same forwarding path as before.
+
+32
+00:03:15,254 --> 00:03:16,600
+Exactly as today.
+
+33
+00:03:18,100 --> 00:03:26,050
+There is some work. The old pipeline register could do two things that the memory must now copy.
+
+34
+00:03:26,050 --> 00:03:30,466
+It could hold its value, and it could be cleared.
+
+35
+00:03:30,466 --> 00:03:38,233
+Holding is easy. A block RAM has an enable. Which signal of your hazard unit belongs there?
+
+36
+00:03:40,333 --> 00:03:46,017
+Clearing is harder, because the RAM output cannot simply be set to zero.
+
+37
+00:03:46,017 --> 00:03:52,139
+But you already have a bit that says whether decode holds a real instruction.
+
+38
+00:03:52,139 --> 00:03:55,200
+You built it for the traps: ValidD.
+
+39
+00:03:55,200 --> 00:03:57,442
+So one line does it.
+
+40
+00:03:57,442 --> 00:04:05,066
+If the instruction is not valid, decode sees zero, and your decoder treats it as a bubble.
+
+41
+00:04:06,566 --> 00:04:10,603
+One more thing moves. Think of a load byte.
+
+42
+00:04:10,603 --> 00:04:16,433
+Your data memory picks one byte of the word and extends its sign.
+
+43
+00:04:17,033 --> 00:04:24,588
+That logic works on the data. And the data now appears one stage later, in write back.
+
+44
+00:04:24,588 --> 00:04:27,700
+So the logic moves there as well.
+
+45
+00:04:27,700 --> 00:04:35,628
+Now be careful. While the load is in write back, another instruction is already in the memory stage.
+
+46
+00:04:35,628 --> 00:04:40,033
+Whose funct 3, and whose byte offset, do you need?
+
+47
+00:04:43,033 --> 00:04:50,957
+Those of the load. So two small registers carry them along, from the memory stage into write back.
+
+48
+00:04:50,957 --> 00:04:55,800
+That is pipelining in miniature: data and its control travel together.
+
+49
+00:04:56,400 --> 00:05:00,751
+And the devices? They still answer in the same clock.
+
+50
+00:05:00,751 --> 00:05:07,714
+An ordinary register delays their answer by one clock, so it arrives together with the RAM's.
+
+51
+00:05:07,714 --> 00:05:12,066
+One more bit remembers which of the two was asked.
+
+52
+00:05:13,166 --> 00:05:18,530
+How much? Your address map has room for sixty-four kilobytes of each.
+
+53
+00:05:18,530 --> 00:05:23,000
+That takes thirty-two of the one hundred and forty blocks.
+
+54
+00:05:23,000 --> 00:05:30,896
+Each memory has two full ports. The instruction memory uses one for fetch, and one for the bootloader.
+
+55
+00:05:30,896 --> 00:05:36,600
+The data memory uses one for the processor. The other waits for DMA.
+
+56
+00:05:36,600 --> 00:05:37,475
+One warning.
+
+57
+00:05:37,475 --> 00:05:47,537
+If one port writes a word while the other reads the same word in the same clock, the read value is not defined.
+
+58
+00:05:47,537 --> 00:05:50,600
+Remember this when DMA fills a buffer.
+
+59
+00:05:52,100 --> 00:05:58,200
+This change touches the heart of the processor, so the tests are strict.
+
+60
+00:05:58,200 --> 00:06:02,726
+The cycles per instruction of every test program are unchanged.
+
+61
+00:06:02,726 --> 00:06:06,800
+If the number goes up, a stall crept in.
+
+62
+00:06:06,800 --> 00:06:14,133
+A load followed by its use, for all five kinds of load, and every byte offset.
+
+63
+00:06:14,133 --> 00:06:22,300
+A taken branch right after a stall, and a trap right after a load. These test the bubble.
+
+64
+00:06:22,300 --> 00:06:28,800
+In Vivado's report: thirty-two block RAMs, and almost no lookup tables used as memory.
+
+65
+00:06:28,800 --> 00:06:31,002
+And look at the timing.
+
+66
+00:06:31,002 --> 00:06:37,609
+A block RAM's output is slower than a flip-flop, and your forwarding path starts there.
+
+67
+00:06:37,609 --> 00:06:41,133
+You have two point seven nanoseconds to spare.
+
+68
+00:06:41,733 --> 00:06:43,045
+One honest note.
+
+69
+00:06:43,045 --> 00:06:50,483
+I checked the mapping to block RAM with an open source tool, and the behaviour in simulation.
+
+70
+00:06:50,483 --> 00:06:55,733
+It has not been built in Vivado. That first build is yours.
+
+71
+00:06:56,833 --> 00:07:04,166
+A read at the clock edge becomes a block RAM; a read without one becomes LUTs.
+
+72
+00:07:04,166 --> 00:07:09,833
+The register inside the RAM replaces InstrD and ReadDataW: no extra stall.
+
+73
+00:07:09,833 --> 00:07:15,100
+When ValidD is 0, decode sees zero: that makes the bubbles.
+
+74
+00:07:15,100 --> 00:07:20,766
+funct3 and the byte offset travel with the load into write back.
+
+75
+00:07:20,766 --> 00:07:26,033
+The second port of the data memory is reserved for DMA.
+
+76
+00:07:26,033 --> 00:07:30,466
+In the next lesson: the ADC, reading a voltage.
+
