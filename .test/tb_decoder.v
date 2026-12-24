@@ -1,7 +1,7 @@
 // tb_decoder.v - unit test for code/addr_decoder.v
 //
 //   module addr_decoder (input [31:0] addr, output is_ram, is_uart, is_io, is_imem, is_timer, is_gpio,
-//                       is_spi, is_i2c, is_intc);
+//                       is_spi, is_i2c, is_intc, is_pwm);
 //
 //   IMEM  0x0000_0000 .. 0x0000_07FF   is_imem = 1   (2 KB, imem's write port: stores only,
 //                                                    used by the bootloader, step 8e)
@@ -12,13 +12,14 @@
 //   SPI   0x1000_4000 .. 0x1000_4FFF   is_spi  = 1   (spi.v inside the soc, step 11b)
 //   I2C   0x1000_5000 .. 0x1000_5FFF   is_i2c  = 1   (i2c.v inside the soc, step 12c)
 //   INTC  0x1000_6000 .. 0x1000_6FFF   is_intc = 1   (intc.v inside the soc, step 13b-2)
+//   PWM   0x1000_7000 .. 0x1000_7FFF   is_pwm = 1    (pwm.v inside the soc, step 14a-2)
 //   I/O   0x1000_0000 .. 0x1000_0FFF   is_io   = 1   (the io_* port: CONSOLE, EXIT, CYCLES,
 //                                                    LEDS. Since step 10a one 4 KB page, like
 //                                                    every other device: a new device can no
 //                                                    longer overlap it)
-//   anything else                      all 0         (0x1000_7000 and up: free pages)
+//   anything else                      all 0         (0x1000_8000 and up: free pages)
 //
-// At most ONE of the nine may be 1 for any address: each address belongs to
+// At most ONE of the ten may be 1 for any address: each address belongs to
 // exactly one device (or to none).
 //
 // Part 1 checks hand-picked addresses, mostly the edges of each region.
@@ -34,28 +35,28 @@
 
 module tb_decoder;
   reg  [31:0] addr;
-  wire        is_ram, is_uart, is_io, is_imem, is_timer, is_gpio, is_spi, is_i2c, is_intc;
+  wire        is_ram, is_uart, is_io, is_imem, is_timer, is_gpio, is_spi, is_i2c, is_intc, is_pwm;
 
   addr_decoder dut(.addr(addr), .is_ram(is_ram), .is_uart(is_uart), .is_io(is_io), .is_imem(is_imem),
-                    .is_timer(is_timer), .is_gpio(is_gpio), .is_spi(is_spi), .is_i2c(is_i2c), .is_intc(is_intc));
+                    .is_timer(is_timer), .is_gpio(is_gpio), .is_spi(is_spi), .is_i2c(is_i2c), .is_intc(is_intc), .is_pwm(is_pwm));
 
   integer pass = 0, fail = 0, i;
 
   task check(input [31:0] a, input exp_ram, input exp_uart, input exp_io, input exp_imem,
-             input exp_timer, input exp_gpio, input exp_spi, input exp_i2c, input exp_intc, input [8*56-1:0] what);
+             input exp_timer, input exp_gpio, input exp_spi, input exp_i2c, input exp_intc, input exp_pwm, input [8*56-1:0] what);
     begin
       addr = a;
       #1;
       if (is_ram === exp_ram && is_uart === exp_uart && is_io === exp_io && is_imem === exp_imem
-          && is_timer === exp_timer && is_gpio === exp_gpio && is_spi === exp_spi && is_i2c === exp_i2c && is_intc === exp_intc) begin
+          && is_timer === exp_timer && is_gpio === exp_gpio && is_spi === exp_spi && is_i2c === exp_i2c && is_intc === exp_intc && is_pwm === exp_pwm) begin
         pass = pass + 1;
-        $display("PASS  %h  ram=%b uart=%b io=%b imem=%b timer=%b gpio=%b spi=%b i2c=%b intc=%b   %0s", a, is_ram, is_uart, is_io,
-                 is_imem, is_timer, is_gpio, is_spi, is_i2c, is_intc, what);
+        $display("PASS  %h  ram=%b uart=%b io=%b imem=%b timer=%b gpio=%b spi=%b i2c=%b intc=%b pwm=%b   %0s", a, is_ram, is_uart, is_io,
+                 is_imem, is_timer, is_gpio, is_spi, is_i2c, is_intc, is_pwm, what);
       end else begin
         fail = fail + 1;
-        $display("FAIL  %h  ram=%b uart=%b io=%b imem=%b timer=%b gpio=%b spi=%b i2c=%b intc=%b, expected ram=%b uart=%b io=%b imem=%b timer=%b gpio=%b spi=%b i2c=%b intc=%b   %0s",
-                 a, is_ram, is_uart, is_io, is_imem, is_timer, is_gpio, is_spi, is_i2c, is_intc, exp_ram, exp_uart, exp_io, exp_imem, exp_timer,
-                 exp_gpio, exp_spi, exp_i2c, exp_intc, what);
+        $display("FAIL  %h  ram=%b uart=%b io=%b imem=%b timer=%b gpio=%b spi=%b i2c=%b intc=%b pwm=%b, expected ram=%b uart=%b io=%b imem=%b timer=%b gpio=%b spi=%b i2c=%b intc=%b pwm=%b   %0s",
+                 a, is_ram, is_uart, is_io, is_imem, is_timer, is_gpio, is_spi, is_i2c, is_intc, is_pwm, exp_ram, exp_uart, exp_io, exp_imem, exp_timer,
+                 exp_gpio, exp_spi, exp_i2c, exp_intc, exp_pwm, what);
         $display("      binary %b_%b_%b_%b_%b_%b_%b_%b", a[31:28], a[27:24], a[23:20], a[19:16],
                  a[15:12], a[11:8], a[7:4], a[3:0]);
       end
@@ -84,6 +85,9 @@ module tb_decoder;
   function model_intc(input [31:0] a);
     model_intc = (a >= 32'h1000_6000) && (a <= 32'h1000_6FFF);
   endfunction
+  function model_pwm(input [31:0] a);
+    model_pwm = (a >= 32'h1000_7000) && (a <= 32'h1000_7FFF);
+  endfunction
   function model_spi(input [31:0] a);
     model_spi = (a >= 32'h1000_4000) && (a <= 32'h1000_4FFF);
   endfunction
@@ -96,79 +100,85 @@ module tb_decoder;
 
   initial begin
     $display("---- part 1: edges of each region ----");
-    check(32'h0000_0000, 0, 0, 0, 1, 0, 0, 0, 0, 0, "imem, first byte (the bootloader)");
-    check(32'h0000_0040, 0, 0, 0, 1, 0, 0, 0, 0, 0, "imem, inside the bootloader");
-    check(32'h0000_0100, 0, 0, 0, 1, 0, 0, 0, 0, 0, "imem, first word of a loaded program");
-    check(32'h0000_0104, 0, 0, 0, 1, 0, 0, 0, 0, 0, "imem, second word of a loaded program");
-    check(32'h0000_07FC, 0, 0, 0, 1, 0, 0, 0, 0, 0, "imem, last word");
-    check(32'h0000_07FF, 0, 0, 0, 1, 0, 0, 0, 0, 0, "imem, last byte");
-    check(32'h0000_0800, 0, 0, 0, 0, 0, 0, 0, 0, 0, "just above imem");
-    check(32'h0000_0900, 0, 0, 0, 0, 0, 0, 0, 0, 0, "same low bits as 0x100: only a full compare");
-    check(32'h0000_3FFC, 0, 0, 0, 0, 0, 0, 0, 0, 0, "old ROM area, not imem");
-    check(32'h8000_0100, 0, 0, 0, 0, 0, 0, 0, 0, 0, "0x100 + bit 31: not imem");
-    check(32'h0000_FFFF, 0, 0, 0, 0, 0, 0, 0, 0, 0, "just below RAM");
-    check(32'h0001_0000, 1, 0, 0, 0, 0, 0, 0, 0, 0, "RAM, first byte");
-    check(32'h0001_0004, 1, 0, 0, 0, 0, 0, 0, 0, 0, "RAM, second word");
-    check(32'h0001_2345, 1, 0, 0, 0, 0, 0, 0, 0, 0, "RAM, somewhere inside");
-    check(32'h0001_3FFC, 1, 0, 0, 0, 0, 0, 0, 0, 0, "RAM, last word (top of stack)");
-    check(32'h0001_3FFF, 1, 0, 0, 0, 0, 0, 0, 0, 0, "RAM, last byte");
-    check(32'h0001_4000, 0, 0, 0, 0, 0, 0, 0, 0, 0, "just above RAM (would alias row 0)");
-    check(32'h0001_FFFF, 0, 0, 0, 0, 0, 0, 0, 0, 0, "upper 16 bits 0x0001 but not RAM");
-    check(32'h0002_0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, "above RAM");
-    check(32'h0011_0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, "RAM + bit 20 (only a full compare catches it)");
-    check(32'h8001_0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, "RAM + bit 31");
-    check(32'h0FFF_FFFF, 0, 0, 0, 0, 0, 0, 0, 0, 0, "just below I/O");
-    check(32'h1000_0000, 0, 0, 1, 0, 0, 0, 0, 0, 0, "CONSOLE (testbench)");
-    check(32'h1000_0004, 0, 0, 1, 0, 0, 0, 0, 0, 0, "EXIT (testbench)");
-    check(32'h1000_0008, 0, 0, 1, 0, 0, 0, 0, 0, 0, "CYCLES (testbench)");
-    check(32'h1000_0FFF, 0, 0, 1, 0, 0, 0, 0, 0, 0, "last byte before the UART page");
-    check(32'h1000_1000, 0, 1, 0, 0, 0, 0, 0, 0, 0, "UART TXDATA");
-    check(32'h1000_1004, 0, 1, 0, 0, 0, 0, 0, 0, 0, "UART STATUS");
-    check(32'h1000_1008, 0, 1, 0, 0, 0, 0, 0, 0, 0, "UART RXDATA");
-    check(32'h1000_1FFF, 0, 1, 0, 0, 0, 0, 0, 0, 0, "UART page, last byte");
-    check(32'h1000_2000, 0, 0, 0, 0, 1, 0, 0, 0, 0, "TIMER mtime low");
-    check(32'h1000_2004, 0, 0, 0, 0, 1, 0, 0, 0, 0, "TIMER mtime high");
-    check(32'h1000_2008, 0, 0, 0, 0, 1, 0, 0, 0, 0, "TIMER mtimecmp low");
-    check(32'h1000_200C, 0, 0, 0, 0, 1, 0, 0, 0, 0, "TIMER mtimecmp high");
-    check(32'h1000_2FFF, 0, 0, 0, 0, 1, 0, 0, 0, 0, "TIMER page, last byte");
-    check(32'h1000_3000, 0, 0, 0, 0, 0, 1, 0, 0, 0, "GPIO OUT");
-    check(32'h1000_3004, 0, 0, 0, 0, 0, 1, 0, 0, 0, "GPIO IN");
-    check(32'h1000_3008, 0, 0, 0, 0, 0, 1, 0, 0, 0, "GPIO DIR");
-    check(32'h1000_3010, 0, 0, 0, 0, 0, 1, 0, 0, 0, "GPIO IRQ_PEND (step 10b)");
-    check(32'h1000_3FFF, 0, 0, 0, 0, 0, 1, 0, 0, 0, "GPIO page, last byte");
-    check(32'h1000_4000, 0, 0, 0, 0, 0, 0, 1, 0, 0, "SPI DATA (step 11b)");
-    check(32'h1000_4004, 0, 0, 0, 0, 0, 0, 1, 0, 0, "SPI STATUS");
-    check(32'h1000_4008, 0, 0, 0, 0, 0, 0, 1, 0, 0, "SPI CTRL");
-    check(32'h1000_400C, 0, 0, 0, 0, 0, 0, 1, 0, 0, "SPI CS");
-    check(32'h1000_4FFF, 0, 0, 0, 0, 0, 0, 1, 0, 0, "SPI page, last byte");
-    check(32'h1001_4000, 0, 0, 0, 0, 0, 0, 0, 0, 0, "SPI + bit 16: nothing (only a full compare)");
-    check(32'h9000_4000, 0, 0, 0, 0, 0, 0, 0, 0, 0, "SPI + bit 31: nothing");
-    check(32'h1000_5000, 0, 0, 0, 0, 0, 0, 0, 1, 0, "I2C DATA (step 12c)");
-    check(32'h1000_5004, 0, 0, 0, 0, 0, 0, 0, 1, 0, "I2C STATUS");
-    check(32'h1000_5008, 0, 0, 0, 0, 0, 0, 0, 1, 0, "I2C CMD");
-    check(32'h1000_5FFF, 0, 0, 0, 0, 0, 0, 0, 1, 0, "I2C page, last byte");
-    check(32'h1001_5000, 0, 0, 0, 0, 0, 0, 0, 0, 0, "I2C + bit 16: nothing (only a full compare)");
-    check(32'h9000_5000, 0, 0, 0, 0, 0, 0, 0, 0, 0, "I2C + bit 31: nothing");
-    check(32'h1000_6000, 0, 0, 0, 0, 0, 0, 0, 0, 1, "INTC PENDING (step 13b)");
-    check(32'h1000_6004, 0, 0, 0, 0, 0, 0, 0, 0, 1, "INTC ENABLE");
-    check(32'h1000_6008, 0, 0, 0, 0, 0, 0, 0, 0, 1, "INTC CLAIM");
-    check(32'h1000_6FFF, 0, 0, 0, 0, 0, 0, 0, 0, 1, "INTC page, last byte");
-    check(32'h1001_6000, 0, 0, 0, 0, 0, 0, 0, 0, 0, "INTC + bit 16: nothing (only a full compare)");
-    check(32'h9000_6000, 0, 0, 0, 0, 0, 0, 0, 0, 0, "INTC + bit 31: nothing");
-    check(32'h1000_7000, 0, 0, 0, 0, 0, 0, 0, 0, 0, "next free page: nothing");
-    check(32'h1000_7004, 0, 0, 0, 0, 0, 0, 0, 0, 0, "free page, offset 4: NOT io (it would hit EXIT)");
-    check(32'h1000_F00C, 0, 0, 0, 0, 0, 0, 0, 0, 0, "free page, offset C: NOT io (it would hit LEDS)");
-    check(32'h1001_3000, 0, 0, 0, 0, 0, 0, 0, 0, 0, "GPIO + bit 16: nothing (only a full compare)");
-    check(32'h9000_3000, 0, 0, 0, 0, 0, 0, 0, 0, 0, "GPIO + bit 31: nothing");
-    check(32'h1001_2000, 0, 0, 0, 0, 0, 0, 0, 0, 0, "TIMER + bit 16: nothing (only a full compare)");
-    check(32'h9000_2000, 0, 0, 0, 0, 0, 0, 0, 0, 0, "TIMER + bit 31: nothing");
-    check(32'h1001_1000, 0, 0, 0, 0, 0, 0, 0, 0, 0, "UART + bit 16: nothing (only a full compare)");
-    check(32'h1800_1000, 0, 0, 0, 0, 0, 0, 0, 0, 0, "UART + bit 27: nothing (only a full compare)");
-    check(32'h1000_0000 + 32'h0001_0004, 0, 0, 0, 0, 0, 0, 0, 0, 0, "EXIT + bit 16: nothing (only a full compare)");
-    check(32'h1FFF_FFFF, 0, 0, 0, 0, 0, 0, 0, 0, 0, "old I/O region, last byte: nothing now");
-    check(32'h2000_0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, "above the device region");
-    check(32'h9000_1000, 0, 0, 0, 0, 0, 0, 0, 0, 0, "UART + bit 31: nothing");
-    check(32'hFFFF_FFFF, 0, 0, 0, 0, 0, 0, 0, 0, 0, "top of the address space");
+    check(32'h0000_0000, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, "imem, first byte (the bootloader)");
+    check(32'h0000_0040, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, "imem, inside the bootloader");
+    check(32'h0000_0100, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, "imem, first word of a loaded program");
+    check(32'h0000_0104, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, "imem, second word of a loaded program");
+    check(32'h0000_07FC, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, "imem, last word");
+    check(32'h0000_07FF, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, "imem, last byte");
+    check(32'h0000_0800, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "just above imem");
+    check(32'h0000_0900, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "same low bits as 0x100: only a full compare");
+    check(32'h0000_3FFC, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "old ROM area, not imem");
+    check(32'h8000_0100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "0x100 + bit 31: not imem");
+    check(32'h0000_FFFF, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "just below RAM");
+    check(32'h0001_0000, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, "RAM, first byte");
+    check(32'h0001_0004, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, "RAM, second word");
+    check(32'h0001_2345, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, "RAM, somewhere inside");
+    check(32'h0001_3FFC, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, "RAM, last word (top of stack)");
+    check(32'h0001_3FFF, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, "RAM, last byte");
+    check(32'h0001_4000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "just above RAM (would alias row 0)");
+    check(32'h0001_FFFF, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "upper 16 bits 0x0001 but not RAM");
+    check(32'h0002_0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "above RAM");
+    check(32'h0011_0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "RAM + bit 20 (only a full compare catches it)");
+    check(32'h8001_0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "RAM + bit 31");
+    check(32'h0FFF_FFFF, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "just below I/O");
+    check(32'h1000_0000, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "CONSOLE (testbench)");
+    check(32'h1000_0004, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "EXIT (testbench)");
+    check(32'h1000_0008, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "CYCLES (testbench)");
+    check(32'h1000_0FFF, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "last byte before the UART page");
+    check(32'h1000_1000, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, "UART TXDATA");
+    check(32'h1000_1004, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, "UART STATUS");
+    check(32'h1000_1008, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, "UART RXDATA");
+    check(32'h1000_1FFF, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, "UART page, last byte");
+    check(32'h1000_2000, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, "TIMER mtime low");
+    check(32'h1000_2004, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, "TIMER mtime high");
+    check(32'h1000_2008, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, "TIMER mtimecmp low");
+    check(32'h1000_200C, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, "TIMER mtimecmp high");
+    check(32'h1000_2FFF, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, "TIMER page, last byte");
+    check(32'h1000_3000, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, "GPIO OUT");
+    check(32'h1000_3004, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, "GPIO IN");
+    check(32'h1000_3008, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, "GPIO DIR");
+    check(32'h1000_3010, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, "GPIO IRQ_PEND (step 10b)");
+    check(32'h1000_3FFF, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, "GPIO page, last byte");
+    check(32'h1000_4000, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, "SPI DATA (step 11b)");
+    check(32'h1000_4004, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, "SPI STATUS");
+    check(32'h1000_4008, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, "SPI CTRL");
+    check(32'h1000_400C, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, "SPI CS");
+    check(32'h1000_4FFF, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, "SPI page, last byte");
+    check(32'h1001_4000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "SPI + bit 16: nothing (only a full compare)");
+    check(32'h9000_4000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "SPI + bit 31: nothing");
+    check(32'h1000_5000, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, "I2C DATA (step 12c)");
+    check(32'h1000_5004, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, "I2C STATUS");
+    check(32'h1000_5008, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, "I2C CMD");
+    check(32'h1000_5FFF, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, "I2C page, last byte");
+    check(32'h1001_5000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "I2C + bit 16: nothing (only a full compare)");
+    check(32'h9000_5000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "I2C + bit 31: nothing");
+    check(32'h1000_6000, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, "INTC PENDING (step 13b)");
+    check(32'h1000_6004, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, "INTC ENABLE");
+    check(32'h1000_6008, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, "INTC CLAIM");
+    check(32'h1000_6FFF, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, "INTC page, last byte");
+    check(32'h1001_6000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "INTC + bit 16: nothing (only a full compare)");
+    check(32'h9000_6000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "INTC + bit 31: nothing");
+    check(32'h1000_7000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, "PWM PERIOD (step 14a)");
+    check(32'h1000_7004, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, "PWM ENABLE");
+    check(32'h1000_701C, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, "PWM DUTY3");
+    check(32'h1000_7FFF, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, "PWM page, last byte");
+    check(32'h1001_7000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "PWM + bit 16: nothing (only a full compare)");
+    check(32'h9000_7000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "PWM + bit 31: nothing");
+    check(32'h1000_8000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "next free page: nothing");
+    check(32'h1000_8004, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "free page, offset 4: NOT io (it would hit EXIT)");
+    check(32'h1000_F00C, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "free page, offset C: NOT io (it would hit LEDS)");
+    check(32'h1001_3000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "GPIO + bit 16: nothing (only a full compare)");
+    check(32'h9000_3000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "GPIO + bit 31: nothing");
+    check(32'h1001_2000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "TIMER + bit 16: nothing (only a full compare)");
+    check(32'h9000_2000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "TIMER + bit 31: nothing");
+    check(32'h1001_1000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "UART + bit 16: nothing (only a full compare)");
+    check(32'h1800_1000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "UART + bit 27: nothing (only a full compare)");
+    check(32'h1000_0000 + 32'h0001_0004, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "EXIT + bit 16: nothing (only a full compare)");
+    check(32'h1FFF_FFFF, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "old I/O region, last byte: nothing now");
+    check(32'h2000_0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "above the device region");
+    check(32'h9000_1000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "UART + bit 31: nothing");
+    check(32'hFFFF_FFFF, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "top of the address space");
 
     $display("---- part 2: 100000 random addresses ----");
     for (i = 0; i < 100000; i = i + 1) begin
@@ -185,19 +195,20 @@ module tb_decoder;
                  else if (i % 18 == 6) r = 32'h1000_3000 ^ (32'h1 << r[4:0]) ^ (r[5] ? r[11:0] : 0); // GPIO page
                  else if (r[20:19] == 0) r = 32'h1000_5000 ^ (32'h1 << r[4:0]) ^ (r[5] ? r[11:0] : 0); // I2C page
                  else if (r[20:19] == 1) r = 32'h1000_6000 ^ (32'h1 << r[4:0]) ^ (r[5] ? r[11:0] : 0); // INTC page
+                 else if (r[20:19] == 2) r = 32'h1000_7000 ^ (32'h1 << r[4:0]) ^ (r[5] ? r[11:0] : 0); // PWM page
                  else r = {16'h1000, r[15:0]};                             // the 16 pages at 0x1000_xxxx
       endcase
       addr = r;
       #1;
       if (is_ram !== model_ram(r) || is_uart !== model_uart(r) || is_io !== model_io(r)
           || is_imem !== model_imem(r) || is_timer !== model_timer(r) || is_gpio !== model_gpio(r)
-          || is_spi !== model_spi(r) || is_i2c !== model_i2c(r) || is_intc !== model_intc(r)
-          || (is_ram + is_uart + is_io + is_imem + is_timer + is_gpio + is_spi + is_i2c + is_intc > 1)) begin
+          || is_spi !== model_spi(r) || is_i2c !== model_i2c(r) || is_intc !== model_intc(r) || is_pwm !== model_pwm(r)
+          || (is_ram + is_uart + is_io + is_imem + is_timer + is_gpio + is_spi + is_i2c + is_intc + is_pwm > 1)) begin
         rand_fail = rand_fail + 1;
         if (rand_fail <= 10)
-          $display("FAIL  %h  ram=%b uart=%b io=%b imem=%b timer=%b gpio=%b spi=%b i2c=%b intc=%b, expected ram=%b uart=%b io=%b imem=%b timer=%b gpio=%b spi=%b i2c=%b intc=%b",
-                   r, is_ram, is_uart, is_io, is_imem, is_timer, is_gpio, is_spi, is_i2c, is_intc,
-                   model_ram(r), model_uart(r), model_io(r), model_imem(r), model_timer(r), model_gpio(r), model_spi(r), model_i2c(r), model_intc(r));
+          $display("FAIL  %h  ram=%b uart=%b io=%b imem=%b timer=%b gpio=%b spi=%b i2c=%b intc=%b pwm=%b, expected ram=%b uart=%b io=%b imem=%b timer=%b gpio=%b spi=%b i2c=%b intc=%b pwm=%b",
+                   r, is_ram, is_uart, is_io, is_imem, is_timer, is_gpio, is_spi, is_i2c, is_intc, is_pwm,
+                   model_ram(r), model_uart(r), model_io(r), model_imem(r), model_timer(r), model_gpio(r), model_spi(r), model_i2c(r), model_intc(r), model_pwm(r));
       end
     end
     if (rand_fail == 0) begin
