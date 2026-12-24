@@ -27,6 +27,7 @@
 //
 // The SPI pins (step 11b) on Pmod JB go to a W25Q64 flash model (.test/sim_models/w25q64.v).
 //   +no_mpu              the MPU6050 on the I2C pins (step 12c) is not plugged in
+//   +light               print how long each colour of LD4 was on in every ms (PWM, step 14a)
 //   +spi_loop            a loop-back wire instead: MISO = MOSI (JB pin 2 to pin 3)
 // If the program used the SPI, a summary of the flash commands is printed at the end.
 //   make fpga-sim PROG=rgb ARGS="+sw=1 +sw_at=3 +sw_to=2 +press=2 +ms=6"
@@ -43,6 +44,7 @@ module tb_board #(parameter TEXT_HEX = "", DATA_HEX = "");
   reg  [1:0] sw = 0;                             // SW0, SW1,   1 = on
   wire [2:0] led4, led5;                         // RGB LEDs: [0] red, [1] green, [2] blue
   wire spi_sclk, spi_mosi, spi_cs_n, spi_miso, flash_do;   // Pmod JB (step 11b)
+  wire pwm_pin;                                  // PWM channel 3, Pmod JB pin 8 (step 14a)
   tri1 i2c_scl, i2c_sda;                         // Pmod JB, with the GY-521's pull-ups (step 12c)
   always #4 sysclk = ~sysclk;
 
@@ -50,7 +52,7 @@ module tb_board #(parameter TEXT_HEX = "", DATA_HEX = "");
       .sysclk(sysclk), .btn0(btn0), .led(led), .uart_tx(uart_tx), .uart_rx(uart_rx),
       .btn(btn), .sw(sw), .led4(led4), .led5(led5),
       .spi_sclk(spi_sclk), .spi_mosi(spi_mosi), .spi_cs_n(spi_cs_n), .spi_miso(spi_miso),
-      .i2c_scl(i2c_scl), .i2c_sda(i2c_sda));
+      .i2c_scl(i2c_scl), .i2c_sda(i2c_sda), .pwm_pin(pwm_pin));
 
   // ---------------- the MPU6050 on Pmod JB (step 12c) ----------------
   // +no_mpu: not plugged in (its SCL never moves, so it never answers)
@@ -111,6 +113,29 @@ module tb_board #(parameter TEXT_HEX = "", DATA_HEX = "");
   reg [2:0] rgb_4 [0:63], rgb_5 [0:63];
   always @(led4 or led5) if (mmcm_locked === 1'b1 && n_rgb < 64) begin
     rgb_t[n_rgb] = $realtime; rgb_4[n_rgb] = led4; rgb_5[n_rgb] = led5; n_rgb = n_rgb + 1;
+  end
+
+  // +light: the time each colour is on, per millisecond, shown at the end
+  integer n_light = 0, kc;
+  realtime on_t [0:2], since [0:2];
+  real light [0:3*256-1];
+  reg [2:0] led4_d = 0;
+  always @(led4) for (kc = 0; kc < 3; kc = kc + 1) begin
+    if (led4[kc] === 1'b1 && led4_d[kc] !== 1'b1) since[kc] = $realtime;
+    if (led4[kc] !== 1'b1 && led4_d[kc] === 1'b1) on_t[kc] = on_t[kc] + $realtime - since[kc];
+    led4_d[kc] = led4[kc];
+  end
+  integer kl;
+  initial if ($test$plusargs("light")) begin
+    for (kl = 0; kl < 3; kl = kl + 1) begin on_t[kl] = 0; since[kl] = 0; end
+    while (n_light < 256) begin
+      #(1_000_000.0);
+      for (kl = 0; kl < 3; kl = kl + 1) begin
+        if (led4[kl] === 1'b1) begin on_t[kl] = on_t[kl] + $realtime - since[kl]; since[kl] = $realtime; end
+        light[3*n_light + kl] = on_t[kl] / 1.0e4; on_t[kl] = 0;
+      end
+      n_light = n_light + 1;
+    end
   end
 
   integer n_chars = 0, bad_frames = 0;
@@ -214,6 +239,17 @@ module tb_board #(parameter TEXT_HEX = "", DATA_HEX = "");
       $display("BOARD: SPI flash: last page program at %06h, last sector erase at %06h", flash.last_prog, flash.last_erase);
     for (kr = 0; kr < n_rgb; kr = kr + 1)
       $display("BOARD: %8.3f ms  LD4 %0s, LD5 %0s", rgb_t[kr] / 1.0e6, colour(rgb_4[kr]), colour(rgb_5[kr]));
+    if ($test$plusargs("light")) begin
+      for (kr = 0; kr < n_light; kr = kr + 1)
+        $display("LIGHT: %3d ms  red %5.1f %%  green %5.1f %%  blue %5.1f %%", kr + 1, light[3*kr], light[3*kr+1], light[3*kr+2]);
+      // the wiring of channel 3: only it is on, once 1 and once 0
+      force dut.u_soc.pwm_en = 4'b1000; force dut.u_soc.pwm_out = 4'b1000; #1000;
+      if (pwm_pin === 1'b1 && led4 === dut.drive[10:8]) begin
+        force dut.u_soc.pwm_out = 4'b0000; #1000;
+        if (pwm_pin === 1'b0) $display("LIGHT: channel 3 reaches pwm_pin and not LD4");
+        else $display("LIGHT: pwm_pin must be 0 when pwm_out[3] = 0 (got %b)", pwm_pin);
+      end else $display("LIGHT: with only pwm_out[3] = 1: pwm_pin = %b (want 1), LD4 = %b (want the GPIO's %b)", pwm_pin, led4, dut.drive[10:8]);
+    end
     $finish;
   end
 endmodule

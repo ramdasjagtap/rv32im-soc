@@ -58,6 +58,10 @@ set_property -dict {PACKAGE_PIN T10 IOSTANDARD LVCMOS33} [get_ports spi_sclk]
 set_property -dict {PACKAGE_PIN V12 IOSTANDARD LVCMOS33 PULLUP true} [get_ports i2c_scl]
 set_property -dict {PACKAGE_PIN W13 IOSTANDARD LVCMOS33 PULLUP true} [get_ports i2c_sda]
 
+## PWM (step 14a): channels 0, 1, 2 share LD4 red, green, blue with the GPIO (in fpga_top.v).
+## Channel 3 has its own pin, for a servo's signal wire: JB pin 8 (W16). Pin 7 (V16) is free.
+## A servo needs its own 5 V supply; join its GND with JB pin 11. Never power it from the Pmod.
+set_property -dict {PACKAGE_PIN W16 IOSTANDARD LVCMOS33} [get_ports pwm_pin]
 ## The button and uart_rx are asynchronous to the 50 MHz clock (they go through 2
 ## flip-flops inside), and the LEDs and uart_tx are far slower than a clock period:
 ## no input/output timing to check on these pins.
@@ -65,4 +69,4 @@ set_property -dict {PACKAGE_PIN W13 IOSTANDARD LVCMOS33 PULLUP true} [get_ports 
 ## and MISO is sampled half an SCLK period after the flash changed it: the timing
 ## between FPGA and flash is set by spi.v's counters, not by the clock-to-pin delay.
 set_false_path -from [get_ports {btn0 uart_rx btn[*] sw[*] spi_miso i2c_sda}]
-set_false_path -to   [get_ports {uart_tx led[*] led4[*] led5[*] spi_sclk spi_mosi spi_cs_n i2c_scl i2c_sda}]
+set_false_path -to   [get_ports {uart_tx led[*] led4[*] led5[*] spi_sclk spi_mosi spi_cs_n i2c_scl i2c_sda pwm_pin}]

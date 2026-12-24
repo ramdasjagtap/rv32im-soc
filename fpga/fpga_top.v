@@ -17,7 +17,8 @@ module fpga_top #(
     output       spi_mosi,
     input        spi_miso,
     inout        i2c_scl,
-    inout        i2c_sda
+    inout        i2c_sda,
+    output       pwm_pin
 );
 
     localparam CLKS_PER_BIT = 434;
@@ -35,9 +36,11 @@ module fpga_top #(
     wire [31:0] gpio_in, gpio_out, gpio_dir;
     wire [31:0] drive;
     wire i2c_scl_o, i2c_sda_i, i2c_sda_o;
+    wire [3:0] pwm_out, pwm_en;
 
     assign drive    = gpio_out & gpio_dir;
-    assign led4     = drive[10:8];
+    assign led4     = (drive[10:8] & (~pwm_en[2:0])) | pwm_out[2:0];
+    assign pwm_pin  = pwm_out[3];
     assign led5     = drive[13:11];
     assign reset    = r2;
     assign io_rdata = 0;
@@ -125,7 +128,9 @@ module fpga_top #(
         .spi_miso(spi_miso),
         .i2c_sda_i(i2c_sda),
         .i2c_sda_o(i2c_sda_o),
-        .i2c_scl_o(i2c_scl_o)
+        .i2c_scl_o(i2c_scl_o),
+        .pwm_out(pwm_out),
+        .pwm_en(pwm_en)
     );
 
 
