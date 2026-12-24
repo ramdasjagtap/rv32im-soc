@@ -11,6 +11,6 @@ ${P}ld -m elf32lriscv -Ttext=0 -o "$OUT/imem_write.elf" "$OUT/imem_write.o" || e
 python3 bench/scripts/mkhex.py --objdump ${P}objdump "$OUT/imem_write.elf" "$OUT/imem_write.hex" > /dev/null || exit 2
 if ! iverilog -g2012 -Wall -s tb_imem_write -o "$OUT/imem_write.vvp" .test/tb_imem_write.v code/*.v \
      2> "$OUT/imem_write_compile.log"; then
-  echo "COMPILE ERROR:"; grep -v -E "timescale|inherited" "$OUT/imem_write_compile.log"; exit 2
+  echo "COMPILE ERROR:"; grep -v -E "timescale|inherited|sensitive to all" "$OUT/imem_write_compile.log"; exit 2
 fi
 vvp -n "$OUT/imem_write.vvp" +hex="$OUT/imem_write.hex" "$@" | grep -a -v -E '\$finish called|readmemh'

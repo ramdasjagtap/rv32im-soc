@@ -12,6 +12,10 @@
 //   ALUResult out  data memory address
 //   WriteData out  data to store
 //   ReadData  in   data loaded from memory
+//   InstrEn   out  (block RAM, step 15a-1) enable of the instruction memory: ~StallD.
+//                  With this port the memory is synchronous: Instr arrives one clock later
+//                  and is held while InstrEn = 0. The scripts see the port in riscv.v and
+//                  compile with -DSYNC_IMEM.
 //   MemFunct3 out  funct3 of the instruction using data memory (lb/lh/lw/...)
 //                  NEW: the single-cycle CPU took it from Instr[14:12], which
 //                  is the wrong instruction once IF/ID exists.
@@ -37,6 +41,9 @@ module tb_compare;
   wire [31:0] PC, Instr, ALUResult, WriteData, ReadData;
   wire        MemWrite;
   wire [2:0]  MemFunct3;
+`ifdef SYNC_IMEM
+  wire        InstrEn;
+`endif
 
 `ifdef REF
   riscv dut(.clk(clk), .reset(reset), .PC(PC), .Instr(Instr), .MemWrite(MemWrite),
@@ -45,10 +52,18 @@ module tb_compare;
 `else
   riscv dut(.clk(clk), .reset(reset), .PC(PC), .Instr(Instr), .MemWrite(MemWrite),
             .ALUResult(ALUResult), .WriteData(WriteData), .ReadData(ReadData),
-            .MemFunct3(MemFunct3));
+            .MemFunct3(MemFunct3)
+`ifdef SYNC_IMEM
+            , .InstrEn(InstrEn)
+`endif
+            );
 `endif
 
+`ifdef SYNC_IMEM
+  imem imem_u(.clk(clk), .we(1'b0), .waddr(32'h0), .wdata(32'h0), .en(InstrEn), .instr_addr(PC), .instr(Instr));
+`else
   imem imem_u(.instr_addr(PC), .instr(Instr));
+`endif
   dmem dmem_u(.clk(clk), .wr_en(MemWrite), .funct3(MemFunct3), .addr(ALUResult),
               .wr_data(WriteData), .rd_data(ReadData));
 

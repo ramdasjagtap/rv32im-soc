@@ -46,7 +46,8 @@ module datapath (
     input  wire        ValidE,
     input  wire        IllegalE,
     input  wire        irq_timer,
-    input  wire        irq_ext
+    input  wire        irq_ext,
+    input  wire        ValidD
 );
 
     wire [31:0] ALUResultW, ReadDataW, PCPlus4W, ImmExtW, PCTargetW;
@@ -66,9 +67,9 @@ module datapath (
     wire [31:0] MtvecE;
     wire [31:0] MepcE;
 
-    assign Rs1D = InstrD[19:15];
-    assign Rs2D = InstrD[24:20];
-
+    assign Rs1D   = InstrD[19:15];
+    assign Rs2D   = InstrD[24:20];
+    assign InstrD = ValidD ? Instr : 32'b0;
     // CSR
     csr CSR (
         .clk(clk),
@@ -111,13 +112,13 @@ module datapath (
     );
 
     // IF/ID pipeline register
-    flopenrc #(96) regD (
+    flopenrc #(64) regD (
         .clk(clk),
         .reset(reset),
         .en(~StallD),
         .clear(FlushD),
-        .d({Instr, PC, PCPlus4}),
-        .q({InstrD, PCD, PCPlus4D})
+        .d({PC, PCPlus4}),
+        .q({PCD, PCPlus4D})
     );
 
     adder pctargetadd (

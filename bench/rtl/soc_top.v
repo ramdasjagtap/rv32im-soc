@@ -8,7 +8,7 @@
 //   tool constant-folds the ROM into the decoder: instructions the program
 //   never uses (and their ALU/shifter/extend logic) disappear and the CPU
 //   looks smaller and faster than it is.  By default the wrapper therefore
-//   uses imem_load: the same 512 x 32 asynchronous-read memory plus a write
+//   uses imem_load: the same 512 x 32 memory plus a write
 //   port for loading a program, so the contents are unknown at synthesis time
 //   and the complete datapath is kept.
 //   Define IMEM_ROM (make ... SYN_IMEM=rom) to synthesize imem.v with
@@ -31,6 +31,7 @@ module soc_top (
 
   wire [31:0] Instr, ReadData;
   wire [2:0] MemFunct3;
+  wire       InstrEn;
 
   riscv dut (
       .clk(clk),
@@ -41,11 +42,17 @@ module soc_top (
       .ALUResult(ALUResult),
       .WriteData(WriteData),
       .ReadData(ReadData),
-      .MemFunct3(MemFunct3)
+      .MemFunct3(MemFunct3),
+      .InstrEn(InstrEn)
   );
 
 `ifdef IMEM_ROM
   imem imem_u (
+      .clk(clk),
+      .we(1'b0),
+      .waddr(32'h0),
+      .wdata(32'h0),
+      .en(InstrEn),
       .instr_addr(PC),
       .instr(Instr)
   );
@@ -55,6 +62,7 @@ module soc_top (
       .we(imem_we),
       .waddr(imem_waddr),
       .wdata(imem_wdata),
+      .en(InstrEn),
       .instr_addr(PC),
       .instr(Instr)
   );

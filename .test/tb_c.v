@@ -28,6 +28,9 @@ module tb_c;
   reg  [31:0] ReadData;
   wire        MemWrite;
   wire [2:0]  funct3;
+`ifdef SYNC_IMEM
+  wire        InstrEn;                  // block RAM (step 15a-1): the ROM answers one clock later
+`endif
 
 `ifdef REF
   riscv dut(.clk(clk), .reset(reset), .PC(PC), .Instr(Instr), .MemWrite(MemWrite),
@@ -36,12 +39,23 @@ module tb_c;
 `else
   riscv dut(.clk(clk), .reset(reset), .PC(PC), .Instr(Instr), .MemWrite(MemWrite),
             .ALUResult(ALUResult), .WriteData(WriteData), .ReadData(ReadData),
-            .MemFunct3(funct3));          // pipeline: funct3 of the instruction in MEM
+            .MemFunct3(funct3)            // pipeline: funct3 of the instruction in MEM
+`ifdef SYNC_IMEM
+            , .InstrEn(InstrEn)
+`endif
+            );
 `endif
 
   // ---------------- ROM: instructions ----------------
   reg [31:0] rom [0:4095];
-  assign Instr = (PC[31:14] == 0) ? rom[PC[13:2]] : 32'h00000013;
+  wire [31:0] rom_word = (PC[31:14] == 0) ? rom[PC[13:2]] : 32'h00000013;
+`ifdef SYNC_IMEM
+  reg [31:0] instr_q;
+  always @(posedge clk) if (InstrEn) instr_q <= rom_word;
+  assign Instr = instr_q;
+`else
+  assign Instr = rom_word;
+`endif
 
   // ---------------- address decoding ----------------
   wire        is_ram = (ALUResult[31:14] == 18'h00004);      // 0x0001_0000 .. 0x0001_3FFF
@@ -54,20 +68,27 @@ module tb_c;
   reg  [31:0] cycles;
   wire [31:0] w = {ram[a + 3], ram[a + 2], ram[a + 1], ram[a]};
 
+  reg [31:0] rdata;                      // what the address selects now
   always @(*) begin
     if (is_ram)
       case (funct3)
-        3'b000:  ReadData = {{24{ram[a][7]}}, ram[a]};                     // lb
-        3'b001:  ReadData = {{16{ram[a + 1][7]}}, ram[a + 1], ram[a]};      // lh
-        3'b100:  ReadData = {24'b0, ram[a]};                                // lbu
-        3'b101:  ReadData = {16'b0, ram[a + 1], ram[a]};                    // lhu
-        default: ReadData = w;                                              // lw
+        3'b000:  rdata = {{24{ram[a][7]}}, ram[a]};                     // lb
+        3'b001:  rdata = {{16{ram[a + 1][7]}}, ram[a + 1], ram[a]};      // lh
+        3'b100:  rdata = {24'b0, ram[a]};                                // lbu
+        3'b101:  rdata = {16'b0, ram[a + 1], ram[a]};                    // lhu
+        default: rdata = w;                                              // lw
       endcase
     else if (is_io && ALUResult[3:0] == 4'h8)
-      ReadData = cycles;                                                    // CYCLES
+      rdata = cycles;                                                    // CYCLES
     else
-      ReadData = 32'h0;
+      rdata = 32'h0;
   end
+`ifdef SYNC_DMEM
+  // block RAM (step 15a-2): the data arrives one clock later, in write-back
+  always @(posedge clk) ReadData <= rdata;
+`else
+  always @(*) ReadData = rdata;
+`endif
 
   // ---------------- writes: RAM and I/O ----------------
   integer exit_code = -1, exit_cycle = -1, n_chars = 0, quiet = 0;

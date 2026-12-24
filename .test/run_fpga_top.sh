@@ -16,7 +16,7 @@ python3 bench/scripts/mkhex.py --objdump ${P}objdump "$OUT/hi.elf" "$OUT/hi.hex"
 
 if ! iverilog -g2012 -Wall -s tb_fpga_top -o "$OUT/fpga_top.vvp" .test/tb_fpga_top.v \
      .test/sim_models/xilinx_prims.v fpga/fpga_top.v code/*.v 2> "$OUT/fpga_top_compile.log"; then
-  echo "COMPILE ERROR:"; grep -v -E "timescale|inherited" "$OUT/fpga_top_compile.log"; exit 2
+  echo "COMPILE ERROR:"; grep -v -E "timescale|inherited|sensitive to all" "$OUT/fpga_top_compile.log"; exit 2
 fi
 grep -v -E "timescale|inherited|implicitly|^\s*$" "$OUT/fpga_top_compile.log" | grep -i -E "warn|error" | head -5
 vvp -n "$OUT/fpga_top.vvp" +hex="$OUT/hi.hex" "$@" | grep -a -v -E '\$finish called|readmemh'

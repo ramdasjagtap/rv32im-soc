@@ -37,7 +37,7 @@ python3 boot/packet.py "$OUT/test_prog.elf" "$OUT/boot_bad.hex" --bad-checksum 2
 
 if ! iverilog -g2012 -Wall -s tb_boot -o "$OUT/boot.vvp" -Ptb_boot.BOOT_HEX=\""$OUT/boot.hex"\" \
      .test/tb_boot.v $CODE/*.v 2> "$OUT/boot_compile.log"; then
-  echo "COMPILE ERROR:"; grep -v -E "timescale|inherited" "$OUT/boot_compile.log"; exit 2
+  echo "COMPILE ERROR:"; grep -v -E "timescale|inherited|sensitive to all" "$OUT/boot_compile.log"; exit 2
 fi
 vvp -n "$OUT/boot.vvp" +good="$OUT/boot_good.hex" +bad="$OUT/boot_bad.hex" "$@" \
   | grep -a -v -E '\$finish called|readmemh'

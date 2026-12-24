@@ -19,8 +19,10 @@ ${P}objdump -d -M no-aliases "$OUT/mtest.elf" > "$OUT/mtest.dis"
 python3 bench/scripts/mkhex.py --objdump ${P}objdump "$OUT/mtest.elf" "$OUT/mtest.hex" > /dev/null || exit 2
 done_pc=$(${P}nm "$OUT/mtest.elf" | awk '$3 == "done" {print $1}')
 
-if ! iverilog -g2012 -Wall -o "$OUT/m_dut.vvp" .test/tb_compare.v code/*.v 2> "$OUT/m_compile.log"; then
-  echo "COMPILE ERROR in code/ :"; grep -v -E "timescale|inherited" "$OUT/m_compile.log"; exit 2
+# block RAM (step 15a-1): riscv.v has the port InstrEn, so the instruction memory is synchronous
+SYNC=$(grep -q InstrEn code/riscv.v && echo -DSYNC_IMEM)
+if ! iverilog -g2012 $SYNC -Wall -o "$OUT/m_dut.vvp" .test/tb_compare.v code/*.v 2> "$OUT/m_compile.log"; then
+  echo "COMPILE ERROR in code/ :"; grep -v -E "timescale|inherited|sensitive to all" "$OUT/m_compile.log"; exit 2
 fi
 vvp -n "$OUT/m_dut.vvp" +hex="$OUT/mtest.hex" +cycles=5000 +haltpc="$done_pc" > "$OUT/mtest.log"
 

@@ -19,13 +19,15 @@ CYCLES=${CYCLES:-200000}
 if ! iverilog -g2012 -DREF -o "$OUT/ref.vvp" .test/tb_compare.v ref/single_cycle/*.v; then
   echo "could not compile ref/single_cycle"; exit 2
 fi
-if ! iverilog -g2012 -Wall -o "$OUT/dut.vvp" .test/tb_compare.v code/*.v 2> "$OUT/compile.log"; then
-  echo "COMPILE ERROR in code/ :"; grep -v -E "timescale|inherited" "$OUT/compile.log"; exit 2
+# block RAM (step 15a-1): riscv.v has the port InstrEn, so the instruction memory is synchronous
+SYNC=$(grep -q InstrEn code/riscv.v && echo -DSYNC_IMEM)
+if ! iverilog -g2012 $SYNC -Wall -o "$OUT/dut.vvp" .test/tb_compare.v code/*.v 2> "$OUT/compile.log"; then
+  echo "COMPILE ERROR in code/ :"; grep -v -E "timescale|inherited|sensitive to all" "$OUT/compile.log"; exit 2
 fi
 # show every compiler warning about YOUR code (width mismatches, floating ports, ...)
-if grep -v -E "timescale|inherited" "$OUT/compile.log" | grep -q .; then
+if grep -v -E "timescale|inherited|sensitive to all" "$OUT/compile.log" | grep -q .; then
   echo "COMPILER WARNINGS (read these first, they usually point straight at the bug):"
-  grep -v -E "timescale|inherited" "$OUT/compile.log" | sed 's/^/   /'
+  grep -v -E "timescale|inherited|sensitive to all" "$OUT/compile.log" | sed 's/^/   /'
 fi
 
 progs=("$@")

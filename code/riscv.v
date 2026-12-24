@@ -10,7 +10,8 @@ module riscv (
     input  wire [31:0] ReadData,
     output wire [ 2:0] MemFunct3,
     input  wire        irq_timer,
-    input  wire        irq_ext
+    input  wire        irq_ext,
+    output wire        InstrEn
 );
 
     wire CsrD, CsrE;
@@ -38,6 +39,7 @@ module riscv (
     wire EbreakE, EbreakD;
     wire IllegalD, IllegalE;
 
+    assign InstrEn   = ~StallD;
     assign EbreakD   = (InstrD == 32'h00100073);
     assign MretD     = (InstrD == 32'h30200073);
     assign EcallD    = (InstrD == 32'h00000073);
@@ -217,7 +219,8 @@ module riscv (
         .MretGoE(MretGoE),
         .EbreakE(EbreakE),
         .irq_timer(irq_timer),
-        .irq_ext(irq_ext)
+        .irq_ext(irq_ext),
+        .ValidD(ValidD)
     );
 
 endmodule

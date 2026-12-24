@@ -24,7 +24,11 @@ sw/build.sh > "$OUT/build.log" 2>&1 || { cat "$OUT/build.log"; exit 2; }
 MARCH=rv32im sw/build.sh >> "$OUT/build.log" 2>&1 || { cat "$OUT/build.log"; exit 2; }
 
 iverilog -g2012 -Wno-timescale -DREF -s tb_c -o "$OUT/c_ref.vvp" .test/tb_c.v ref/single_cycle/*.v || exit 2
-iverilog -g2012 -Wno-timescale -s tb_c -o "$OUT/c_dut.vvp" .test/tb_c.v code/*.v || exit 2
+# block RAM (step 15a-1): riscv.v has the port InstrEn, so the instruction memory is synchronous
+SYNC=$(grep -q InstrEn code/riscv.v && echo -DSYNC_IMEM)
+# step 15a-2: dmem.v keeps the byte offset of the load in offset_w, so its data comes one clock later
+grep -q 'offset_w *<=' code/dmem.v && SYNC="$SYNC -DSYNC_DMEM"
+iverilog -g2012 $SYNC -Wno-timescale -s tb_c -o "$OUT/c_dut.vvp" .test/tb_c.v code/*.v || exit 2
 iverilog -g2012 -Wno-timescale -s tb_soc -o "$OUT/c_soc.vvp" .test/tb_soc.v code/*.v || exit 2
 
 names=("$@")

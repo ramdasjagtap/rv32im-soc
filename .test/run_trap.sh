@@ -20,11 +20,13 @@ ${P}objdump -d -M no-aliases "$OUT/traptest.elf" > "$OUT/traptest.dis"
 python3 bench/scripts/mkhex.py --objdump ${P}objdump "$OUT/traptest.elf" "$OUT/traptest.hex" > /dev/null || exit 2
 done_pc=$(${P}nm "$OUT/traptest.elf" | awk '$3 == "done" {print $1}')
 
-if ! iverilog -g2012 -Wall -o "$OUT/trap_dut.vvp" .test/tb_compare.v "$CODE"/*.v 2> "$OUT/trap_compile.log"; then
-  echo "COMPILE ERROR in $CODE/ :"; grep -v -E "timescale|inherited" "$OUT/trap_compile.log"; exit 2
+# block RAM (step 15a-1): riscv.v has the port InstrEn, so the instruction memory is synchronous
+SYNC=$(grep -q InstrEn "$CODE"/riscv.v && echo -DSYNC_IMEM)
+if ! iverilog -g2012 $SYNC -Wall -o "$OUT/trap_dut.vvp" .test/tb_compare.v "$CODE"/*.v 2> "$OUT/trap_compile.log"; then
+  echo "COMPILE ERROR in $CODE/ :"; grep -v -E "timescale|inherited|sensitive to all" "$OUT/trap_compile.log"; exit 2
 fi
 # warnings about your code (a port left unconnected, a width mismatch) are easy to miss
-warn=$(grep -E "^$CODE/.*warning" "$OUT/trap_compile.log" | grep -v -E "timescale|inherited" | sort -u)
+warn=$(grep -E "^$CODE/.*warning" "$OUT/trap_compile.log" | grep -v -E "timescale|inherited|sensitive to all" | sort -u)
 [ -n "$warn" ] && { echo "WARNINGS in $CODE/ :"; echo "$warn" | sed 's/^/  /'; echo; }
 vvp -n "$OUT/trap_dut.vvp" +hex="$OUT/traptest.hex" +cycles=5000 +haltpc="$done_pc" > "$OUT/traptest.log"
 

@@ -40,6 +40,7 @@ module soc #(
     wire uart_irq, gpio_irq, spi_irq, i2c_irq;
     wire        is_i2c;
     wire [31:0] i2c_rdata;
+    wire        InstrEn;
 
     assign ReadData = is_ram ? ram_data : is_uart ? rdata : is_timer ? timer_rdata : is_gpio ? gpio_rdata: is_spi ? spi_rdata: is_i2c ? i2c_rdata: is_intc? intc_rdata: is_pwm? pwm_rdata: is_io ? io_rdata : 32'b0;
     assign io_wdata = WriteData;
@@ -68,7 +69,8 @@ module soc #(
         .ReadData(ReadData),
         .MemFunct3(MemFunct3),
         .irq_timer(irq_timer),
-        .irq_ext(irq_ext)
+        .irq_ext(irq_ext),
+        .InstrEn(InstrEn)
     );
 
     imem #(
@@ -79,7 +81,8 @@ module soc #(
         .waddr(ALUResult),
         .wdata(WriteData),
         .instr_addr(PC),
-        .instr(Instr)
+        .instr(Instr),
+        .en(InstrEn)
     );
 
     dmem #(
