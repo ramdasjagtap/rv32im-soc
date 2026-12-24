@@ -41,11 +41,20 @@ module soc #(
     wire        is_i2c;
     wire [31:0] i2c_rdata;
     wire        InstrEn;
+    wire [31:0] dev_rdata;
+    reg  [31:0] dev_q;
+    reg         ram_q;
 
-    assign ReadData = is_ram ? ram_data : is_uart ? rdata : is_timer ? timer_rdata : is_gpio ? gpio_rdata: is_spi ? spi_rdata: is_i2c ? i2c_rdata: is_intc? intc_rdata: is_pwm? pwm_rdata: is_io ? io_rdata : 32'b0;
+    assign dev_rdata = is_uart ? rdata : is_timer ? timer_rdata : is_gpio ? gpio_rdata: is_spi ? spi_rdata: is_i2c ? i2c_rdata: is_intc? intc_rdata: is_pwm? pwm_rdata: is_io ? io_rdata : 32'b0;
+    assign ReadData = ram_q ? ram_data : dev_q;
     assign io_wdata = WriteData;
     assign io_addr = ALUResult;
     assign io_we = MemWrite & is_io;
+
+    always @(posedge clk) begin
+        dev_q <= dev_rdata;
+        ram_q <= is_ram;
+    end
 
     timer tm (
         .clk(clk),

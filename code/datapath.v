@@ -238,11 +238,11 @@ module datapath (
     );
 
     //MEM/WB pipeline register
-    flopr #(165) regW (
+    flopr #(133) regW (
         .clk(clk),
         .reset(reset),
-        .d({ALUResult, ReadData, PCPlus4M, ImmExtM, PCTargetM, RdM}),
-        .q({ALUResultW, ReadDataW, PCPlus4W, ImmExtW, PCTargetW, RdW})
+        .d({ALUResult, PCPlus4M, ImmExtM, PCTargetM, RdM}),
+        .q({ALUResultW, PCPlus4W, ImmExtW, PCTargetW, RdW})
     );
 
 
@@ -254,5 +254,5 @@ module datapath (
                   (ResultSrc == 3'b100) ? PCTargetW  : 32'bx;
 
     assign ExResultE = CsrE ? CsrRdataE : MulDivE ? (funct3E[2] ? DivResE : MdResultE) : ALUResultE;
-
+    assign ReadDataW = ReadData;
 endmodule
