@@ -28,6 +28,8 @@
 // The SPI pins (step 11b) on Pmod JB go to a W25Q64 flash model (.test/sim_models/w25q64.v).
 //   +no_mpu              the MPU6050 on the I2C pins (step 12c) is not plugged in
 //   +light               print how long each colour of LD4 was on in every ms (PWM, step 14a)
+//   +ax=N               the sensor is tilted: raw x acceleration N (16384 = 1 g)
+//   +ax_at=T +ax_to=M    ... and turned to M at T ms
 //   +spi_loop            a loop-back wire instead: MISO = MOSI (JB pin 2 to pin 3)
 // If the program used the SPI, a summary of the flash commands is printed at the end.
 //   make fpga-sim PROG=rgb ARGS="+sw=1 +sw_at=3 +sw_to=2 +press=2 +ms=6"
@@ -59,6 +61,14 @@ module tb_board #(parameter TEXT_HEX = "", DATA_HEX = "");
   reg no_mpu = 0;
   initial no_mpu = $test$plusargs("no_mpu") ? 1'b1 : 1'b0;
   mpu6050 mpu(.scl(i2c_scl | no_mpu), .sda(i2c_sda));
+
+  integer ax0, ax_at, ax_to;
+  initial begin
+    #1 if ($value$plusargs("ax=%d", ax0)) begin mpu.sample[0] = ax0[15:8]; mpu.sample[1] = ax0[7:0]; end
+    if ($value$plusargs("ax_at=%d", ax_at) && $value$plusargs("ax_to=%d", ax_to)) begin
+      #(ax_at * 1_000_000.0); mpu.sample[0] = ax_to[15:8]; mpu.sample[1] = ax_to[7:0];
+    end
+  end
 
   // ---------------- the SPI flash on Pmod JB (step 11b) ----------------
   w25q64 flash(.cs_n(spi_cs_n), .clk(spi_sclk), .di(spi_mosi), .dout(flash_do));
