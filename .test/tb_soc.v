@@ -38,8 +38,8 @@ module tb_soc;
   soc #(.CLKS_PER_BIT(CPB)) u_soc(.clk(clk), .reset(reset), .io_we(io_we), .io_addr(io_addr),
             .io_wdata(io_wdata), .io_rdata(io_rdata), .uart_tx(uart_tx), .uart_rx(uart_rx));
 
-  localparam IMEM_WORDS = 512;      // imem.v MEM_SIZE
-  localparam DMEM_WORDS = 4096;     // dmem.v MEM_SIZE (16 KB)
+  localparam IMEM_WORDS = 16384;    // imem_u MEM_SIZE in soc.v (64 KB)
+  localparam DMEM_WORDS = 16384;    // dmem_u MEM_SIZE in soc.v (64 KB)
 
   // ---------------- I/O devices ----------------
   reg [31:0] cycles;

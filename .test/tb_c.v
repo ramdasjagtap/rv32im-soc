@@ -3,8 +3,8 @@
 // The core is used unchanged. Everything a C program needs that is not the
 // CPU lives here, around it:
 //
-//   ROM  0x0000_0000  16 KB  instruction memory, loaded with text.hex
-//   RAM  0x0001_0000  16 KB  data memory (byte addressed, lb/lh/lw/sb/sh/sw),
+//   ROM  0x0000_0000  64 KB  instruction memory, loaded with text.hex
+//   RAM  0x0001_0000  64 KB  data memory (byte addressed, lb/lh/lw/sb/sh/sw),
 //                            preloaded with data.hex (.rodata + .data)
 //   I/O  0x1000_0000  CONSOLE  write: print one character
 //        0x1000_0004  EXIT     write: stop the simulation, value = exit code
@@ -47,8 +47,8 @@ module tb_c;
 `endif
 
   // ---------------- ROM: instructions ----------------
-  reg [31:0] rom [0:4095];
-  wire [31:0] rom_word = (PC[31:14] == 0) ? rom[PC[13:2]] : 32'h00000013;
+  reg [31:0] rom [0:16383];
+  wire [31:0] rom_word = (PC[31:16] == 0) ? rom[PC[15:2]] : 32'h00000013;
 `ifdef SYNC_IMEM
   reg [31:0] instr_q;
   always @(posedge clk) if (InstrEn) instr_q <= rom_word;
@@ -58,25 +58,26 @@ module tb_c;
 `endif
 
   // ---------------- address decoding ----------------
-  wire        is_ram = (ALUResult[31:14] == 18'h00004);      // 0x0001_0000 .. 0x0001_3FFF
+  wire        is_ram = (ALUResult[31:16] == 16'h0001);       // 0x0001_0000 .. 0x0001_FFFF
   wire        is_uart = (ALUResult[31:12] == 20'h10001);    // 0x1000_1000 .. 0x1000_1FFF
   wire        is_io  = (ALUResult[31:28] == 4'h1) && !is_uart;
-  wire [13:0] a      = ALUResult[13:0];
+  wire [15:0] a      = ALUResult[15:0];
 
   // ---------------- RAM: data, byte addressed ----------------
-  reg  [7:0]  ram [0:16383];
+  reg  [7:0]  ram [0:65535];
   reg  [31:0] cycles;
   wire [31:0] w = {ram[a + 3], ram[a + 2], ram[a + 1], ram[a]};
 
   reg [31:0] rdata;                      // what the address selects now
+  // (not ram[] inside the always @(*): it would be sensitive to all 65536 bytes, very slow)
   always @(*) begin
     if (is_ram)
       case (funct3)
-        3'b000:  rdata = {{24{ram[a][7]}}, ram[a]};                     // lb
-        3'b001:  rdata = {{16{ram[a + 1][7]}}, ram[a + 1], ram[a]};      // lh
-        3'b100:  rdata = {24'b0, ram[a]};                                // lbu
-        3'b101:  rdata = {16'b0, ram[a + 1], ram[a]};                    // lhu
-        default: rdata = w;                                              // lw
+        3'b000:  rdata = {{24{w[7]}}, w[7:0]};                              // lb
+        3'b001:  rdata = {{16{w[15]}}, w[15:0]};                            // lh
+        3'b100:  rdata = {24'b0, w[7:0]};                                   // lbu
+        3'b101:  rdata = {16'b0, w[15:0]};                                  // lhu
+        default: rdata = w;                                                 // lw
       endcase
     else if (is_io && ALUResult[3:0] == 4'h8)
       rdata = cycles;                                                    // CYCLES
@@ -143,8 +144,8 @@ module tb_c;
     check_file(data_file, "data");
     if (!$value$plusargs("cycles=%d", max_cycles)) max_cycles = 2000000;
     quiet = $test$plusargs("quiet");
-    for (i = 0; i < 4096; i = i + 1)  rom[i] = 32'h00000013;
-    for (i = 0; i < 16384; i = i + 1) ram[i] = 8'h00;
+    for (i = 0; i < 16384; i = i + 1) rom[i] = 32'h00000013;
+    for (i = 0; i < 65536; i = i + 1) ram[i] = 8'h00;
     $readmemh(text_file, rom);
     $readmemh(data_file, ram);
     #12 reset = 0;

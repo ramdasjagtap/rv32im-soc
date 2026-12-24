@@ -12,7 +12,7 @@ make load PROG=fib             build fib for 0x200 (BOOT=1, sw/link_boot.ld) and
                                sw/load.py; then the terminal stays open (Ctrl-] to quit)
 ```
 To load the next program, press BTN0 (back to the bootloader), then `make load PROG=...`.
-Loadable programs have 384 words of imem (0x200..0x7FF). The packet format is in
+Loadable programs have 16,256 words of imem (0x200..0xFFFF, 63.5 KB). The packet format is in
 `boot/packet.py`; `make test-boot` checks the bootloader on its own.
 
 Files: `boot.c` (the bootloader, written by hand in C), `boot_start.S` (sets the stack, jumps to `main`), `boot.ld` (puts it at address 0), `packet.py` (the packet format, also used by `sw/load.py` and the tests), `test_prog.S` (the program `make test-boot` sends).

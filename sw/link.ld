@@ -1,7 +1,7 @@
 /* link.ld - memory map for running C on the RV32I CPU
  *
- *   ROM  0x0000_0000  16 KB   instructions (.text)           -> instruction memory
- *   RAM  0x0001_0000  16 KB   constants, globals, stack       -> data memory
+ *   ROM  0x0000_0000  64 KB   instructions (.text)           -> instruction memory
+ *   RAM  0x0001_0000  64 KB   constants, globals, stack       -> data memory
  *   I/O  0x1000_0000          console, exit, cycle counter   (see runtime.h)
  *
  * The CPU has separate instruction and data memories and a load can only read
@@ -13,8 +13,8 @@ ENTRY(_start)
 
 MEMORY
 {
-  ROM (rx)  : ORIGIN = 0x00000000, LENGTH = 16K
-  RAM (rw)  : ORIGIN = 0x00010000, LENGTH = 16K
+  ROM (rx)  : ORIGIN = 0x00000000, LENGTH = 64K
+  RAM (rw)  : ORIGIN = 0x00010000, LENGTH = 64K
 }
 
 SECTIONS

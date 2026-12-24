@@ -7,5 +7,5 @@
     .section .text.start
     .globl _start
 _start:
-    li   sp, 0x00014000         # top of dmem (16 KB at 0x0001_0000)
+    li   sp, 0x00020000         # top of dmem (64 KB at 0x0001_0000)
     j    main                   # main() never returns

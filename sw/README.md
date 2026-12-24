@@ -3,7 +3,7 @@
 Everything here is software. The CPU core in `code/` is not changed: the memories,
 the memory map and the I/O live around it. They are in two places: in the
 testbench `.test/tb_c.v`, and in `code/soc.v`, where `addr_decoder.v` sends each
-address to the 16 KB `dmem.v`, to the UART (`uart.v`) or out of the I/O port
+address to the 64 KB `dmem.v`, to the UART (`uart.v`) or out of the I/O port
 (`.test/tb_soc.v` plays the exit and cycle registers on that port).
 
 `put_char` writes the **UART**: it waits until `STATUS.tx_busy` is 0, then
@@ -34,7 +34,7 @@ that lives around the core.
 
 It started out in a testbench (`.test/tb_c.v`), which had its own memories and
 decoded the addresses itself. Now there is also `code/soc.v`: the core with
-`imem.v`, a 16 KB `dmem.v` and `addr_decoder.v`, which sends RAM addresses to
+`imem.v`, a 64 KB `dmem.v` and `addr_decoder.v`, which sends RAM addresses to
 dmem, `0x1000_1xxx` to the UART (`uart.v`, with `uart_tx.v` and `uart_rx.v`) and
 the rest of `0x1xxx_xxxx` out of an I/O port. `put_char` in the runtime writes the
 UART, so the console is the real `uart_tx` pin: `.test/tb_soc.v` loads the program,
@@ -78,8 +78,8 @@ benchmark, which uses 64 words, see [`bench/README.md`](../bench/README.md)).
 
 | Address | What | Size |
 |---|---|---|
-| `0x0000_0000` | ROM, instruction memory: `.text` | 16 KB |
-| `0x0001_0000` | RAM, data memory: `.rodata`, `.data`, `.bss`, then free space, and the stack at the top (it grows down from `0x0001_4000`) | 16 KB |
+| `0x0000_0000` | ROM, instruction memory: `.text` | 64 KB |
+| `0x0001_0000` | RAM, data memory: `.rodata`, `.data`, `.bss`, then free space, and the stack at the top (it grows down from `0x0002_0000`) | 64 KB |
 | `0x1000_0000` | `CONSOLE`: write a character to print it (testbench only, the runtime no longer uses it) | |
 | `0x1000_0004` | `EXIT`: write a value to stop, it becomes the exit code (testbench only) | |
 | `0x1000_0008` | `CYCLES`: read the number of clock cycles since reset (testbench only; reads 0 on the board) | |

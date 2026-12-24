@@ -3,9 +3,9 @@
 //   module addr_decoder (input [31:0] addr, output is_ram, is_uart, is_io, is_imem, is_timer, is_gpio,
 //                       is_spi, is_i2c, is_intc, is_pwm);
 //
-//   IMEM  0x0000_0000 .. 0x0000_07FF   is_imem = 1   (2 KB, imem's write port: stores only,
+//   IMEM  0x0000_0000 .. 0x0000_FFFF   is_imem = 1   (64 KB, imem's write port: stores only,
 //                                                    used by the bootloader, step 8e)
-//   RAM   0x0001_0000 .. 0x0001_3FFF   is_ram  = 1   (16 KB, dmem inside the soc)
+//   RAM   0x0001_0000 .. 0x0001_FFFF   is_ram  = 1   (64 KB, dmem inside the soc)
 //   UART  0x1000_1000 .. 0x1000_1FFF   is_uart = 1   (uart.v inside the soc)
 //   TIMER 0x1000_2000 .. 0x1000_2FFF   is_timer = 1  (timer.v inside the soc, step 9d-2)
 //   GPIO  0x1000_3000 .. 0x1000_3FFF   is_gpio = 1   (gpio.v inside the soc, step 10a)
@@ -65,10 +65,10 @@ module tb_decoder;
 
   // the memory map as plain ranges: what the decoder should do
   function model_imem(input [31:0] a);
-    model_imem = (a <= 32'h0000_07FF);
+    model_imem = (a <= 32'h0000_FFFF);
   endfunction
   function model_ram(input [31:0] a);
-    model_ram = (a >= 32'h0001_0000) && (a <= 32'h0001_3FFF);
+    model_ram = (a >= 32'h0001_0000) && (a <= 32'h0001_FFFF);
   endfunction
   function model_uart(input [31:0] a);
     model_uart = (a >= 32'h1000_1000) && (a <= 32'h1000_1FFF);
@@ -104,20 +104,21 @@ module tb_decoder;
     check(32'h0000_0040, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, "imem, inside the bootloader");
     check(32'h0000_0100, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, "imem, first word of a loaded program");
     check(32'h0000_0104, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, "imem, second word of a loaded program");
-    check(32'h0000_07FC, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, "imem, last word");
-    check(32'h0000_07FF, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, "imem, last byte");
-    check(32'h0000_0800, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "just above imem");
-    check(32'h0000_0900, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "same low bits as 0x100: only a full compare");
-    check(32'h0000_3FFC, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "old ROM area, not imem");
+    check(32'h0000_07FC, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, "imem, last word of the old 2 KB");
+    check(32'h0000_07FF, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, "imem, last byte of the old 2 KB");
+    check(32'h0000_0800, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, "imem, above the old 2 KB (step 15a-3)");
+    check(32'h0000_0900, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, "imem, same low bits as 0x100");
+    check(32'h0000_3FFC, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, "imem, at 16 KB");
     check(32'h8000_0100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "0x100 + bit 31: not imem");
-    check(32'h0000_FFFF, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "just below RAM");
+    check(32'h0000_FFFF, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, "imem, last byte, just below RAM");
     check(32'h0001_0000, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, "RAM, first byte");
     check(32'h0001_0004, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, "RAM, second word");
     check(32'h0001_2345, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, "RAM, somewhere inside");
-    check(32'h0001_3FFC, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, "RAM, last word (top of stack)");
-    check(32'h0001_3FFF, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, "RAM, last byte");
-    check(32'h0001_4000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "just above RAM (would alias row 0)");
-    check(32'h0001_FFFF, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "upper 16 bits 0x0001 but not RAM");
+    check(32'h0001_3FFC, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, "RAM, last word of the old 16 KB");
+    check(32'h0001_3FFF, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, "RAM, last byte of the old 16 KB");
+    check(32'h0001_4000, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, "RAM, above the old 16 KB (step 15a-3)");
+    check(32'h0001_FFFC, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, "RAM, last word (top of stack)");
+    check(32'h0001_FFFF, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, "RAM, last byte");
     check(32'h0002_0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "above RAM");
     check(32'h0011_0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "RAM + bit 20 (only a full compare catches it)");
     check(32'h8001_0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "RAM + bit 31");
@@ -185,11 +186,11 @@ module tb_decoder;
       r = $random;
       // half of them inside or near the two regions, so the edges get hit often
       case (i % 6)
-        1: r = 32'h0001_0000 + (r & 32'h0000_7FFF) - 32'h0000_2000;
+        1: r = 32'h0001_0000 + (r & 32'h0001_FFFF) - 32'h0000_8000;
         2: r = {4'h1, r[27:0]};
         3: r = {r[31:28] ^ 4'h1, r[27:0]};
         4: r = 32'h1000_1000 ^ (32'h1 << r[4:0]) ^ (r[5] ? r[11:0] : 0);   // the UART page, one bit flipped
-        5: r = (r[6] ? (32'h1 << r[4:0]) : 0) ^ (r & 32'h0000_07FF);        // imem, sometimes one high bit set
+        5: r = (r[6] ? (32'h1 << r[4:0]) : 0) ^ (r & 32'h0000_FFFF);        // imem, sometimes one high bit set
         default: if (i % 18 == 0) r = 32'h1000_2000 ^ (32'h1 << r[4:0]) ^ (r[5] ? r[11:0] : 0); // timer page
                  else if (i % 18 == 12) r = 32'h1000_4000 ^ (32'h1 << r[4:0]) ^ (r[5] ? r[11:0] : 0); // SPI page
                  else if (i % 18 == 6) r = 32'h1000_3000 ^ (32'h1 << r[4:0]) ^ (r[5] ? r[11:0] : 0); // GPIO page

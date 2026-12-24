@@ -19,8 +19,8 @@ import sys
 
 PREFIX = os.environ.get("RV_PREFIX", "riscv64-unknown-elf-")
 RAM_BASE = 0x00010000
-IMEM_WORDS = int(os.environ.get("IMEM_WORDS", "512"))     # imem.v MEM_SIZE
-DMEM_BYTES = 16 * 1024                                    # dmem.v MEM_SIZE = 4096 words
+IMEM_WORDS = int(os.environ.get("IMEM_WORDS", "16384"))   # MEM_SIZE of imem_u in soc.v
+DMEM_BYTES = 64 * 1024                                    # MEM_SIZE of dmem_u in soc.v: 16384 words
 
 
 def sections(elf):

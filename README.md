@@ -1,7 +1,7 @@
 # A RISC-V CPU, from single cycle to running C on an FPGA
 
-A five-stage pipelined **RV32IM** RISC-V core in Verilog, inside a small SoC (16 KB data
-memory, address decoder, UART). It runs C programs without an operating system, in
+A five-stage pipelined **RV32IM** RISC-V core in Verilog, inside a small SoC (64 KB
+instruction and 64 KB data memory in block RAM, address decoder, UART). It runs C programs without an operating system, in
 simulation and on a **PYNQ-Z2** board, where a bootloader loads programs over the serial
 line. Every test compares the pipeline bit for bit with the frozen single-cycle CPU it
 started from.

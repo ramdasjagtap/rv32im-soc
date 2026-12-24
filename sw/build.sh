@@ -23,7 +23,7 @@ OBJDUMP=${RV_PREFIX:-riscv64-unknown-elf-}objdump
 MARCH=${MARCH:-rv32i}
 BOOT=${BOOT:-0}
 LINK=sw/link.ld
-[ "$BOOT" = 1 ] && LINK=sw/link_boot.ld && export IMEM_WORDS=384
+[ "$BOOT" = 1 ] && LINK=sw/link_boot.ld && export IMEM_WORDS=16256
 ARCH=$MARCH
 [[ $ARCH == *zicsr* ]] || ARCH=${ARCH}_zicsr
 CFLAGS="-march=$ARCH -mabi=ilp32 -O2 -ffreestanding -fno-builtin -nostdlib -nostartfiles
