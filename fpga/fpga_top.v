@@ -18,7 +18,9 @@ module fpga_top #(
     input        spi_miso,
     inout        i2c_scl,
     inout        i2c_sda,
-    output       pwm_pin
+    output       pwm_pin,
+    input  [5:0] ain_p,     // A0-- A5 channel
+    input  [5:0] ain_n      // minus side of each
 );
 
     localparam CLKS_PER_BIT = 434;
@@ -37,17 +39,46 @@ module fpga_top #(
     wire [31:0] drive;
     wire i2c_scl_o, i2c_sda_i, i2c_sda_o;
     wire [3:0] pwm_out, pwm_en;
+    wire adc_eoc, adc_den, adc_drdy;
+    wire [ 4:0] adc_channel;
+    wire [ 6:0] adc_daddr;
+    wire [15:0] adc_dout;
+    wire [15:0] vauxp, vauxn;
 
-    assign drive    = gpio_out & gpio_dir;
-    assign led4     = (drive[10:8] & (~pwm_en[2:0])) | pwm_out[2:0];
-    assign pwm_pin  = pwm_out[3];
-    assign led5     = drive[13:11];
-    assign reset    = r2;
-    assign io_rdata = 0;
-    assign arst     = btn0 | ~locked;
-    assign gpio_in  = {18'b0, drive[13:11], drive[10:8], 3'b0, sw[1:0], btn[3:1]};
-    assign i2c_scl  = i2c_scl_o ? 1'bz : 1'b0;
-    assign i2c_sda  = i2c_sda_o ? 1'bz : 1'b0;
+    assign drive        = gpio_out & gpio_dir;
+    assign led4         = (drive[10:8] & (~pwm_en[2:0])) | pwm_out[2:0];
+    assign pwm_pin      = pwm_out[3];
+    assign led5         = drive[13:11];
+    assign reset        = r2;
+    assign io_rdata     = 0;
+    assign arst         = btn0 | ~locked;
+    assign gpio_in      = {18'b0, drive[13:11], drive[10:8], 3'b0, sw[1:0], btn[3:1]};
+    assign i2c_scl      = i2c_scl_o ? 1'bz : 1'b0;
+    assign i2c_sda      = i2c_sda_o ? 1'bz : 1'b0;
+
+    assign vauxp[0]     = 1'b0;
+    assign vauxp[1]     = ain_p[0];
+    assign vauxp[4:2]   = 3'b0;
+    assign vauxp[5]     = ain_p[4];
+    assign vauxp[6]     = ain_p[2];
+    assign vauxp[8:7]   = 2'b0;
+    assign vauxp[9]     = ain_p[1];
+    assign vauxp[12:10] = 3'b0;
+    assign vauxp[13]    = ain_p[5];
+    assign vauxp[14]    = 1'b0;
+    assign vauxp[15]    = ain_p[3];
+
+    assign vauxn[0]     = 1'b0;
+    assign vauxn[1]     = ain_n[0];
+    assign vauxn[4:2]   = 3'b0;
+    assign vauxn[5]     = ain_n[4];
+    assign vauxn[6]     = ain_n[2];
+    assign vauxn[8:7]   = 2'b0;
+    assign vauxn[9]     = ain_n[1];
+    assign vauxn[12:10] = 3'b0;
+    assign vauxn[13]    = ain_n[5];
+    assign vauxn[14]    = 1'b0;
+    assign vauxn[15]    = ain_n[3];
 
     always @(posedge clk) begin
         if (reset) led3 <= 0;
@@ -130,8 +161,38 @@ module fpga_top #(
         .i2c_sda_o(i2c_sda_o),
         .i2c_scl_o(i2c_scl_o),
         .pwm_out(pwm_out),
-        .pwm_en(pwm_en)
+        .pwm_en(pwm_en),
+        .adc_eoc(adc_eoc),
+        .adc_channel(adc_channel),
+        .adc_den(adc_den),
+        .adc_daddr(adc_daddr),
+        .adc_drdy(adc_drdy),
+        .adc_dout(adc_dout)
     );
 
+    XADC #(
+        .INIT_40(16'h0000),
+        .INIT_41(16'h2FFE),
+        .INIT_42(16'h0400),
+        .INIT_48(16'h0101),
+        .INIT_49(16'hA262)
+    ) xadc (
+        .DCLK(clk),
+        .RESET(reset),
+        .DADDR(adc_daddr),
+        .DEN(adc_den),
+        .DWE(1'b0),
+        .DI(16'b0),
+        .DO(adc_dout),
+        .DRDY(adc_drdy),
+        .EOC(adc_eoc),
+        .CHANNEL(adc_channel),
+        .VAUXP(vauxp),
+        .VAUXN(vauxn),
+        .VP(1'b0),
+        .VN(1'b0),
+        .CONVST(1'b0),
+        .CONVSTCLK(1'b0)
+    );
 
 endmodule
