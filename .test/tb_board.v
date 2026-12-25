@@ -30,6 +30,10 @@
 //   +light               print how long each colour of LD4 was on in every ms (PWM, step 14a)
 //   +ax=N               the sensor is tilted: raw x acceleration N (16384 = 1 g)
 //   +ax_at=T +ax_to=M    ... and turned to M at T ms
+//   +a0=N               the analog input A0 (step 16a): N = 0..4095 for 0..3.3 V (default 0)
+//   +a0_at=T +a0_to=M    ... and turned to M at T ms
+//   +a0_noise=K          the samples jump between N + K and N - K, as a noisy input does
+//   +temp=N              the raw chip temperature (default 2472 = 31.00 degrees C)
 //   +spi_loop            a loop-back wire instead: MISO = MOSI (JB pin 2 to pin 3)
 // If the program used the SPI, a summary of the flash commands is printed at the end.
 //   make fpga-sim PROG=rgb ARGS="+sw=1 +sw_at=3 +sw_to=2 +press=2 +ms=6"
@@ -54,7 +58,8 @@ module tb_board #(parameter TEXT_HEX = "", DATA_HEX = "");
       .sysclk(sysclk), .btn0(btn0), .led(led), .uart_tx(uart_tx), .uart_rx(uart_rx),
       .btn(btn), .sw(sw), .led4(led4), .led5(led5),
       .spi_sclk(spi_sclk), .spi_mosi(spi_mosi), .spi_cs_n(spi_cs_n), .spi_miso(spi_miso),
-      .i2c_scl(i2c_scl), .i2c_sda(i2c_sda), .pwm_pin(pwm_pin));
+      .i2c_scl(i2c_scl), .i2c_sda(i2c_sda), .pwm_pin(pwm_pin),
+      .ain_p(6'b000001), .ain_n(6'b0));
 
   // ---------------- the MPU6050 on Pmod JB (step 12c) ----------------
   // +no_mpu: not plugged in (its SCL never moves, so it never answers)
@@ -67,6 +72,23 @@ module tb_board #(parameter TEXT_HEX = "", DATA_HEX = "");
     #1 if ($value$plusargs("ax=%d", ax0)) begin mpu.sample[0] = ax0[15:8]; mpu.sample[1] = ax0[7:0]; end
     if ($value$plusargs("ax_at=%d", ax_at) && $value$plusargs("ax_to=%d", ax_to)) begin
       #(ax_at * 1_000_000.0); mpu.sample[0] = ax_to[15:8]; mpu.sample[1] = ax_to[7:0];
+    end
+  end
+
+  // ---------------- the analog input A0 (step 16a) ----------------
+  integer a0 = 0, a0_at, a0_to, a0_noise = 0, temp;
+  integer a0_n = 0;
+  always @(posedge dut.xadc.EOC) if (dut.xadc.CHANNEL == 17) begin
+    a0_n = a0_n + 1;                                    // for the NEXT sample of A0
+    dut.xadc.level[17] = a0 + ((a0_n % 2) ? a0_noise : -a0_noise);
+  end
+  initial begin
+    #1 if ($value$plusargs("temp=%d", temp)) dut.xadc.level[0] = temp;
+    if (!$value$plusargs("a0_noise=%d", a0_noise)) a0_noise = 0;
+    if (!$value$plusargs("a0=%d", a0)) a0 = 0;
+    dut.xadc.level[17] = a0;
+    if ($value$plusargs("a0_at=%d", a0_at) && $value$plusargs("a0_to=%d", a0_to)) begin
+      #(a0_at * 1_000_000.0); a0 = a0_to;
     end
   end
 
