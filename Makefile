@@ -30,6 +30,9 @@
 #   make test-soc-i2c    the I2C master inside the soc at 0x1000_5000 with the MPU6050 model, step 12c-1 (.test/i2c/i2c_soc.S)
 #   make test-irq-intc   the interrupt controller inside the soc at 0x1000_6000, step 13b-2 (.test/irq/irq_intc.S)
 #   make test-intc       unit test for code/intc.v, the interrupt controller, step 13b-1
+#   make test-adc        unit test for code/adc.v, the block that reads the XADC, step 16a-1
+#   make test-soc-adc    the ADC block inside your soc, with its interrupt, step 16a-2
+#   make test-fpga-adc   the XADC and the pins A0..A5 in fpga_top.v, step 16a-3
 #   make test-pwm        unit test for code/pwm.v, four PWM channels, step 14a-1
 #   make test-soc-pwm    the PWM block inside the soc at 0x1000_7000, step 14a-2 (.test/pwm/pwm_soc.S)
 #   make test-fade       sw/examples/fade.c on the board simulation: LD4 fades by PWM, step 14a-3
@@ -112,7 +115,7 @@ VLOG     ?= vlog
 VSIM     ?= vsim
 GTKWAVE  ?= gtkwave
 
-.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-csr test-trap test-precise test-timer test-soc-timer test-irq test-irq-uart test-demo test-gpio test-soc-gpio test-rgb test-irq-gpio test-buttons test-spi test-spi-irq test-soc-spi test-flash test-flash-rw test-i2c-master test-i2c test-i2c-irq test-soc-i2c test-irq-bus test-intc test-irq-intc test-pwm test-soc-pwm test-fade test-tilt check-bram test-mpu test-imu test-imu-irq test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart test-fpga-top wave-fpga-top fpga fpga-sim fpga-program fpga-hex test-imem-write test-boot fpga-boot boot-sim load boot-hex boot-prog
+.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-csr test-trap test-precise test-timer test-soc-timer test-irq test-irq-uart test-demo test-gpio test-soc-gpio test-rgb test-irq-gpio test-buttons test-spi test-spi-irq test-soc-spi test-flash test-flash-rw test-i2c-master test-i2c test-i2c-irq test-soc-i2c test-irq-bus test-intc test-irq-intc test-pwm test-soc-pwm test-fade test-tilt test-adc test-soc-adc test-fpga-adc check-bram test-mpu test-imu test-imu-irq test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart test-fpga-top wave-fpga-top fpga fpga-sim fpga-program fpga-hex test-imem-write test-boot fpga-boot boot-sim load boot-hex boot-prog
 .PHONY: bench bench-sim programs syn syn-vivado syn-quartus syn-yosys bench-report bench-clean
 
 all: test
@@ -230,6 +233,16 @@ test-tilt:
 
 check-bram:
 	$(TEST_DIR)/check_bram.sh
+
+test-adc:
+	$(IVERILOG) -g2012 -Wall -Wno-timescale -s tb_adc -o tb_adc.vvp $(TEST_DIR)/tb_adc.v $(CODE_DIR)/adc.v
+	$(VVP) -n tb_adc.vvp $(ARGS)
+
+test-soc-adc:
+	$(TEST_DIR)/run_soc_adc.sh
+
+test-fpga-adc:
+	$(TEST_DIR)/run_fpga_adc.sh
 
 test-pwm:
 	$(IVERILOG) -g2012 -Wall -Wno-timescale -s tb_pwm -o tb_pwm.vvp $(TEST_DIR)/tb_pwm.v $(CODE_DIR)/pwm.v

@@ -9,7 +9,8 @@ module addr_decoder (
     output wire        is_spi,
     output wire        is_i2c,
     output wire        is_intc,
-    output wire        is_pwm
+    output wire        is_pwm,
+    output wire        is_adc
 );
 
     assign is_ram   = (addr[31:16] == 16'h0001);
@@ -22,5 +23,6 @@ module addr_decoder (
     assign is_i2c   = (addr[31:12] == 20'h10005);
     assign is_intc  = (addr[31:12] == 20'h10006);
     assign is_pwm   = (addr[31:12] == 20'h10007);
+    assign is_adc   = (addr[31:12] == 20'h10008);
 
 endmodule

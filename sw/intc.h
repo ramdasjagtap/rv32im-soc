@@ -18,6 +18,7 @@
 #define IRQ_GPIO     2u
 #define IRQ_SPI      3u
 #define IRQ_I2C      4u
+#define IRQ_ADC      6u
 
 #define INTC_BIT(n)  (1u << (n))              /* INTC_ENABLE |= INTC_BIT(IRQ_I2C); */
 

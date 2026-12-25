@@ -19,4 +19,4 @@ if ! iverilog -g2012 -Wall -o "$OUT/soc_pwm.vvp" .test/tb_soc_pwm.v "$CODE"/*.v 
 fi
 warn=$(grep -E "^$CODE/.*warning" "$OUT/soc_pwm_compile.log" | grep -v -E "timescale|inherited|sensitive to all" | sort -u)
 [ -n "$warn" ] && { echo "WARNINGS in $CODE/ :"; echo "$warn" | sed 's/^/  /'; echo; }
-vvp -n "$OUT/soc_pwm.vvp" +hex="$OUT/pwm_soc.hex" | grep -a -v '\$finish called'
+vvp -n "$OUT/soc_pwm.vvp" +hex="$OUT/pwm_soc.hex" | grep -a -v -E '\$finish called|Not enough words in the file'

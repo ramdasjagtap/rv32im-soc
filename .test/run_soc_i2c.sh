@@ -19,4 +19,4 @@ if ! iverilog -g2012 -Wall -s tb_soc_i2c -o "$OUT/soc_i2c.vvp" .test/tb_soc_i2c.
 fi
 warn=$(grep -E "^$CODE/.*warning" "$OUT/soc_i2c_compile.log" | grep -v -E "timescale|inherited|sensitive to all" | sort -u)
 [ -n "$warn" ] && { echo "WARNINGS in $CODE/ :"; echo "$warn" | sed 's/^/  /'; echo; }
-vvp -n "$OUT/soc_i2c.vvp" +hex="$OUT/i2c_soc.hex" | grep -a -v '\$finish called'
+vvp -n "$OUT/soc_i2c.vvp" +hex="$OUT/i2c_soc.hex" | grep -a -v -E '\$finish called|Not enough words in the file'

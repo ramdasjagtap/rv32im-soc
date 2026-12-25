@@ -62,6 +62,24 @@ set_property -dict {PACKAGE_PIN W13 IOSTANDARD LVCMOS33 PULLUP true} [get_ports 
 ## Channel 3 has its own pin, for a servo's signal wire: JB pin 8 (W16). Pin 7 (V16) is free.
 ## A servo needs its own 5 V supply; join its GND with JB pin 11. Never power it from the Pmod.
 set_property -dict {PACKAGE_PIN W16 IOSTANDARD LVCMOS33} [get_ports pwm_pin]
+
+## Analog inputs (step 16a-3): the Arduino header pins A0..A5, to the XADC through the board's
+## resistor dividers (3.3 V at the pin = 1 V at the XADC). NEVER more than 3.3 V on them.
+##   ain_p[0] A0 = VAUX1    ain_p[1] A1 = VAUX9    ain_p[2] A2 = VAUX6
+##   ain_p[3] A3 = VAUX15   ain_p[4] A4 = VAUX5    ain_p[5] A5 = VAUX13
+set_property -dict {PACKAGE_PIN E17 IOSTANDARD LVCMOS33} [get_ports {ain_p[0]}]
+set_property -dict {PACKAGE_PIN D18 IOSTANDARD LVCMOS33} [get_ports {ain_n[0]}]
+set_property -dict {PACKAGE_PIN E18 IOSTANDARD LVCMOS33} [get_ports {ain_p[1]}]
+set_property -dict {PACKAGE_PIN E19 IOSTANDARD LVCMOS33} [get_ports {ain_n[1]}]
+set_property -dict {PACKAGE_PIN K14 IOSTANDARD LVCMOS33} [get_ports {ain_p[2]}]
+set_property -dict {PACKAGE_PIN J14 IOSTANDARD LVCMOS33} [get_ports {ain_n[2]}]
+set_property -dict {PACKAGE_PIN K16 IOSTANDARD LVCMOS33} [get_ports {ain_p[3]}]
+set_property -dict {PACKAGE_PIN J16 IOSTANDARD LVCMOS33} [get_ports {ain_n[3]}]
+set_property -dict {PACKAGE_PIN J20 IOSTANDARD LVCMOS33} [get_ports {ain_p[4]}]
+set_property -dict {PACKAGE_PIN H20 IOSTANDARD LVCMOS33} [get_ports {ain_n[4]}]
+set_property -dict {PACKAGE_PIN G19 IOSTANDARD LVCMOS33} [get_ports {ain_p[5]}]
+set_property -dict {PACKAGE_PIN G20 IOSTANDARD LVCMOS33} [get_ports {ain_n[5]}]
+
 ## The button and uart_rx are asynchronous to the 50 MHz clock (they go through 2
 ## flip-flops inside), and the LEDs and uart_tx are far slower than a clock period:
 ## no input/output timing to check on these pins.

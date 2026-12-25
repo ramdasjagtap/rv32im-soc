@@ -22,7 +22,13 @@ module soc #(
     output             i2c_scl_o,
     output             i2c_sda_o,
     output wire [ 3:0] pwm_out,
-    output wire [ 3:0] pwm_en
+    output wire [ 3:0] pwm_en,
+    input              adc_eoc,
+    input       [ 4:0] adc_channel,
+    output             adc_den,
+    output      [ 6:0] adc_daddr,
+    input              adc_drdy,
+    input       [15:0] adc_dout
 );
 
     wire [31:0] Instr, ReadData;
@@ -36,7 +42,7 @@ module soc #(
     wire [31:0] timer_rdata;
     wire irq_timer, irq_ext;
     wire [31:0] gpio_rdata, spi_rdata, intc_rdata, pwm_rdata;
-    wire is_gpio, is_spi, is_intc, is_pwm;
+    wire is_gpio, is_spi, is_intc, is_pwm, is_adc;
     wire uart_irq, gpio_irq, spi_irq, i2c_irq;
     wire        is_i2c;
     wire [31:0] i2c_rdata;
@@ -44,8 +50,10 @@ module soc #(
     wire [31:0] dev_rdata;
     reg  [31:0] dev_q;
     reg         ram_q;
+    wire [31:0] adc_rdata;
+    wire        adc_irq;
 
-    assign dev_rdata = is_uart ? rdata : is_timer ? timer_rdata :is_gpio ? gpio_rdata: is_spi ? spi_rdata: is_i2c ? i2c_rdata: is_intc? intc_rdata: is_pwm? pwm_rdata: is_io ? io_rdata : 32'b0;
+    assign dev_rdata = is_uart ? rdata : is_timer ? timer_rdata :is_gpio ? gpio_rdata: is_spi ? spi_rdata: is_i2c ? i2c_rdata: is_intc? intc_rdata: is_pwm? pwm_rdata: is_adc? adc_rdata: is_io ? io_rdata : 32'b0;
     assign ReadData = ram_q ? ram_data : dev_q;
     assign io_wdata = WriteData;
     assign io_addr = ALUResult;
@@ -118,7 +126,8 @@ module soc #(
         .is_spi(is_spi),
         .is_i2c(is_i2c),
         .is_intc(is_intc),
-        .is_pwm(is_pwm)
+        .is_pwm(is_pwm),
+        .is_adc(is_adc)
     );
 
     uart #(
@@ -189,7 +198,7 @@ module soc #(
         .addr(io_addr[3:0]),
         .wdata(io_wdata),
         .rdata(intc_rdata),
-        .src({27'b0, i2c_irq, spi_irq, gpio_irq, uart_irq, 1'b0}),
+        .src({25'b0, adc_irq, 1'b0, i2c_irq, spi_irq, gpio_irq, uart_irq, 1'b0}),
         .irq(irq_ext)
     );
 
@@ -203,6 +212,23 @@ module soc #(
         .rdata(pwm_rdata),
         .pwm_out(pwm_out),
         .pwm_en(pwm_en)
+    );
+
+    adc ad (
+        .clk(clk),
+        .reset(reset),
+        .sel(is_adc),
+        .we(MemWrite),
+        .addr(io_addr[5:0]),
+        .wdata(io_wdata),
+        .rdata(adc_rdata),
+        .irq(adc_irq),
+        .eoc(adc_eoc),
+        .channel(adc_channel),
+        .den(adc_den),
+        .daddr(adc_daddr),
+        .drdy(adc_drdy),
+        .dout(adc_dout)
     );
 
 endmodule
