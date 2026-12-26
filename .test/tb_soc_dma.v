@@ -81,13 +81,20 @@ module tb_soc_dma;
     end
     case (exit_code)
       -1: bad("the program never wrote EXIT: see .test/out/dma_soc.dis");
-      0:  ok($sformatf("dma_soc.S: all 6 tests passed in the soc (%0d cycles)", cycles));
+      0:  ok($sformatf("dma_soc.S: all 7 tests passed in the soc (%0d cycles)", cycles));
       1:  bad("test 1: STATUS must be 0, and RAM, DEV, COUNT must read back (is_dma? dma_rdata in dev_rdata?)");
       2:  bad("test 2: DONE never came, or a RAM store or load of the CPU went wrong while DMA used the bus (is_ram must come from ALUResult: Q94)");
       3:  bad("test 3: a GPIO, PWM or RAM value was wrong while DMA worked, or DONE never came (cpu_dev with MemRead AND MemWrite? the CPU goes first? ready[2]?)");
       4:  bad("test 4: the 100 bytes from the SPI are not all right in RAM (port B connected? bus_rdata = dev_rdata, not dev_q?)");
       5:  bad("test 5: exactly one interrupt with CLAIM = 5 (dma_irq at bit 5 of src in intc?)");
       6:  bad("test 6: COUNT = 0 must do nothing");
+      8'h71: bad("test 7: DMA cannot write to the GPIO (.we(bus_we)?)");
+      8'h72: bad("test 7: DMA cannot write to the I2C (.we(bus_we)?)");
+      8'h73: bad("test 7: DMA cannot write to the SPI (.we(bus_we)?)");
+      8'h74: bad("test 7: DMA cannot write to the timer (.we(bus_we)?)");
+      8'h75: bad("test 7: DMA cannot write to the interrupt controller (.we(bus_we)?)");
+      8'h76: bad("test 7: DMA cannot write to the PWM (.we(bus_we)?)");
+      8'h77: bad("test 7: DMA cannot write to the ADC block (.we(bus_we)?)");
       default: bad($sformatf("the program reported %0d", exit_code));
     endcase
     if (exit_code == 0 || exit_code >= 4) begin

@@ -8,6 +8,7 @@
 #   test 4: all 100 bytes are right, and their neighbours did not change
 #   test 5: exactly one interrupt, mcause 0x8000000B, CLAIM = 5
 #   test 6: COUNT = 0 does nothing
+#   test 7: DMA can write to every device: one byte (1) to a register of each
 
 .equ EXIT, 0x10000004
 .equ UART, 0x10001000
@@ -192,7 +193,44 @@ _start:
   bnez  t1, 12b
   lw    t0, 0x10(s0)
   EXPECT t0, 0, 6
-  mv    a1, s6
+# ---- test 7
+  li    t1, WORK
+  li    t0, 1
+  sb    t0, 0(t1)
+  li    s7, WORK+16
+  li    t0, GPIO+0x00            # OUT
+  sw    t0, 0(s7)
+  li    t0, 0x10005000+0x0C      # I2C IRQ
+  sw    t0, 4(s7)
+  li    t0, SPI+0x08             # CTRL
+  sw    t0, 8(s7)
+  li    t0, 0x10002000+0x08      # TIMER mtimecmp low
+  sw    t0, 12(s7)
+  li    t0, INTC+0x04            # ENABLE
+  sw    t0, 16(s7)
+  li    t0, PWM+0x10             # DUTY0
+  sw    t0, 20(s7)
+  li    t0, 0x10008000+0x04      # ADC IRQ_EN
+  sw    t0, 24(s7)
+  sw    zero, 28(s7)
+  li    a0, 0x71                 # 0x71, 0x72, ...: which device failed
+13:lw   s5, 0(s7)
+  beqz  s5, 15f
+  sw    t1, 0x00(s0)
+  sw    s5, 0x04(s0)
+  li    t0, 1
+  sw    t0, 0x08(s0)
+  sw    t0, 0x0C(s0)             # START, ready wire 0 (always 1)
+  li    t2, 30
+14:addi t2, t2, -1
+  bnez  t2, 14b
+  lw    t0, 0(s5)
+  li    t2, 1
+  bne   t0, t2, exit
+  addi  a0, a0, 1
+  addi  s7, s7, 4
+  j     13b
+15:
   li    a0, 0
 exit:
   li    t0, EXIT
