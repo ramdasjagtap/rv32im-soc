@@ -4,6 +4,8 @@
 receives a program over `uart_rx`, stores its code at 0x200 (imem's write port) and its
 data at 0x0001_0000, answers `K` and jumps to it (`E` if the checksum is wrong).
 
+![What happens after reset](../docs/img/ds_boot.svg)
+
 ```
 make boot-sim PROG=fib         simulation: the bootloader in fpga_top, fib sent at 115200 baud
 make fpga-boot                 the bitstream with the bootloader (once, about 2 minutes)

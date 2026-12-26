@@ -9,7 +9,8 @@ was then.
 - a second bus master: `soc.v` has an arbiter, the CPU goes first and never waits; `MemRead` comes
   out of `riscv.v`; `dmem.v` has a second port; `uart.v` and `spi.v` say `ready`
 - `sw/dma.h`, `sw/examples/dma_print.c`: 43 characters while the CPU is free for more than 99.9 %
-- the datasheet, `docs/DATASHEET.md`
+- the datasheet, `docs/DATASHEET.md`, with figures (`docs/figures/datasheet_figures.py`) and a comparison
+  with an ATmega328P and an STM32F103C8
 - tests: `make test-dma-regs`, `test-dma-tx`, `test-dma-rx`, `test-dmem-b`, `test-memread`,
   `test-soc-dma`, `test-dma-print`
 - simulation only, not on the board yet

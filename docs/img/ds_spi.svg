@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="980" height="420" role="img"><title>An SPI transfer in mode 0, and the clock in the four modes</title><defs><marker id="m1f5f9e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f5f9e"/></marker><marker id="m55616e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#55616e"/></marker><marker id="me3b9b5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e3b9b5"/></marker></defs><rect x="1" y="1" width="978" height="418" rx="12" fill="#ffffff" stroke="#c9d1d9" stroke-width="1.5"/>
+<text x="24" y="30" font-size="16" fill="#1b2733" text-anchor="start" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">One byte in mode 0</text>
+<polyline points="240,44 240,228" fill="none" stroke="#e3b9b5" stroke-width="1.2" stroke-dasharray="6 5"/>
+<polyline points="320,44 320,228" fill="none" stroke="#e3b9b5" stroke-width="1.2" stroke-dasharray="6 5"/>
+<polyline points="400,44 400,228" fill="none" stroke="#e3b9b5" stroke-width="1.2" stroke-dasharray="6 5"/>
+<polyline points="480,44 480,228" fill="none" stroke="#e3b9b5" stroke-width="1.2" stroke-dasharray="6 5"/>
+<polyline points="560,44 560,228" fill="none" stroke="#e3b9b5" stroke-width="1.2" stroke-dasharray="6 5"/>
+<polyline points="640,44 640,228" fill="none" stroke="#e3b9b5" stroke-width="1.2" stroke-dasharray="6 5"/>
+<polyline points="720,44 720,228" fill="none" stroke="#e3b9b5" stroke-width="1.2" stroke-dasharray="6 5"/>
+<polyline points="800,44 800,228" fill="none" stroke="#e3b9b5" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="100" y="78" font-size="14" fill="#55616e" text-anchor="end" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">CS</text>
+<polyline points="120,58 160,58 160,84 200,84 240,84 280,84 320,84 360,84 400,84 440,84 480,84 520,84 560,84 600,84 640,84 680,84 720,84 760,84 800,84 840,84 880,84 880,58 920,58" fill="none" stroke="#55616e" stroke-width="2.4"/>
+<text x="100" y="124" font-size="14" fill="#1f5f9e" text-anchor="end" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">SCLK</text>
+<polyline points="120,130 160,130 200,130 240,130 240,104 280,104 280,130 320,130 320,104 360,104 360,130 400,130 400,104 440,104 440,130 480,130 480,104 520,104 520,130 560,130 560,104 600,104 600,130 640,130 640,104 680,104 680,130 720,130 720,104 760,104 760,130 800,130 800,104 840,104 840,130 880,130 920,130" fill="none" stroke="#1f5f9e" stroke-width="2.4"/>
+<text x="100" y="169" font-size="14" fill="#a8690a" text-anchor="end" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">MOSI</text>
+<rect x="202" y="150" width="76" height="28" rx="5" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.4"/>
+<text x="240" y="169" font-size="13" fill="#a8690a" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bit 7</text>
+<rect x="282" y="150" width="76" height="28" rx="5" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.4"/>
+<text x="320" y="169" font-size="13" fill="#a8690a" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bit 6</text>
+<rect x="362" y="150" width="76" height="28" rx="5" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.4"/>
+<text x="400" y="169" font-size="13" fill="#a8690a" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bit 5</text>
+<rect x="442" y="150" width="76" height="28" rx="5" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.4"/>
+<text x="480" y="169" font-size="13" fill="#a8690a" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bit 4</text>
+<rect x="522" y="150" width="76" height="28" rx="5" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.4"/>
+<text x="560" y="169" font-size="13" fill="#a8690a" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bit 3</text>
+<rect x="602" y="150" width="76" height="28" rx="5" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.4"/>
+<text x="640" y="169" font-size="13" fill="#a8690a" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bit 2</text>
+<rect x="682" y="150" width="76" height="28" rx="5" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.4"/>
+<text x="720" y="169" font-size="13" fill="#a8690a" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bit 1</text>
+<rect x="762" y="150" width="76" height="28" rx="5" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.4"/>
+<text x="800" y="169" font-size="13" fill="#a8690a" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bit 0</text>
+<text x="100" y="215" font-size="14" fill="#2b7a46" text-anchor="end" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">MISO</text>
+<rect x="202" y="196" width="76" height="28" rx="5" fill="#dcefe2" stroke="#2b7a46" stroke-width="1.4"/>
+<text x="240" y="215" font-size="13" fill="#2b7a46" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bit 7</text>
+<rect x="282" y="196" width="76" height="28" rx="5" fill="#dcefe2" stroke="#2b7a46" stroke-width="1.4"/>
+<text x="320" y="215" font-size="13" fill="#2b7a46" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bit 6</text>
+<rect x="362" y="196" width="76" height="28" rx="5" fill="#dcefe2" stroke="#2b7a46" stroke-width="1.4"/>
+<text x="400" y="215" font-size="13" fill="#2b7a46" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bit 5</text>
+<rect x="442" y="196" width="76" height="28" rx="5" fill="#dcefe2" stroke="#2b7a46" stroke-width="1.4"/>
+<text x="480" y="215" font-size="13" fill="#2b7a46" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bit 4</text>
+<rect x="522" y="196" width="76" height="28" rx="5" fill="#dcefe2" stroke="#2b7a46" stroke-width="1.4"/>
+<text x="560" y="215" font-size="13" fill="#2b7a46" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bit 3</text>
+<rect x="602" y="196" width="76" height="28" rx="5" fill="#dcefe2" stroke="#2b7a46" stroke-width="1.4"/>
+<text x="640" y="215" font-size="13" fill="#2b7a46" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bit 2</text>
+<rect x="682" y="196" width="76" height="28" rx="5" fill="#dcefe2" stroke="#2b7a46" stroke-width="1.4"/>
+<text x="720" y="215" font-size="13" fill="#2b7a46" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bit 1</text>
+<rect x="762" y="196" width="76" height="28" rx="5" fill="#dcefe2" stroke="#2b7a46" stroke-width="1.4"/>
+<text x="800" y="215" font-size="13" fill="#2b7a46" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bit 0</text>
+<text x="200" y="252" font-size="13.5" fill="#55616e" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Both sides read the bit at the red lines (rising edge) and change it at the falling edge. The highest bit goes first.</text>
+<text x="24" y="292" font-size="16" fill="#1b2733" text-anchor="start" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">The clock in the four modes</text>
+<text x="24" y="333" font-size="14" fill="#1b2733" text-anchor="start" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">mode 0</text>
+<text x="24" y="349" font-size="11.5" fill="#55616e" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">CPOL 0, CPHA 0</text>
+<polyline points="142,340 164,340 186,340 186,318 208,318 208,340 230,340 230,318 252,318 252,340 274,340 274,318 296,318 296,340 318,340 318,318 340,318 340,340 362,340 362,318 384,318 384,340 406,340 428,340 450,340" fill="none" stroke="#1f5f9e" stroke-width="2.2"/>
+<circle cx="186" cy="329" r="4" fill="#b3261e"/>
+<circle cx="230" cy="329" r="4" fill="#b3261e"/>
+<circle cx="274" cy="329" r="4" fill="#b3261e"/>
+<circle cx="318" cy="329" r="4" fill="#b3261e"/>
+<circle cx="362" cy="329" r="4" fill="#b3261e"/>
+<text x="504" y="333" font-size="14" fill="#1b2733" text-anchor="start" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">mode 1</text>
+<text x="504" y="349" font-size="11.5" fill="#55616e" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">CPOL 0, CPHA 1</text>
+<polyline points="622,340 644,340 666,340 666,318 688,318 688,340 710,340 710,318 732,318 732,340 754,340 754,318 776,318 776,340 798,340 798,318 820,318 820,340 842,340 842,318 864,318 864,340 886,340 908,340 930,340" fill="none" stroke="#1f5f9e" stroke-width="2.2"/>
+<circle cx="688" cy="329" r="4" fill="#b3261e"/>
+<circle cx="732" cy="329" r="4" fill="#b3261e"/>
+<circle cx="776" cy="329" r="4" fill="#b3261e"/>
+<circle cx="820" cy="329" r="4" fill="#b3261e"/>
+<circle cx="864" cy="329" r="4" fill="#b3261e"/>
+<text x="24" y="385" font-size="14" fill="#1b2733" text-anchor="start" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">mode 2</text>
+<text x="24" y="401" font-size="11.5" fill="#55616e" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">CPOL 1, CPHA 0</text>
+<polyline points="142,370 164,370 186,370 186,392 208,392 208,370 230,370 230,392 252,392 252,370 274,370 274,392 296,392 296,370 318,370 318,392 340,392 340,370 362,370 362,392 384,392 384,370 406,370 428,370 450,370" fill="none" stroke="#1f5f9e" stroke-width="2.2"/>
+<circle cx="186" cy="381" r="4" fill="#b3261e"/>
+<circle cx="230" cy="381" r="4" fill="#b3261e"/>
+<circle cx="274" cy="381" r="4" fill="#b3261e"/>
+<circle cx="318" cy="381" r="4" fill="#b3261e"/>
+<circle cx="362" cy="381" r="4" fill="#b3261e"/>
+<text x="504" y="385" font-size="14" fill="#1b2733" text-anchor="start" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">mode 3</text>
+<text x="504" y="401" font-size="11.5" fill="#55616e" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">CPOL 1, CPHA 1</text>
+<polyline points="622,370 644,370 666,370 666,392 688,392 688,370 710,370 710,392 732,392 732,370 754,370 754,392 776,392 776,370 798,370 798,392 820,392 820,370 842,370 842,392 864,392 864,370 886,370 908,370 930,370" fill="none" stroke="#1f5f9e" stroke-width="2.2"/>
+<circle cx="688" cy="381" r="4" fill="#b3261e"/>
+<circle cx="732" cy="381" r="4" fill="#b3261e"/>
+<circle cx="776" cy="381" r="4" fill="#b3261e"/>
+<circle cx="820" cy="381" r="4" fill="#b3261e"/>
+<circle cx="864" cy="381" r="4" fill="#b3261e"/>
+<text x="945" y="292" font-size="13" fill="#b3261e" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">● = the bit is read</text>
+</svg>

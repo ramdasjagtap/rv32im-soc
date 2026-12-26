@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" width="980" height="470" role="img"><title>Memory map: program memory, data memory and the device pages</title><defs><marker id="m1f5f9e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f5f9e"/></marker><marker id="m2b7a46" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b7a46"/></marker><marker id="mc9d1d9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c9d1d9"/></marker></defs><rect x="1" y="1" width="978" height="468" rx="12" fill="#ffffff" stroke="#c9d1d9" stroke-width="1.5"/>
+<text x="255" y="32" font-size="15" fill="#55616e" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">the whole address space</text>
+<text x="560" y="32" font-size="15" fill="#55616e" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">the two memories</text>
+<text x="850" y="32" font-size="15" fill="#55616e" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">the device pages</text>
+<rect x="150" y="50" width="210" height="60" rx="7" fill="#eef1f4" stroke="#6b7785" stroke-width="1.8"/>
+<text x="255.0" y="76.6" font-size="16" fill="#6b7785" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">unused</text>
+<text x="255.0" y="94.6" font-size="13" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">reads 0</text>
+<rect x="150" y="116" width="210" height="74" rx="7" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="255.0" y="149.6" font-size="16" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">devices</text>
+<text x="255.0" y="167.6" font-size="13" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">10 pages of 4 KB</text>
+<text x="140" y="129" font-size="13" fill="#55616e" text-anchor="end" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">0x1000_0000</text>
+<rect x="150" y="196" width="210" height="120" rx="7" fill="#eef1f4" stroke="#6b7785" stroke-width="1.8"/>
+<text x="255.0" y="252.6" font-size="16" fill="#6b7785" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">unused</text>
+<text x="255.0" y="270.6" font-size="13" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">reads 0</text>
+<text x="140" y="209" font-size="13" fill="#55616e" text-anchor="end" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">0x0002_0000</text>
+<rect x="150" y="322" width="210" height="56" rx="7" fill="#dcefe2" stroke="#2b7a46" stroke-width="1.8"/>
+<text x="255.0" y="346.6" font-size="16" fill="#2b7a46" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">data memory</text>
+<text x="255.0" y="364.6" font-size="13" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">64 KB</text>
+<text x="140" y="335" font-size="13" fill="#55616e" text-anchor="end" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">0x0001_0000</text>
+<rect x="150" y="384" width="210" height="56" rx="7" fill="#dbe9f8" stroke="#1f5f9e" stroke-width="1.8"/>
+<text x="255.0" y="408.6" font-size="16" fill="#1f5f9e" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">program memory</text>
+<text x="255.0" y="426.6" font-size="13" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">64 KB</text>
+<text x="140" y="397" font-size="13" fill="#55616e" text-anchor="end" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">0x0000_0000</text>
+<rect x="480" y="50" width="160" height="200" rx="7" fill="#dcefe2" stroke="#2b7a46" stroke-width="1.8"/>
+<text x="560" y="78" font-size="16" fill="#2b7a46" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">stack</text>
+<text x="560" y="95" font-size="12" fill="#55616e" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">from 0x0002_0000 down</text>
+<polyline points="560,102 560,128" fill="none" stroke="#2b7a46" stroke-width="2" marker-end="url(#m2b7a46)"/>
+<text x="560" y="160" font-size="14" fill="#55616e" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">free</text>
+<polyline points="482,196 638,196" fill="none" stroke="#2b7a46" stroke-width="1.2"/>
+<text x="560" y="216" font-size="14" fill="#2b7a46" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">variables, constants</text>
+<text x="560" y="236" font-size="12" fill="#55616e" text-anchor="middle" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">.rodata .data .bss</text>
+<rect x="480" y="290" width="160" height="150" rx="7" fill="#dbe9f8" stroke="#1f5f9e" stroke-width="1.8"/>
+<text x="560" y="350" font-size="16" fill="#1f5f9e" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">your program</text>
+<text x="560" y="370" font-size="13" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">from 0x200, 63.5 KB</text>
+<polyline points="482,408 638,408" fill="none" stroke="#1f5f9e" stroke-width="1.2"/>
+<text x="560" y="429" font-size="14" fill="#1f5f9e" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bootloader, 0x000</text>
+<polyline points="362,322 478,50" fill="none" stroke="#c9d1d9" stroke-width="1.5" stroke-dasharray="6 5"/>
+<polyline points="362,378 478,250" fill="none" stroke="#c9d1d9" stroke-width="1.5" stroke-dasharray="6 5"/>
+<polyline points="362,384 478,290" fill="none" stroke="#c9d1d9" stroke-width="1.5" stroke-dasharray="6 5"/>
+<polyline points="362,440 478,440" fill="none" stroke="#c9d1d9" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="770" y="50" width="180" height="35" rx="5" fill="#f6dfeb" stroke="#a12a67" stroke-width="1.8"/>
+<text x="860" y="73" font-size="15" fill="#a12a67" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">DMA</text>
+<text x="762" y="72" font-size="12.5" fill="#55616e" text-anchor="end" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">0x1000_9000</text>
+<rect x="770" y="89" width="180" height="35" rx="5" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="860" y="112" font-size="15" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">ADC</text>
+<text x="762" y="111" font-size="12.5" fill="#55616e" text-anchor="end" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">0x1000_8000</text>
+<rect x="770" y="128" width="180" height="35" rx="5" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="860" y="151" font-size="15" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">PWM</text>
+<text x="762" y="150" font-size="12.5" fill="#55616e" text-anchor="end" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">0x1000_7000</text>
+<rect x="770" y="167" width="180" height="35" rx="5" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="860" y="190" font-size="15" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">INTC</text>
+<text x="762" y="189" font-size="12.5" fill="#55616e" text-anchor="end" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">0x1000_6000</text>
+<rect x="770" y="206" width="180" height="35" rx="5" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="860" y="229" font-size="15" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">I2C</text>
+<text x="762" y="228" font-size="12.5" fill="#55616e" text-anchor="end" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">0x1000_5000</text>
+<rect x="770" y="245" width="180" height="35" rx="5" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="860" y="268" font-size="15" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">SPI</text>
+<text x="762" y="267" font-size="12.5" fill="#55616e" text-anchor="end" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">0x1000_4000</text>
+<rect x="770" y="284" width="180" height="35" rx="5" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="860" y="307" font-size="15" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">GPIO</text>
+<text x="762" y="306" font-size="12.5" fill="#55616e" text-anchor="end" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">0x1000_3000</text>
+<rect x="770" y="323" width="180" height="35" rx="5" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="860" y="346" font-size="15" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">timer</text>
+<text x="762" y="345" font-size="12.5" fill="#55616e" text-anchor="end" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">0x1000_2000</text>
+<rect x="770" y="362" width="180" height="35" rx="5" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="860" y="385" font-size="15" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">UART</text>
+<text x="762" y="384" font-size="12.5" fill="#55616e" text-anchor="end" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">0x1000_1000</text>
+<rect x="770" y="401" width="180" height="35" rx="5" fill="#eef1f4" stroke="#6b7785" stroke-width="1.8"/>
+<text x="860" y="424" font-size="15" fill="#6b7785" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">board registers</text>
+<text x="762" y="423" font-size="12.5" fill="#55616e" text-anchor="end" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">0x1000_0000</text>
+</svg>

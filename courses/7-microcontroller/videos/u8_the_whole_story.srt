@@ -1,0 +1,528 @@
+1
+00:00:05,000 --> 00:00:08,168
+This is the story of your microcontroller.
+
+2
+00:00:08,168 --> 00:00:13,600
+It took sixty days, one hundred and seventy-three commits, and sixteen steps.
+
+3
+00:00:13,600 --> 00:00:20,207
+For every step we ask three questions. What was the problem? What did you build?
+
+4
+00:00:20,207 --> 00:00:25,933
+And what can the chip do now that it could not do before?
+
+5
+00:00:26,533 --> 00:00:34,300
+And this map shows the chip. At the beginning it is empty. Watch how it fills up.
+
+6
+00:00:36,700 --> 00:00:41,140
+Step zero. A processor that does everything in one clock.
+
+7
+00:00:41,140 --> 00:00:47,800
+It fetches an instruction, decodes it, calculates, uses the memory, and writes the result back.
+
+8
+00:00:47,800 --> 00:00:54,487
+It is simple and correct, but slow. The clock must wait for the longest path.
+
+9
+00:00:54,487 --> 00:00:58,500
+On a Cyclone four FPGA that was 37.9 megahertz.
+
+10
+00:00:58,500 --> 00:01:03,404
+You never threw it away. Even today it is the reference.
+
+11
+00:01:03,404 --> 00:01:09,200
+Your fast processor must give exactly the same results as this slow one.
+
+12
+00:01:11,400 --> 00:01:15,816
+Step one cuts this long path into five short stages.
+
+13
+00:01:15,816 --> 00:01:23,766
+While one instruction calculates, the next is decoded, and another is fetched. Like cars on an assembly line.
+
+14
+00:01:23,766 --> 00:01:30,786
+But the second instruction needs the result of the first, which is not written back yet.
+
+15
+00:01:30,786 --> 00:01:37,366
+So you built forwarding: the result takes a short cut to where it is needed.
+
+16
+00:01:37,366 --> 00:01:44,875
+Some cases still cost time. A load can cost one clock, and a taken branch costs two.
+
+17
+00:01:44,875 --> 00:01:49,733
+On your test programs, one instruction takes 1.53 clocks on average.
+
+18
+00:01:51,933 --> 00:01:59,441
+A processor alone is not a computer. So in step two you built the system around it.
+
+19
+00:01:59,441 --> 00:02:04,300
+The address of a load or store now decides who answers.
+
+20
+00:02:04,300 --> 00:02:08,277
+One range is memory. Another range is for devices.
+
+21
+00:02:08,277 --> 00:02:16,233
+Every device you built later got its own page in this map, and nothing else had to change.
+
+22
+00:02:16,233 --> 00:02:19,800
+At the same time the chip learned C.
+
+23
+00:02:19,800 --> 00:02:26,933
+A few lines of start-up code set the stack pointer, clear the variables, and call main.
+
+24
+00:02:29,133 --> 00:02:35,422
+C programs multiply and divide. Without hardware for it, the compiler calls slow functions.
+
+25
+00:02:35,422 --> 00:02:38,566
+Step three added both to the processor.
+
+26
+00:02:38,566 --> 00:02:44,726
+Multiplying fits into one clock, because the FPGA has multiplier blocks. Dividing does not.
+
+27
+00:02:44,726 --> 00:02:51,766
+A divider that finishes in one clock would pull the whole chip down to ten megahertz.
+
+28
+00:02:51,766 --> 00:02:57,982
+Your divider makes one bit per clock instead, and the pipeline waits for it.
+
+29
+00:02:57,982 --> 00:03:02,866
+One slow instruction, and a fast clock for all the others.
+
+30
+00:03:05,066 --> 00:03:08,128
+Step four gave the chip a voice.
+
+31
+00:03:08,128 --> 00:03:14,251
+A UART sends a letter over a single wire, one bit after the other.
+
+32
+00:03:14,251 --> 00:03:19,500
+First a start bit, then eight data bits, then a stop bit.
+
+33
+00:03:19,500 --> 00:03:23,087
+Each bit lasts four hundred and thirty-four clocks.
+
+34
+00:03:23,087 --> 00:03:29,366
+The receiver looks at the middle of each bit, where the level is safe.
+
+35
+00:03:29,366 --> 00:03:36,300
+From now on, print in a C program means real signals on a real wire.
+
+36
+00:03:38,500 --> 00:03:42,573
+Until now all of this lived in a simulator.
+
+37
+00:03:42,573 --> 00:03:47,100
+In step five it became real, on a PYNQ-Z2 board.
+
+38
+00:03:47,100 --> 00:03:54,972
+The board gives a clock of 125 megahertz. A clock manager in the FPGA makes fifty from it.
+
+39
+00:03:54,972 --> 00:04:01,533
+The UART pins go to a small USB adapter, and from there to your PC.
+
+40
+00:04:01,533 --> 00:04:07,405
+On the sixth of November the Fibonacci numbers came out of real hardware.
+
+41
+00:04:07,405 --> 00:04:10,566
+Your own processor ran a C program.
+
+42
+00:04:12,766 --> 00:04:15,029
+There was one annoying thing.
+
+43
+00:04:15,029 --> 00:04:21,366
+Every change in a C program needed a new bitstream, and that takes minutes.
+
+44
+00:04:21,366 --> 00:04:27,910
+So you wrote a bootloader. It is a very small program that always starts first.
+
+45
+00:04:27,910 --> 00:04:36,200
+It receives your program over the UART, writes it into the program memory, checks it, and jumps to it.
+
+46
+00:04:36,200 --> 00:04:42,050
+For this, the processor had to learn to write its own program memory.
+
+47
+00:04:42,050 --> 00:04:45,200
+Since then, a new program takes seconds.
+
+48
+00:04:47,400 --> 00:04:51,362
+Step seven was the hardest one in the processor.
+
+49
+00:04:51,362 --> 00:04:57,965
+Until now it had to ask every device again and again: is there anything new?
+
+50
+00:04:57,965 --> 00:05:00,166
+With interrupts, the device calls.
+
+51
+00:05:00,166 --> 00:05:01,507
+The timer calls.
+
+52
+00:05:01,507 --> 00:05:08,659
+The processor remembers where it was, jumps to a handler, does a little work, and returns.
+
+53
+00:05:08,659 --> 00:05:10,000
+Main never notices.
+
+54
+00:05:10,000 --> 00:05:16,600
+In a pipeline this is difficult, because five instructions are half finished at that moment.
+
+55
+00:05:16,600 --> 00:05:23,200
+Yours are precise: everything before that point is done, and nothing after it has happened.
+
+56
+00:05:23,200 --> 00:05:31,800
+The proof was one program that echoed your keys, blinked an LED, and searched for primes, all at once.
+
+57
+00:05:34,000 --> 00:05:41,043
+Now the chip got its hands. GPIO means pins that a program can read and write.
+
+58
+00:05:41,043 --> 00:05:46,766
+Thirty-two of them, and thirteen are connected to buttons, switches and coloured LEDs.
+
+59
+00:05:46,766 --> 00:05:52,954
+A real button is not clean. It bounces, and one press looks like four.
+
+60
+00:05:52,954 --> 00:05:58,700
+So you built a debouncer in hardware. It waits until three samples agree.
+
+61
+00:05:58,700 --> 00:06:03,133
+On the board, one press now counts exactly once.
+
+62
+00:06:05,333 --> 00:06:11,895
+The next steps connect your chip to other chips. First SPI. Four wires, and fast.
+
+63
+00:06:11,895 --> 00:06:19,333
+One wire selects the partner, one is the clock, and two carry data, one in each direction.
+
+64
+00:06:19,333 --> 00:06:27,100
+Here your chip sends hex 9F. For a flash memory this is the question: who are you?
+
+65
+00:06:27,100 --> 00:06:33,760
+In simulation, your programs identify the flash, erase it, write it, and read it back.
+
+66
+00:06:33,760 --> 00:06:38,200
+The test with a real flash chip is still open.
+
+67
+00:06:40,400 --> 00:06:47,542
+I2C does the same with only two wires, for many chips. Each chip has an address.
+
+68
+00:06:47,542 --> 00:06:50,666
+It is slower, but sensors love it.
+
+69
+00:06:50,666 --> 00:06:55,916
+The trick is called open drain. Nobody ever drives a wire high.
+
+70
+00:06:55,916 --> 00:07:02,041
+A chip can only pull it low, and a resistor pulls it up again.
+
+71
+00:07:02,041 --> 00:07:04,666
+So two chips can never fight.
+
+72
+00:07:04,666 --> 00:07:10,766
+On your board it reads a real motion sensor: acceleration, rotation and temperature.
+
+73
+00:07:12,966 --> 00:07:19,756
+Now several devices want to call, but the processor has only one input for them.
+
+74
+00:07:19,756 --> 00:07:21,566
+So who was it?
+
+75
+00:07:21,566 --> 00:07:26,483
+The interrupt controller sits in between. Every device has a number.
+
+76
+00:07:26,483 --> 00:07:31,400
+The handler reads one register, and gets the most urgent one.
+
+77
+00:07:31,400 --> 00:07:36,245
+Here a button and the I2C call at the same time.
+
+78
+00:07:36,245 --> 00:07:43,733
+The lowest number wins, so the answer is two: the button. After that, it will be four.
+
+79
+00:07:45,933 --> 00:07:52,011
+How do you dim a light, when a pin is only on or off?
+
+80
+00:07:52,011 --> 00:07:59,827
+You switch it very fast. If it is on for a quarter of the time, it looks dark.
+
+81
+00:07:59,827 --> 00:08:02,866
+On for three quarters, it looks bright.
+
+82
+00:08:02,866 --> 00:08:07,845
+Inside there is one counter and a comparator for each channel.
+
+83
+00:08:07,845 --> 00:08:11,466
+The same signal also moves a servo motor.
+
+84
+00:08:11,466 --> 00:08:14,133
+Your program tilt joins three steps.
+
+85
+00:08:14,133 --> 00:08:22,133
+The motion sensor is read with interrupts, the processor calculates the brightness, and the light follows your hand.
+
+86
+00:08:24,333 --> 00:08:32,233
+Your memory was made of ordinary logic. It was small, and it used up half of your design.
+
+87
+00:08:32,233 --> 00:08:37,500
+But the FPGA has real memory blocks, and they were all empty.
+
+88
+00:08:37,500 --> 00:08:43,660
+There was one difficulty. Block RAM answers one clock later. You solved it well.
+
+89
+00:08:43,660 --> 00:08:50,700
+The memory's own register took the place of a pipeline register, so nothing has to wait.
+
+90
+00:08:50,700 --> 00:08:58,066
+The result: seven times the memory, about half the logic, and still 1.53 clocks per instruction.
+
+91
+00:09:00,266 --> 00:09:04,340
+The real world is not only zero and one.
+
+92
+00:09:04,340 --> 00:09:08,866
+A knob gives a voltage that is somewhere in between.
+
+93
+00:09:08,866 --> 00:09:16,324
+A converter measures this voltage many times per second, and gives a number from zero to 4095.
+
+94
+00:09:16,324 --> 00:09:22,466
+The converter itself is a part of the FPGA. You built everything around it.
+
+95
+00:09:22,466 --> 00:09:29,400
+So a program can read six analog pins, and even the temperature of the chip.
+
+96
+00:09:31,600 --> 00:09:33,406
+One thing was left.
+
+97
+00:09:33,406 --> 00:09:40,633
+To print a line, the processor carried every letter to the UART, and waited for it.
+
+98
+00:09:40,633 --> 00:09:44,122
+DMA is a small machine for this job.
+
+99
+00:09:44,122 --> 00:09:50,227
+The processor gives it an address and a count, and then forgets about it.
+
+100
+00:09:50,227 --> 00:09:56,333
+DMA takes a byte, waits until the UART is ready, and gives it over.
+
+101
+00:10:00,333 --> 00:10:06,893
+Two masters now share one bus. The rule is short: the processor always goes first.
+
+102
+00:10:06,893 --> 00:10:14,766
+In the simulation, forty-three letters went out while the processor was more than ninety-nine point nine percent free.
+
+103
+00:10:16,666 --> 00:10:23,320
+The map is full. Now let us follow one real event through the whole chip.
+
+104
+00:10:23,320 --> 00:10:28,200
+This is the program tilt, and it works on your board.
+
+105
+00:10:28,200 --> 00:10:33,900
+Main looks at the timer. It is time for a new reading.
+
+106
+00:10:34,100 --> 00:10:40,633
+It starts the I2C, which asks the motion sensor, one byte after the other.
+
+107
+00:10:40,833 --> 00:10:46,933
+After each byte, the interrupt controller says: number four, the I2C, is done.
+
+108
+00:10:47,133 --> 00:10:55,333
+The processor leaves main for a moment. The handler takes the byte, starts the next step, and returns.
+
+109
+00:10:55,533 --> 00:11:02,466
+When all bytes are here, main calculates the brightness from the tilt, with your multiplier.
+
+110
+00:11:02,666 --> 00:11:07,933
+It writes one number into the PWM, and the light changes.
+
+111
+00:11:08,133 --> 00:11:10,783
+Six blocks, and thousands of clocks.
+
+112
+00:11:10,783 --> 00:11:16,966
+For you it is only a hand that moves, and a light that follows.
+
+113
+00:11:16,966 --> 00:11:20,500
+And you know every wire on the way.
+
+114
+00:11:21,600 --> 00:11:27,471
+Here is what you have. A thirty-two bit RISC-V processor at fifty megahertz.
+
+115
+00:11:27,471 --> 00:11:30,633
+One hundred and twenty-eight kilobytes of memory.
+
+116
+00:11:30,633 --> 00:11:35,444
+Nine devices, each with its own page in the memory map.
+
+117
+00:11:35,444 --> 00:11:40,255
+And all of it uses about five percent of the FPGA.
+
+118
+00:11:40,255 --> 00:11:45,066
+The last two numbers here are from the build before DMA.
+
+119
+00:11:46,166 --> 00:11:51,548
+Let us be honest about the state on the twenty-sixth of December.
+
+120
+00:11:51,548 --> 00:11:56,033
+Everything on the left has run on the real board.
+
+121
+00:11:56,033 --> 00:12:03,130
+Everything on the right passes its tests in simulation, but the board test is still open.
+
+122
+00:12:03,130 --> 00:12:07,566
+The block RAM, the ADC and the DMA come first.
+
+123
+00:12:07,566 --> 00:12:15,155
+And when you tell others about this project, say also that the testbenches were written by Claude.
+
+124
+00:12:15,155 --> 00:12:17,833
+Then everything you say is true.
+
+125
+00:12:18,933 --> 00:12:22,101
+What comes next? First the board test.
+
+126
+00:12:22,101 --> 00:12:27,533
+Then one final program that uses all blocks at the same time.
+
+127
+00:12:27,533 --> 00:12:33,720
+And after that, the best next step is to start from a flash chip.
+
+128
+00:12:33,720 --> 00:12:39,466
+Then your microcontroller works without a PC, as soon as it gets power.
+
+129
+00:12:41,166 --> 00:12:48,621
+Sixty days ago, this map was empty. Then came a processor, a bus, a voice, and hands.
+
+130
+00:12:48,621 --> 00:12:55,200
+It learned to be called, to feel movement, and to let others carry the load.
+
+131
+00:12:55,200 --> 00:13:00,141
+This is a microcontroller. And you did not only use it.
+
+132
+00:13:00,141 --> 00:13:04,633
+You built it, and you know every wire in it.
+

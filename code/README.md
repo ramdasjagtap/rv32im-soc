@@ -91,19 +91,15 @@ FlushD = PCSrcE or trap or mret     FlushE = lwStall or FlushD     FlushM = divS
 
 ### Where everything lives
 
-![Modules of the core and the SoC wrapper](../docs/img/soc_modules.png)
+![The microcontroller around the core](../docs/img/ds_block_diagram.svg)
 
 The core (`code/riscv.v`) holds the controller, the branch unit, the hazard unit
-and the datapath. The memories sit outside it, in `soc.v`. (The figure shows the small wrapper of
-the benchmark, `bench/rtl/soc_top.v`, and an early state of the project.) The core talks to
+and the datapath. The memories sit outside it, in `soc.v`. The core talks to
 instruction memory through `PC` and `Instr`, and to data memory through
 `ALUResult`, `WriteData`, `MemWrite`, `MemFunct3` and `ReadData`. `MemFunct3` is
 the one port the single-cycle CPU did not need: data memory has to know the
 access width (byte, half, word) of the instruction that is in MEM right now,
 not of the one being fetched.
-
-Of the red boxes, everything except the branch predictor is built now. A picture of the whole
-microcontroller is in the [datasheet](../docs/DATASHEET.md#1-overview).
 
 ### Control encodings
 

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 230" width="980" height="230" role="img"><title>The bootloader: reset, receive, check, run</title><defs><marker id="m55616e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#55616e"/></marker><marker id="mb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker></defs><rect x="1" y="1" width="978" height="228" rx="12" fill="#ffffff" stroke="#c9d1d9" stroke-width="1.5"/>
+<rect x="22" y="62" width="136" height="66" rx="7" fill="#eef1f4" stroke="#6b7785" stroke-width="1.8"/>
+<text x="90.0" y="92.5" font-size="16.5" fill="#6b7785" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">reset</text>
+<text x="90.0" y="109.0" font-size="11.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">BTN0, PC = 0</text>
+<polyline points="160,95 180,95" fill="none" stroke="#55616e" stroke-width="2" marker-end="url(#m55616e)"/>
+<rect x="182" y="62" width="136" height="66" rx="7" fill="#dbe9f8" stroke="#1f5f9e" stroke-width="1.8"/>
+<text x="250.0" y="92.5" font-size="16.5" fill="#1f5f9e" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">wait</text>
+<text x="250.0" y="109.0" font-size="11.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">for 0x55 on the UART</text>
+<polyline points="320,95 340,95" fill="none" stroke="#55616e" stroke-width="2" marker-end="url(#m55616e)"/>
+<rect x="342" y="62" width="136" height="66" rx="7" fill="#dbe9f8" stroke="#1f5f9e" stroke-width="1.8"/>
+<text x="410.0" y="92.5" font-size="16.5" fill="#1f5f9e" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">code</text>
+<text x="410.0" y="109.0" font-size="11.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">to 0x0000_0200</text>
+<polyline points="480,95 500,95" fill="none" stroke="#55616e" stroke-width="2" marker-end="url(#m55616e)"/>
+<rect x="502" y="62" width="136" height="66" rx="7" fill="#dcefe2" stroke="#2b7a46" stroke-width="1.8"/>
+<text x="570.0" y="92.5" font-size="16.5" fill="#2b7a46" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">data</text>
+<text x="570.0" y="109.0" font-size="11.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">to 0x0001_0000</text>
+<polyline points="640,95 660,95" fill="none" stroke="#55616e" stroke-width="2" marker-end="url(#m55616e)"/>
+<rect x="662" y="62" width="136" height="66" rx="7" fill="#dbe9f8" stroke="#1f5f9e" stroke-width="1.8"/>
+<text x="730.0" y="92.5" font-size="16.5" fill="#1f5f9e" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">checksum</text>
+<text x="730.0" y="109.0" font-size="11.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">are all bytes right?</text>
+<polyline points="800,95 820,95" fill="none" stroke="#55616e" stroke-width="2" marker-end="url(#m55616e)"/>
+<rect x="822" y="62" width="136" height="66" rx="7" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="890.0" y="92.5" font-size="16.5" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">your program</text>
+<text x="890.0" y="109.0" font-size="11.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">jump to 0x200</text>
+<text x="820" y="52" font-size="13.5" fill="#2b7a46" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">sends K</text>
+<polyline points="730,130 730,168 250,168 250,130" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#mb3261e)"/>
+<text x="490" y="188" font-size="13.5" fill="#b3261e" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">wrong: sends E and waits for a new try</text>
+<text x="22" y="34" font-size="16" fill="#1b2733" text-anchor="start" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">What happens after reset</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 280" width="980" height="280" role="img"><title>One GPIO pin: output path, input path with synchroniser and debouncer, and the interrupt</title><defs><marker id="m6b7785" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7785"/></marker><marker id="ma8690a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a8690a"/></marker><marker id="mb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker></defs><rect x="1" y="1" width="978" height="278" rx="12" fill="#ffffff" stroke="#c9d1d9" stroke-width="1.5"/>
+<rect x="28" y="40" width="130" height="48" rx="7" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="93.0" y="61.1" font-size="16" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">OUT</text>
+<text x="93.0" y="78.1" font-size="12" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">SET  CLR  TGL</text>
+<rect x="28" y="104" width="130" height="40" rx="7" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="93.0" y="129.6" font-size="16" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">DIR</text>
+<rect x="250" y="52" width="150" height="76" rx="7" fill="#eef1f4" stroke="#6b7785" stroke-width="1.8"/>
+<text x="325.0" y="86.2" font-size="15" fill="#6b7785" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">output driver</text>
+<text x="325.0" y="104.2" font-size="13" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">on when DIR = 1</text>
+<polyline points="160,64 248,64" fill="none" stroke="#a8690a" stroke-width="2" marker-end="url(#ma8690a)"/>
+<polyline points="160,118 248,118" fill="none" stroke="#a8690a" stroke-width="2" marker-end="url(#ma8690a)"/>
+<rect x="28" y="190" width="90" height="52" rx="7" fill="#eef1f4" stroke="#6b7785" stroke-width="1.8"/>
+<text x="73.0" y="221.9" font-size="17" fill="#6b7785" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">pin</text>
+<polyline points="402,90 440,90 440,160 73,160 73,188" fill="none" stroke="#6b7785" stroke-width="2" marker-end="url(#m6b7785)"/>
+<rect x="160" y="186" width="130" height="60" rx="7" fill="#eef1f4" stroke="#6b7785" stroke-width="1.8"/>
+<text x="225.0" y="212.2" font-size="15" fill="#6b7785" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">synchroniser</text>
+<text x="225.0" y="230.2" font-size="13" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">2 flip-flops</text>
+<polyline points="120,216 158,216" fill="none" stroke="#6b7785" stroke-width="2" marker-end="url(#m6b7785)"/>
+<rect x="332" y="186" width="150" height="60" rx="7" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="407.0" y="212.2" font-size="15" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">debouncer</text>
+<text x="407.0" y="230.2" font-size="13" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">if DEBOUNCE = 1</text>
+<polyline points="292,216 330,216" fill="none" stroke="#6b7785" stroke-width="2" marker-end="url(#m6b7785)"/>
+<polyline points="484,216 556,216" fill="none" stroke="#6b7785" stroke-width="2" marker-end="url(#m6b7785)"/>
+<polyline points="520,216 520,122 556,122" fill="none" stroke="#6b7785" stroke-width="2" marker-end="url(#m6b7785)"/>
+<rect x="558" y="98" width="130" height="48" rx="7" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="623.0" y="128.0" font-size="17" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">IN</text>
+<rect x="558" y="186" width="130" height="60" rx="7" fill="#eef1f4" stroke="#6b7785" stroke-width="1.8"/>
+<text x="623.0" y="212.2" font-size="15" fill="#6b7785" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">rising edge</text>
+<text x="623.0" y="230.2" font-size="13" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">0 → 1</text>
+<polyline points="690,216 738,216" fill="none" stroke="#6b7785" stroke-width="2" marker-end="url(#m6b7785)"/>
+<rect x="740" y="186" width="130" height="60" rx="7" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="805.0" y="212.2" font-size="15" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">IRQ_PEND</text>
+<text x="805.0" y="230.2" font-size="13" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">if IRQ_EN = 1</text>
+<polyline points="872,216 906,216" fill="none" stroke="#b3261e" stroke-width="2.2" marker-end="url(#mb3261e)"/>
+<text x="938" y="211" font-size="15" fill="#b3261e" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">INTC</text>
+<text x="938" y="229" font-size="12" fill="#55616e" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">source 2</text>
+<text x="706" y="118" font-size="13.5" fill="#55616e" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">the program reads the pin here</text>
+<text x="706" y="136" font-size="13.5" fill="#55616e" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">(2 clocks late; debounced: 2 to 3 ms)</text>
+</svg>

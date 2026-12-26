@@ -5,8 +5,11 @@ and interrupts, 64 KB of program and 64 KB of data memory in block RAM, and UART
 SPI, I2C, PWM, ADC and DMA around it. It runs C programs without an operating system at 50 MHz
 on a **PYNQ-Z2** board, where a bootloader loads programs over the serial line in seconds.
 
-**[Datasheet and user manual](docs/DATASHEET.md)**: pins, memory map, every register, and
-how to use each block from C.
+![Block diagram](docs/img/ds_block_diagram.svg)
+
+**[Datasheet and user manual](docs/DATASHEET.md)**: pins, memory map, every register, how to use each
+block from C, and a [comparison with an ATmega328P and an STM32](docs/DATASHEET.md#12-compared-with-an-atmega328p-and-an-stm32).
+What comes next is in the [roadmap](docs/roadmap.md).
 
 | Block | Address | Block | Address |
 |---|---|---|---|

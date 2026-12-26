@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 220" width="980" height="220" role="img"><title>The ADC: from the analog pins to the registers</title><defs><marker id="m1f5f9e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f5f9e"/></marker><marker id="m6b7785" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7785"/></marker><marker id="mb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker></defs><rect x="1" y="1" width="978" height="218" rx="12" fill="#ffffff" stroke="#c9d1d9" stroke-width="1.5"/>
+<rect x="26" y="40" width="150" height="60" rx="7" fill="#eef1f4" stroke="#6b7785" stroke-width="1.8"/>
+<text x="101.0" y="66.6" font-size="16" fill="#6b7785" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">pins A0 to A5</text>
+<text x="101.0" y="84.6" font-size="13" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">0 to 3.3 V</text>
+<rect x="26" y="122" width="150" height="60" rx="7" fill="#eef1f4" stroke="#6b7785" stroke-width="1.8"/>
+<text x="101.0" y="148.6" font-size="16" fill="#6b7785" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">temperature</text>
+<text x="101.0" y="166.6" font-size="13" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">of the FPGA chip</text>
+<rect x="222" y="40" width="150" height="60" rx="7" fill="#eef1f4" stroke="#6b7785" stroke-width="1.8"/>
+<text x="297.0" y="66.6" font-size="16" fill="#6b7785" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">resistors</text>
+<text x="297.0" y="84.6" font-size="13" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">3.3 V → 1 V</text>
+<rect x="418" y="40" width="186" height="142" rx="7" fill="#eef1f4" stroke="#6b7785" stroke-width="1.8"/>
+<text x="511.0" y="80.7" font-size="19" fill="#6b7785" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">XADC</text>
+<text x="511.0" y="99.2" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">one converter</text>
+<text x="511.0" y="117.7" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">of the FPGA chip</text>
+<text x="511.0" y="136.2" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">measures the inputs</text>
+<text x="511.0" y="154.7" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">one after the other</text>
+<polyline points="178,70 220,70" fill="none" stroke="#6b7785" stroke-width="2" marker-end="url(#m6b7785)"/>
+<polyline points="374,70 416,70" fill="none" stroke="#6b7785" stroke-width="2" marker-end="url(#m6b7785)"/>
+<polyline points="178,152 416,152" fill="none" stroke="#6b7785" stroke-width="2" marker-end="url(#m6b7785)"/>
+<rect x="660" y="40" width="170" height="142" rx="7" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="745.0" y="80.7" font-size="19" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">adc.v</text>
+<text x="745.0" y="99.2" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">newest value of</text>
+<text x="745.0" y="117.7" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">each input,</text>
+<text x="745.0" y="136.2" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">0 to 4095</text>
+<text x="745.0" y="154.7" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">NEW: a sample of A0</text>
+<polyline points="606,111 658,111" fill="none" stroke="#6b7785" stroke-width="2" marker-end="url(#m6b7785)"/>
+<text x="632" y="101" font-size="12.5" fill="#55616e" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">12 bits</text>
+<polyline points="832,86 886,86" fill="none" stroke="#1f5f9e" stroke-width="2" marker-end="url(#m1f5f9e)"/>
+<text x="894" y="91" font-size="14" fill="#1f5f9e" text-anchor="start" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">CPU reads</text>
+<polyline points="832,146 886,146" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#mb3261e)"/>
+<text x="894" y="143" font-size="14" fill="#b3261e" text-anchor="start" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">INTC</text>
+<text x="894" y="160" font-size="12" fill="#55616e" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">source 6</text>
+</svg>

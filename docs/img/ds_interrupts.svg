@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" width="980" height="400" role="img"><title>The path of an interrupt from a device to the handler</title><defs><marker id="mb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker></defs><rect x="1" y="1" width="978" height="398" rx="12" fill="#ffffff" stroke="#c9d1d9" stroke-width="1.5"/>
+<rect x="26" y="26" width="214" height="36" rx="5" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="44" y="49" font-size="15" fill="#55616e" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">1</text>
+<text x="64" y="49" font-size="15" fill="#a8690a" text-anchor="start" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">UART</text>
+<text x="232" y="49" font-size="12.5" fill="#1b2733" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">a byte arrived</text>
+<polyline points="242,44 300,44" fill="none" stroke="#b3261e" stroke-width="1.8" marker-end="url(#mb3261e)"/>
+<rect x="26" y="70" width="214" height="36" rx="5" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="44" y="93" font-size="15" fill="#55616e" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">2</text>
+<text x="64" y="93" font-size="15" fill="#a8690a" text-anchor="start" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">GPIO</text>
+<text x="232" y="93" font-size="12.5" fill="#1b2733" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">a rising edge</text>
+<polyline points="242,88 300,88" fill="none" stroke="#b3261e" stroke-width="1.8" marker-end="url(#mb3261e)"/>
+<rect x="26" y="114" width="214" height="36" rx="5" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="44" y="137" font-size="15" fill="#55616e" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">3</text>
+<text x="64" y="137" font-size="15" fill="#a8690a" text-anchor="start" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">SPI</text>
+<text x="232" y="137" font-size="12.5" fill="#1b2733" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">transfer done</text>
+<polyline points="242,132 300,132" fill="none" stroke="#b3261e" stroke-width="1.8" marker-end="url(#mb3261e)"/>
+<rect x="26" y="158" width="214" height="36" rx="5" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="44" y="181" font-size="15" fill="#55616e" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">4</text>
+<text x="64" y="181" font-size="15" fill="#a8690a" text-anchor="start" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">I2C</text>
+<text x="232" y="181" font-size="12.5" fill="#1b2733" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">command done</text>
+<polyline points="242,176 300,176" fill="none" stroke="#b3261e" stroke-width="1.8" marker-end="url(#mb3261e)"/>
+<rect x="26" y="202" width="214" height="36" rx="5" fill="#f6dfeb" stroke="#a12a67" stroke-width="1.8"/>
+<text x="44" y="225" font-size="15" fill="#55616e" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">5</text>
+<text x="64" y="225" font-size="15" fill="#a12a67" text-anchor="start" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">DMA</text>
+<text x="232" y="225" font-size="12.5" fill="#1b2733" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">block copied</text>
+<polyline points="242,220 300,220" fill="none" stroke="#b3261e" stroke-width="1.8" marker-end="url(#mb3261e)"/>
+<rect x="26" y="246" width="214" height="36" rx="5" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="44" y="269" font-size="15" fill="#55616e" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">6</text>
+<text x="64" y="269" font-size="15" fill="#a8690a" text-anchor="start" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">ADC</text>
+<text x="232" y="269" font-size="12.5" fill="#1b2733" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">new sample of A0</text>
+<polyline points="242,264 300,264" fill="none" stroke="#b3261e" stroke-width="1.8" marker-end="url(#mb3261e)"/>
+<rect x="302" y="26" width="170" height="256" rx="7" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="387.0" y="103.7" font-size="19" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">INTC</text>
+<text x="387.0" y="122.7" font-size="14" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">PENDING</text>
+<text x="387.0" y="141.7" font-size="14" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">and ENABLE</text>
+<text x="387.0" y="160.7" font-size="14" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif"></text>
+<text x="387.0" y="179.7" font-size="14" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">the lowest number</text>
+<text x="387.0" y="198.7" font-size="14" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">goes first:</text>
+<text x="387.0" y="217.7" font-size="14" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">CLAIM</text>
+<rect x="26" y="326" width="214" height="44" rx="7" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="133.0" y="344.5" font-size="15" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">timer</text>
+<text x="133.0" y="362.0" font-size="12.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">MTIME ≥ MTIMECMP</text>
+<rect x="520" y="129" width="126" height="50" rx="7" fill="#dbe9f8" stroke="#1f5f9e" stroke-width="1.8"/>
+<text x="583.0" y="150.3" font-size="14.5" fill="#1f5f9e" text-anchor="middle" font-weight="700" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">mie.MEIE</text>
+<text x="583.0" y="167.8" font-size="12.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">external on?</text>
+<rect x="520" y="323" width="126" height="50" rx="7" fill="#dbe9f8" stroke="#1f5f9e" stroke-width="1.8"/>
+<text x="583.0" y="344.3" font-size="14.5" fill="#1f5f9e" text-anchor="middle" font-weight="700" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">mie.MTIE</text>
+<text x="583.0" y="361.8" font-size="12.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">timer on?</text>
+<polyline points="474,154 518,154" fill="none" stroke="#b3261e" stroke-width="2.2" marker-end="url(#mb3261e)"/>
+<polyline points="242,348 518,348" fill="none" stroke="#b3261e" stroke-width="2.2" marker-end="url(#mb3261e)"/>
+<rect x="692" y="208" width="126" height="50" rx="7" fill="#dbe9f8" stroke="#1f5f9e" stroke-width="1.8"/>
+<text x="755.0" y="229.3" font-size="14.5" fill="#1f5f9e" text-anchor="middle" font-weight="700" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">mstatus.MIE</text>
+<text x="755.0" y="246.8" font-size="12.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">all on?</text>
+<polyline points="648,154 670,154 670,224 690,224" fill="none" stroke="#b3261e" stroke-width="2.2" marker-end="url(#mb3261e)"/>
+<polyline points="648,348 670,348 670,244 690,244" fill="none" stroke="#b3261e" stroke-width="2.2" marker-end="url(#mb3261e)"/>
+<rect x="858" y="163" width="104" height="140" rx="7" fill="#dbe9f8" stroke="#1f5f9e" stroke-width="1.8"/>
+<text x="910.0" y="203.3" font-size="18" fill="#1f5f9e" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">trap</text>
+<text x="910.0" y="221.3" font-size="13" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">save the PC</text>
+<text x="910.0" y="239.3" font-size="13" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">MIE = 0</text>
+<text x="910.0" y="257.3" font-size="13" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">jump to</text>
+<text x="910.0" y="275.3" font-size="13" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">the handler</text>
+<polyline points="820,233 856,233" fill="none" stroke="#b3261e" stroke-width="2.2" marker-end="url(#mb3261e)"/>
+<text x="692" y="60" font-size="15" fill="#1b2733" text-anchor="start" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Every switch on the way must be on.</text>
+<text x="692" y="82" font-size="13.5" fill="#55616e" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">The handler clears the reason in the</text>
+<text x="692" y="100" font-size="13.5" fill="#55616e" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">device, then mret returns to main.</text>
+</svg>

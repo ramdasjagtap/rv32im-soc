@@ -76,6 +76,8 @@ benchmark, which uses 64 words, see [`bench/README.md`](../bench/README.md)).
 
 ## Memory map
 
+![The memory map](../docs/img/ds_memory_map.svg)
+
 | Address | What | Size |
 |---|---|---|
 | `0x0000_0000` | ROM, instruction memory: `.text` | 64 KB |

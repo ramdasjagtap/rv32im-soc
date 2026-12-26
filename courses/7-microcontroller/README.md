@@ -1,6 +1,7 @@
 # Course 7: Finish your microcontroller
 
-Eight narrated lessons on the last blocks of the microcontroller. They go with the written course
+Eight narrated lessons on the last blocks of the microcontroller, and one video that tells the whole
+story from step 0. They go with the written course
 at **https://claude.ai/artifact/JfZkK7GQTKM5Y2ePeQQYR3**, which has the full skeletons, the answers
 to the blanks, the questions and the reading list.
 
@@ -14,6 +15,7 @@ to the blanks, the questions and the reading list.
 | 5 | ADC: read a voltage | [script](scripts/u5_adc.md) | successive approximation, aliasing, the XADC |
 | 6 | DMA: copying without the CPU | [script](scripts/u6_dma.md) | measured cost, two masters, the state machine, who owns the buffer |
 | 7 | Put it together, and say it with proof | [script](scripts/u7_finish.md) | the final program, the definition of done, what is still missing |
+| 8 | The whole story: from step 0 to the finished chip | [script](scripts/u8_the_whole_story.md) | sixteen steps, each with its problem, what was built and what the chip can do since then |
 
 ## Where the numbers come from
 
@@ -24,6 +26,10 @@ to the blanks, the questions and the reading list.
 | 92 clocks per interrupt; the polling / interrupt / DMA table | simulation of a private reference design with all blocks, 23 Dec 2026 |
 | 32 block RAMs | Yosys, the same reference design. Not built in Vivado |
 | imu.c 1,236 of 1,536 bytes | the bootloader build |
+| the whole story: dates, commits | the git tags v1-pipeline to v15-dma |
+| the whole story: 81.9 and 10.5 MHz, 3.4 times faster, 1.53 | course 3 and 6, `sw/README.md`, `make test` |
+| the whole story: 2,691 and 2,722 LUTs, 1.6 ns | Vivado builds of 24 and 25 Dec 2026, without DMA |
+| the whole story: 43 letters, 99.9 % free | `make test-dma-print`, simulation |
 
 The timeline in lesson 7 is a sketch, not a measurement, and says so on screen.
 

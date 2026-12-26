@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Render course 7 (Finish your microcontroller: u0 to u7), and collect the finished
+# Render course 7 (Finish your microcontroller: u0 to u8), and collect the finished
 # videos, subtitles and scripts.
 #
 #   ./render.sh              1080p, 30 fps (final quality), every lesson
@@ -23,6 +23,7 @@ LESSONS=(
   "u5_adc.py                   U5_Adc                  u5_adc"
   "u6_dma.py                   U6_Dma                  u6_dma"
   "u7_finish.py                U7_Finish               u7_finish"
+  "u8_the_whole_story.py       U8_TheWholeStory        u8_the_whole_story"
 )
 
 case "${1:-h}" in

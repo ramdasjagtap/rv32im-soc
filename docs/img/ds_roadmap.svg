@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" width="980" height="400" role="img"><title>Where the project stands: what is built, what is tested next, and what is planned</title><defs><marker id="m55616e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#55616e"/></marker></defs><rect x="1" y="1" width="978" height="398" rx="12" fill="#ffffff" stroke="#c9d1d9" stroke-width="1.5"/>
+<text x="24" y="36" font-size="18" fill="#1b2733" text-anchor="start" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Built</text>
+<rect x="100" y="22" width="16" height="16" rx="3" fill="#dcefe2" stroke="#2b7a46" stroke-width="1.8"/>
+<text x="122" y="35" font-size="13.5" fill="#1b2733" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">works on the board</text>
+<rect x="272" y="22" width="16" height="16" rx="3" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="294" y="35" font-size="13.5" fill="#1b2733" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">passes in simulation, board test open</text>
+<rect x="24" y="54" width="108" height="60" rx="7" fill="#dcefe2" stroke="#2b7a46" stroke-width="1.8"/>
+<text x="78.0" y="80.3" font-size="16" fill="#2b7a46" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">v1</text>
+<text x="78.0" y="98.8" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">pipeline</text>
+<polyline points="133,84 141,84" fill="none" stroke="#55616e" stroke-width="1.5"/>
+<rect x="142" y="54" width="108" height="60" rx="7" fill="#dcefe2" stroke="#2b7a46" stroke-width="1.8"/>
+<text x="196.0" y="80.3" font-size="16" fill="#2b7a46" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">v2</text>
+<text x="196.0" y="98.8" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">SoC, C</text>
+<polyline points="251,84 259,84" fill="none" stroke="#55616e" stroke-width="1.5"/>
+<rect x="260" y="54" width="108" height="60" rx="7" fill="#dcefe2" stroke="#2b7a46" stroke-width="1.8"/>
+<text x="314.0" y="80.3" font-size="16" fill="#2b7a46" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">v3</text>
+<text x="314.0" y="98.8" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">mul, div</text>
+<polyline points="369,84 377,84" fill="none" stroke="#55616e" stroke-width="1.5"/>
+<rect x="378" y="54" width="108" height="60" rx="7" fill="#dcefe2" stroke="#2b7a46" stroke-width="1.8"/>
+<text x="432.0" y="80.3" font-size="16" fill="#2b7a46" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">v4</text>
+<text x="432.0" y="98.8" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">UART</text>
+<polyline points="487,84 495,84" fill="none" stroke="#55616e" stroke-width="1.5"/>
+<rect x="496" y="54" width="108" height="60" rx="7" fill="#dcefe2" stroke="#2b7a46" stroke-width="1.8"/>
+<text x="550.0" y="80.3" font-size="16" fill="#2b7a46" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">v5</text>
+<text x="550.0" y="98.8" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">FPGA board</text>
+<polyline points="605,84 613,84" fill="none" stroke="#55616e" stroke-width="1.5"/>
+<rect x="614" y="54" width="108" height="60" rx="7" fill="#dcefe2" stroke="#2b7a46" stroke-width="1.8"/>
+<text x="668.0" y="80.3" font-size="16" fill="#2b7a46" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">v6</text>
+<text x="668.0" y="98.8" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bootloader</text>
+<polyline points="723,84 731,84" fill="none" stroke="#55616e" stroke-width="1.5"/>
+<rect x="732" y="54" width="108" height="60" rx="7" fill="#dcefe2" stroke="#2b7a46" stroke-width="1.8"/>
+<text x="786.0" y="80.3" font-size="16" fill="#2b7a46" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">v7</text>
+<text x="786.0" y="98.8" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">interrupts</text>
+<polyline points="841,84 849,84" fill="none" stroke="#55616e" stroke-width="1.5"/>
+<rect x="850" y="54" width="108" height="60" rx="7" fill="#dcefe2" stroke="#2b7a46" stroke-width="1.8"/>
+<text x="904.0" y="80.3" font-size="16" fill="#2b7a46" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">v8</text>
+<text x="904.0" y="98.8" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">GPIO</text>
+<rect x="24" y="132" width="108" height="60" rx="7" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="78.0" y="158.3" font-size="16" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">v9</text>
+<text x="78.0" y="176.8" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">SPI</text>
+<polyline points="133,162 141,162" fill="none" stroke="#55616e" stroke-width="1.5"/>
+<rect x="142" y="132" width="108" height="60" rx="7" fill="#dcefe2" stroke="#2b7a46" stroke-width="1.8"/>
+<text x="196.0" y="158.3" font-size="16" fill="#2b7a46" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">v10</text>
+<text x="196.0" y="176.8" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">I2C</text>
+<polyline points="251,162 259,162" fill="none" stroke="#55616e" stroke-width="1.5"/>
+<rect x="260" y="132" width="108" height="60" rx="7" fill="#dcefe2" stroke="#2b7a46" stroke-width="1.8"/>
+<text x="314.0" y="158.3" font-size="16" fill="#2b7a46" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">v11</text>
+<text x="314.0" y="176.8" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">INTC</text>
+<polyline points="369,162 377,162" fill="none" stroke="#55616e" stroke-width="1.5"/>
+<rect x="378" y="132" width="108" height="60" rx="7" fill="#dcefe2" stroke="#2b7a46" stroke-width="1.8"/>
+<text x="432.0" y="158.3" font-size="16" fill="#2b7a46" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">v12</text>
+<text x="432.0" y="176.8" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">PWM</text>
+<polyline points="487,162 495,162" fill="none" stroke="#55616e" stroke-width="1.5"/>
+<rect x="496" y="132" width="108" height="60" rx="7" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="550.0" y="158.3" font-size="16" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">v13</text>
+<text x="550.0" y="176.8" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">block RAM</text>
+<polyline points="605,162 613,162" fill="none" stroke="#55616e" stroke-width="1.5"/>
+<rect x="614" y="132" width="108" height="60" rx="7" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="668.0" y="158.3" font-size="16" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">v14</text>
+<text x="668.0" y="176.8" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">ADC</text>
+<polyline points="723,162 731,162" fill="none" stroke="#55616e" stroke-width="1.5"/>
+<rect x="732" y="132" width="108" height="60" rx="7" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="786.0" y="158.3" font-size="16" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">v15</text>
+<text x="786.0" y="176.8" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">DMA</text>
+<text x="24" y="246" font-size="18" fill="#1b2733" text-anchor="start" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Next</text>
+<rect x="24" y="264" width="172" height="100" rx="7" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
+<text x="110.0" y="301.1" font-size="16" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">1  board test</text>
+<text x="110.0" y="319.6" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">block RAM, ADC, DMA,</text>
+<text x="110.0" y="338.1" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">SPI with a flash chip</text>
+<polyline points="197,314 213,314" fill="none" stroke="#55616e" stroke-width="1.8" marker-end="url(#m55616e)"/>
+<rect x="214" y="264" width="172" height="100" rx="7" fill="#dbe9f8" stroke="#1f5f9e" stroke-width="1.8"/>
+<text x="300.0" y="301.1" font-size="16" fill="#1f5f9e" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">2  final program</text>
+<text x="300.0" y="319.6" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">all blocks at the</text>
+<text x="300.0" y="338.1" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">same time</text>
+<polyline points="387,314 403,314" fill="none" stroke="#55616e" stroke-width="1.8" marker-end="url(#m55616e)"/>
+<rect x="404" y="264" width="172" height="100" rx="7" fill="#dbe9f8" stroke="#1f5f9e" stroke-width="1.8"/>
+<text x="490.0" y="301.1" font-size="16" fill="#1f5f9e" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">3  boot from flash</text>
+<text x="490.0" y="319.6" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">the program survives</text>
+<text x="490.0" y="338.1" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">without power</text>
+<polyline points="577,314 593,314" fill="none" stroke="#55616e" stroke-width="1.8" marker-end="url(#m55616e)"/>
+<rect x="594" y="264" width="172" height="100" rx="7" fill="#dbe9f8" stroke="#1f5f9e" stroke-width="1.8"/>
+<text x="680.0" y="301.1" font-size="16" fill="#1f5f9e" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">4  official tests</text>
+<text x="680.0" y="319.6" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">the RISC-V</text>
+<text x="680.0" y="338.1" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">architecture tests</text>
+<polyline points="767,314 783,314" fill="none" stroke="#55616e" stroke-width="1.8" marker-end="url(#m55616e)"/>
+<rect x="784" y="264" width="172" height="100" rx="7" fill="#dbe9f8" stroke="#1f5f9e" stroke-width="1.8"/>
+<text x="870.0" y="301.1" font-size="16" fill="#1f5f9e" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">5  branch prediction</text>
+<text x="870.0" y="319.6" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">fewer lost clocks</text>
+<text x="870.0" y="338.1" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">after branches</text>
+</svg>

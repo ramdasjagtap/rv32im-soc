@@ -21,7 +21,9 @@ Press BTN0 to run the program again. Global variables are not reset by BTN0: `.d
 loaded only when the FPGA is configured.
 
 The other pins (SPI, I2C and PWM on Pmod JB, analog inputs A0 to A5, buttons, switches and LEDs) are in
-[chapter 3 of the datasheet](../docs/DATASHEET.md#3-pins-and-wiring).
+[chapter 3 of the datasheet](../docs/DATASHEET.md#3-pins-and-wiring):
+
+![What to connect where](../docs/img/ds_pins.svg)
 
 Any USB-serial adapter works: a 3.3 V CP2102, or an Arduino Nano with its RST pin tied to
 GND (then the FPGA's `uart_tx` goes to the Nano's pin labelled TX1, which feeds its USB chip).

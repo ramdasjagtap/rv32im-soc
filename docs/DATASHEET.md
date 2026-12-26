@@ -18,6 +18,7 @@ A 32-bit RISC-V microcontroller in Verilog, running at 50 MHz on a PYNQ-Z2 board
 9. [Writing programs in C](#9-writing-programs-in-c)
 10. [Limits you should know](#10-limits-you-should-know)
 11. [Size, speed and test status](#11-size-speed-and-test-status)
+12. [Compared with an ATmega328P and an STM32](#12-compared-with-an-atmega328p-and-an-stm32)
 
 ---
 
@@ -29,31 +30,20 @@ A 32-bit RISC-V microcontroller in Verilog, running at 50 MHz on a PYNQ-Z2 board
 | Clock | 50 MHz |
 | Program memory | 64 KB block RAM (63.5 KB for your program, 512 bytes for the bootloader) |
 | Data memory | 64 KB block RAM, two ports |
-| UART | 1, 115200 baud, 8N1 |
+| UART | 1, 115200 baud, 8N1 (8 data bits, no parity bit, 1 stop bit) |
 | Timer | 64-bit, counts every clock, one compare register |
 | GPIO | 32 bits, 13 of them wired on the board; edge interrupt and debouncer per pin |
 | SPI | 1 master, all four modes, 98 kHz to 25 MHz |
 | I2C | 1 master, 100 kHz |
-| PWM | 4 channels, 32-bit period and duty |
-| ADC | 6 analog pins and the chip temperature, 12 bits (the FPGA's XADC does the conversion) |
+| PWM | 4 outputs. One common period and a duty (time at 1) for each output, as 32-bit numbers of clocks |
+| ADC | 6 analog pins and the temperature of the FPGA chip, 12 bits (the FPGA's XADC does the conversion) |
 | DMA | 1 channel, memory to device or device to memory, byte by byte |
 | Interrupts | timer, and an interrupt controller with 6 sources |
 
-```
-          +-------+  port A   +-------------+  port B   +-------+
-          |  CPU  |---------->| data memory |<----------|  DMA  |
-          | RV32IM|           |    64 KB    |           |       |
-          +---+-+-+           +-------------+           +---+---+
-              | |                                           |
- +----------+ | |          the CPU goes first               |
- | program  |<+ +-------------->[ arbiter ]<----------------+
- | memory   |                        |
- |  64 KB   |                        |  device bus, 0x1000_xxxx
- +----------+     +------+------+----+-+------+------+------+------+------+
-                  |      |      |      |      |      |      |      |      |
-                UART  timer   GPIO   SPI    I2C    INTC   PWM    ADC    DMA
-                                                                        registers
-```
+![Block diagram](img/ds_block_diagram.svg)
+
+The colours are the same in all figures: blue is the CPU, green is memory, amber is a device,
+magenta is the DMA, and grey is outside.
 
 ---
 
@@ -98,6 +88,10 @@ The FPGA forgets everything when the power goes off. Then repeat step 3 from `fp
 ## 3. Pins and wiring
 
 All digital pins are 3.3 V (LVCMOS33). **They do not tolerate 5 V.**
+
+![What to connect where](img/ds_pins.svg)
+
+This is a plan, not a view of the connector. Find pin 1 on the board before you connect anything.
 
 ### Pmod JA
 
@@ -149,12 +143,14 @@ A servo needs its own 5 V supply: join only the grounds.
 
 ## 4. Memory map
 
+![The memory map](img/ds_memory_map.svg)
+
 | Address | What | Size | Access |
 |---|---|---|---|
 | `0x0000_0000` | program memory: bootloader | 512 bytes | run, store |
 | `0x0000_0200` | program memory: your program | 63.5 KB | run, store |
 | `0x0001_0000` | data memory: constants, variables, stack | 64 KB | load, store |
-| `0x1000_0000` | board registers | 4 KB | |
+| `0x1000_0000` | board registers: LD2, LD3 and helpers for simulation ([7.10](#710-board-registers)) | 4 KB | |
 | `0x1000_1000` | UART | 4 KB | |
 | `0x1000_2000` | timer | 4 KB | |
 | `0x1000_3000` | GPIO | 4 KB | |
@@ -180,6 +176,8 @@ Three rules:
 
 RV32I, the M extension (multiply and divide) and the six CSR instructions. `fence`, `fence.i`
 and `wfi` do nothing. There are no compressed instructions, no atomics and no floating point.
+
+![The pipeline, a load-use stall and a taken branch](img/ds_pipeline.svg)
 
 ### Time
 
@@ -232,13 +230,7 @@ everything before the instruction in `mepc` is finished, and nothing after it ha
 
 ## 6. Interrupts
 
-```
- UART  GPIO  SPI  I2C  DMA  ADC
-  1     2     3    4    5    6
-  +-----+-----+----+----+----+--> interrupt controller --> mie.MEIE --+
-                                                                      +--> mstatus.MIE --> trap
-                       timer -------------------------> mie.MTIE -----+
-```
+![From a device to the handler](img/ds_interrupts.svg)
 
 | Source | Asks when | Cleared by |
 |---|---|---|
@@ -309,6 +301,9 @@ listed read 0. "Reset" is the value after reset.
 ### 7.1 UART
 
 `0x1000_1000`, header `runtime.h`. 115200 baud, 8 data bits, no parity, 1 stop bit.
+With the start bit, that is 10 bits on the wire for each byte: 11,520 bytes per second at most.
+
+![One byte on the wire](img/ds_uart_frame.svg)
 
 | Address | Register | Access | Reset | Bits |
 |---|---|---|---|---|
@@ -349,6 +344,8 @@ while (MTIME_LO - t0 < 50000 * 10)
 
 `0x1000_3000`, header `gpio.h`. Each register has one bit per pin. The wiring is in chapter 3.
 
+![Inside one GPIO pin](img/ds_gpio_pin.svg)
+
 | Address | Register | Access | Reset | Meaning |
 |---|---|---|---|---|
 | `0x1000_3000` | `GPIO_OUT` | R, W | 0 | the level of the output pins |
@@ -374,6 +371,8 @@ if (GPIO_IN & GPIO_BTN1)
 ### 7.4 SPI
 
 `0x1000_4000`, header `spi.h`. Master, 8 bits, highest bit first, full duplex.
+
+![An SPI transfer](img/ds_spi.svg)
 
 | Address | Register | Access | Reset | Bits |
 |---|---|---|---|---|
@@ -403,6 +402,8 @@ print_hex(id);
 ### 7.5 I2C
 
 `0x1000_5000`, header `i2c.h`. Master, 100 kHz. The program runs a conversation command by command.
+
+![Reading one register over I2C](img/ds_i2c.svg)
 
 | Address | Register | Access | Reset | Bits |
 |---|---|---|---|---|
@@ -450,6 +451,8 @@ INTC_ENABLE |= INTC_BIT(IRQ_I2C);  /* let the I2C through */
 
 `0x1000_7000`, header `pwm.h`. Four channels with one common period.
 
+![Counter, DUTY and pin](img/ds_pwm.svg)
+
 | Address | Register | Access | Reset | Meaning |
 |---|---|---|---|---|
 | `0x1000_7000` | `PWM_PERIOD` | R, W | 50000 | clocks in one period: 50 MHz / frequency. Do not use 0 |
@@ -472,6 +475,8 @@ PWM_ENABLE = 1u << 3;
 
 `0x1000_8000`, header `adc.h`. The converter runs all the time. A read gives the newest value and never waits.
 
+![From the pin to the register](img/ds_adc.svg)
+
 | Address | Register | Access | Reset | Meaning |
 |---|---|---|---|---|
 | `0x1000_8000` | `ADC_STATUS` | R, W1C | 0 | 0 `NEW`: a new sample of A0 (W1C) |
@@ -482,7 +487,7 @@ PWM_ENABLE = 1u << 3;
 | `0x1000_801C` | `ADC_A(3)` | R | 0 | pin A3 |
 | `0x1000_8020` | `ADC_A(4)` | R | 0 | pin A4 |
 | `0x1000_8024` | `ADC_A(5)` | R | 0 | pin A5 |
-| `0x1000_8028` | `ADC_TEMP` | R | 0 | the chip temperature, raw |
+| `0x1000_8028` | `ADC_TEMP` | R | 0 | the temperature of the FPGA chip, raw |
 
 * Voltage in mV = value × 3300 / 4096
 * Temperature in °C = value × 503.975 / 4096 − 273.15
@@ -498,6 +503,8 @@ print(" mV\n");
 ### 7.9 DMA
 
 `0x1000_9000`, header `dma.h`. Copies up to a whole buffer, byte by byte, without the CPU.
+
+![What the DMA does](img/ds_dma.svg)
 
 | Address | Register | Access | Reset | Bits |
 |---|---|---|---|---|
@@ -535,7 +542,8 @@ DMA_STATUS = DMA_DONE;
 
 ### 7.10 Board registers
 
-`0x1000_0000`, headers `runtime.h` and `csr.h`.
+`0x1000_0000`, headers `runtime.h` and `csr.h`. A few small registers that belong to no device. They are
+in `fpga/fpga_top.v` and in the testbenches, not in `soc.v`.
 
 | Address | Register | Access | Meaning |
 |---|---|---|---|
@@ -550,6 +558,8 @@ DMA_STATUS = DMA_DONE;
 
 After reset the CPU runs the bootloader (`boot/boot.c`, 0x000 to 0x1FF). It waits for a program on
 the UART, writes it into the memories and jumps to 0x200. `make load` and `sw/load.py` speak its protocol:
+
+![What happens after reset](img/ds_boot.svg)
 
 | Bytes | Content |
 |---|---|
@@ -639,3 +649,60 @@ everything **except the DMA**:
 
 Not measured: supply current, temperature range, accuracy of the ADC. For the electrical limits of
 the pins, see the Zynq-7020 data sheet (DS187).
+
+---
+
+## 12. Compared with an ATmega328P and an STM32
+
+Two chips that many people know: the **ATmega328P** of the Arduino Uno, and the **STM32F103C8** of
+the "Blue Pill" board. STM32 is a large family; this is one popular member of it.
+
+| | This microcontroller | ATmega328P | STM32F103C8 |
+|---|---|---|---|
+| CPU | 32-bit RISC-V, RV32IM | 8-bit AVR | 32-bit Arm Cortex-M3 |
+| Clock | 50 MHz | 16 MHz (Arduino Uno) | 72 MHz |
+| Program memory | 64 KB RAM | 32 KB flash | 64 KB flash |
+| Data memory | **64 KB** | 2 KB, and 1 KB EEPROM | 20 KB |
+| Program without power | **lost** | kept | kept |
+| Multiply | 32 × 32 bits in 1 clock | 8 × 8 bits in 2 clocks | 1 clock |
+| Divide | in hardware, 33 clocks | in software | in hardware |
+| Interrupts | 6 sources + timer, fixed order | 25 vectors, fixed order | 43 channels, 16 priority levels |
+| GPIO | 32 bits, 13 wired | 23 pins | 37 pins |
+| Timers | 1 × 64 bits | 2 × 8 bits, 1 × 16 bits | 4 × 16 bits, SysTick |
+| PWM | 4 channels, **32 bits** | 6 channels, 8 or 16 bits | up to 4 per timer, 16 bits |
+| ADC | 12 bits, 6 pins | 10 bits, 6 pins on the Uno | 2 × 12 bits, 10 pins |
+| Temperature sensor | yes | yes | yes |
+| UART | 1 | 1 | 3 |
+| SPI | 1, up to 25 MHz | 1, up to 8 MHz | 2, up to 18 MHz |
+| I2C | 1, 100 kHz | 1, 400 kHz | 2, 400 kHz |
+| DMA | 1 channel | none | 7 channels |
+| USB, CAN | no | no | yes |
+| Watchdog | no | yes | 2 |
+| Sleep modes | no | 6 | 3 |
+| Debug port | no | debugWIRE | SWD and JTAG |
+| Pins and 5 V | 3.3 V only | works at 5 V | 3.3 V, many pins accept 5 V |
+
+**Where this microcontroller is ahead**
+
+* It has the most data memory of the three: 32 times the ATmega328P, 3 times the STM32F103C8.
+* Against the ATmega328P it calculates with 32 bits instead of 8, runs at 3 times the clock, and has a divider and DMA.
+* The program runs from RAM without waiting. The STM32's flash needs two wait states above 48 MHz.
+* You can read and change every line of it. A bought chip is fixed; here a new device is one more Verilog file.
+
+**Where the bought chips are ahead**
+
+* They keep the program without power, and they start alone. This one needs a PC after every power-on.
+* They can sleep, and they need very little current. An FPGA board needs much more.
+* They have a debug port and a watchdog. The STM32 also has more of every device, USB, CAN, and
+  interrupts that can interrupt each other.
+* They are one small, cheap chip, tested by the manufacturer over temperature and voltage. This is a
+  design on an FPGA board, tested in simulation and on one board.
+
+In short: in features it stands between the two. It is a design to learn from, not a replacement for either.
+
+The table compares features, not speed. No common benchmark, such as CoreMark, has been run here, so there
+is no fair number for "how much faster". This column describes the design; [chapter 11](#11-size-speed-and-test-status)
+says which blocks have been tested on the board.
+
+Sources: [ATmega328P datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet.pdf)
+(Microchip 7810D) and [STM32F103x8 datasheet](https://www.st.com/resource/en/datasheet/stm32f103c8.pdf) (ST DS5319, Rev 20).

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 230" width="980" height="230" role="img"><title>One byte on the UART wire: start bit, eight data bits, stop bit</title><defs><marker id="m1f5f9e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f5f9e"/></marker><marker id="m55616e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#55616e"/></marker><marker id="mc9d1d9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c9d1d9"/></marker></defs><rect x="1" y="1" width="978" height="228" rx="12" fill="#ffffff" stroke="#c9d1d9" stroke-width="1.5"/>
+<rect x="204" y="58" width="576" height="96" rx="0" fill="#fdf6e6" stroke="#fdf6e6" stroke-width="0"/>
+<text x="96.0" y="50" font-size="14" fill="#55616e" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">idle</text>
+<text x="168.0" y="50" font-size="14" fill="#55616e" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">start</text>
+<polyline points="132,58 132,154" fill="none" stroke="#c9d1d9" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="240.0" y="50" font-size="14" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bit 0</text>
+<polyline points="204,58 204,154" fill="none" stroke="#c9d1d9" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="312.0" y="50" font-size="14" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bit 1</text>
+<polyline points="276,58 276,154" fill="none" stroke="#c9d1d9" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="384.0" y="50" font-size="14" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bit 2</text>
+<polyline points="348,58 348,154" fill="none" stroke="#c9d1d9" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="456.0" y="50" font-size="14" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bit 3</text>
+<polyline points="420,58 420,154" fill="none" stroke="#c9d1d9" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="528.0" y="50" font-size="14" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bit 4</text>
+<polyline points="492,58 492,154" fill="none" stroke="#c9d1d9" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="600.0" y="50" font-size="14" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bit 5</text>
+<polyline points="564,58 564,154" fill="none" stroke="#c9d1d9" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="672.0" y="50" font-size="14" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bit 6</text>
+<polyline points="636,58 636,154" fill="none" stroke="#c9d1d9" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="744.0" y="50" font-size="14" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bit 7</text>
+<polyline points="708,58 708,154" fill="none" stroke="#c9d1d9" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="816.0" y="50" font-size="14" fill="#55616e" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">stop</text>
+<polyline points="780,58 780,154" fill="none" stroke="#c9d1d9" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="888.0" y="50" font-size="14" fill="#55616e" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">idle</text>
+<polyline points="852,58 852,154" fill="none" stroke="#c9d1d9" stroke-width="1" stroke-dasharray="6 5"/>
+<polyline points="60,80 132,80 132,128 204,128 204,80 276,80 276,128 348,128 420,128 492,128 564,128 636,128 636,80 708,80 708,128 780,128 780,80 852,80 924,80" fill="none" stroke="#1f5f9e" stroke-width="3.2"/>
+<text x="240.0" y="148" font-size="14" fill="#1b2733" text-anchor="middle" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">1</text>
+<text x="312.0" y="148" font-size="14" fill="#1b2733" text-anchor="middle" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">0</text>
+<text x="384.0" y="148" font-size="14" fill="#1b2733" text-anchor="middle" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">0</text>
+<text x="456.0" y="148" font-size="14" fill="#1b2733" text-anchor="middle" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">0</text>
+<text x="528.0" y="148" font-size="14" fill="#1b2733" text-anchor="middle" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">0</text>
+<text x="600.0" y="148" font-size="14" fill="#1b2733" text-anchor="middle" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">0</text>
+<text x="672.0" y="148" font-size="14" fill="#1b2733" text-anchor="middle" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">1</text>
+<text x="744.0" y="148" font-size="14" fill="#1b2733" text-anchor="middle" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">0</text>
+<polyline points="132,176 204,176" fill="none" stroke="#55616e" stroke-width="1.6" marker-end="url(#m55616e)" marker-start="url(#m55616e)"/>
+<text x="132" y="198" font-size="14" fill="#55616e" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">1 bit = 434 clocks = 8.68 µs</text>
+<text x="852" y="198" font-size="14" fill="#55616e" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">the letter A = 0x41 = 0100_0001, the lowest bit goes first</text>
+</svg>

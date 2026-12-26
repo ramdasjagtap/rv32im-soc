@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Render the README figures (docs/figures/figures.py) into docs/img/*.png and
 # trim the empty border around each one.
+# The figures of the datasheet (docs/img/ds_*.svg) come from datasheet_figures.py.
 # Needs Manim Community (pip install manim), Pillow, and the Inter /
 # DejaVu Sans Mono fonts.
 set -euo pipefail
@@ -8,8 +9,8 @@ cd "$(dirname "$0")"
 OUT=../img
 MEDIA=media            # Manim's working folder (git-ignored)
 mkdir -p "$OUT"
-for scene in PipelineDatapath:pipeline_datapath Hazards:hazards SocModules:soc_modules \
-             TestFlow:test_flow Roadmap:roadmap; do
+for scene in PipelineDatapath:pipeline_datapath Hazards:hazards \
+             TestFlow:test_flow; do
   cls=${scene%%:*}; name=${scene##*:}
   manim -s -r 2400,1350 --media_dir "$MEDIA" --disable_caching figures.py "$cls" > /dev/null
   png=$(ls -t "$MEDIA"/images/figures/"$cls"*.png | head -1)

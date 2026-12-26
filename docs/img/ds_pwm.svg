@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 330" width="980" height="330" role="img"><title>PWM: the pin is 1 while the counter is below DUTY</title><defs><marker id="m1f5f9e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f5f9e"/></marker><marker id="m55616e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#55616e"/></marker><marker id="ma12a67" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a12a67"/></marker><marker id="ma8690a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a8690a"/></marker><marker id="mb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker><marker id="mc9d1d9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c9d1d9"/></marker></defs><rect x="1" y="1" width="978" height="328" rx="12" fill="#ffffff" stroke="#c9d1d9" stroke-width="1.5"/>
+<rect x="150" y="206" width="62.5" height="50" rx="0" fill="#fdf0d5" stroke="#fdf0d5" stroke-width="0"/>
+<polyline points="150,170 400,50 400,170" fill="none" stroke="#1f5f9e" stroke-width="2.4"/>
+<polyline points="150,140.0 400,140.0" fill="none" stroke="#a8690a" stroke-width="2"/>
+<polyline points="212.5,140.0 212.5,256" fill="none" stroke="#c9d1d9" stroke-width="1.3" stroke-dasharray="6 5"/>
+<polyline points="150,256 150,206 212.5,206 212.5,256 400,256" fill="none" stroke="#a12a67" stroke-width="3"/>
+<text x="181.25" y="238" font-size="14" fill="#a12a67" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">25 %</text>
+<rect x="400" y="206" width="62.5" height="50" rx="0" fill="#fdf0d5" stroke="#fdf0d5" stroke-width="0"/>
+<polyline points="400,170 650,50 650,170" fill="none" stroke="#1f5f9e" stroke-width="2.4"/>
+<polyline points="400,140.0 650,140.0" fill="none" stroke="#a8690a" stroke-width="2"/>
+<polyline points="462.5,140.0 462.5,256" fill="none" stroke="#c9d1d9" stroke-width="1.3" stroke-dasharray="6 5"/>
+<polyline points="400,256 400,206 462.5,206 462.5,256 650,256" fill="none" stroke="#a12a67" stroke-width="3"/>
+<text x="431.25" y="238" font-size="14" fill="#a12a67" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">25 %</text>
+<rect x="650" y="206" width="175.0" height="50" rx="0" fill="#fdf0d5" stroke="#fdf0d5" stroke-width="0"/>
+<polyline points="650,170 900,50 900,170" fill="none" stroke="#1f5f9e" stroke-width="2.4"/>
+<polyline points="650,86.0 900,86.0" fill="none" stroke="#a8690a" stroke-width="2"/>
+<polyline points="825.0,86.0 825.0,256" fill="none" stroke="#c9d1d9" stroke-width="1.3" stroke-dasharray="6 5"/>
+<polyline points="650,256 650,206 825.0,206 825.0,256 900,256" fill="none" stroke="#a12a67" stroke-width="3"/>
+<text x="737.5" y="238" font-size="14" fill="#a12a67" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">70 %</text>
+<text x="136" y="90" font-size="14" fill="#1f5f9e" text-anchor="end" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">counter</text>
+<text x="136" y="146" font-size="14" fill="#a8690a" text-anchor="end" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">DUTY</text>
+<text x="136" y="238" font-size="14" fill="#a12a67" text-anchor="end" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">pin</text>
+<polyline points="150,280 400,280" fill="none" stroke="#55616e" stroke-width="1.6" marker-end="url(#m55616e)" marker-start="url(#m55616e)"/>
+<text x="275.0" y="302" font-size="14" fill="#55616e" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">PERIOD clocks</text>
+<polyline points="537.5,292 537.5,262" fill="none" stroke="#b3261e" stroke-width="1.8" marker-end="url(#mb3261e)"/>
+<text x="545.5" y="302" font-size="13" fill="#b3261e" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">the program writes a new DUTY here;</text>
+<text x="545.5" y="318" font-size="13" fill="#b3261e" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">it is used from the next period on</text>
+</svg>
