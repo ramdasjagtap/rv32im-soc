@@ -1,7 +1,7 @@
 // tb_decoder.v - unit test for code/addr_decoder.v
 //
 //   module addr_decoder (input [31:0] addr, output is_ram, is_uart, is_io, is_imem, is_timer, is_gpio,
-//                       is_spi, is_i2c, is_intc, is_pwm, is_adc);
+//                       is_spi, is_i2c, is_intc, is_pwm, is_adc, is_dma);
 //
 //   IMEM  0x0000_0000 .. 0x0000_FFFF   is_imem = 1   (64 KB, imem's write port: stores only,
 //                                                    used by the bootloader, step 8e)
@@ -14,13 +14,14 @@
 //   INTC  0x1000_6000 .. 0x1000_6FFF   is_intc = 1   (intc.v inside the soc, step 13b-2)
 //   PWM   0x1000_7000 .. 0x1000_7FFF   is_pwm = 1    (pwm.v inside the soc, step 14a-2)
 //   ADC   0x1000_8000 .. 0x1000_8FFF   is_adc = 1    (adc.v inside the soc, step 16a-2)
+//   DMA   0x1000_9000 .. 0x1000_9FFF   is_dma = 1    (dma.v inside the soc, step 6d of lesson 6)
 //   I/O   0x1000_0000 .. 0x1000_0FFF   is_io   = 1   (the io_* port: CONSOLE, EXIT, CYCLES,
 //                                                    LEDS. Since step 10a one 4 KB page, like
 //                                                    every other device: a new device can no
 //                                                    longer overlap it)
-//   anything else                      all 0         (0x1000_9000 and up: free pages)
+//   anything else                      all 0         (0x1000_A000 and up: free pages)
 //
-// At most ONE of the eleven may be 1 for any address: each address belongs to
+// At most ONE of the twelve may be 1 for any address: each address belongs to
 // exactly one device (or to none).
 //
 // Part 1 checks hand-picked addresses, mostly the edges of each region.
@@ -36,11 +37,11 @@
 
 module tb_decoder;
   reg  [31:0] addr;
-  wire        is_ram, is_uart, is_io, is_imem, is_timer, is_gpio, is_spi, is_i2c, is_intc, is_pwm, is_adc;
+  wire        is_ram, is_uart, is_io, is_imem, is_timer, is_gpio, is_spi, is_i2c, is_intc, is_pwm, is_adc, is_dma;
 
   addr_decoder dut(.addr(addr), .is_ram(is_ram), .is_uart(is_uart), .is_io(is_io), .is_imem(is_imem),
                     .is_timer(is_timer), .is_gpio(is_gpio), .is_spi(is_spi), .is_i2c(is_i2c), .is_intc(is_intc), .is_pwm(is_pwm),
-                    .is_adc(is_adc));
+                    .is_adc(is_adc), .is_dma(is_dma));
 
   integer pass = 0, fail = 0, i;
 
@@ -51,7 +52,7 @@ module tb_decoder;
       #1;
       if (is_ram === exp_ram && is_uart === exp_uart && is_io === exp_io && is_imem === exp_imem
           && is_timer === exp_timer && is_gpio === exp_gpio && is_spi === exp_spi && is_i2c === exp_i2c && is_intc === exp_intc && is_pwm === exp_pwm
-          && is_adc === model_adc(a)) begin
+          && is_adc === model_adc(a) && is_dma === model_dma(a)) begin
         pass = pass + 1;
         $display("PASS  %h  ram=%b uart=%b io=%b imem=%b timer=%b gpio=%b spi=%b i2c=%b intc=%b pwm=%b   %0s", a, is_ram, is_uart, is_io,
                  is_imem, is_timer, is_gpio, is_spi, is_i2c, is_intc, is_pwm, what);
@@ -61,6 +62,7 @@ module tb_decoder;
                  a, is_ram, is_uart, is_io, is_imem, is_timer, is_gpio, is_spi, is_i2c, is_intc, is_pwm, exp_ram, exp_uart, exp_io, exp_imem, exp_timer,
                  exp_gpio, exp_spi, exp_i2c, exp_intc, exp_pwm, what);
         if (is_adc !== model_adc(a)) $display("      is_adc = %b, expected %b", is_adc, model_adc(a));
+        if (is_dma !== model_dma(a)) $display("      is_dma = %b, expected %b", is_dma, model_dma(a));
         $display("      binary %b_%b_%b_%b_%b_%b_%b_%b", a[31:28], a[27:24], a[23:20], a[19:16],
                  a[15:12], a[11:8], a[7:4], a[3:0]);
       end
@@ -94,6 +96,9 @@ module tb_decoder;
   endfunction
   function model_adc(input [31:0] a);
     model_adc = (a >= 32'h1000_8000) && (a <= 32'h1000_8FFF);
+  endfunction
+  function model_dma(input [31:0] a);
+    model_dma = (a >= 32'h1000_9000) && (a <= 32'h1000_9FFF);
   endfunction
   function model_spi(input [31:0] a);
     model_spi = (a >= 32'h1000_4000) && (a <= 32'h1000_4FFF);
@@ -177,7 +182,11 @@ module tb_decoder;
     check(32'h1000_8028, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "ADC TEMP: is_adc");
     check(32'h1000_8FFF, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "ADC page, last byte: is_adc");
     check(32'h1001_8000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "ADC + bit 16: nothing (only a full compare)");
-    check(32'h1000_9000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "next free page: nothing");
+    check(32'h1000_9000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "DMA RAM (lesson 6): is_dma");
+    check(32'h1000_9010, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "DMA STATUS: is_dma");
+    check(32'h1000_9FFF, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "DMA page, last byte: is_dma");
+    check(32'h1001_9000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "DMA + bit 16: nothing (only a full compare)");
+    check(32'h1000_A000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "next free page: nothing");
     check(32'h1000_8004, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "ADC IRQ_EN: is_adc, NOT io (it would hit EXIT)");
     check(32'h1000_F00C, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "free page, offset C: NOT io (it would hit LEDS)");
     check(32'h1001_3000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "GPIO + bit 16: nothing (only a full compare)");
@@ -208,15 +217,15 @@ module tb_decoder;
                  else if (r[20:19] == 0) r = 32'h1000_5000 ^ (32'h1 << r[4:0]) ^ (r[5] ? r[11:0] : 0); // I2C page
                  else if (r[20:19] == 1) r = 32'h1000_6000 ^ (32'h1 << r[4:0]) ^ (r[5] ? r[11:0] : 0); // INTC page
                  else if (r[20:19] == 2) r = 32'h1000_7000 ^ (32'h1 << r[4:0]) ^ (r[5] ? r[11:0] : 0); // PWM page
-                 else if (r[16]) r = 32'h1000_8000 ^ (32'h1 << r[4:0]) ^ (r[5] ? r[11:0] : 0); // ADC page
+                 else if (r[16]) r = (r[17] ? 32'h1000_8000 : 32'h1000_9000) ^ (32'h1 << r[4:0]) ^ (r[5] ? r[11:0] : 0); // ADC or DMA page
                  else r = {16'h1000, r[15:0]};                             // the 16 pages at 0x1000_xxxx
       endcase
       addr = r;
       #1;
       if (is_ram !== model_ram(r) || is_uart !== model_uart(r) || is_io !== model_io(r)
           || is_imem !== model_imem(r) || is_timer !== model_timer(r) || is_gpio !== model_gpio(r)
-          || is_spi !== model_spi(r) || is_i2c !== model_i2c(r) || is_intc !== model_intc(r) || is_pwm !== model_pwm(r) || is_adc !== model_adc(r)
-          || (is_ram + is_uart + is_io + is_imem + is_timer + is_gpio + is_spi + is_i2c + is_intc + is_pwm + is_adc > 1)) begin
+          || is_spi !== model_spi(r) || is_i2c !== model_i2c(r) || is_intc !== model_intc(r) || is_pwm !== model_pwm(r) || is_adc !== model_adc(r) || is_dma !== model_dma(r)
+          || (is_ram + is_uart + is_io + is_imem + is_timer + is_gpio + is_spi + is_i2c + is_intc + is_pwm + is_adc + is_dma > 1)) begin
         rand_fail = rand_fail + 1;
         if (rand_fail <= 10)
           $display("FAIL  %h  ram=%b uart=%b io=%b imem=%b timer=%b gpio=%b spi=%b i2c=%b intc=%b pwm=%b, expected ram=%b uart=%b io=%b imem=%b timer=%b gpio=%b spi=%b i2c=%b intc=%b pwm=%b",

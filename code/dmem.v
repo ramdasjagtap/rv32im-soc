@@ -9,7 +9,11 @@ module dmem #(
     input      [           2:0] funct3,
     input      [ADDR_WIDTH-1:0] addr,
     input      [DATA_WIDTH-1:0] wr_data,
-    output reg [DATA_WIDTH-1:0] rd_data
+    output reg [DATA_WIDTH-1:0] rd_data,
+    input                       b_we,
+    input      [          31:0] b_addr,
+    input      [           7:0] b_wdata,
+    output reg [          31:0] b_word
 );
 
     // data memory array.
@@ -77,6 +81,21 @@ module dmem #(
             if (byte_en[1]) dmem_arr[word_addr][15:8] <= wdata_shifted[15:8];
             if (byte_en[2]) dmem_arr[word_addr][23:16] <= wdata_shifted[23:16];
             if (byte_en[3]) dmem_arr[word_addr][31:24] <= wdata_shifted[31:24];
+        end
+    end
+
+    // Port B 
+    wire [AW-1:0] b_row = b_addr[AW+1:2];
+
+    always @(posedge clk) begin
+        b_word <= dmem_arr[b_row];
+        if (b_we) begin
+            case (b_addr[1:0])
+                2'b00: dmem_arr[b_row][7:0] <= b_wdata;
+                2'b01: dmem_arr[b_row][15:8] <= b_wdata;
+                2'b10: dmem_arr[b_row][23:16] <= b_wdata;
+                2'b11: dmem_arr[b_row][31:24] <= b_wdata;
+            endcase
         end
     end
 

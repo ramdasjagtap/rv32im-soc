@@ -38,6 +38,7 @@
 #   make test-dma-tx     ... bytes from RAM to a device, step 6b
 #   make test-dma-rx     ... and from a device to RAM, step 6c
 #   make test-dmem-b     unit test for the second port of code/dmem.v, step 6d-1
+#   make test-memread    does riscv.v say when a load is in the memory stage? step 6d-2
 #   make test-pwm        unit test for code/pwm.v, four PWM channels, step 14a-1
 #   make test-soc-pwm    the PWM block inside the soc at 0x1000_7000, step 14a-2 (.test/pwm/pwm_soc.S)
 #   make test-fade       sw/examples/fade.c on the board simulation: LD4 fades by PWM, step 14a-3
@@ -120,7 +121,7 @@ VLOG     ?= vlog
 VSIM     ?= vsim
 GTKWAVE  ?= gtkwave
 
-.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-csr test-trap test-precise test-timer test-soc-timer test-irq test-irq-uart test-demo test-gpio test-soc-gpio test-rgb test-irq-gpio test-buttons test-spi test-spi-irq test-soc-spi test-flash test-flash-rw test-i2c-master test-i2c test-i2c-irq test-soc-i2c test-irq-bus test-intc test-irq-intc test-pwm test-soc-pwm test-fade test-tilt test-adc test-soc-adc test-fpga-adc test-knob test-dma-regs test-dma-tx test-dma-rx test-dmem-b check-bram test-mpu test-imu test-imu-irq test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart test-fpga-top wave-fpga-top fpga fpga-sim fpga-program fpga-hex test-imem-write test-boot fpga-boot boot-sim load boot-hex boot-prog
+.PHONY: all test run wave test-ref run-ref gui compile clean c test-decoder test-muldiv test-m test-csr test-trap test-precise test-timer test-soc-timer test-irq test-irq-uart test-demo test-gpio test-soc-gpio test-rgb test-irq-gpio test-buttons test-spi test-spi-irq test-soc-spi test-flash test-flash-rw test-i2c-master test-i2c test-i2c-irq test-soc-i2c test-irq-bus test-intc test-irq-intc test-pwm test-soc-pwm test-fade test-tilt test-adc test-soc-adc test-fpga-adc test-knob test-dma-regs test-dma-tx test-dma-rx test-dmem-b test-memread check-bram test-mpu test-imu test-imu-irq test-divider test-uart-tx wave-uart-tx test-uart-rx wave-uart-rx test-uart wave-uart test-soc-uart wave-soc-uart test-fpga-top wave-fpga-top fpga fpga-sim fpga-program fpga-hex test-imem-write test-boot fpga-boot boot-sim load boot-hex boot-prog
 .PHONY: bench bench-sim programs syn syn-vivado syn-quartus syn-yosys bench-report bench-clean
 
 all: test
@@ -267,6 +268,10 @@ test-dma-rx:
 test-dmem-b:
 	$(IVERILOG) -g2012 -Wall -Wno-timescale -s tb_dmem_b -o tb_dmem_b.vvp $(TEST_DIR)/tb_dmem_b.v $(CODE_DIR)/dmem.v
 	$(VVP) -n tb_dmem_b.vvp $(ARGS)
+
+test-memread:
+	$(IVERILOG) -g2012 -Wall -Wno-timescale -Wno-sensitivity-entire-array -s tb_memread -o tb_memread.vvp $(TEST_DIR)/tb_memread.v $(CODE_DIR)/*.v
+	$(VVP) -n tb_memread.vvp $(ARGS)
 
 test-pwm:
 	$(IVERILOG) -g2012 -Wall -Wno-timescale -s tb_pwm -o tb_pwm.vvp $(TEST_DIR)/tb_pwm.v $(CODE_DIR)/pwm.v
