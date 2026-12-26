@@ -2,6 +2,23 @@
 
 ![Roadmap](img/roadmap.png)
 
+**Where it stands (2026-12-26).** Steps 1 to 4 below are done, and the project grew into a
+microcontroller: see the [datasheet](DATASHEET.md) and the [changelog](../CHANGELOG.md).
+
+| Open | |
+|---|---|
+| on the board | block RAM, ADC, DMA, and the SPI with a real flash chip |
+| the final program | everything at once: sensor, knob, PWM, DMA, buttons |
+| boot from SPI flash | the program survives when the power goes off |
+| RISC-V architecture tests | check the CPU against the official suite |
+| branch prediction | step 5 below |
+
+Two things turned out differently from the plan below. Code and data stayed in two separate
+memories (step 4): the bootloader writes the program memory through a store port. And the
+bootloader is part of the bitstream, not a separate ROM.
+
+## The original plan
+
 The pipeline is done and verified. These are the next steps, in order. Each one
 gets tests in the same style as the pipeline, and `make bench` keeps track of
 what it costs.

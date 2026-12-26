@@ -1,10 +1,23 @@
-# A RISC-V CPU, from single cycle to running C on an FPGA
+# A RISC-V microcontroller, from a single-cycle CPU to a chip that runs C on an FPGA
 
-A five-stage pipelined **RV32IM** RISC-V core in Verilog, inside a small SoC (64 KB
-instruction and 64 KB data memory in block RAM, address decoder, UART). It runs C programs without an operating system, in
-simulation and on a **PYNQ-Z2** board, where a bootloader loads programs over the serial
-line. Every test compares the pipeline bit for bit with the frozen single-cycle CPU it
-started from.
+A 32-bit **RV32IM** microcontroller in Verilog: a five-stage pipelined core with precise traps
+and interrupts, 64 KB of program and 64 KB of data memory in block RAM, and UART, timer, GPIO,
+SPI, I2C, PWM, ADC and DMA around it. It runs C programs without an operating system at 50 MHz
+on a **PYNQ-Z2** board, where a bootloader loads programs over the serial line in seconds.
+
+**[Datasheet and user manual](docs/DATASHEET.md)**: pins, memory map, every register, and
+how to use each block from C.
+
+| Block | Address | Block | Address |
+|---|---|---|---|
+| UART | `0x1000_1000` | interrupt controller | `0x1000_6000` |
+| timer | `0x1000_2000` | PWM, 4 channels | `0x1000_7000` |
+| GPIO, 32 bits | `0x1000_3000` | ADC, 6 pins + temperature | `0x1000_8000` |
+| SPI master | `0x1000_4000` | DMA | `0x1000_9000` |
+| I2C master | `0x1000_5000` | | |
+
+Every block passes its tests in simulation. What has also run on the board, and what has not yet, is
+in [chapter 11 of the datasheet](docs/DATASHEET.md#11-size-speed-and-test-status).
 
 ## Quick start
 
@@ -24,7 +37,7 @@ All targets, with a one-line description each, are at the top of the [`Makefile`
 
 | Folder | What | Details |
 |---|---|---|
-| [`code/`](code) | the CPU and the SoC (Verilog) | [how the pipeline works](code/README.md) |
+| [`code/`](code) | the CPU, the memories and all devices (Verilog) | [how the pipeline works](code/README.md) |
 | [`ref/single_cycle/`](ref/single_cycle) | the frozen single-cycle CPU, the reference | |
 | [`.test/`](.test) | testbenches, test programs, `ci.sh` | [testing](.test/README.md) |
 | [`sw/`](sw) | C runtime, examples, `build.sh`, `load.py` | [running C](sw/README.md) |
@@ -32,7 +45,7 @@ All targets, with a one-line description each, are at the top of the [`Makefile`
 | [`fpga/`](fpga) | PYNQ-Z2 top level, pins, Vivado scripts | [on the board](fpga/README.md) |
 | [`bench/`](bench), [`logs/`](logs) | benchmark flow and results | [results](bench/README.md) |
 | [`courses/`](courses) | the narrated video courses (sources, scripts) | [courses](courses/README.md) |
-| [`docs/`](docs) | figures, [roadmap](docs/roadmap.md) | |
+| [`docs/`](docs) | datasheet, figures, roadmap | [datasheet](docs/DATASHEET.md), [roadmap](docs/roadmap.md) |
 
 `rv32i_test.hex` stays at the top level: `imem.v` reads it from the folder the simulator
 runs in.
@@ -41,18 +54,18 @@ runs in.
 
 * **`main` always works.** GitHub Actions runs `.test/ci.sh` on every push
   ([`.github/workflows/tests.yml`](.github/workflows/tests.yml)).
-* **New work goes on a short branch**, then into `main`:
+* **New work goes on the branch `dev`**, and into `main` when a milestone is done and tested:
   ```
-  git checkout -b feat/<topic>        # work, then: .test/ci.sh
-  git checkout main && git merge feat/<topic> && git push && git branch -d feat/<topic>
+  git checkout dev                    # work, then: .test/ci.sh
+  git checkout main && git merge dev && git push && git checkout dev
   ```
 * **Milestones are tags**: `v1-pipeline`, `v2-soc`, `v3-rv32im`, `v4-uart`, `v5-fpga`,
-  `v6-bootloader`, `v7-interrupts`, `v8-gpio` (`git checkout v3-rv32im` shows the CPU as it was then; see
+  `v6-bootloader`, `v7-interrupts`, `v8-gpio`, `v9-spi`, `v10-i2c`, `v11-intc`, `v12-pwm`,
+  `v13-bram`, `v14-adc`, `v15-dma` (`git checkout v3-rv32im` shows the CPU as it was then; see
   [`CHANGELOG.md`](CHANGELOG.md)).
-* **`main` is the only branch on GitHub.** The branches used before this layout
-  (`pipelined-cpu`, `c-on-cpu-course`, `m-extension-course`, `pipelined-cpu-animations`)
-  were removed on 2026-11-06; their last state is kept in the tags `archive/<name>`
-  (`git tag -l 'archive/*'`).
+* The branches from before this layout (`pipelined-cpu`, `c-on-cpu-course`,
+  `m-extension-course`, `pipelined-cpu-animations`) were removed on 2026-11-06; their last
+  state is kept in the tags `archive/<name>` (`git tag -l 'archive/*'`).
 * Commit messages: `feat: ...` / `fix: ...`. Rendered videos are not committed.
 
 ## Requirements
@@ -60,7 +73,7 @@ runs in.
 * Simulation: [Icarus Verilog](https://steveicarus.github.io/iverilog/) 12 or
   newer (`-g2012`). GTKWave or ModelSim are optional.
 * Programs: `riscv64-unknown-elf-gcc` and binutils (Ubuntu: `gcc-riscv64-unknown-elf`), Python 3.
-* Board: Vivado (2025.1 used here), a PYNQ-Z2, a 3.3 V USB-serial adapter, `pyserial`.
+* Board: Vivado (2026.1 used here), a PYNQ-Z2, a 3.3 V USB-serial adapter, `pyserial`.
 * Synthesis, each one optional (pick with `BENCH_TARGETS`): Vivado, Quartus
   Prime Lite, and Yosys with the sky130 PDK (`SKY130_LIB`).
 * Redrawing the figures: [Manim Community](https://www.manim.community/) and Pillow.

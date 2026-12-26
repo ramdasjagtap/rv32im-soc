@@ -3,7 +3,7 @@
 Everything here is software. The CPU core in `code/` is not changed: the memories,
 the memory map and the I/O live around it. They are in two places: in the
 testbench `.test/tb_c.v`, and in `code/soc.v`, where `addr_decoder.v` sends each
-address to the 64 KB `dmem.v`, to the UART (`uart.v`) or out of the I/O port
+address to the 64 KB `dmem.v`, to one of the devices or out of the I/O port
 (`.test/tb_soc.v` plays the exit and cycle registers on that port).
 
 `put_char` writes the **UART**: it waits until `STATUS.tx_busy` is 0, then
@@ -35,8 +35,8 @@ that lives around the core.
 It started out in a testbench (`.test/tb_c.v`), which had its own memories and
 decoded the addresses itself. Now there is also `code/soc.v`: the core with
 `imem.v`, a 64 KB `dmem.v` and `addr_decoder.v`, which sends RAM addresses to
-dmem, `0x1000_1xxx` to the UART (`uart.v`, with `uart_tx.v` and `uart_rx.v`) and
-the rest of `0x1xxx_xxxx` out of an I/O port. `put_char` in the runtime writes the
+dmem, `0x1000_1xxx` to the UART (`uart.v`, with `uart_tx.v` and `uart_rx.v`), each other
+device its own 4 KB page, and `0x1000_0xxx` out of an I/O port. `put_char` in the runtime writes the
 UART, so the console is the real `uart_tx` pin: `.test/tb_soc.v` loads the program,
 decodes that pin like a PC terminal, and plays the exit and cycle registers on the
 I/O port. The same binary prints through a USB-serial adapter on the FPGA board.
@@ -83,11 +83,11 @@ benchmark, which uses 64 words, see [`bench/README.md`](../bench/README.md)).
 | `0x1000_0000` | `CONSOLE`: write a character to print it (testbench only, the runtime no longer uses it) | |
 | `0x1000_0004` | `EXIT`: write a value to stop, it becomes the exit code (testbench only) | |
 | `0x1000_0008` | `CYCLES`: read the number of clock cycles since reset (testbench only; reads 0 on the board) | |
-| `0x1000_1000` | `UART_TXDATA`: write a byte to send it (ignored while `tx_busy` = 1) | |
-| `0x1000_1004` | `UART_STATUS`: bit 0 `tx_busy`, bit 1 `rx_valid`; write 2 to clear `rx_valid` | |
-| `0x1000_1008` | `UART_RXDATA`: the last byte received | |
-| `0x1000_000C` | `LEDS`: bit 0 drives LD3 on the board (a register in `fpga/fpga_top.v`, step 9d-4) | |
-| `0x1000_2000` | `MTIME_LO`/`_HI` (`+0`/`+4`, read only) and `MTIMECMP_LO`/`_HI` (`+8`/`+C`): the timer, `code/timer.v`; `mtime >= mtimecmp` raises the timer interrupt | |
+| `0x1000_000C` | `LEDS`: bit 0 drives LD3 on the board (a register in `fpga/fpga_top.v`) | |
+| `0x1000_1000` to `0x1000_9FFF` | the devices: UART, timer, GPIO, SPI, I2C, interrupt controller, PWM, ADC, DMA | 4 KB each |
+
+Every register of every device, with an example in C, is in the
+[datasheet](../docs/DATASHEET.md#7-peripherals).
 
 Constants (`.rodata`) sit in RAM and not next to the code, because the CPU has
 separate instruction and data memories and a load can only read data memory.
@@ -99,6 +99,8 @@ separate instruction and data memories and a load can only read data memory.
 | `link.ld` | The linker script: the memory map above, and where each section goes. |
 | `crt0.S` | Runs before `main`: sets the stack pointer, clears `.bss`, calls `main`, waits until the UART has sent the last character, writes `main`'s return value to `EXIT`. |
 | `csr.h` | CSRs, the timer and interrupts from C (step 9d): `read_csr`/`write_csr`/`set_csr`/`clear_csr`, the `mstatus`/`mie`/`mcause` bits, `MTIME`/`MTIMECMP`/`LEDS`, `read_mtime()` and `set_mtimecmp()` (the safe order for the two halves). A handler is a function marked `__attribute__((interrupt("machine")))`; put its address in `mtvec`. `make c` skips programs that include `csr.h` (the single-cycle reference has no traps): run them with `make fpga-sim PROG=<name>` and on the board. To type keys in the simulation (the UART receive interrupt, step 9e): `make fpga-sim PROG=<name> ARGS="+keys=hello +ms=10"`, one key per millisecond. |
+| `gpio.h`, `spi.h`, `i2c.h`, `intc.h`, `pwm.h`, `adc.h`, `dma.h` | The registers of the devices and the names of their bits, with small helpers such as `spi_xfer` and `i2c_cmd`. |
+| `load.py`, `link_boot.ld` | For programs that the bootloader loads: the PC side, and the memory map from 0x200 on (see [`../boot/README.md`](../boot/README.md)). |
 | `runtime.h`, `runtime.c` | The whole "C library": `put_char` and `get_char` (the UART, by polling `STATUS`), `print`, `print_int`, `print_hex`, and `memset`/`memcpy` (GCC may call those by itself). |
 | `build.sh` | Compiles with `riscv64-unknown-elf-gcc -march=rv32i_zicsr -mabi=ilp32 -O2` (`_zicsr` is always added, for `csr.h`), links with `libgcc` (multiply and divide in software, since RV32I has no M extension), and writes `prog.elf`, `prog.dis`, `text.hex` and `data.hex` to `build/sw/<name>/`. |
 | `elf2hex.py` | Turns `prog.elf` into `text.hex` (ROM, one word per line) and `data.hex` (RAM, `.rodata` and `.data`, one byte per line). |
@@ -120,6 +122,22 @@ separate instruction and data memories and a load can only read data memory.
 Cycles are on the pipelined CPU (with `tb_c.v`'s ideal UART); instructions are counted on the
 single-cycle CPU, rv32i build. On the SoC every character takes 160 cycles on the `uart_tx`
 pin in simulation (`CLKS_PER_BIT` = 16), and 4,340 cycles on the board (434 at 50 MHz).
+
+The programs that use the devices run with `make fpga-sim PROG=<name>` and on the board. Each has a test
+(`make test-<name>`, with `-` for `_`), except `blink`, `echo` and `echo_irq`:
+
+| Program | Shows | Needs on the board |
+|---|---|---|
+| `blink.c` | the timer interrupt blinks LD3 | |
+| `echo.c`, `echo_irq.c` | the UART sends back what you type, by polling and by interrupt | |
+| `demo.c` | echo, blink and primes at once | |
+| `rgb.c`, `buttons.c` | GPIO: switches and LEDs; button interrupts with the debouncer | |
+| `fade.c` | PWM: LD4 fades | |
+| `flash.c`, `flash_rw.c` | SPI: ID, erase, program and read | W25Q64 flash |
+| `mpu.c`, `imu.c`, `imu_irq.c` | I2C: find the sensor, read it, read it by interrupts | MPU6050 |
+| `tilt.c` | I2C, interrupts and PWM together: tilt dims LD4 | MPU6050 |
+| `knob.c` | ADC: a knob dims LD4; the chip temperature | potentiometer at A0 |
+| `dma_print.c` | DMA prints a line while the CPU counts | |
 
 ## Writing your own
 

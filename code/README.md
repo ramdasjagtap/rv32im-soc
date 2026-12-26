@@ -1,6 +1,20 @@
-# The CPU: a five-stage pipelined RV32IM core
+# The CPU and the microcontroller around it
 
-This folder is the design: the core (`riscv.v`, with `datapath.v`, `controller.v`, `hazard.v`, `muldiv.v`, `divider.v`, ...) and the SoC around it (`soc.v`, `imem.v`, `dmem.v`, `addr_decoder.v`, `uart.v`, `uart_tx.v`, `uart_rx.v`). The frozen single-cycle version it started from is in [`../ref/single_cycle/`](../ref/single_cycle).
+This folder is the design: the core (`riscv.v`, with `datapath.v`, `controller.v`, `hazard.v`, `muldiv.v`, `divider.v`, ...) and the SoC around it (`soc.v`). The frozen single-cycle version it started from is in [`../ref/single_cycle/`](../ref/single_cycle).
+
+| Files | What |
+|---|---|
+| `riscv.v`, `datapath.v`, `controller.v`, `maindec.v`, `aludec.v`, `branchunit.v`, `hazard.v` | the core |
+| `alu.v`, `muldiv.v`, `divider.v`, `regfile.v`, `extend.v`, `adder.v`, `mux2.v`, `mux3.v`, `flop*.v` | its parts |
+| `csr.v` | control and status registers, traps, interrupts |
+| `soc.v`, `addr_decoder.v` | the microcontroller: memories, devices, and the bus that the CPU and the DMA share |
+| `imem.v`, `dmem.v` | 64 KB block RAM each |
+| `uart.v`, `uart_tx.v`, `uart_rx.v`, `timer.v`, `gpio.v`, `spi.v`, `i2c.v`, `i2c_master.v`, `pwm.v`, `adc.v` | the devices |
+| `intc.v` | the interrupt controller |
+| `dma.v` | copies bytes without the CPU |
+
+This page explains how the core works. How to use the devices, with every register, is in the
+[datasheet](../docs/DATASHEET.md).
 
 ## How the pipeline works
 
@@ -29,10 +43,14 @@ stage.
 
 | Pipeline register | Holds | Width |
 |---|---|---|
-| IF/ID `regD` (`flopenrc`) | instruction, PC, PC + 4 | 96 bits |
-| ID/EX `regE` (`floprc`) + `regE_ctrl` | both register values, immediate, PC, PC + 4, rd, rs1, rs2, and all control signals | 175 + 16 bits |
-| EX/MEM `regM` + `regM_ctrl` | ALU result, store data, PC + 4, immediate, branch target, rd, memory and write-back control | 165 + 8 bits |
-| MEM/WB `regW` + `regW_ctrl` | ALU result, loaded data, PC + 4, immediate, branch target, rd, write-back control | 165 + 4 bits |
+| IF/ID `regD` (`flopenrc`) + `regD_valid` | PC, PC + 4; the instruction itself sits in the output register of `imem` | 64 + 1 bits |
+| ID/EX `regE` (`flopenrc`) + `regE_ctrl` | both register values, immediate, PC, PC + 4, rd, rs1, rs2, and all control signals | 175 + 23 bits |
+| EX/MEM `regM` + `regM_ctrl` | ALU result, store data, PC + 4, immediate, branch target, rd, memory and write-back control | 165 + 9 bits |
+| MEM/WB `regW` + `regW_ctrl` | ALU result, PC + 4, immediate, branch target, rd, write-back control; the loaded data sits in the output register of `dmem` | 133 + 5 bits |
+
+Block RAM gives its data one clock after the address. Its output register therefore takes the place of
+a pipeline register, and nothing has to wait. `ValidD` marks a real instruction in ID: after a flush it is 0,
+and ID sees a bubble instead of what the memory shows.
 
 ### When instructions get in each other's way
 
@@ -66,7 +84,9 @@ ForwardAE = 10 if Rs1E == RdM and RegWriteM and Rs1E != 0    (newest value first
           = 01 if Rs1E == RdW and RegWriteW and Rs1E != 0
           = 00 otherwise                                     (ForwardBE: the same with Rs2E)
 lwStall   = (instruction in EX is a load) and (Rs1D == RdE or Rs2D == RdE)
-StallF = StallD = lwStall     FlushD = PCSrcE     FlushE = lwStall or PCSrcE
+divStall  = (instruction in EX is a divide) and it is not done
+StallF = StallD = lwStall or divStall, unless there is a trap or mret        StallE = divStall
+FlushD = PCSrcE or trap or mret     FlushE = lwStall or FlushD     FlushM = divStall or trap
 ```
 
 ### Where everything lives
@@ -74,15 +94,16 @@ StallF = StallD = lwStall     FlushD = PCSrcE     FlushE = lwStall or PCSrcE
 ![Modules of the core and the SoC wrapper](../docs/img/soc_modules.png)
 
 The core (`code/riscv.v`) holds the controller, the branch unit, the hazard unit
-and the datapath. The memories sit outside it. For synthesis they are wired up
-in `bench/rtl/soc_top.v`, and in simulation by the testbench. The core talks to
+and the datapath. The memories sit outside it, in `soc.v`. (The figure shows the small wrapper of
+the benchmark, `bench/rtl/soc_top.v`, and an early state of the project.) The core talks to
 instruction memory through `PC` and `Instr`, and to data memory through
 `ALUResult`, `WriteData`, `MemWrite`, `MemFunct3` and `ReadData`. `MemFunct3` is
 the one port the single-cycle CPU did not need: data memory has to know the
 access width (byte, half, word) of the instruction that is in MEM right now,
 not of the one being fetched.
 
-The red boxes are not built yet. They are the next steps, see the roadmap below.
+Of the red boxes, everything except the branch predictor is built now. A picture of the whole
+microcontroller is in the [datasheet](../docs/DATASHEET.md#1-overview).
 
 ### Control encodings
 
@@ -103,10 +124,8 @@ Branches are decided from the ALU's zero flag: the ALU subtracts for beq and
 bne, and does `slt` or `sltu` for the other four. The jalr target is
 `ALUResultE & ~1`.
 
-### What it can't do (yet)
+### What it can't do
 
-* No ECALL, EBREAK or CSR instructions, so no traps or interrupts. FENCE runs as a no-op.
 * No branch prediction. Every taken branch and every jump costs two cycles.
-* Data memory is only 256 bytes and addresses wrap around (only `addr[7:2]` is
-  decoded). Instruction memory is 2 KB.
-* Misaligned loads and stores are not caught.
+* Misaligned loads and stores are not caught, and neither are all invalid instructions.
+* The full list is in the [datasheet](../docs/DATASHEET.md#10-limits-you-should-know).

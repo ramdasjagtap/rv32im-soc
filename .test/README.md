@@ -43,7 +43,7 @@ All `make test-*` targets are listed at the top of the [`Makefile`](../Makefile)
 .test/programs/        test programs, assembly source and hex
 .test/tb.v             the original single-cycle testbench (unit tests, +run_hex, +bench)
 .test/tb_blocks.v      unit tests for the flip-flop and mux building blocks
-.test/tb_c.v           testbench for C programs: 16 KB ROM and RAM, console / exit / cycle registers
+.test/tb_c.v           testbench for C programs: 64 KB ROM and RAM, console / exit / cycle registers
 .test/tb_soc.v         testbench for C programs on code/soc.v: loads the program, plays the I/O
 .test/tb_decoder.v     unit test for the address decoder (make test-decoder)
 .test/run_c.sh         builds the C programs for rv32i and rv32im, runs them on both CPUs and the SoC
@@ -58,3 +58,22 @@ All `make test-*` targets are listed at the top of the [`Makefile`](../Makefile)
 .test/trap/traptest.S  self-checking trap program: ecall/ebreak/mret/illegal, step 9b (make test-trap)
 .test/trap/precise.S   self-checking precise-trap program: traps next to branches, stalls, divides, step 9c (make test-precise)
 ```
+
+The devices follow one pattern. First the block alone, then the block inside the
+microcontroller, then a C program on the whole board in simulation:
+
+| Device | Alone | In the soc | C programs on `fpga_top` |
+|---|---|---|---|
+| UART | `test-uart-tx`, `test-uart-rx`, `test-uart` | `test-soc-uart`, `test-irq-uart` | `test-demo`, `test-boot` |
+| timer | `test-timer` | `test-soc-timer`, `test-irq` | `test-demo` |
+| GPIO | `test-gpio` | `test-soc-gpio`, `test-irq-gpio` | `test-rgb`, `test-buttons` |
+| SPI | `test-spi`, `test-spi-irq` | `test-soc-spi`, `test-irq-bus` | `test-flash`, `test-flash-rw` |
+| I2C | `test-i2c-master`, `test-i2c`, `test-i2c-irq` | `test-soc-i2c`, `test-irq-bus` | `test-mpu`, `test-imu`, `test-imu-irq` |
+| interrupt controller | `test-intc` | `test-irq-intc` | `test-imu-irq` |
+| PWM | `test-pwm` | `test-soc-pwm` | `test-fade`, `test-tilt` |
+| ADC | `test-adc` | `test-soc-adc` | `test-fpga-adc`, `test-knob` |
+| DMA | `test-dma-regs`, `test-dma-tx`, `test-dma-rx`, `test-dmem-b`, `test-memread` | `test-soc-dma` | `test-dma-print` |
+
+`tb_board.v` is the board in simulation, and `sim_models/` holds what is around it: a W25Q64 flash, an MPU6050, and
+stand-ins for the FPGA's own blocks (clock, XADC). They behave as their datasheets say, as far as the tests need it:
+only the board shows whether the real parts agree. `make check-bram` asks Yosys if the memories become block RAM.
