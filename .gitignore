@@ -28,6 +28,8 @@ __pycache__/
 clockInfo.txt
 *.jou
 vivado*.log
+# videos never go into git
+*.mp4
 # waveforms from make wave-*
 *.vcd
 # course renders: the videos live on the course page, not in git
