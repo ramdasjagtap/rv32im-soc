@@ -627,16 +627,16 @@ Good examples to start from, in `sw/examples/`:
 
 ## 11. Size, speed and test status
 
-FPGA: xc7z020clg400-1, 50 MHz. From the Vivado build of 25 December 2026, which contains
-everything **except the DMA**:
+FPGA: xc7z020clg400-1, 50 MHz. From the Vivado build of 26 December 2026, with every
+block and the bootloader:
 
 | | Used | Of the chip |
 |---|---|---|
-| LUTs | 2,722 | 5.1 % |
-| Flip-flops | 2,138 | 2.0 % |
+| LUTs | 2,880 | 5.4 % |
+| Flip-flops | 2,197 | 2.1 % |
 | Block RAM (36 Kb) | 32 | 22.9 % |
 | DSP blocks | 4 | 1.8 % |
-| Time to spare at 50 MHz | 1.605 ns | timing met |
+| Time to spare at 50 MHz | 1.443 ns | timing met |
 
 | Block | Simulation | On the board |
 |---|---|---|

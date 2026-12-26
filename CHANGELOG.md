@@ -13,6 +13,7 @@ was then.
   with an ATmega328P and an STM32F103C8
 - tests: `make test-dma-regs`, `test-dma-tx`, `test-dma-rx`, `test-dmem-b`, `test-memread`,
   `test-soc-dma`, `test-dma-print`
+- Vivado: timing met with 1.443 ns to spare, 2,880 LUTs, 2,197 flip-flops, 32 block RAMs
 - simulation only, not on the board yet
 
 ## v14-adc (2026-12-25)

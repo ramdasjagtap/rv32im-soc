@@ -35,9 +35,9 @@ Pressing BTN0 restarts it; the button bounces, so a run can be cut off mid-chara
 
 ## Size and timing
 
-The build of 25 December 2026 (bootloader, everything except the DMA) meets timing at 50 MHz with 1.605 ns to
-spare. The longest path goes from the data memory through forwarding into the multiplier. It uses 2,722 LUTs, 2,138
-flip-flops, 32 block RAMs, 4 DSP blocks and the XADC. The reports are in `build/fpga/boot/`.
+The build of 26 December 2026 (bootloader and every block, with the DMA) meets timing at 50 MHz with 1.443 ns to
+spare. The longest path goes from the data memory through forwarding and the ALU's comparison to the branch
+decision, which flushes the instruction in ID. It uses 2,880 LUTs, 2,197 flip-flops, 32 block RAMs, 4 DSP blocks and the XADC. The reports are in `build/fpga/boot/`.
 
 The first build, for comparison (November 2026, fib baked in): the simulation of the board build finishes after 3.76 ms (42 characters at
 115200 baud); Vivado met timing at 50 MHz with 1.7 ns slack; the design used 3,906 LUTs (2,092 of them as memory)
