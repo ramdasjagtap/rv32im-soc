@@ -11,7 +11,8 @@ module riscv (
     output wire [ 2:0] MemFunct3,
     input  wire        irq_timer,
     input  wire        irq_ext,
-    output wire        InstrEn
+    output wire        InstrEn,
+    output wire        MemRead
 );
 
     wire CsrD, CsrE;
@@ -45,6 +46,7 @@ module riscv (
     assign EcallD    = (InstrD == 32'h00000073);
     assign MemFunct3 = funct3M;
     assign MemWrite  = MemWriteM;
+    assign MemRead   = (ResultSrcM == 3'b001);
 
     flopenrc #(1) regD_valid (
         .clk(clk),

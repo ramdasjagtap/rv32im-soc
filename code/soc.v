@@ -53,11 +53,25 @@ module soc #(
     wire [31:0] adc_rdata;
     wire        adc_irq;
 
-    assign dev_rdata = is_uart ? rdata : is_timer ? timer_rdata :is_gpio ? gpio_rdata: is_spi ? spi_rdata: is_i2c ? i2c_rdata: is_intc? intc_rdata: is_pwm? pwm_rdata: is_adc? adc_rdata: is_io ? io_rdata : 32'b0;
+    wire MemRead, is_dma, dma_irq;
+    wire uart_ready, spi_ready;
+    wire cpu_dev, gnt, bus_we;
+    wire dma_req, dma_we, dma_ram_we;
+    wire [31:0] dma_addr, dma_wdata, dma_rdata;
+    wire [31:0] dma_ram_addr, dma_ram_word;
+    wire [7:0] dma_ram_wdata;
+
+
+    assign cpu_dev = (MemWrite | MemRead) & (ALUResult[31:28] == 4'h1);
+    assign gnt = dma_req & (~cpu_dev);
+    assign bus_we = gnt ? dma_we : MemWrite;
+    assign io_wdata = gnt ? dma_wdata : WriteData;
+    assign io_addr = gnt ? dma_addr : ALUResult;
+    assign io_we = bus_we & is_io;
+    assign is_ram = (ALUResult[31:16] == 16'h0001);
+    assign is_imem = (ALUResult[31:16] == 16'h0000);
+    assign dev_rdata = is_uart ? rdata : is_timer ? timer_rdata :is_gpio ? gpio_rdata: is_spi ? spi_rdata: is_i2c ? i2c_rdata: is_intc? intc_rdata: is_pwm? pwm_rdata: is_adc? adc_rdata: is_dma ? dma_rdata : is_io ? io_rdata : 32'b0;
     assign ReadData = ram_q ? ram_data : dev_q;
-    assign io_wdata = WriteData;
-    assign io_addr = ALUResult;
-    assign io_we = MemWrite & is_io;
 
     always @(posedge clk) begin
         dev_q <= dev_rdata;
@@ -68,7 +82,7 @@ module soc #(
         .clk(clk),
         .reset(reset),
         .sel(is_timer),
-        .we(MemWrite),
+        .we(bus_we),
         .addr(io_addr[3:0]),
         .wdata(io_wdata),
         .rdata(timer_rdata),
@@ -87,7 +101,8 @@ module soc #(
         .MemFunct3(MemFunct3),
         .irq_timer(irq_timer),
         .irq_ext(irq_ext),
-        .InstrEn(InstrEn)
+        .InstrEn(InstrEn),
+        .MemRead(MemRead)
     );
 
     imem #(
@@ -112,22 +127,27 @@ module soc #(
         .funct3(MemFunct3),
         .addr(ALUResult),
         .wr_data(WriteData),
-        .rd_data(ram_data)
+        .rd_data(ram_data),
+        .b_we(dma_ram_we),
+        .b_addr(dma_ram_addr),
+        .b_wdata(dma_ram_wdata),
+        .b_word(dma_ram_word)
     );
 
     addr_decoder dec (
         .addr(io_addr),
-        .is_ram(is_ram),
+        .is_ram(),
         .is_io(is_io),
         .is_uart(is_uart),
-        .is_imem(is_imem),
+        .is_imem(),
         .is_timer(is_timer),
         .is_gpio(is_gpio),
         .is_spi(is_spi),
         .is_i2c(is_i2c),
         .is_intc(is_intc),
         .is_pwm(is_pwm),
-        .is_adc(is_adc)
+        .is_adc(is_adc),
+        .is_dma(is_dma)
     );
 
     uart #(
@@ -136,13 +156,14 @@ module soc #(
         .clk(clk),
         .reset(reset),
         .sel(is_uart),
-        .we(MemWrite),
+        .we(bus_we),
         .addr(io_addr[3:0]),
         .wdata(io_wdata),
         .rdata(rdata),
         .tx(uart_tx),
         .rx(uart_rx),
-        .irq(uart_irq)
+        .irq(uart_irq),
+        .ready(uart_ready)
     );
 
     gpio gp (
@@ -163,7 +184,7 @@ module soc #(
         .clk(clk),
         .reset(reset),
         .sel(is_spi),
-        .we(MemWrite),
+        .we(bus_we),
         .addr(io_addr[3:0]),
         .wdata(io_wdata),
         .rdata(spi_rdata),
@@ -171,7 +192,8 @@ module soc #(
         .mosi(spi_mosi),
         .miso(spi_miso),
         .cs_n(spi_cs_n),
-        .irq(spi_irq)
+        .irq(spi_irq),
+        .ready(spi_ready)
     );
 
     i2c #(
@@ -194,11 +216,11 @@ module soc #(
         .clk(clk),
         .reset(reset),
         .sel(is_intc),
-        .we(MemWrite),
+        .we(bus_we),
         .addr(io_addr[3:0]),
         .wdata(io_wdata),
         .rdata(intc_rdata),
-        .src({25'b0, adc_irq, 1'b0, i2c_irq, spi_irq, gpio_irq, uart_irq, 1'b0}),
+        .src({25'b0, adc_irq, dma_irq, i2c_irq, spi_irq, gpio_irq, uart_irq, 1'b0}),
         .irq(irq_ext)
     );
 
@@ -206,7 +228,7 @@ module soc #(
         .clk(clk),
         .reset(reset),
         .sel(is_pwm),
-        .we(MemWrite),
+        .we(bus_we),
         .addr(io_addr[4:0]),
         .wdata(io_wdata),
         .rdata(pwm_rdata),
@@ -218,7 +240,7 @@ module soc #(
         .clk(clk),
         .reset(reset),
         .sel(is_adc),
-        .we(MemWrite),
+        .we(bus_we),
         .addr(io_addr[5:0]),
         .wdata(io_wdata),
         .rdata(adc_rdata),
@@ -229,6 +251,28 @@ module soc #(
         .daddr(adc_daddr),
         .drdy(adc_drdy),
         .dout(adc_dout)
+    );
+
+    dma dm (
+        .clk(clk),
+        .reset(reset),
+        .sel(is_dma),
+        .we(bus_we),
+        .addr(io_addr[4:0]),
+        .wdata(io_wdata),
+        .rdata(dma_rdata),
+        .irq(dma_irq),
+        .ready({1'b0, spi_ready, uart_ready, 1'b1}),
+        .req(dma_req),
+        .gnt(gnt),
+        .bus_addr(dma_addr),
+        .bus_we(dma_we),
+        .bus_wdata(dma_wdata),
+        .bus_rdata(dev_rdata),
+        .ram_we(dma_ram_we),
+        .ram_addr(dma_ram_addr),
+        .ram_wdata(dma_ram_wdata),
+        .ram_word(dma_ram_word)
     );
 
 endmodule

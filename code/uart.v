@@ -10,7 +10,8 @@ module uart #(
     output reg [31:0] rdata,
     output            tx,
     input             rx,
-    output            irq
+    output            irq,
+    output            ready
 );
 
     reg        rx_valid;
@@ -21,6 +22,7 @@ module uart #(
 
     assign irq   = rx_valid;
     assign start = sel & we & (addr == 0) & (~tx_busy);
+    assign ready = ~tx_busy;
 
     always @(posedge clk or posedge reset) begin
         if (reset) rx_valid <= 1'b0;

@@ -10,7 +10,8 @@ module spi (
     output            mosi,
     output            cs_n,
     input             miso,
-    output            irq
+    output            irq,
+    output            ready
 );
 
     reg cpol, cpha;
@@ -35,6 +36,7 @@ module spi (
     assign last   = busy & (edge_cnt == 15) & (div == div_cnt);
     assign clr    = sel & we & (addr == 4'h4) & wdata[1];
     assign irq    = done & ie;
+    assign ready  = ~busy;
 
     always @(posedge clk or posedge reset) begin
         if (reset) begin
