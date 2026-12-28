@@ -51,22 +51,22 @@
 <text x="432.0" y="158.3" font-size="16" fill="#2b7a46" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">v12</text>
 <text x="432.0" y="176.8" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">PWM</text>
 <polyline points="487,162 495,162" fill="none" stroke="#55616e" stroke-width="1.5"/>
-<rect x="496" y="132" width="108" height="60" rx="7" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
-<text x="550.0" y="158.3" font-size="16" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">v13</text>
+<rect x="496" y="132" width="108" height="60" rx="7" fill="#dcefe2" stroke="#2b7a46" stroke-width="1.8"/>
+<text x="550.0" y="158.3" font-size="16" fill="#2b7a46" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">v13</text>
 <text x="550.0" y="176.8" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">block RAM</text>
 <polyline points="605,162 613,162" fill="none" stroke="#55616e" stroke-width="1.5"/>
-<rect x="614" y="132" width="108" height="60" rx="7" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
-<text x="668.0" y="158.3" font-size="16" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">v14</text>
+<rect x="614" y="132" width="108" height="60" rx="7" fill="#dcefe2" stroke="#2b7a46" stroke-width="1.8"/>
+<text x="668.0" y="158.3" font-size="16" fill="#2b7a46" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">v14</text>
 <text x="668.0" y="176.8" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">ADC</text>
 <polyline points="723,162 731,162" fill="none" stroke="#55616e" stroke-width="1.5"/>
-<rect x="732" y="132" width="108" height="60" rx="7" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
-<text x="786.0" y="158.3" font-size="16" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">v15</text>
+<rect x="732" y="132" width="108" height="60" rx="7" fill="#dcefe2" stroke="#2b7a46" stroke-width="1.8"/>
+<text x="786.0" y="158.3" font-size="16" fill="#2b7a46" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">v15</text>
 <text x="786.0" y="176.8" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">DMA</text>
 <text x="24" y="246" font-size="18" fill="#1b2733" text-anchor="start" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Next</text>
 <rect x="24" y="264" width="172" height="100" rx="7" fill="#fdf0d5" stroke="#a8690a" stroke-width="1.8"/>
-<text x="110.0" y="301.1" font-size="16" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">1  board test</text>
-<text x="110.0" y="319.6" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">block RAM, ADC, DMA,</text>
-<text x="110.0" y="338.1" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">SPI with a flash chip</text>
+<text x="110.0" y="301.1" font-size="16" fill="#a8690a" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">1  SPI on the board</text>
+<text x="110.0" y="319.6" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">with a real</text>
+<text x="110.0" y="338.1" font-size="13.5" fill="#1b2733" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">flash chip</text>
 <polyline points="197,314 213,314" fill="none" stroke="#55616e" stroke-width="1.8" marker-end="url(#m55616e)"/>
 <rect x="214" y="264" width="172" height="100" rx="7" fill="#dbe9f8" stroke="#1f5f9e" stroke-width="1.8"/>
 <text x="300.0" y="301.1" font-size="16" fill="#1f5f9e" text-anchor="middle" font-weight="700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">2  final program</text>

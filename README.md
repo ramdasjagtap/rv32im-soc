@@ -64,7 +64,7 @@ runs in.
   ```
 * **Milestones are tags**: `v1-pipeline`, `v2-soc`, `v3-rv32im`, `v4-uart`, `v5-fpga`,
   `v6-bootloader`, `v7-interrupts`, `v8-gpio`, `v9-spi`, `v10-i2c`, `v11-intc`, `v12-pwm`,
-  `v13-bram`, `v14-adc`, `v15-dma` (`git checkout v3-rv32im` shows the CPU as it was then; see
+  `v13-bram`, `v14-adc`, `v15-dma`, `v16-microcontroller` (`git checkout v3-rv32im` shows the CPU as it was then; see
   [`CHANGELOG.md`](CHANGELOG.md)).
 * The branches from before this layout (`pipelined-cpu`, `c-on-cpu-course`,
   `m-extension-course`, `pipelined-cpu-animations`) were removed on 2026-11-06; their last

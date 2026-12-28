@@ -1,7 +1,7 @@
 # RV32IM microcontroller: datasheet and user manual
 
 A 32-bit RISC-V microcontroller in Verilog, running at 50 MHz on a PYNQ-Z2 board
-(Zynq-7020 FPGA). Describes the design at tag `v15-dma`.
+(Zynq-7020 FPGA). Describes the design at tag `v16-microcontroller`.
 
 **Contents**
 
@@ -642,9 +642,11 @@ block and the bootloader:
 |---|---|---|
 | CPU, UART, bootloader, timer, GPIO | passes | works |
 | I2C with an MPU6050, interrupt controller, PWM | passes | works |
-| 64 KB + 64 KB block RAM | passes | not tested yet |
-| ADC | passes | not tested yet |
-| DMA | passes | not tested yet |
+| 64 KB + 64 KB block RAM | passes | works |
+| ADC, pin A0 and the chip temperature | passes | works: 5 to 6 mV at GND, 3288 to 3291 mV at 3.3 V |
+| ADC, pins A1 to A5 | passes | not tested yet |
+| DMA, memory to UART | passes | works |
+| DMA, device to memory | passes | not tested yet |
 | SPI with a W25Q64 flash | passes | not tested yet |
 
 Not measured: supply current, temperature range, accuracy of the ADC. For the electrical limits of

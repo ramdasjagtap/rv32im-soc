@@ -3,6 +3,12 @@
 Milestones of the CPU. Each one is a git tag: `git checkout <tag>` shows the project as it
 was then.
 
+## v16-microcontroller (2026-12-28)
+- the board test: every block except the SPI has run on the PYNQ-Z2 with one bitstream
+  (`fib`, `sort`, `matmul`, `dma_print`, `buttons`, `rgb`, `demo`, `tilt`, `knob`)
+- the same Verilog as v15-dma; the documents have the results of the test
+- not tested on the board yet: SPI, ADC pins A1 to A5, DMA from a device to memory
+
 ## v15-dma (2026-12-26)
 - `dma.v` at 0x1000_9000: copies bytes from data memory to a device or back, with a "kick" for
   the SPI; one interrupt per block, source 5
@@ -14,7 +20,8 @@ was then.
 - tests: `make test-dma-regs`, `test-dma-tx`, `test-dma-rx`, `test-dmem-b`, `test-memread`,
   `test-soc-dma`, `test-dma-print`
 - Vivado: timing met with 1.443 ns to spare, 2,880 LUTs, 2,197 flip-flops, 32 block RAMs
-- simulation only, not on the board yet
+- on the board since 2026-12-28: `dma_print` prints the whole line, with the same clock count as `make boot-sim`.
+  In the first run letters were missing in the terminal; the cause is not known yet
 
 ## v14-adc (2026-12-25)
 - `adc.v` at 0x1000_8000: the newest sample of A0..A5 and the chip temperature; source 6
@@ -22,7 +29,7 @@ was then.
 - `sw/adc.h`, `sw/examples/knob.c`: a knob dims LD4
 - Vivado: timing met with 1.605 ns to spare, 2,722 LUTs, 2,138 flip-flops, 32 block RAMs, 1 XADC
 - tests: `make test-adc`, `test-soc-adc`, `test-fpga-adc`, `test-knob`
-- simulation only, not on the board yet
+- on the board since 2026-12-28: `knob` shows 5 to 6 mV with A0 at GND, 3288 to 3291 mV at 3.3 V, chip about 42 C
 
 ## v13-bram (2026-12-24)
 - `imem.v` and `dmem.v` are block RAM, 64 KB each (before: 2 KB and 16 KB of LUTs). The output register

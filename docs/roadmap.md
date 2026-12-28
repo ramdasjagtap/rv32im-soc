@@ -2,7 +2,8 @@
 
 ![What is built, and what comes next](img/ds_roadmap.svg)
 
-**Where it stands (26 December 2026).** The CPU has grown into a microcontroller. See the
+**Where it stands (28 December 2026).** The CPU has grown into a microcontroller, and every block
+except the SPI has run on the board. See the
 [datasheet](DATASHEET.md), its [comparison with an ATmega328P and an STM32](DATASHEET.md#12-compared-with-an-atmega328p-and-an-stm32),
 and the [changelog](../CHANGELOG.md).
 
@@ -10,7 +11,7 @@ and the [changelog](../CHANGELOG.md).
 
 | | Step | Done when |
 |---|---|---|
-| 1 | **Board test** of block RAM, ADC and DMA; the SPI with a real W25Q64 flash | `fib`, `knob`, `dma_print`, `tilt`, `flash` and `flash_rw` work on the board |
+| 1 | **SPI on the board** with a real W25Q64 flash. Block RAM, ADC and DMA passed on 28 December 2026 | `flash` and `flash_rw` work on the board |
 | 2 | **The final program**: sensor, knob, PWM, DMA and buttons at the same time | it runs for an hour, and prints how much of the CPU is free |
 | 3 | **Boot from SPI flash**: the bootloader copies the program from the flash | the program starts after power-on without a PC (the bitstream comes from an SD card) |
 | 4 | **RISC-V architecture tests** | the official suite passes for RV32IM |

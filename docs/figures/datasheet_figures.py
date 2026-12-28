@@ -375,7 +375,7 @@ def roadmap():
     f = Fig("roadmap", 980, 400, "Where the project stands: what is built, what is tested next, and what is planned")
     done = [("v1", "pipeline"), ("v2", "SoC, C"), ("v3", "mul, div"), ("v4", "UART"), ("v5", "FPGA board"), ("v6", "bootloader"), ("v7", "interrupts"), ("v8", "GPIO"),
             ("v9", "SPI"), ("v10", "I2C"), ("v11", "INTC"), ("v12", "PWM"), ("v13", "block RAM"), ("v14", "ADC"), ("v15", "DMA")]
-    sim = {"v9", "v13", "v14", "v15"}
+    sim = {"v9"}
     f.text(24, 36, "Built", 18, INK, "start", True)
     f.rect(100, 22, 16, 16, MEM, 3); f.text(122, 35, "works on the board", 13.5, INK, "start"); f.rect(272, 22, 16, 16, DEV, 3); f.text(294, 35, "passes in simulation, board test open", 13.5, INK, "start")
     for i, (v, n) in enumerate(done):
@@ -383,7 +383,7 @@ def roadmap():
         f.box(x, y, 108, 60, [v, n], DEV if v in sim else MEM, 16, 13.5)
         if i % 8 < 7 and i < 14: f.line([(x + 109, y + 30), (x + 117, y + 30)], DIM, 1.5, arrow=False)
     f.text(24, 246, "Next", 18, INK, "start", True)
-    nx = [("1  board test", ["block RAM, ADC, DMA,", "SPI with a flash chip"], DEV), ("2  final program", ["all blocks at the", "same time"], CPU), ("3  boot from flash", ["the program survives", "without power"], CPU),
+    nx = [("1  SPI on the board", ["with a real", "flash chip"], DEV), ("2  final program", ["all blocks at the", "same time"], CPU), ("3  boot from flash", ["the program survives", "without power"], CPU),
           ("4  official tests", ["the RISC-V", "architecture tests"], CPU), ("5  branch prediction", ["fewer lost clocks", "after branches"], CPU)]
     for i, (a, b, c) in enumerate(nx):
         x = 24 + i * 190
