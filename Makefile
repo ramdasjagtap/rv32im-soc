@@ -102,7 +102,7 @@ ARGS ?=
 CODE_DIR = code
 TEST_DIR = .test
 SRCS = $(addprefix $(CODE_DIR)/, \
-       adder.v alu.v aludec.v branchunit.v controller.v datapath.v dmem.v extend.v \
+       adder.v alu.v aludec.v branchunit.v controller.v datapath.v dmem.v dmem_lane.v extend.v \
        flopenr.v flopenrc.v flopr.v floprc.v hazard.v imem.v maindec.v mux2.v mux3.v \
        regfile.v riscv.v muldiv.v divider.v csr.v)
 # the frozen single-cycle CPU: golden reference for every comparison
@@ -268,7 +268,7 @@ test-dma-rx:
 	$(VVP) -n tb_dma_rx.vvp +rx $(ARGS)
 
 test-dmem-b:
-	$(IVERILOG) -g2012 -Wall -Wno-timescale -s tb_dmem_b -o tb_dmem_b.vvp $(TEST_DIR)/tb_dmem_b.v $(CODE_DIR)/dmem.v
+	$(IVERILOG) -g2012 -Wall -Wno-timescale -s tb_dmem_b -o tb_dmem_b.vvp $(TEST_DIR)/tb_dmem_b.v $(CODE_DIR)/dmem.v $(CODE_DIR)/dmem_lane.v
 	$(VVP) -n tb_dmem_b.vvp $(ARGS)
 
 test-memread:
@@ -430,6 +430,7 @@ boot-hex:
 	@$(RV_PREFIX)objdump -d -M no-aliases $(BOOT_OUT)/boot.elf > $(BOOT_OUT)/boot.dis
 	@$(PYTHON) $(BENCH_DIR)/scripts/mkhex.py --objdump $(RV_PREFIX)objdump $(BOOT_OUT)/boot.elf $(BOOT_OUT)/text.hex > /dev/null
 	@echo 00000000 > $(BOOT_OUT)/data_words.hex
+	@for k in 0 1 2 3; do echo 00 > $(BOOT_OUT)/data_words.hex.$$k; done
 	@echo "bootloader: $$(( $$($(RV_PREFIX)size -A $(BOOT_OUT)/boot.elf | awk '$$1 == ".text" {print $$2}') / 4 )) of 128 words"
 
 boot-prog:

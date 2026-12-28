@@ -7,7 +7,9 @@
   OUTDIR/data.hex  one byte per line with @offset lines: .rodata + .data, preloaded
                    into data memory (RAM at 0x0001_0000) by the testbenches
   OUTDIR/data_words.hex  the same contents, one 32-bit word per line (lowest byte first),
-                   for dmem.v's INIT_FILE: $readmemh puts one line into one dmem_arr row
+                   easy to read, but not loaded by anything
+  OUTDIR/data_words.hex.0 .. .3  one byte per line for the four byte lanes of dmem.v:
+                   its INIT_FILE is "data_words.hex", and lane k adds ".k" to that name
 
 It stops with an error if .text does not fit in imem.v (IMEM_WORDS) or the data does not
 fit in dmem.v: a program that is cut off would fail silently on the FPGA.
@@ -73,6 +75,9 @@ def main():
     with open(os.path.join(outdir, "data_words.hex"), "w") as f:
         for i in range(0, len(ram), 4):
             f.write("%08x\n" % int.from_bytes(ram[i:i + 4], "little"))
+    for lane in range(4):
+        with open(os.path.join(outdir, f"data_words.hex.{lane}"), "w") as f:
+            f.write("".join("%02x\n" % b for b in (ram[lane::4] or b"\0")))   # never empty
     print(f"{elf}: .text {len(text)} bytes, .rodata {sec.get('.rodata', (0,))[0]} bytes, "
           f".data {sec.get('.data', (0,))[0]} bytes, .bss {sec.get('.bss', (0,))[0]} bytes")
 

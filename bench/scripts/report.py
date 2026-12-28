@@ -233,7 +233,7 @@ def mem_stage(name):
     """Stage of a memory cell, recognised by the RTL array name."""
     for pat, stage in [("instr_ram", "instruction memory"),
                        ("reg_file_arr", "register file"),
-                       ("dmem_arr", "data memory")]:
+                       ("dmem_arr", "data memory"), ("dmem_u", "data memory")]:
         if pat in name:
             return stage
     return None

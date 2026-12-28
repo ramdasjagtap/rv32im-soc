@@ -59,8 +59,9 @@ module soc #(
     wire dma_req, dma_we, dma_ram_we;
     wire [31:0] dma_addr, dma_wdata, dma_rdata;
     wire [31:0] dma_ram_addr, dma_ram_word;
-    wire [7:0] dma_ram_wdata;
-
+    wire [ 7:0] dma_ram_wdata;
+    reg         imem_q;
+    wire [31:0] imem_data;
 
     assign cpu_dev = (MemWrite | MemRead) & (ALUResult[31:28] == 4'h1);
     assign gnt = dma_req & (~cpu_dev);
@@ -71,11 +72,12 @@ module soc #(
     assign is_ram = (ALUResult[31:16] == 16'h0001);
     assign is_imem = (ALUResult[31:16] == 16'h0000);
     assign dev_rdata = is_uart ? rdata : is_timer ? timer_rdata :is_gpio ? gpio_rdata: is_spi ? spi_rdata: is_i2c ? i2c_rdata: is_intc? intc_rdata: is_pwm? pwm_rdata: is_adc? adc_rdata: is_dma ? dma_rdata : is_io ? io_rdata : 32'b0;
-    assign ReadData = ram_q ? ram_data : dev_q;
+    assign ReadData = ram_q ? ram_data : imem_q ? imem_data : dev_q;
 
     always @(posedge clk) begin
-        dev_q <= dev_rdata;
-        ram_q <= is_ram;
+        dev_q  <= dev_rdata;
+        ram_q  <= is_ram;
+        imem_q <= is_imem;
     end
 
     timer tm (
@@ -115,7 +117,9 @@ module soc #(
         .wdata(WriteData),
         .instr_addr(PC),
         .instr(Instr),
-        .en(InstrEn)
+        .en(InstrEn),
+        .data_word(imem_data),
+        .funct3(MemFunct3)
     );
 
     dmem #(

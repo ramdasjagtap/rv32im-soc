@@ -47,6 +47,12 @@ module tb_imem_write;
 
   reg [8*256-1:0] hexfile;
   integer i;
+  // one word of the data memory: dmem.v has four byte lanes
+  function [31:0] dmem_word(input integer i);
+    dmem_word = {dut.dmem_u.lane3.ram[i], dut.dmem_u.lane2.ram[i],
+                 dut.dmem_u.lane1.ram[i], dut.dmem_u.lane0.ram[i]};
+  endfunction
+
   initial begin
     verbose = $test$plusargs("verbose");
     if (!$value$plusargs("hex=%s", hexfile)) begin
@@ -83,12 +89,12 @@ module tb_imem_write;
     else bad("the store to 0x900 must land in instr_ram[576]: MEM_SIZE of imem_u, or is_imem?");
     if (dut.imem_u.instr_ram[8256] === 32'hFFFF_FFFF) ok("the store to 0x8100 lands in instr_ram[8256]: imem is bigger than 32 KB");
     else bad("the store to 0x8100 must land in instr_ram[8256]: is imem_u's MEM_SIZE 64 KB, counted in words?");
-    if (dut.dmem_u.dmem_arr[0] === 32'h11 && dut.dmem_u.dmem_arr[4096] === 32'h22 && dut.dmem_u.dmem_arr[16383] === 32'h33)
+    if (dmem_word(0) === 32'h11 && dmem_word(4096) === 32'h22 && dmem_word(16383) === 32'h33)
       ok("stores to 0x1_0000, 0x1_4000 and 0x1_FFFC land in three different rows: dmem is 64 KB");
     else begin
-      bad("stores to 0x1_0000, 0x1_4000, 0x1_FFFC must land in dmem_arr[0], [4096], [16383]: MEM_SIZE of dmem_u, or is_ram?");
-      $display("      dmem_arr[0] = %h, [4096] = %h, [16383] = %h, expected 11, 22, 33", dut.dmem_u.dmem_arr[0],
-               dut.dmem_u.dmem_arr[4096], dut.dmem_u.dmem_arr[16383]);
+      bad("stores to 0x1_0000, 0x1_4000, 0x1_FFFC must land in dmem rows [0], [4096], [16383]: MEM_SIZE of dmem_u, or is_ram?");
+      $display("      dmem row [0] = %h, [4096] = %h, [16383] = %h, expected 11, 22, 33", dmem_word(0),
+               dmem_word(4096), dmem_word(16383));
     end
     // 3. the contents
     if (dut.imem_u.instr_ram[64] === W0 && dut.imem_u.instr_ram[65] === W1 &&

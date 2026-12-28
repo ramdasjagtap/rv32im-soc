@@ -5,7 +5,7 @@
 // testbench does three things:
 //
 //   1. load the program: text.hex into soc.imem_u.instr_ram (ROM at 0) and
-//      data.hex (.rodata + .data) into soc.dmem_u.dmem_arr (RAM at 0x0001_0000)
+//      data.hex (.rodata + .data) into the four byte lanes of soc.dmem_u (RAM at 0x0001_0000)
 //   2. be the PC on the other end of the uart_tx pin: decode every 8N1 frame and
 //      print the character. This is the console: put_char() in sw/runtime.h writes
 //      the UART, so what you see here is what the FPGA board will send.
@@ -123,11 +123,13 @@ module tb_soc;
     #1;   // after imem.v's own $readmemh at time 0
     for (i = 0; i < IMEM_WORDS; i = i + 1) u_soc.imem_u.instr_ram[i] = 32'h00000013;   // nop
     $readmemh(text_file, u_soc.imem_u.instr_ram);
-    // data.hex is one byte per line; dmem.v stores 32-bit words, lowest byte first
+    // data.hex is one byte per line; dmem.v has four byte lanes, lane0 = lowest byte
     for (i = 0; i < 4 * DMEM_WORDS; i = i + 1) bytes[i] = 8'h00;
     $readmemh(data_file, bytes);
     for (i = 0; i < DMEM_WORDS; i = i + 1)
-      u_soc.dmem_u.dmem_arr[i] = {bytes[4*i+3], bytes[4*i+2], bytes[4*i+1], bytes[4*i]};
+      {u_soc.dmem_u.lane3.ram[i], u_soc.dmem_u.lane2.ram[i],
+       u_soc.dmem_u.lane1.ram[i], u_soc.dmem_u.lane0.ram[i]}
+        = {bytes[4*i+3], bytes[4*i+2], bytes[4*i+1], bytes[4*i]};
     #11 reset = 0;
     wait (exit_code != -1 || cycles >= max_cycles);
     repeat (2) @(posedge clk);

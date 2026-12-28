@@ -34,6 +34,13 @@
 //          so "halted" = the last time the PC left {halt, halt+4, halt+8}.
 `timescale 1ns/1ps
 
+// one word of the data memory: the reference has one array, code/dmem.v has four byte lanes
+`ifdef REF
+  `define DMEM(i) dmem_u.dmem_arr[i]
+`else
+  `define DMEM(i) {dmem_u.lane3.ram[i], dmem_u.lane2.ram[i], dmem_u.lane1.ram[i], dmem_u.lane0.ram[i]}
+`endif
+
 module tb_compare;
   reg clk = 0, reset = 1;
   always #5 clk = ~clk;
@@ -94,7 +101,7 @@ module tb_compare;
     #1;
     for (i = 0; i < 512; i = i + 1) imem_u.instr_ram[i] = 32'h00000013;   // nop
     $readmemh(hex, imem_u.instr_ram);
-    for (i = 0; i < 64; i = i + 1) dmem_u.dmem_arr[i] = 32'h0;
+    for (i = 0; i < 64; i = i + 1) `DMEM(i) = 32'h0;
     #12 reset = 0;
     last_out = -1;
     for (i = 0; i < cycles && (halted_at < 0 || i < halted_at + 20); i = i + 1) begin
@@ -121,7 +128,7 @@ module tb_compare;
 `endif
     for (i = 1; i < 32; i = i + 1) $display("x%0d = %h", i, xreg(i));
     for (i = 0; i < 64; i = i + 1)
-      if (dmem_u.dmem_arr[i] !== 32'h0) $display("mem[%0d] = %h", i * 4, dmem_u.dmem_arr[i]);
+      if (`DMEM(i) !== 32'h0) $display("mem[%0d] = %h", i * 4, `DMEM(i));
     $finish;
   end
 endmodule

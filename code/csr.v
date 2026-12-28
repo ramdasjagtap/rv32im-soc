@@ -21,7 +21,8 @@ module csr (
     input             IllegalE,
     input             irq_timer,
     input             DivE,
-    input             irq_ext
+    input             irq_ext,
+    input             MisalignedE
 );
 
     reg  [31:0] mscratch;
@@ -39,11 +40,13 @@ module csr (
     reg  mie_mtie;
     wire exc, irq;
     wire ext_pend, timer_pend;
-    reg mie_meie;
+    reg        mie_meie;
+    reg [31:0] pmpaddr0;
+
 
     assign ext_pend    = mie_meie & irq_ext;
     assign timer_pend  = mie_mtie & irq_timer;
-    assign exc         = ValidE & (EcallE | EbreakE | IllegalE | BadCsrE);
+    assign exc         = ValidE & (EcallE | EbreakE | IllegalE | BadCsrE | MisalignedE);
     assign irq         = ValidE & mstatus_mie & (ext_pend | timer_pend) & (~DivE);
     assign TrapE       = exc | irq;
     assign BadCsrE     = CsrE & (~known | (ro & wants_write));
@@ -68,6 +71,11 @@ module csr (
             12'h341: rdata = mepc;
             12'h342: rdata = mcause;
             12'h343: rdata = 32'b0;
+            12'h301: rdata = (1 << 30) | (1 << 12) | (1 << 8);
+            12'hF11, 12'hF12, 12'hF13, 12'hF14: rdata = 32'b0;
+            12'h7A0, 12'h7A1, 12'h7A2: rdata = 32'h0;
+            12'h3A0: rdata = 32'h0;
+            12'h3B0: rdata = pmpaddr0;
             12'h304: rdata = {20'b0, mie_meie, 3'b0, mie_mtie, 7'b0};
             12'h344: rdata = {20'b0, irq_ext, 3'b0, irq_timer, 7'b0};
             default: begin
@@ -99,6 +107,11 @@ module csr (
     end
 
     always @(posedge clk or posedge reset) begin
+        if (reset) pmpaddr0 <= 32'h0;
+        else if (we && addr == 12'h3B0) pmpaddr0 <= wdata;
+    end
+
+    always @(posedge clk or posedge reset) begin
         if (reset) minstret <= 64'b0;
         else if (we && addr == 12'hB02) minstret[31:0] <= wdata;
         else if (we && addr == 12'hB82) minstret[63:32] <= wdata;
@@ -116,7 +129,7 @@ module csr (
             mie_meie     <= 0;
         end else if (TrapE) begin
             mepc <= PCE;
-            mcause <= irq ? (ext_pend ? 32'h8000_000B: 32'h8000_0007 ): (IllegalE | BadCsrE) ? 32'h2 : EbreakE ? 32'h3 : 32'hB;
+            mcause <= irq ? (ext_pend ? 32'h8000_000B: 32'h8000_0007 ): (IllegalE | BadCsrE) ? 32'h2 : EbreakE ? 32'h3 : MisalignedE ? 32'h0:32'hB;
             mstatus_mpie <= mstatus_mie;
             mstatus_mie <= 1'b0;
         end else if (MretGoE) begin

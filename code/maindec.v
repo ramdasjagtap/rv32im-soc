@@ -129,13 +129,13 @@ module maindec (
             end
             7'b0001111: begin
                 RegWrite  = 0;
-                ImmSrc    = 3'b000;
+                ImmSrc    = 3'b111;
                 ALUSrc    = 1'b0;
                 MemWrite  = 0;
                 ResultSrc = 3'b000;
                 Branch    = 0;
                 ALUOp     = 2'b00;
-                Jump      = 0;
+                Jump      = 1;
                 Illegal   = 0;
             end
             default: begin  //unknown 

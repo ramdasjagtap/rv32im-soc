@@ -66,10 +66,15 @@ module datapath (
     wire [31:0] CsrRdataE;
     wire [31:0] MtvecE;
     wire [31:0] MepcE;
+    wire [31:0] JumpTargetE;
+    wire        MisalignedE;
 
-    assign Rs1D   = InstrD[19:15];
-    assign Rs2D   = InstrD[24:20];
-    assign InstrD = ValidD ? Instr : 32'b0;
+    assign JumpTargetE = Jalr ? {ALUResultE[31:1], 1'b0} : PCTarget;
+    assign MisalignedE = PCSrc & JumpTargetE[1];
+
+    assign Rs1D        = InstrD[19:15];
+    assign Rs2D        = InstrD[24:20];
+    assign InstrD      = ValidD ? Instr : 32'b0;
     // CSR
     csr CSR (
         .clk(clk),
@@ -93,7 +98,8 @@ module datapath (
         .IllegalE(IllegalE),
         .irq_timer(irq_timer),
         .DivE(DivE),
-        .irq_ext(irq_ext)
+        .irq_ext(irq_ext),
+        .MisalignedE(MisalignedE)
     );
 
     // --- Next PC Logic ---

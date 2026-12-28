@@ -19,8 +19,13 @@ module controller (
 );
 
     wire [1:0] ALUOp;
+    wire       IllegalOp;
+    wire       BadShift;
+
+    assign BadShift = (op == 7'b0010011) && (((funct3 == 3'b001) && (funct7 != 7'b0000000)) || ((funct3 == 3'b101) && (funct7 !=7'b0000000) &&(funct7 != 7'b0100000)));
     assign MulDiv = (op == 7'b0110011) && (funct7 == 7'b0000001);
-    assign Csr    = (op == 7'b1110011) && (funct3 != 3'b000);
+    assign Csr = (op == 7'b1110011) && (funct3 != 3'b000);
+    assign Illegal = IllegalOp | BadShift;
 
     // Instantiate Main Decoder
     maindec md (
@@ -33,7 +38,7 @@ module controller (
         .Branch(Branch),
         .ALUOp(ALUOp),
         .Jump(Jump),
-        .Illegal(Illegal)
+        .Illegal(IllegalOp)
     );
 
     // Instantiate ALU Decoder
