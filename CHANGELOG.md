@@ -7,6 +7,13 @@ was then.
 - more board tests on 2026-12-28, all passed: the SPI with a wire from MOSI to MISO, the DMA from a device to
   memory (timer and SPI), the ADC pins A1 to A5
 - `sw/examples/adc_all.c`, `dma_rx.c`, `spi_loop.c`: the programs for these tests
+- the official riscv-tests for RV32I, M and machine mode: 67 of 67 pass in simulation (56 before these changes), `make test-riscv`:
+  - `csr.v`: `misa`, the ID registers, and registers that say "no memory protection, no debug triggers"
+  - an invalid constant shift traps, and so does a jump to an address that is not a multiple of 4
+  - `dmem.v` consists of four byte lanes (`dmem_lane.v`): misaligned loads and stores work, without extra clocks
+  - `imem.v` can be read by loads, and written by byte and halfword stores; `fence.i` fetches again
+- `sw/elf2hex.py` makes one start file for each lane, `data_words.hex.0` to `.3`
+- Vivado: timing met with 0.810 ns to spare, 3,095 LUTs, 2,216 flip-flops, 32 block RAMs; `sort` works on the board
 - not tested on the board yet: the SPI with a real flash chip
 
 ## v16-microcontroller (2026-12-28)

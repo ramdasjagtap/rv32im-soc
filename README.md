@@ -26,6 +26,7 @@ in [chapter 11 of the datasheet](docs/DATASHEET.md#11-size-speed-and-test-status
 
 ```
 make test                      the pipeline against the single-cycle reference
+make test-riscv                the official RISC-V tests for RV32IM and machine mode
 make c                         the C programs in sw/examples: reference, pipeline and SoC
 .test/ci.sh                    every test, as GitHub runs it on each push
 make fpga PROG=fib             bitstream with fib.c inside, for the PYNQ-Z2

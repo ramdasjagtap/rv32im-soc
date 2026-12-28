@@ -14,11 +14,11 @@ and the [changelog](../CHANGELOG.md).
 | 1 | **SPI on the board** with a real W25Q64 flash. With a loop-back wire it works since 28 December 2026 | `flash` and `flash_rw` work on the board |
 | 2 | **The final program**: sensor, knob, PWM, DMA and buttons at the same time | it runs for an hour, and prints how much of the CPU is free |
 | 3 | **Boot from SPI flash**: the bootloader copies the program from the flash | the program starts after power-on without a PC (the bitstream comes from an SD card) |
-| 4 | **RISC-V architecture tests** | the official suite passes for RV32IM |
+| 4 | **RISC-V architecture tests**. The smaller official set, riscv-tests, passes since 28 December 2026: 67 of 67 | the architecture tests pass for RV32IM |
 | 5 | **Branch prediction**, step 5 of the plan below | fewer than 1.53 clocks per instruction in `make bench` |
 
 Ideas from the comparison, each a small project: a watchdog, a FIFO for the UART, 400 kHz for the I2C,
-traps for misaligned loads and stores, `wfi` that really waits.
+`wfi` that really waits.
 
 ## What turned out differently
 

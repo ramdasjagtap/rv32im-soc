@@ -147,8 +147,8 @@ A servo needs its own 5 V supply: join only the grounds.
 
 | Address | What | Size | Access |
 |---|---|---|---|
-| `0x0000_0000` | program memory: bootloader | 512 bytes | run, store |
-| `0x0000_0200` | program memory: your program | 63.5 KB | run, store |
+| `0x0000_0000` | program memory: bootloader | 512 bytes | run, load, store |
+| `0x0000_0200` | program memory: your program | 63.5 KB | run, load, store |
 | `0x0001_0000` | data memory: constants, variables, stack | 64 KB | load, store |
 | `0x1000_0000` | board registers: LD2, LD3 and helpers for simulation ([7.10](#710-board-registers)) | 4 KB | |
 | `0x1000_1000` | UART | 4 KB | |
@@ -165,7 +165,8 @@ Three rules:
 
 * **Use 32-bit loads and stores for device registers.** Devices ignore the access width. The
   headers in `sw/` do this for you.
-* **A load cannot read program memory**; it gives 0. That is why constants are kept in data memory.
+* Loads and stores also work in program memory, with aligned addresses. The C programs keep their
+  constants in data memory all the same.
 * Every other address reads 0, and a store there does nothing. There is no bus error.
 
 ---
@@ -174,8 +175,8 @@ Three rules:
 
 ### Instructions
 
-RV32I, the M extension (multiply and divide) and the six CSR instructions. `fence`, `fence.i`
-and `wfi` do nothing. There are no compressed instructions, no atomics and no floating point.
+RV32I, the M extension (multiply and divide) and the six CSR instructions. `fence.i`
+fetches the next instructions again, so a program can change its own code; `fence` does the same. `wfi` does nothing. There are no compressed instructions, no atomics and no floating point.
 
 ![The pipeline, a load-use stall and a taken branch](img/ds_pipeline.svg)
 
@@ -185,7 +186,7 @@ and `wfi` do nothing. There are no compressed instructions, no atomics and no fl
 |---|---|
 | most instructions, also `mul` | 1 |
 | a load whose result is used by the very next instruction | 1 extra |
-| a taken branch, or a jump | 2 extra |
+| a taken branch, a jump, `fence` or `fence.i` | 2 extra |
 | `div`, `divu`, `rem`, `remu` | 32 extra |
 
 The test programs reach 1.53 clocks per instruction on average.
@@ -208,15 +209,20 @@ old values in initialised variables. Loading it again with the bootloader avoids
 | `mcause` | `0x342` | why, see below |
 | `mtval` | `0x343` | always 0 |
 | `mip` | `0x344` | read only. Bit 7: the timer is asking. Bit 11: the interrupt controller is asking |
+| `misa` | `0x301` | read only: `0x4000_1100`, which means RV32 with I and M |
+| `mvendorid`, `marchid`, `mimpid`, `mhartid` | `0xF11` to `0xF14` | always 0 |
+| `pmpcfg0`, `pmpaddr0` | `0x3A0`, `0x3B0` | there is no memory protection: `pmpcfg0` is always 0, `pmpaddr0` only keeps its value |
+| `tselect`, `tdata1`, `tdata2` | `0x7A0` to `0x7A2` | always 0: there are no debug triggers |
 | `mcycle`, `mcycleh` | `0xB00`, `0xB80` | clocks since reset (read-only copy: `0xC00`, `0xC80`) |
 | `minstret`, `minstreth` | `0xB02`, `0xB82` | finished instructions (read-only copy: `0xC02`, `0xC82`) |
 
-After reset all of them are 0 (the counters start at once). Any other CSR number causes an illegal instruction trap.
+After reset all of them except `misa` are 0 (the counters start at once). Any other CSR number causes an illegal instruction trap.
 
 ### Traps
 
 | `mcause` | Reason |
 |---|---|
+| `0` | a jump or a taken branch to an address that is not a multiple of 4 |
 | `2` | illegal instruction, unknown CSR, or a write to a read-only CSR |
 | `3` | `ebreak` |
 | `11` | `ecall` |
@@ -612,38 +618,42 @@ Good examples to start from, in `sw/examples/`:
 
 ## 10. Limits you should know
 
-* **Misaligned loads and stores do not trap**; the result is wrong without a message. Words need an
-  address that is a multiple of 4, halfwords a multiple of 2.
-* **Not every invalid instruction is caught.** Unknown opcodes and CSRs trap. Some invalid
+* **Misaligned loads and stores work in data memory only**, without extra clocks. In program memory and
+  in the devices the result is wrong without a message: there, words need an address that is a
+  multiple of 4, halfwords a multiple of 2.
+* **Not every invalid instruction is caught.** Unknown opcodes, unknown CSRs and invalid
+  shifts by a constant trap. Some other invalid
   combinations inside a known opcode run as if they were something else.
 * No user mode, no memory protection, no debug port, no watchdog, no sleep mode.
 * The UART and the SPI have no FIFO.
 * The I2C has one speed and no clock stretching.
 * `ADC_NEW` belongs to A0 only.
 * The bitstream and the program are lost when the power goes off.
-* The official RISC-V architecture tests have not been run. The CPU is checked by this project's
-  own tests, and against the single-cycle CPU it started from.
+* The official RISC-V architecture tests have not been run. The CPU is checked by the 67 programs of
+  [riscv-tests](https://github.com/riscv-software-src/riscv-tests) for RV32I, M and machine mode (`make test-riscv`, all
+  pass in simulation), by this project's own tests, and against the single-cycle CPU it started from.
 
 ---
 
 ## 11. Size, speed and test status
 
-FPGA: xc7z020clg400-1, 50 MHz. From the Vivado build of 26 December 2026, with every
+FPGA: xc7z020clg400-1, 50 MHz. From the Vivado build of 28 December 2026, with every
 block and the bootloader:
 
 | | Used | Of the chip |
 |---|---|---|
-| LUTs | 2,880 | 5.4 % |
-| Flip-flops | 2,197 | 2.1 % |
+| LUTs | 3,095 | 5.8 % |
+| Flip-flops | 2,216 | 2.1 % |
 | Block RAM (36 Kb) | 32 | 22.9 % |
 | DSP blocks | 4 | 1.8 % |
-| Time to spare at 50 MHz | 1.443 ns | timing met |
+| Time to spare at 50 MHz | 0.810 ns | timing met |
 
 | Block | Simulation | On the board |
 |---|---|---|
 | CPU, UART, bootloader, timer, GPIO | passes | works |
 | I2C with an MPU6050, interrupt controller, PWM | passes | works |
 | 64 KB + 64 KB block RAM | passes | works |
+| The changes after v16: data memory in four byte lanes, misaligned accesses, `fence.i`, new CSRs | passes | `sort` works; the other programs have not been run again yet |
 | ADC, pin A0 and the chip temperature | passes | works: 5 to 6 mV at GND, 3288 to 3291 mV at 3.3 V |
 | ADC, pins A1 to A5 | passes | works: 3257 to 3299 mV at 3.3 V, an open pin shows about 5 mV |
 | DMA, memory to UART | passes | works |
