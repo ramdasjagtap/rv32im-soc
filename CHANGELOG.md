@@ -3,7 +3,7 @@
 Milestones of the CPU. Each one is a git tag: `git checkout <tag>` shows the project as it
 was then.
 
-## After v16-microcontroller
+## v17-riscv-tests (2026-12-28)
 - more board tests on 2026-12-28, all passed: the SPI with a wire from MOSI to MISO, the DMA from a device to
   memory (timer and SPI), the ADC pins A1 to A5
 - `sw/examples/adc_all.c`, `dma_rx.c`, `spi_loop.c`: the programs for these tests
@@ -13,7 +13,8 @@ was then.
   - `dmem.v` consists of four byte lanes (`dmem_lane.v`): misaligned loads and stores work, without extra clocks
   - `imem.v` can be read by loads, and written by byte and halfword stores; `fence.i` fetches again
 - `sw/elf2hex.py` makes one start file for each lane, `data_words.hex.0` to `.3`
-- Vivado: timing met with 0.810 ns to spare, 3,095 LUTs, 2,216 flip-flops, 32 block RAMs; `sort` works on the board
+- Vivado: timing met with 0.810 ns to spare, 3,095 LUTs, 2,216 flip-flops, 32 block RAMs. On the board `sort`, `matmul`,
+  `dma_print`, `buttons` and `fib` work
 - not tested on the board yet: the SPI with a real flash chip
 
 ## v16-microcontroller (2026-12-28)

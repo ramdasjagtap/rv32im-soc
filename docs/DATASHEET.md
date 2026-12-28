@@ -1,7 +1,7 @@
 # RV32IM microcontroller: datasheet and user manual
 
 A 32-bit RISC-V microcontroller in Verilog, running at 50 MHz on a PYNQ-Z2 board
-(Zynq-7020 FPGA). Describes the design at tag `v16-microcontroller`.
+(Zynq-7020 FPGA). Describes the design at tag `v17-riscv-tests`.
 
 **Contents**
 
@@ -653,7 +653,7 @@ block and the bootloader:
 | CPU, UART, bootloader, timer, GPIO | passes | works |
 | I2C with an MPU6050, interrupt controller, PWM | passes | works |
 | 64 KB + 64 KB block RAM | passes | works |
-| The changes after v16: data memory in four byte lanes, misaligned accesses, `fence.i`, new CSRs | passes | `sort` works; the other programs have not been run again yet |
+| New in v17: data memory in four byte lanes, misaligned accesses, `fence.i`, new CSRs | passes | `sort`, `matmul`, `dma_print`, `buttons` and `fib` work |
 | ADC, pin A0 and the chip temperature | passes | works: 5 to 6 mV at GND, 3288 to 3291 mV at 3.3 V |
 | ADC, pins A1 to A5 | passes | works: 3257 to 3299 mV at 3.3 V, an open pin shows about 5 mV |
 | DMA, memory to UART | passes | works |
