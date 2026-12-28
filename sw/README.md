@@ -126,7 +126,8 @@ single-cycle CPU, rv32i build. On the SoC every character takes 160 cycles on th
 pin in simulation (`CLKS_PER_BIT` = 16), and 4,340 cycles on the board (434 at 50 MHz).
 
 The programs that use the devices run with `make fpga-sim PROG=<name>` and on the board. Each has a test
-(`make test-<name>`, with `-` for `_`), except `blink`, `echo` and `echo_irq`:
+(`make test-<name>`, with `-` for `_`), except `blink`, `echo`, `echo_irq`,
+`adc_all`, `dma_rx` and `spi_loop`:
 
 | Program | Shows | Needs on the board |
 |---|---|---|
@@ -140,6 +141,9 @@ The programs that use the devices run with `make fpga-sim PROG=<name>` and on th
 | `tilt.c` | I2C, interrupts and PWM together: tilt dims LD4 | MPU6050 |
 | `knob.c` | ADC: a knob dims LD4; the chip temperature | potentiometer at A0 |
 | `dma_print.c` | DMA prints a line while the CPU counts | |
+| `adc_all.c` | ADC: all six pins in mV, twice a second | 3.3 V on one pin at a time |
+| `dma_rx.c` | DMA from a device to memory: 8 timer values, 2 clocks apart | |
+| `spi_loop.c` | the SPI receives its own bytes, alone and with DMA. In simulation: `ARGS=+spi_loop` | a wire from JB pin 2 to pin 3 |
 
 ## Writing your own
 

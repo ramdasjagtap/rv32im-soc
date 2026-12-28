@@ -489,7 +489,8 @@ PWM_ENABLE = 1u << 3;
 | `0x1000_8024` | `ADC_A(5)` | R | 0 | pin A5 |
 | `0x1000_8028` | `ADC_TEMP` | R | 0 | the temperature of the FPGA chip, raw |
 
-* Voltage in mV = value × 3300 / 4096
+* Voltage in mV = value × 3300 / 4096. The pins differ by about 0.6 % on the board we tested: some reach
+  the highest value, 4095, slightly below 3.3 V
 * Temperature in °C = value × 503.975 / 4096 − 273.15
 * Each pin is sampled about 60,000 times per second (calculated from the converter's clock, not measured)
 
@@ -644,9 +645,10 @@ block and the bootloader:
 | I2C with an MPU6050, interrupt controller, PWM | passes | works |
 | 64 KB + 64 KB block RAM | passes | works |
 | ADC, pin A0 and the chip temperature | passes | works: 5 to 6 mV at GND, 3288 to 3291 mV at 3.3 V |
-| ADC, pins A1 to A5 | passes | not tested yet |
+| ADC, pins A1 to A5 | passes | works: 3257 to 3299 mV at 3.3 V, an open pin shows about 5 mV |
 | DMA, memory to UART | passes | works |
-| DMA, device to memory | passes | not tested yet |
+| DMA, device to memory | passes | works, from the timer and from the SPI |
+| SPI with a loop-back wire (MOSI to MISO) | passes | works |
 | SPI with a W25Q64 flash | passes | not tested yet |
 
 Not measured: supply current, temperature range, accuracy of the ADC. For the electrical limits of

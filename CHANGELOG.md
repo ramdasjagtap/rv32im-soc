@@ -3,6 +3,12 @@
 Milestones of the CPU. Each one is a git tag: `git checkout <tag>` shows the project as it
 was then.
 
+## After v16-microcontroller
+- more board tests on 2026-12-28, all passed: the SPI with a wire from MOSI to MISO, the DMA from a device to
+  memory (timer and SPI), the ADC pins A1 to A5
+- `sw/examples/adc_all.c`, `dma_rx.c`, `spi_loop.c`: the programs for these tests
+- not tested on the board yet: the SPI with a real flash chip
+
 ## v16-microcontroller (2026-12-28)
 - the board test: every block except the SPI has run on the PYNQ-Z2 with one bitstream
   (`fib`, `sort`, `matmul`, `dma_print`, `buttons`, `rgb`, `demo`, `tilt`, `knob`)
