@@ -33,6 +33,14 @@ Every test at once, the way GitHub runs it on each push:
 .test/ci.sh
 ```
 
+The official RISC-V test programs for RV32I, M and machine mode, on the whole microcontroller
+(details in [`riscv-tests/README.md`](riscv-tests/README.md)):
+
+```
+make test-riscv                              # all 67, and 4 of our own
+make test-riscv ARGS=rv32ui/lw               # just one
+```
+
 All `make test-*` targets are listed at the top of the [`Makefile`](../Makefile).
 
 ## Files
@@ -54,7 +62,7 @@ All `make test-*` targets are listed at the top of the [`Makefile`](../Makefile)
 .test/timer/irq.S      the timer interrupt in the soc: masking, mcause/mepc, sweeps, stress, step 9d-3 (make test-irq)
 .test/uart/irq_uart.S  the UART receive interrupt in the soc: MEIE/MEIP, echo, priority over the timer, step 9e (make test-irq-uart)
 .test/m/mtest.S        self-checking M-extension program for the pipeline (make test-m)
-.test/riscv-tests/      the official riscv-tests, 67 programs, and 4 of our own on the soc (make test-riscv)
+.test/riscv-tests/     the official riscv-tests, 67 programs, and 4 of our own on the soc (make test-riscv)
 .test/csr/csrtest.S    self-checking Zicsr + counters program for the pipeline, step 9a (make test-csr)
 .test/trap/traptest.S  self-checking trap program: ecall/ebreak/mret/illegal, step 9b (make test-trap)
 .test/trap/precise.S   self-checking precise-trap program: traps next to branches, stalls, divides, step 9c (make test-precise)

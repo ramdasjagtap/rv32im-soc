@@ -19,7 +19,8 @@ What comes next is in the [roadmap](docs/roadmap.md).
 | SPI master | `0x1000_4000` | DMA | `0x1000_9000` |
 | I2C master | `0x1000_5000` | | |
 
-Every block passes its tests in simulation. What has also run on the board, and what has not yet, is
+The CPU passes the 67 official [riscv-tests](.test/riscv-tests/README.md) for RV32I, M and machine mode, and every
+block passes its tests, in simulation. What has also run on the board, and what has not yet, is
 in [chapter 11 of the datasheet](docs/DATASHEET.md#11-size-speed-and-test-status).
 
 ## Quick start

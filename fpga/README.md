@@ -4,8 +4,9 @@
 50 MHz, BTN0 is the reset (held while the MMCM is not locked, released on a clock edge),
 the UART runs at 115200 baud on Pmod JA, and the LEDs show what is going on:
 LD0 heartbeat, LD1 running, LD2 the program stored to EXIT, LD3 bit 0 of its exit code.
-The C program is part of the bitstream: Vivado reads `text.hex` and `data_words.hex`
-(`imem.v`/`dmem.v` `INIT_FILE`, set through `fpga_top`'s `TEXT_HEX`/`DATA_HEX`).
+The C program is part of the bitstream: Vivado reads `text.hex` for `imem.v`, and
+`data_words.hex.0` to `.3` for the four byte lanes of `dmem.v` (`INIT_FILE`, set through `fpga_top`'s
+`TEXT_HEX`/`DATA_HEX`).
 
 ```
 make test-fpga-top             fpga_top in simulation: clock, reset, LEDs, 115200 baud

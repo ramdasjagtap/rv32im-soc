@@ -8,7 +8,8 @@ This folder is the design: the core (`riscv.v`, with `datapath.v`, `controller.v
 | `alu.v`, `muldiv.v`, `divider.v`, `regfile.v`, `extend.v`, `adder.v`, `mux2.v`, `mux3.v`, `flop*.v` | its parts |
 | `csr.v` | control and status registers, traps, interrupts |
 | `soc.v`, `addr_decoder.v` | the microcontroller: memories, devices, and the bus that the CPU and the DMA share |
-| `imem.v`, `dmem.v` | 64 KB block RAM each |
+| `imem.v` | program memory, 64 KB block RAM: one port fetches, the other one serves loads and stores |
+| `dmem.v`, `dmem_lane.v` | data memory, 64 KB block RAM in four lanes of one byte each |
 | `uart.v`, `uart_tx.v`, `uart_rx.v`, `timer.v`, `gpio.v`, `spi.v`, `i2c.v`, `i2c_master.v`, `pwm.v`, `adc.v` | the devices |
 | `intc.v` | the interrupt controller |
 | `dma.v` | copies bytes without the CPU |
@@ -101,6 +102,17 @@ the one port the single-cycle CPU did not need: data memory has to know the
 access width (byte, half, word) of the instruction that is in MEM right now,
 not of the one being fetched.
 
+### Data memory: four byte lanes
+
+A word is spread over four small memories, `lane0` to `lane3`, and each one has its own row number. A `lw`
+from address 1 needs bytes 1 to 4: lanes 1, 2 and 3 read row 0, and lane 0 reads row 1, all in the same
+clock. The bytes then come out in a rotated order, and `dmem.v` turns them back. That is why misaligned loads
+and stores work in data memory, and cost no extra clock. The second port of every lane belongs to the DMA.
+
+Program memory can be loaded and stored too, but only at aligned addresses. A program that changes its own
+code needs `fence.i` afterwards: the pipeline treats it as a jump to the next instruction, so the two
+instructions that were fetched too early are thrown away and fetched again.
+
 ### Control encodings
 
 | ImmSrc | immediate | ResultSrc | written to rd | ALUControl | operation |
@@ -110,7 +122,7 @@ not of the one being fetched.
 | `010` | B | `010` | PC + 4 (jal, jalr) | `0010` | and |
 | `011` | J | `011` | ImmExt (lui) | `0011` | or |
 | `100` | U | `100` | PC + imm (auipc) | `0100` | xor |
-| | | | | `0101` | slt |
+| `111` | the number 4 (fence, fence.i) | | | `0101` | slt |
 | | | | | `0110` | sll |
 | | | | | `0111` | srl |
 | | | | | `1000` | sra |
@@ -123,5 +135,7 @@ bne, and does `slt` or `sltu` for the other four. The jalr target is
 ### What it can't do
 
 * No branch prediction. Every taken branch and every jump costs two cycles.
-* Misaligned loads and stores are not caught, and neither are all invalid instructions.
+* Misaligned loads and stores work in data memory only. In program memory and in the devices they give a wrong
+  result without a message.
+* Not every invalid instruction is caught.
 * The full list is in the [datasheet](../docs/DATASHEET.md#10-limits-you-should-know).

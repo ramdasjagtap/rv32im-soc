@@ -105,7 +105,7 @@ separate instruction and data memories and a load can only read data memory.
 | `load.py`, `link_boot.ld` | For programs that the bootloader loads: the PC side, and the memory map from 0x200 on (see [`../boot/README.md`](../boot/README.md)). |
 | `runtime.h`, `runtime.c` | The whole "C library": `put_char` and `get_char` (the UART, by polling `STATUS`), `print`, `print_int`, `print_hex`, and `memset`/`memcpy` (GCC may call those by itself). |
 | `build.sh` | Compiles with `riscv64-unknown-elf-gcc -march=rv32i_zicsr -mabi=ilp32 -O2` (`_zicsr` is always added, for `csr.h`), links with `libgcc` (multiply and divide in software, since RV32I has no M extension), and writes `prog.elf`, `prog.dis`, `text.hex` and `data.hex` to `build/sw/<name>/`. |
-| `elf2hex.py` | Turns `prog.elf` into `text.hex` (ROM, one word per line) and `data.hex` (RAM, `.rodata` and `.data`, one byte per line). |
+| `elf2hex.py` | Turns `prog.elf` into `text.hex` (ROM, one word per line), `data.hex` (RAM, `.rodata` and `.data`, one byte per line, for the testbenches) and `data_words.hex.0` to `.3` (the same data, one file for each byte lane of `dmem.v`, for the bitstream). |
 
 ## The examples
 
